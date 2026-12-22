@@ -38,10 +38,11 @@ struct Config {UINT gw=1280,gh=720,rw=1280,rh=720,ow=1280,oh=720;bool active=fal
 float post_values[8]={};std::atomic<int> post_enabled{0};
 // HDR (scRGB FP16 swap chain): level 0..3 = how far highlights are expanded; paper/peak come from the display.
 std::atomic<int> pause_unfocused{1};std::atomic<int> menu_pause{0};std::atomic<int> hdr_level{0};float hdr_paper_scale=203.0f/80.0f,hdr_peak_nits=1000.0f;bool hdr_display=false;
+constexpr UINT BUFFERS=4; // same as FRAME_COUNT in the backend
 struct State {
     ID3D12Device* device=nullptr; ID3D12CommandQueue* queue=nullptr;
-    std::array<Ref<ID3D12Resource>,2> output;
-    std::array<Ref<ID3D12CommandAllocator>,2> allocator;
+    std::array<Ref<ID3D12Resource>,BUFFERS> output;
+    std::array<Ref<ID3D12CommandAllocator>,BUFFERS> allocator;
     Ref<ID3D12GraphicsCommandList> commands;
     Ref<ID3D12Resource> middle,final,post,hdrbuf;
     Ref<ID3D12DescriptorHeap> heap;
@@ -210,7 +211,7 @@ void run_filters(UINT frame,ID3D12Resource* source,D3D12_RESOURCE_STATES source_
     float values[20]{};values[0]=values[2]=static_cast<float>(cfg.ow);values[1]=values[3]=static_cast<float>(cfg.oh);
     for(int i=0;i<8;++i)values[4+i]=post_values[i];
     UINT constants[20];std::memcpy(constants,values,sizeof constants);
-    const UINT slot=12+frame*2;
+    const UINT slot=6*BUFFERS+frame*2;
     descriptors(slot,source,gpu->post.p);
     ID3D12DescriptorHeap* heaps[]={gpu->heap.p};gpu->commands->SetDescriptorHeaps(1,heaps);gpu->commands->SetComputeRootSignature(gpu->root.p);
     transition(source,source_state,D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
@@ -231,7 +232,7 @@ void hdr_pass(UINT frame,ID3D12Resource* source,D3D12_RESOURCE_STATES source_sta
     const float boost=(hdr_display&&level_peak>paper_nits)?level_peak/paper_nits-1.0f:0.0f;
     float values[20]{};values[0]=static_cast<float>(cfg.ow);values[1]=static_cast<float>(cfg.oh);values[2]=hdr_display?hdr_paper_scale:1.0f;values[3]=boost;
     UINT constants[20];std::memcpy(constants,values,sizeof constants);
-    const UINT slot=16+frame*2;
+    const UINT slot=8*BUFFERS+frame*2;
     descriptors(slot,source,gpu->hdrbuf.p,DXGI_FORMAT_R16G16B16A16_FLOAT);
     ID3D12DescriptorHeap* heaps[]={gpu->heap.p};gpu->commands->SetDescriptorHeaps(1,heaps);gpu->commands->SetComputeRootSignature(gpu->root.p);
     transition(source,source_state,D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
@@ -718,7 +719,7 @@ extern "C" int d2_graphics_start(void* device,void* queue,void* swapchain){
     try{
         gpu=new State;gpu->device=static_cast<ID3D12Device*>(device);gpu->queue=static_cast<ID3D12CommandQueue*>(queue);
         auto* swap=static_cast<IDXGISwapChain3*>(swapchain);
-        for(UINT i=0;i<2;++i){
+        for(UINT i=0;i<BUFFERS;++i){
             checked(swap->GetBuffer(i,IID_ID3D12Resource,reinterpret_cast<void**>(gpu->output[i].put())),"Graphics swap buffer");
             checked(gpu->device->CreateCommandAllocator(D3D12_COMMAND_LIST_TYPE_DIRECT,IID_ID3D12CommandAllocator,reinterpret_cast<void**>(gpu->allocator[i].put())),"Graphics allocator");
         }
@@ -731,7 +732,7 @@ extern "C" int d2_graphics_start(void* device,void* queue,void* swapchain){
         if(cfg.fsr)texture(gpu->middle.put(),cfg.ow,cfg.oh,D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS);
         if(cfg.post)texture(gpu->post.put(),cfg.ow,cfg.oh,D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS);
         if(cfg.hdr)texture(gpu->hdrbuf.put(),cfg.ow,cfg.oh,D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS,DXGI_FORMAT_R16G16B16A16_FLOAT);
-        D3D12_DESCRIPTOR_HEAP_DESC hd{};hd.Type=D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;hd.NumDescriptors=24;hd.Flags=D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
+        D3D12_DESCRIPTOR_HEAP_DESC hd{};hd.Type=D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;hd.NumDescriptors=10*BUFFERS;hd.Flags=D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
         checked(gpu->device->CreateDescriptorHeap(&hd,IID_ID3D12DescriptorHeap,reinterpret_cast<void**>(gpu->heap.put())),"Graphics descriptor heap");
         gpu->stride=gpu->device->GetDescriptorHandleIncrementSize(hd.Type);
         D3D12_DESCRIPTOR_RANGE ranges[2]{};
@@ -752,7 +753,7 @@ extern "C" int d2_graphics_start(void* device,void* queue,void* swapchain){
 }
 extern "C" int d2_graphics_scene(UINT frame,void** resource){
     if(!cfg.active)return 0;
-    try{if(!gpu||frame>=2||!resource)throw std::runtime_error("Invalid graphics scene");
+    try{if(!gpu||frame>=BUFFERS||!resource)throw std::runtime_error("Invalid graphics scene");
         auto** out=reinterpret_cast<ID3D12Resource**>(resource);texture(out,cfg.rw,cfg.rh,D3D12_RESOURCE_FLAG_ALLOW_RENDER_TARGET);
         if(gpu->heap.p){if(cfg.fsr){descriptors(frame*6,*out,gpu->middle.p);descriptors(frame*6+2,gpu->middle.p,gpu->final.p);}else if(gpu->final.p)descriptors(frame*6+4,*out,gpu->final.p);}
         return 1;
@@ -760,7 +761,7 @@ extern "C" int d2_graphics_scene(UINT frame,void** resource){
 }
 extern "C" int d2_graphics_present(UINT frame,void* scene){
     if(!cfg.active)return 0;
-    try{if(!gpu||frame>=2)throw std::runtime_error("Invalid graphics present");
+    try{if(!gpu||frame>=BUFFERS)throw std::runtime_error("Invalid graphics present");
         auto* input=static_cast<ID3D12Resource*>(scene);auto* output=gpu->output[frame].p;
         if(gpu->heap.p){if(cfg.fsr)descriptors(frame*6,input,gpu->middle.p);else if(gpu->final.p)descriptors(frame*6+4,input,gpu->final.p);}
         const bool scaling=cfg.fsr||cfg.rw!=cfg.ow||cfg.rh!=cfg.oh;
@@ -851,7 +852,7 @@ extern "C" void d2_graphics_set_post(const float* values,int enabled){
     if(values)for(int i=0;i<8;++i)post_values[i]=values[i];
     post_enabled.store(enabled?1:0);
 }
-extern "C" void* d2_graphics_output(UINT frame){return gpu && frame<2?gpu->output[frame].p:nullptr;}
+extern "C" void* d2_graphics_output(UINT frame){return gpu && frame<BUFFERS?gpu->output[frame].p:nullptr;}
 extern "C" void d2_graphics_shutdown(){delete gpu;gpu=nullptr;restore_display();}
 
 extern "C" void d2_texture_dump(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format,int kind,const void* decoded,uint32_t pitch)
@@ -887,6 +888,9 @@ extern "C" void d2_graphics_set_outline(int level){outline_level.store(level<0?0
 static std::atomic<double> game_speed{1.0};static std::mutex clock_lock;static unsigned long long clock_in=0;static double clock_out=0;
 /* Continuous and never going back: a speed change only bends the clock from that moment on. */
 extern "C" unsigned long long d2_game_clock(unsigned long long in){std::lock_guard<std::mutex> l(clock_lock);if(in>clock_in){clock_out+=(double)(in-clock_in)*game_speed.load();clock_in=in;}return (unsigned long long)clock_out;}
+static std::atomic<int> interp_mode{0};
+extern "C" void d2_graphics_set_interp(int mode){interp_mode.store(mode);}
+extern "C" int d2_graphics_interp(void){return interp_mode.load();}
 extern "C" double d2_game_speed(void){return game_speed.load();}
 extern "C" void d2_game_set_speed(double s){std::lock_guard<std::mutex> l(clock_lock);game_speed.store(s<1.0?1.0:s>4.0?4.0:s);}
 static std::atomic<int> hd_mode{1};

@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.7
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.8
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -10,6 +10,12 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Mudancas
+0.8
+- Quadros extras (fluidez), para monitores acima de 60 Hz. O jogo continua a 60, e o port desenha quadros a mais entre um e outro, com a camera, os personagens e os menus no ponto certo do caminho. Nao borra textos nem contornos.
+- Vem ligado na taxa do monitor. Para mudar ou desligar: launcher ou F1 > Sistema > "Quadros extras (fluidez)". Custa ate 1 quadro de atraso (16 ms).
+- "Mostrar FPS" exibe os dois numeros, por exemplo `60 > 144 FPS`. No registro, a linha `[FPS]` traz `saida=`.
+- Animacoes desenhadas quadro a quadro (passos, golpes) e efeitos feitos de varias pecas iguais seguem a 60. Com o jogo acelerado, os quadros extras param.
+
 0.7
 - Corrigido: a musica podia parar de repente e a cena seguinte ficava em tela preta para sempre. Era um aviso perdido entre as threads de som.
 - Corrigido: textos de menu que passavam da caixa (cerca de 290 encurtados).
@@ -49,10 +55,12 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+0.8: quadros extras na base com o personagem andando, em dialogo e em batalha com a camera em movimento.
 0.7: launcher (5 paginas), menu F1, cheats em batalha (EXP x64, 1 golpe), retratos HD, ultrawide 21:9 na base, em cena e em batalha, pulo de cena repetido, musica com atraso forcado.
 Antes: titulo, saves, base, dialogos, tela cheia, filtros, batalha, traducao, backup e restauracao.
 
 ## Ainda nao testado
+Quadros extras em monitor real de 120, 144 ou 180 Hz e durante golpes especiais.
 HP infinito levando um golpe, velocidade x2/x3 e a tecla de acelerar, troca de teclas no launcher novo, controle e troca de pasta no launcher. fps em placa de video real, som em caixas reais, video de abertura, ultrawide em monitor real.
 
 ## Codigo

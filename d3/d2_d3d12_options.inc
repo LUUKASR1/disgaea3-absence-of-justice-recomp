@@ -15,6 +15,8 @@ extern "C" void d2_graphics_set_post(const float* values, int enabled);
 extern "C" void d2_texture_set_dump(int on);
 extern "C" void d2_graphics_set_outline(int level);
 extern "C" void d2_graphics_set_hd(int mode);
+extern "C" void d2_graphics_set_interp(int mode);
+extern "C" unsigned long long d3_interp_shown(void);
 extern "C" void d2_game_set_speed(double speed);
 extern "C" void d2_graphics_set_hdr(int level);
 extern "C" void d2_graphics_set_pause_unfocused(int on);
@@ -45,7 +47,7 @@ constexpr int kShotKey = 14, kTurboKey = 15;
 constexpr int kRows = 10;
 constexpr int kMaxHits = 48;
 constexpr int A_KEY0 = 200;
-enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_PAUSE, A_TAB0 = 100 };
+enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_INTERP, A_PAUSE, A_TAB0 = 100 };
 constexpr int kTabs = 6; // 0 video, 1 filters, 2 controls, 3 system, 4 cheats, 5 characters
 /* Cheats / characters tab actions (>= 300 so they never clash with the key-listening range 200..214). */
 constexpr int A_CH_TOG0 = 300, A_CH_EXP = 304, A_CH_OFF = 305, A_CH_PRESET = 306, A_CH_LOCK = 307, A_CH_UNIT = 308, A_CH_PAGE = 309, A_TR_TEST_OK = 310, A_TR_TEST_BLK = 311,
@@ -73,6 +75,7 @@ struct Config {
     unsigned pause_focus = 1; // pause the game while its window is not in front
     unsigned trophy_lock = 0; // 1: no trophies are recorded once a cheat was used in the session
     unsigned hdr = 0; // 0 off, 1..3 on (highlight expansion); on/off needs a restart (swap chain format)
+    unsigned interp = 1; // extra frames: 0 off, 1 the monitor's rate, else frames per second
     unsigned wide = 0; // screen shape: 0 monitor, 1 16:9, 2 21:9, 3 32:9
     unsigned icons = 0; // button icons: 0 follows the controller, 1 PlayStation, 2 Xbox
     unsigned hd = 1; // sprites and textures: 0 original, 1 HD, 2 pixel perfect
@@ -109,7 +112,7 @@ static std::wstring W(const std::string& utf8)
 
 static bool is_known_key(const std::string& key)
 {
-    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "wide" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "sharpen" ||
+    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "wide" || key == "interp" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "sharpen" ||
         key == "scanlines" || key == "crtmask" || key == "vignette" || key == "vivid" || key == "aa" || key == "d3_out" || key == "d3_scale" ||
         key == "d3_fsr")
         return true;
@@ -142,6 +145,7 @@ static void load_config()
             else if (key == "pause_focus") cfg.pause_focus = value != 0;
             else if (key == "trophy_lock") cfg.trophy_lock = value != 0 ? 1u : 0u;
             else if (key == "hdr" && value >= 0 && value <= 3) cfg.hdr = (unsigned)value;
+            else if (key == "interp" && value >= 0 && value <= 480) cfg.interp = (unsigned)value;
             else if (key == "wide" && value >= 0 && value <= 3) cfg.wide = (unsigned)value;
             else if (key == "icons" && value >= 0 && value <= 2) cfg.icons = (unsigned)value;
             else if (key == "hd" && value >= 0 && value <= 2) cfg.hd = (unsigned)value;
@@ -189,6 +193,7 @@ static void save_config()
     text += "texdump=" + std::to_string(cfg.texdump ? 1 : 0) + "\n";
     text += "icons=" + std::to_string(cfg.icons) + "\n";
     text += "hd=" + std::to_string(cfg.hd) + "\n";
+    text += "interp=" + std::to_string(cfg.interp) + "\n";
     text += "wide=" + std::to_string(cfg.wide) + "\n";
     text += "outline=" + std::to_string(cfg.outline) + "\n";
     text += "hdr=" + std::to_string(cfg.hdr) + "\n";
@@ -305,13 +310,15 @@ static void apply_post()
     d2_graphics_set_outline((int)cfg.outline);
     d2_graphics_set_hd((int)cfg.hd);
     apply_icons();
+    d2_graphics_set_interp((int)cfg.interp);
     d2_graphics_set_hdr((int)cfg.hdr);
     d2_graphics_set_pause_unfocused(cfg.pause_focus ? 1 : 0);
 }
 
 // ---- FPS counter: a small click-through window in the top-left corner of the game window -----------------------
 static HWND fps_wnd = nullptr;
-static unsigned fps_value = 0, fps_last_flips = 0;
+static unsigned fps_value = 0, fps_last_flips = 0, fps_out = 0;
+static unsigned long long fps_last_out = 0;
 static ULONGLONG fps_last_tick = 0;
 
 static LRESULT CALLBACK fps_proc(HWND h, UINT m, WPARAM w, LPARAM l)
@@ -323,12 +330,13 @@ static LRESULT CALLBACK fps_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         const ULONGLONG now = GetTickCount64();
         const unsigned flips = cellGcm_flip_request_count();
         if (fps_last_tick && now > fps_last_tick) fps_value = (unsigned)((flips - fps_last_flips) * 1000ull / (now - fps_last_tick) + 0 );
+        { const unsigned long long out = d3_interp_shown(); if (fps_last_tick && now > fps_last_tick) fps_out = (unsigned)((out - fps_last_out) * 1000ull / (now - fps_last_tick)); fps_last_out = out; }
         fps_last_tick = now;
         fps_last_flips = flips;
         if (game && cfg.show_fps && IsWindowVisible(game) && !IsIconic(game)) {
             POINT o = {0, 0};
             ClientToScreen(game, &o);
-            SetWindowPos(h, HWND_TOP, o.x + 10, o.y + 8, 150, 38, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+            SetWindowPos(h, HWND_TOP, o.x + 10, o.y + 8, 240, 38, SWP_NOACTIVATE | SWP_SHOWWINDOW);
             InvalidateRect(h, nullptr, FALSE);
         } else {
             ShowWindow(h, SW_HIDE);
@@ -348,7 +356,7 @@ static LRESULT CALLBACK fps_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         HGDIOBJ old = SelectObject(dc, font);
         SetBkMode(dc, TRANSPARENT);
         wchar_t text[32];
-        swprintf(text, sizeof text / sizeof text[0], L"%u FPS", fps_value);
+        swprintf(text, sizeof text / sizeof text[0], fps_out > fps_value + fps_value / 8 ? L"%u > %u FPS" : L"%u FPS", fps_value, fps_out);
         SetTextColor(dc, RGB(8, 3, 24));
         for (int dy = -2; dy <= 2; dy++)
             for (int dx = -2; dx <= 2; dx++)
@@ -730,6 +738,8 @@ static void activate(int act, int dir)
         apply_post();
         break;
     }
+    case A_INTERP: { static const unsigned rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int i = 0; i < 6; i++) if (rate[i] == cfg.interp) k = i;
+        cfg.interp = rate[(k + 6 + dir) % 6]; d2_graphics_set_interp((int)cfg.interp); break; }
     case A_WIDE: cfg.wide = (cfg.wide + 4 + (unsigned)dir) % 4; restart_pending = true; break;
     case A_ICONS: cfg.icons = (cfg.icons + 3 + (unsigned)dir) % 3; apply_icons(); break;
     case A_SPEED: speed_pick = (speed_pick + 4 + dir) % 4; apply_speed(); break;
@@ -906,6 +916,8 @@ static void layout_rows(Row* rows, std::string& hint)
         const std::string icons[3] = {std::string("« ") + L("Automático", "Automatic") + " »", "« PlayStation »", "« Xbox »"};
         rows[3] = Row{A_ICONS, L("Ícones dos botões", "Button icons"), icons[cfg.icons], true, false};
         rows[2] = Row{A_SPEED, L("Velocidade do jogo", "Game speed"), speeds[speed_pick], true, false};
+        const std::string smooth = cfg.interp == 0 ? std::string("« ") + L("Desligado", "Off") + " »" : cfg.interp == 1 ? std::string("« ") + L("Do monitor", "Match monitor") + " »" : "« " + std::to_string(cfg.interp) + " fps »";
+        rows[5] = Row{A_INTERP, L("Quadros extras (fluidez)", "Extra frames (smooth)"), smooth, true, false};
         rows[4] = Row{A_FPS, L("Mostrar FPS", "Show FPS"), on_off[cfg.show_fps ? 1 : 0], true, false};
         rows[9] = Row{A_CLOSE, L("Voltar ao jogo", "Back to game"), "", true, true};
         hint = L("O jogo fica pausado enquanto este menu está aberto. O idioma das falas e menus do jogo muda ao abrir de novo. A velocidade volta ao normal quando o jogo fecha; para acelerar só um trecho, segure a tecla da aba Teclas (Espaço).",

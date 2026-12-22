@@ -20,7 +20,7 @@
 #include <vector>
 #include "../d3_vidro.inc"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "0.7"
+#define D3_PORT_VERSION "0.8"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -44,6 +44,7 @@ static const T4
     tRes{{L"Resolução", L"Resolution", L"解像度", L"Resolución"}},
     tAuto{{L"Do monitor", L"Match monitor", L"モニターに合わせる", L"La del monitor"}},
     tShape{{L"Formato da tela", L"Screen shape", L"画面の比率", L"Formato de pantalla"}},
+    tSmooth{{L"Quadros extras (fluidez)", L"Extra frames (smooth)", L"フレーム補間", L"Fotogramas extra"}},
     tInner{{L"Resolução interna", L"Internal resolution", L"内部解像度", L"Resolución interna"}},
     tUp{{L"Ampliação", L"Upscaler", L"アップスケール", L"Escalado"}},
     tSprites{{L"Personagens e texturas", L"Sprites and textures", L"キャラとテクスチャ", L"Personajes y texturas"}},
@@ -316,7 +317,7 @@ static SaveInfo now_save; static std::vector<std::pair<fs::path, SaveInfo>> list
 struct Item { int id; RectF r; };
 static std::vector<Item> items;
 enum { B_PLAY = 1, B_BACKUP, B_SAVES, B_SHORTCUT, B_FOLDER, B_SHOTS, B_LOGS, B_SHADER, B_GUIDE, B_KEYRESET, B_LANG = 20, B_LIGHT = 26, B_DARK, B_MIN = 30, B_CLOSE, B_PAGE = 40, B_KEY = 60, B_ROW = 100, B_USE = 200 };
-constexpr int kRows = 12, kKeys = 16;
+constexpr int kRows = 13, kKeys = 16;
 static const int kResH[5] = {720, 900, 1080, 1440, 2160}, kResW[5] = {1280, 1600, 1920, 2560, 3840}, kPct[5] = {50, 75, 100, 150, 200};
 static const int kDefaultKeys[kKeys] = {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, 'Z', 'X', 'A', 'S', 'Q', 'W', '1', '2', VK_RETURN, VK_TAB, VK_F12, VK_SPACE};
 
@@ -341,7 +342,7 @@ static int preset_index()
     for (int i = 0; i < 3; i++) if (num("d3_scale", 100) == kPresets[i][0] && num("d3_fsr", 0) == kPresets[i][1] && num("hd", 1) == kPresets[i][2]) return i;
     return 3;
 }
-static const int kOrder[kRows] = {0, 1, 2, 3, 10, 4, 5, 6, 7, 8, 9, 11};
+static const int kOrder[kRows] = {0, 1, 2, 3, 10, 4, 5, 6, 7, 12, 8, 9, 11};
 static void row_text(int i, std::wstring& name, std::wstring& value)
 {
     wchar_t b[64];
@@ -357,6 +358,7 @@ static void row_text(int i, std::wstring& name, std::wstring& value)
     case 8: { name = tIcons.get(); const int k = num("icons", 0); value = k == 1 ? L"PlayStation" : k == 2 ? L"Xbox" : tAutoIcons.get(); break; }
     case 9: name = tVsync.get(); value = num("vsync", 1) ? tOn.get() : tOff.get(); break;
     case 10: { name = tShape.get(); const int k = num("wide", 0); value = k == 1 ? L"16:9" : k == 2 ? L"21:9" : k == 3 ? L"32:9" : tAuto.get(); break; }
+    case 12: { name = tSmooth.get(); const int k = num("interp", 1); if (k == 0) value = tOff.get(); else if (k == 1) value = tAuto.get(); else { swprintf(b, 64, L"%d fps", k); value = b; } break; }
     default: name = tFps.get(); value = num("showfps", 0) ? tOn.get() : tOff.get(); break;
     }
 }
@@ -378,6 +380,7 @@ static void row_change(int i, int d)
     case 8: set_num("icons", (num("icons", 0) + d + 3) % 3); break;
     case 9: set_num("vsync", !num("vsync", 1)); break;
     case 10: set_num("wide", (num("wide", 0) + d + 4) % 4); break;
+    case 12: { static const int rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int j = 0; j < 6; j++) if (rate[j] == num("interp", 1)) k = j; set_num("interp", rate[(k + d + 6) % 6]); break; }
     default: set_num("showfps", !num("showfps", 0)); break;
     }
     save_options(); repaint();
@@ -532,7 +535,7 @@ static void paint(Graphics& g)
     float bottom = H - 16 - 42; text(g, note ? status : tHint.get(), RectF(CX + 22, bottom, CW - 44, 34), 14, note ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
 
     if (page == 1) for (int i = 0; i < kRows; i++) {
-        RectF r(CX + 12, 76 + i * 43.5f, CW - 24, 41); const bool h = add(B_ROW + i, r); std::wstring n, v; row_text(kOrder[i], n, v);
+        RectF r(CX + 12, 76 + i * 40.0f, CW - 24, 38); const bool h = add(B_ROW + i, r); std::wstring n, v; row_text(kOrder[i], n, v);
         soft_box(g, r, 12, h && !running);
         text(g, n, RectF(r.X + 18, r.Y, 340, r.Height), 16, running ? ink2() : ink());
         text(g, v, RectF(r.X + r.Width - 340, r.Y, 280, r.Height), 16, running ? ink2() : accent(), StringAlignmentCenter);

@@ -33,6 +33,9 @@ void d2_graphics_set_outline(int level); /* 0 off, 1..3: black outline around th
 int d2_graphics_outline_level(void);
 void d2_graphics_set_hd(int mode); /* 0 original, 1 HD sprites and textures, 2 pixel perfect sprites */
 int d2_graphics_hd(void);
+void d2_graphics_set_interp(int mode); /* extra frames: 0 off, 1 the monitor's rate, else frames per second */
+int d2_graphics_interp(void);
+unsigned long long d3_interp_shown(void); /* frames shown so far */
 void d2_game_set_speed(double speed); /* 1 normal .. 4: how fast the console's 60 Hz clock runs */
 double d2_game_speed(void);
 unsigned long long d2_game_clock(unsigned long long elapsed_ns);

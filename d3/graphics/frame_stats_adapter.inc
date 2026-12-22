@@ -3,7 +3,7 @@
 static u32 d3_dropped_draws;
 static void d3_frame_stats(void)
 {
-    static double t0, last; static u32 n, md, mv; static double worst;
+    static double t0, last; static u32 n, md, mv; static double worst; static unsigned long long out0;
     double now = perf_now();
     u32 v = s_d3d.vp_vb_offset / 256u;
     if (last > 0.0 && now - last > worst) worst = now - last;
@@ -13,8 +13,9 @@ static void d3_frame_stats(void)
     if (t0 <= 0.0) { t0 = now; return; }
     n++;
     if (now - t0 >= 10.0) {
-        fprintf(stderr, "[FPS] %.1f fps worst=%.0fms draws=%u/%u verts=%u/%u dropped=%u\n", n / (now - t0),
-                worst * 1000.0, md, (unsigned)MAX_DRAWS, mv, (unsigned)MAX_VERTICES, d3_dropped_draws);
+        fprintf(stderr, "[FPS] %.1f fps worst=%.0fms draws=%u/%u verts=%u/%u dropped=%u saida=%.1f passes=%.1fms\n", n / (now - t0),
+                worst * 1000.0, md, (unsigned)MAX_DRAWS, mv, (unsigned)MAX_VERTICES, d3_dropped_draws,
+                (double)(d3_ip_out - out0) / (now - t0), n ? d3_ip_ms / n : 0.0); out0 = d3_ip_out; d3_ip_ms = 0;
         t0 = now; n = md = mv = d3_dropped_draws = 0; worst = 0.0;
     }
 }

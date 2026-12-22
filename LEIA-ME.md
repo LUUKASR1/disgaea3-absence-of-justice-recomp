@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.8
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.9
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -10,6 +10,15 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Mudancas
+0.9
+- F1 > Video: resolucao de saida, resolucao interna, upscaler, formato da tela, HDR e V-Sync mudam ao fechar o menu, sem sair do jogo.
+- Corrigido: "Reiniciar agora" podia deixar duas copias do jogo abertas, uma delas parada, que so fechava manualmente. O botao agora so aparece ao trocar o idioma.
+- Corrigido: o jogo podia abrir pausado quando o Windows nao dava o foco a janela.
+- Corrigido: V-Sync desligado nao tinha efeito.
+- Corrigido: com quadros extras, a borda das caixas de texto piscava quando a caixa mudava de tamanho. A interface agora segue a 60.
+- Launcher: pagina Novidades e aviso de versao nova. So consulta o GitHub e abre a pagina no navegador; nao baixa nem executa nada. Da para desligar em "Verificar ao abrir".
+- Launcher: abre em ingles ate voce escolher outro idioma.
+
 0.8
 - Quadros extras (fluidez), para monitores acima de 60 Hz. O jogo continua a 60, e o port desenha quadros a mais entre um e outro, com a camera, os personagens e os menus no ponto certo do caminho. Nao borra textos nem contornos.
 - Vem ligado na taxa do monitor. Para mudar ou desligar: launcher ou F1 > Sistema > "Quadros extras (fluidez)". Custa ate 1 quadro de atraso (16 ms).
@@ -55,12 +64,14 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+0.9: resolucao, formato (janela e tela cheia) e V-Sync trocados com o jogo aberto; reinicio com 8 cliques seguidos; base e batalha sem piscadas nas capturas quadro a quadro; Novidades com versao nova, sem publicacao e sem internet.
 0.8: quadros extras na base com o personagem andando, em dialogo e em batalha com a camera em movimento.
 0.7: launcher (5 paginas), menu F1, cheats em batalha (EXP x64, 1 golpe), retratos HD, ultrawide 21:9 na base, em cena e em batalha, pulo de cena repetido, musica com atraso forcado.
 Antes: titulo, saves, base, dialogos, tela cheia, filtros, batalha, traducao, backup e restauracao.
 
 ## Ainda nao testado
-Quadros extras em monitor real de 120, 144 ou 180 Hz e durante golpes especiais.
+Troca ao vivo do FSR e do HDR (o ambiente de teste nao tem suporte).
+Quadros extras durante golpes especiais. Em 180 Hz com RTX 5070 saem 180 quadros, mas o jogo cai de 60 para cerca de 45 na base.
 HP infinito levando um golpe, velocidade x2/x3 e a tecla de acelerar, troca de teclas no launcher novo, controle e troca de pasta no launcher. fps em placa de video real, som em caixas reais, video de abertura, ultrawide em monitor real.
 
 ## Codigo

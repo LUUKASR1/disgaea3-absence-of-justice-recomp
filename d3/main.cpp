@@ -825,6 +825,8 @@ static void d2_apply_saved_api(void) {}
  * waits for a save in progress). The new copy waits for this process to be gone. Unsaved progress is lost. */
 static void d2_restart_process(void)
 {
+    static bool done = false; /* one new copy only, however many times the button is pressed while this one closes */
+    if (done) return;
     wchar_t exe[MAX_PATH * 2];
     DWORD n = GetModuleFileNameW(nullptr, exe, (DWORD)(sizeof exe / sizeof exe[0]));
     if (n == 0 || n >= sizeof exe / sizeof exe[0]) return;
@@ -843,6 +845,8 @@ static void d2_restart_process(void)
         fprintf(stderr, "[graphics] restart failed (error %lu)\n", (unsigned long)GetLastError());
         return;
     }
+    done = true;
+    AllowSetForegroundWindow(info.dwProcessId);
     CloseHandle(info.hThread);
     CloseHandle(info.hProcess);
     ps3_host_request_stop(); /* the normal close path: waits for any save in progress, then ends the process */

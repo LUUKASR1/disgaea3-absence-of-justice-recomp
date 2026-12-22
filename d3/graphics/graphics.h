@@ -35,6 +35,12 @@ void d2_graphics_set_hd(int mode); /* 0 original, 1 HD sprites and textures, 2 p
 int d2_graphics_hd(void);
 void d2_graphics_set_interp(int mode); /* extra frames: 0 off, 1 the monitor's rate, else frames per second */
 int d2_graphics_interp(void);
+void d2_graphics_set_vsync(int on);
+int d2_graphics_vsync(void); /* -1 not chosen: D2_PRESENT_INTERVAL decides */
+void d2_graphics_request_reconfigure(void); /* the D2_OUTPUT_*, D2_RENDER_*, D2_UPSCALER and D2_HDR variables changed */
+int d2_graphics_reconfigure_wanted(void);   /* 1 once for each request */
+int d2_graphics_reconfigure(int previous);  /* reads them again, or goes back to the settings before that */
+void d2_graphics_release(void);
 unsigned long long d3_interp_shown(void); /* frames shown so far */
 void d2_game_set_speed(double speed); /* 1 normal .. 4: how fast the console's 60 Hz clock runs */
 double d2_game_speed(void);

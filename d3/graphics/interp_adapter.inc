@@ -7,7 +7,7 @@
  * Cada desenho recebe uma correcao 4x4 no espaco de recorte (constantes b2 do vertex shader):
  *   mundo      M(t) * inv(M atual), com M = matriz da camera em c256..c259
  *   sprites    a mesma correcao (o jogo ja os projeta na CPU) mais o movimento proprio, medido entre os dois quadros
- *   interface  deslocamento, quando o mesmo desenho aparece nos dois quadros
+ *   interface  fica na posicao atual: as janelas sao montadas em pedacos, e mover so alguns abre a moldura
  * O que nao tem par fica na posicao atual. Cortes de camera nao sao interpolados. */
 typedef struct {
     float m[16];                                /* world: rows c256..c259 */
@@ -94,7 +94,6 @@ static void d3_ip_apply(const float* f, float x, float y, float z, float* ox, fl
     const float w = f[12] * x + f[13] * y + f[14] * z + f[15];
     *ox = (f[0] * x + f[1] * y + f[2] * z + f[3]) / w; *oy = (f[4] * x + f[5] * y + f[6] * z + f[7]) / w;
 }
-static int d3_ip_like(float a, float b, float tol) { const float d = a > b ? a - b : b - a, m = (a > b ? a : b); return d <= tol * m + 0.004f; }
 
 static int d3_ip_same(const float* a, const float* b) { return !memcmp(a, b, 16 * sizeof *a); }
 /* Entry k from one draw in both frames; its fix is left at the previous frame. */
@@ -172,16 +171,8 @@ static void d3_ip_match(u32 cur_i, u32 n, u32 pn)
             for (int q = 0; q < 6; q++) if (fabsf(rx[q] - mx) + fabsf(ry[q] - my) > tol) alike = 0;
             if (!alike) b = -1; }
         if (b >= 0) { used[b] = 1; s_move[i].on = 1; s_move[i].dx = (P[b].x0 + P[b].x1) * 0.5f - qx; s_move[i].dy = P[b].y0 - qy; } }
-    /* interface: the same piece, near the same place in the list */
-    np = 0; for (u32 i = 0; i < pn; i++) if (P[i].kind == 3) plist[np++] = i;
-    u32 at = 0; int skew = 0;
-    for (u32 i = 0; i < n; i++) { const D3Snap* c = &C[i]; if (c->kind != 3) continue;
-        const float w = c->x1 - c->x0, h = c->y1 - c->y0, lim = w > 0.3f || h > 0.3f ? 0.25f : 0.10f; float best = lim; int b = -1;
-        for (int k = 0; k < 33; k++) { const int j = (int)at + skew + ((k & 1) ? (k + 1) / 2 : -(k / 2)); if (j < 0 || j >= (int)np) continue; const D3Snap* p = &P[plist[j]];
-            if (p->tex != c->tex || p->n != c->n || fabsf(p->u - c->u) > 1e-5f || fabsf(p->v - c->v) > 1e-5f || !d3_ip_like(p->x1 - p->x0, w, 0.02f) || !d3_ip_like(p->y1 - p->y0, h, 0.02f)) continue;
-            const float d = fabsf(p->x0 - c->x0) + fabsf(p->y0 - c->y0); if (d < best) { best = d; b = j; if (d < 1e-6f) break; } }
-        if (b >= 0) { skew = b - (int)at; if (best > 1e-5f) { s_move[i].on = 1; s_move[i].dx = P[plist[b]].x0 - c->x0; s_move[i].dy = P[plist[b]].y0 - c->y0; } }
-        at++; }
+    /* The interface stays where the game put it: windows are made of corners, edges and a middle that only stretches, and moving some
+     * of the pieces opens the frame for an instant whenever a window grows. */
 }
 
 /* How many times this frame is drawn, and where between the two frames. */
@@ -204,6 +195,12 @@ static u32 d3_interp_begin(void)
 static void d3_interp_pass(u32 pass)
 {
     s_ip_now = s_ip_t[pass]; d3_ip_out++;
+    /* tests only: D3_FOTOS=n in the environment, then a file called ip.on takes n pictures in a row, one for each frame shown */
+    { static int max = -1, left; if (max < 0) { const char* e = getenv("D3_FOTOS"); max = e ? atoi(e) : 0; }
+      if (max && GetFileAttributesA("ip.180") != INVALID_FILE_ATTRIBUTES) { extern void d2_graphics_set_interp(int); d2_graphics_set_interp(180); remove("ip.180"); }
+      if (max) { if (!left && !pass && GetFileAttributesA("ip.on") != INVALID_FILE_ATTRIBUTES) { remove("ip.on"); left = max; }
+          if (left) { left--; extern void d2_screenshot_request(void); d2_screenshot_request();
+              fprintf(stderr, "[ip] foto %d pass=%u t=%.3f cams=%u ok=%d draws=%u\n", max - left, pass, s_ip_now, s_ip_cams, s_ip_active && s_ip_cams ? s_ip_cam[0].ok : -1, s_d3d.draw_count); } } }
     if (s_ip_active) for (u32 k = 0; k < s_ip_cams; k++) if (s_ip_cam[k].ok) d3_ip_fix((int)k, s_ip_now);
 }
 static int s_ip_bound;                           /* what the root constants hold: -1 nothing, 0 identity, else changing */

@@ -1,0 +1,48 @@
+# Português
+## Novidades da 0.9
+- F1 > Vídeo: resolução, resolução interna, upscaler, formato da tela, HDR e V-Sync mudam ao fechar o menu. Não é mais preciso sair do jogo.
+- V-Sync desligado agora funciona. Antes a opção não tinha efeito.
+- Reiniciar pelo menu (ao trocar o idioma) não deixa mais duas cópias do jogo abertas.
+- Quadros extras: as caixas de texto não piscam mais quando mudam de tamanho.
+- Launcher: página Novidades e aviso de versão nova. Abre em inglês até você escolher o idioma.
+## Novidades da 0.8
+- Quadros extras (fluidez) para monitores de 120, 144, 180 e 240 Hz. O jogo continua a 60.
+## Novidades da 0.7
+- Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
+- Corrigida a tela preta que podia aparecer depois de pular uma cena.
+# English
+## What's new in 0.9
+- F1 > Video: resolution, internal resolution, upscaler, screen shape, HDR and V-Sync change when the menu closes. No need to leave the game.
+- Turning V-Sync off now works. The option had no effect before.
+- Restarting from the menu (after changing the language) no longer leaves two copies of the game open.
+- Extra frames: text boxes no longer blink when they change size.
+- Launcher: What's new page and a notice when a new version is out. It opens in English until you pick a language.
+## What's new in 0.8
+- Extra frames (smooth) for 120, 144, 180 and 240 Hz monitors. The game itself still runs at 60.
+## What's new in 0.7
+- Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
+- Fixed the black screen that could follow a skipped scene.
+# 日本語
+## 0.9の新機能
+- F1 > 映像：解像度、内部解像度、アップスケーラー、画面比率、HDR、垂直同期が、メニューを閉じると反映されます。ゲームの終了は不要です。
+- 垂直同期のオフが正しく効くようになりました。
+- 言語変更後の再起動で、ゲームが二重に起動しなくなりました。
+- フレーム補間：テキスト枠の大きさが変わるときのちらつきを修正しました。
+- ランチャー：新着情報ページと新バージョンのお知らせを追加しました。
+## 0.8の新機能
+- 120・144・180・240 Hzモニター向けのフレーム補間。ゲーム自体は60 fpsのままです。
+## 0.7の新機能
+- ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
+- シーンをスキップした後に画面が真っ暗になる問題を修正しました。
+# Español
+## Novedades de la 0.9
+- F1 > Vídeo: la resolución, la resolución interna, el escalador, el formato de pantalla, el HDR y el V-Sync cambian al cerrar el menú. Ya no hace falta salir del juego.
+- Desactivar el V-Sync ahora funciona. Antes la opción no tenía efecto.
+- Reiniciar desde el menú (al cambiar el idioma) ya no deja dos copias del juego abiertas.
+- Fotogramas extra: los cuadros de texto ya no parpadean al cambiar de tamaño.
+- Launcher: página de novedades y aviso de versión nueva. Se abre en inglés hasta que elijas un idioma.
+## Novedades de la 0.8
+- Fotogramas extra (fluidez) para monitores de 120, 144, 180 y 240 Hz. El juego sigue a 60.
+## Novedades de la 0.7
+- Launcher y menú F1 de cristal, trucos, 367 retratos HD, ultrapanorámico y velocidad del juego.
+- Corregida la pantalla negra que podía aparecer tras saltar una escena.

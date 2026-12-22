@@ -626,7 +626,8 @@ extern "C" int d2_display_present(void* object,UINT interval){
                 if(fg)GetWindowThreadProcessId(fg,&pid);
                 return fg&&pid==GetCurrentProcessId();
             };
-            if(!in_front()){
+            static bool ever=false;if(in_front())ever=true;      // a window that never got the focus (Windows may refuse it) must not start frozen
+            if(ever&&!in_front()){
                 std::fprintf(stderr,"[D2FOCUS] paused (window not in front)\n");
                 while(pause_unfocused.load()&&IsWindow(window)&&!in_front()){
                     MSG msg;
@@ -853,6 +854,17 @@ extern "C" void d2_graphics_set_post(const float* values,int enabled){
     post_enabled.store(enabled?1:0);
 }
 extern "C" void* d2_graphics_output(UINT frame){return gpu && frame<BUFFERS?gpu->output[frame].p:nullptr;}
+static std::atomic<int> vsync_choice{-1},reconfigure{0};static decltype(cfg) cfg_before;
+extern "C" void d2_graphics_set_vsync(int on){vsync_choice.store(on?1:0);}
+extern "C" int d2_graphics_vsync(void){return vsync_choice.load();}
+extern "C" void d2_graphics_request_reconfigure(void){reconfigure.store(1);}
+extern "C" int d2_graphics_reconfigure_wanted(void){return reconfigure.exchange(0);}
+extern "C" int d2_graphics_reconfigure(int previous){
+    if(previous){cfg=cfg_before;return 0;}
+    cfg_before=cfg;if(d2_graphics_configure(cfg_before.gw,cfg_before.gh)==0)return 0;
+    cfg=cfg_before;return -1;
+}
+extern "C" void d2_graphics_release(void){delete gpu;gpu=nullptr;}
 extern "C" void d2_graphics_shutdown(){delete gpu;gpu=nullptr;restore_display();}
 
 extern "C" void d2_texture_dump(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format,int kind,const void* decoded,uint32_t pitch)

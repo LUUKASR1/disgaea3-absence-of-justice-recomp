@@ -16,6 +16,8 @@ extern "C" void d2_texture_set_dump(int on);
 extern "C" void d2_graphics_set_outline(int level);
 extern "C" void d2_graphics_set_hd(int mode);
 extern "C" void d2_graphics_set_interp(int mode);
+extern "C" void d2_graphics_set_vsync(int on);
+extern "C" void d2_graphics_request_reconfigure(void);
 extern "C" unsigned long long d3_interp_shown(void);
 extern "C" void d2_game_set_speed(double speed);
 extern "C" void d2_graphics_set_hdr(int level);
@@ -253,6 +255,37 @@ static unsigned render_dim(unsigned out, int pct)
 static bool restart_pending = false;
 static ULONGLONG restart_armed_until = 0;
 
+/* The choices made in the panel, as the environment variables the renderer reads. */
+static void publish_video()
+{
+    if (cfg.out_idx >= 0 || cfg.scale_pct >= 0 || cfg.fsr >= 0) {
+        const unsigned ow = effective_out_w(), oh = effective_out_h();
+        const bool fsr = effective_fsr();
+        int pct = effective_pct();
+        if (fsr && pct > 100) pct = 100; // FSR 1 needs the render size to be at most the output size
+        _putenv_s("D2_OUTPUT_WIDTH", std::to_string(ow).c_str());
+        _putenv_s("D2_OUTPUT_HEIGHT", std::to_string(oh).c_str());
+        _putenv_s("D2_RENDER_WIDTH", std::to_string(render_dim(ow, pct)).c_str());
+        _putenv_s("D2_RENDER_HEIGHT", std::to_string(render_dim(oh, pct)).c_str());
+        _putenv_s("D2_UPSCALER", fsr ? "fsr1" : "native");
+        fprintf(stderr, "[d3d12][ui] start options: output %ux%u, internal %d%%, upscaler %s\n", ow, oh, pct, fsr ? "FSR1" : "native");
+    }
+}
+/* Closing the menu: a new picture size, shape or HDR is applied between two frames, without leaving the game. */
+static bool video_dirty = false, shape_dirty = false;
+static void set_fullscreen(bool on);
+static void close_panel();
+static void apply_window_size(unsigned w, unsigned h);
+static void apply_video()
+{
+    if (!video_dirty) return;
+    video_dirty = false;
+    publish_video();
+    _putenv_s("D2_HDR", cfg.hdr ? "1" : "0");
+    d2_graphics_request_reconfigure();
+    if (shape_dirty) { shape_dirty = false; if (cfg.fullscreen) { set_fullscreen(false); set_fullscreen(true); } else apply_window_size(wide_w(cfg.height), cfg.height); }
+}
+
 /* Called before the DirectX 12 backend starts: turns the choices made in the panel into the environment variables the
  * renderer reads (output size, internal resolution, upscaler), and switches the image filters on. */
 static void prepare()
@@ -268,18 +301,7 @@ static void prepare()
                 if (kOutW[i] <= (int)mode.dmPelsWidth && kOutH[i] <= (int)mode.dmPelsHeight) cfg.out_idx = i;
         }
     }
-    if (cfg.out_idx >= 0 || cfg.scale_pct >= 0 || cfg.fsr >= 0) {
-        const unsigned ow = effective_out_w(), oh = effective_out_h();
-        const bool fsr = effective_fsr();
-        int pct = effective_pct();
-        if (fsr && pct > 100) pct = 100; // FSR 1 needs the render size to be at most the output size
-        _putenv_s("D2_OUTPUT_WIDTH", std::to_string(ow).c_str());
-        _putenv_s("D2_OUTPUT_HEIGHT", std::to_string(oh).c_str());
-        _putenv_s("D2_RENDER_WIDTH", std::to_string(render_dim(ow, pct)).c_str());
-        _putenv_s("D2_RENDER_HEIGHT", std::to_string(render_dim(oh, pct)).c_str());
-        _putenv_s("D2_UPSCALER", fsr ? "fsr1" : "native");
-        fprintf(stderr, "[d3d12][ui] start options: output %ux%u, internal %d%%, upscaler %s\n", ow, oh, pct, fsr ? "FSR1" : "native");
-    }
+    publish_video();
     d2_trophy_lock_set(cfg.trophy_lock ? 1 : 0);
     if (!getenv("D2_POST_FILTERS")) _putenv_s("D2_POST_FILTERS", "1");
     if (cfg.hdr && !getenv("D2_HDR")) _putenv_s("D2_HDR", "1");
@@ -336,7 +358,8 @@ static LRESULT CALLBACK fps_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         if (game && cfg.show_fps && IsWindowVisible(game) && !IsIconic(game)) {
             POINT o = {0, 0};
             ClientToScreen(game, &o);
-            SetWindowPos(h, HWND_TOP, o.x + 10, o.y + 8, 240, 38, SWP_NOACTIVATE | SWP_SHOWWINDOW);
+            RECT at; GetWindowRect(h, &at);     /* only when it moved: touching the window order over the game can make the screen blink */
+            if (at.left != o.x + 10 || at.top != o.y + 8 || !IsWindowVisible(h)) SetWindowPos(h, HWND_TOP, o.x + 10, o.y + 8, 240, 38, SWP_NOACTIVATE | SWP_SHOWWINDOW);
             InvalidateRect(h, nullptr, FALSE);
         } else {
             ShowWindow(h, SW_HIDE);
@@ -687,13 +710,13 @@ static void activate(int act, int dir)
         apply_window_size(wide_w((unsigned)kResH[cur]), (unsigned)kResH[cur]);
         break;
     }
-    case A_VSYNC: cfg.vsync = !cfg.vsync; restart_pending = true; break;
+    case A_VSYNC: cfg.vsync = !cfg.vsync; d2_graphics_set_vsync(cfg.vsync ? 1 : 0); break;
     case A_OUTRES: {
         int cur = 1;
         for (int i = 0; i < kOutCount; i++)
             if ((unsigned)kOutH[i] <= effective_out_h()) cur = i;
         cfg.out_idx = (cur + dir + kOutCount) % kOutCount;
-        restart_pending = true;
+        video_dirty = true;
         break;
     }
     case A_SCALE: {
@@ -703,13 +726,13 @@ static void activate(int act, int dir)
         int next = (cur + dir + kScaleCount) % kScaleCount;
         if (effective_fsr() && kScalePct[next] > 100) next = dir > 0 ? 0 : 2; // FSR 1 cannot render above the output size
         cfg.scale_pct = kScalePct[next];
-        restart_pending = true;
+        video_dirty = true;
         break;
     }
     case A_UPSCALER:
         cfg.fsr = effective_fsr() ? 0 : 1;
         if (cfg.fsr && effective_pct() > 100) cfg.scale_pct = 100;
-        restart_pending = true;
+        video_dirty = true;
         break;
     case A_RESTART:
         if (dir != 1) { restart_armed_until = 0; break; }
@@ -717,8 +740,10 @@ static void activate(int act, int dir)
         restart_armed_until = 0;
         save_config();
         fprintf(stderr, "[d3d12] restart requested to apply the new start options\n");
+        restart_pending = false;
+        close_panel();   /* an open menu holds the game still, and this copy would never finish */
         d2_restart_with_api(-1);
-        break;
+        return;
     case A_FPS:
         cfg.show_fps = !cfg.show_fps;
         ensure_fps_window();
@@ -734,17 +759,17 @@ static void activate(int act, int dir)
     case A_HDR: {
         const unsigned old = cfg.hdr;
         cfg.hdr = (cfg.hdr + 4 + (unsigned)dir) % 4;
-        if ((old == 0) != (cfg.hdr == 0)) restart_pending = true; // the swap chain format changes
+        if ((old == 0) != (cfg.hdr == 0)) video_dirty = true; // the swap chain format changes
         apply_post();
         break;
     }
     case A_INTERP: { static const unsigned rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int i = 0; i < 6; i++) if (rate[i] == cfg.interp) k = i;
         cfg.interp = rate[(k + 6 + dir) % 6]; d2_graphics_set_interp((int)cfg.interp); break; }
-    case A_WIDE: cfg.wide = (cfg.wide + 4 + (unsigned)dir) % 4; restart_pending = true; break;
+    case A_WIDE: cfg.wide = (cfg.wide + 4 + (unsigned)dir) % 4; video_dirty = shape_dirty = true; break;
     case A_ICONS: cfg.icons = (cfg.icons + 3 + (unsigned)dir) % 3; apply_icons(); break;
     case A_SPEED: speed_pick = (speed_pick + 4 + dir) % 4; apply_speed(); break;
     case A_HD: cfg.hd = (cfg.hd + 3 + (unsigned)dir) % 3; apply_post(); break;
-    case A_LANG: cfg.lang = cfg.lang ? 0u : 1u; break;
+    case A_LANG: cfg.lang = cfg.lang ? 0u : 1u; restart_pending = !restart_pending; break; /* the texts are read when the game starts */
     case A_TEXDUMP: cfg.texdump = !d2_texture_dump_enabled(); d2_texture_set_dump(cfg.texdump ? 1 : 0); break;
     case A_API:
 #ifdef D2_VULKAN_GAME_BACKEND
@@ -760,7 +785,7 @@ static void activate(int act, int dir)
         if (page == 1) {
             cfg.sharpen = cfg.scanlines = cfg.crt_mask = cfg.vignette = cfg.vivid = cfg.aa = cfg.outline = 0;
             cfg.hd = 1;
-            if (cfg.hdr) restart_pending = true;
+            if (cfg.hdr) video_dirty = true;
             cfg.hdr = 0;
             apply_post();
         } else {
@@ -768,7 +793,8 @@ static void activate(int act, int dir)
             cfg.show_fps = false;
             cfg.wide = 0;
             cfg.out_idx = cfg.scale_pct = cfg.fsr = -1;
-            restart_pending = true;
+            video_dirty = shape_dirty = true;
+            d2_graphics_set_vsync(1);
             if (fps_wnd) ShowWindow(fps_wnd, SW_HIDE);
             if (cfg.fullscreen) set_fullscreen(false);
             apply_window_size(1280, 720);
@@ -869,12 +895,10 @@ static void layout_rows(Row* rows, std::string& hint)
         rows[5] = Row{A_VSYNC, "V-Sync", on_off[cfg.vsync ? 1 : 0], true, false};
         const std::string shapes[4] = {std::string("« ") + L("Do monitor", "Match monitor") + " »", "« 16:9 »", "« 21:9 »", "« 32:9 »"};
         rows[6] = Row{A_WIDE, L("Formato da tela", "Screen shape"), shapes[cfg.wide], true, false};
-        if (restart_pending)
-            rows[7] = Row{A_RESTART, GetTickCount64() < restart_armed_until ? L("Clique de novo: reiniciar o jogo", "Click again: restart the game") : L("Reiniciar agora para aplicar", "Restart now to apply"), "", true, true};
         rows[8] = Row{A_RESET, L("Restaurar padrões", "Restore defaults"), "", true, true};
         rows[9] = Row{A_CLOSE, L("Voltar ao jogo", "Back to game"), "", true, true};
-        hint = L("Resolução de saída, resolução interna, upscaler, formato da tela e V-Sync valem depois de reiniciar o jogo (botão acima). O FSR 1.0 funciona com resolução interna até 100%.",
-                 "Output resolution, internal resolution, upscaler, screen shape and V-Sync apply after restarting the game (button above). FSR 1.0 works with an internal resolution up to 100%.");
+        hint = L("As mudanças valem ao fechar este menu, sem sair do jogo. O FSR 1.0 funciona com resolução interna até 100%.",
+                 "Changes apply when this menu closes, without leaving the game. FSR 1.0 works with an internal resolution up to 100%.");
     } else if (page == 1) {
         const std::string levels[4] = {std::string("« ") + L("Desligado", "Off") + " »", std::string("« ") + L("Leve", "Low") + " »",
                                        std::string("« ") + L("Médio", "Medium") + " »", std::string("« ") + L("Forte", "Strong") + " »"};
@@ -886,15 +910,12 @@ static void layout_rows(Row* rows, std::string& hint)
         rows[5] = Row{A_AA, L("Suavização (FXAA)", "Anti-aliasing (FXAA)"), on_off[cfg.aa ? 1 : 0], true, false};
         const std::string hd[3] = {"« Original »", "« HD »", std::string("« ") + L("Pixel perfeito", "Pixel perfect") + " »"};
         rows[6] = Row{A_HD, L("Personagens e texturas", "Sprites and textures"), hd[cfg.hd], true, false};
-        rows[7] = Row{A_HDR, L("HDR (reinicia ao ligar/desligar)", "HDR (restart to toggle)"), levels[cfg.hdr], true, false};
+        rows[7] = Row{A_HDR, "HDR", levels[cfg.hdr], true, false};
         rows[8] = Row{A_RESET, L("Restaurar padrões", "Restore defaults"), "", true, true};
         rows[9] = Row{A_CLOSE, L("Voltar ao jogo", "Back to game"), "", true, true};
         hint = L("Os filtros valem para a imagem inteira, na resolução do jogo. \"Desligado\" volta ao original.",
                  "Filters apply to the whole image at the game's resolution. \"Off\" restores the original.");
-        if (restart_pending && cfg.hdr != 0 && d2_graphics_hdr_enabled() == 0)
-            hint = L("HDR: reinicie o jogo (aba Vídeo) para ligar. Ative também \"Usar HDR\" nas configurações de vídeo do Windows.",
-                     "HDR: restart the game (Video tab) to turn it on. Also enable \"Use HDR\" in Windows display settings.");
-        else if (cfg.hdr != 0 && d2_graphics_hdr_enabled() && !d2_graphics_hdr_display())
+        if (cfg.hdr != 0 && d2_graphics_hdr_enabled() && !d2_graphics_hdr_display())
             hint = L("HDR ligado, mas o Windows está sem HDR neste monitor: a imagem fica igual ao SDR.",
                      "HDR is on, but Windows HDR is off for this monitor: the image stays SDR.");
     } else if (page >= 4) {
@@ -918,6 +939,8 @@ static void layout_rows(Row* rows, std::string& hint)
         rows[2] = Row{A_SPEED, L("Velocidade do jogo", "Game speed"), speeds[speed_pick], true, false};
         const std::string smooth = cfg.interp == 0 ? std::string("« ") + L("Desligado", "Off") + " »" : cfg.interp == 1 ? std::string("« ") + L("Do monitor", "Match monitor") + " »" : "« " + std::to_string(cfg.interp) + " fps »";
         rows[5] = Row{A_INTERP, L("Quadros extras (fluidez)", "Extra frames (smooth)"), smooth, true, false};
+        if (restart_pending)
+            rows[7] = Row{A_RESTART, GetTickCount64() < restart_armed_until ? L("Clique de novo: reiniciar o jogo", "Click again: restart the game") : L("Reiniciar agora para trocar o idioma", "Restart now to change the language"), "", true, true};
         rows[4] = Row{A_FPS, L("Mostrar FPS", "Show FPS"), on_off[cfg.show_fps ? 1 : 0], true, false};
         rows[9] = Row{A_CLOSE, L("Voltar ao jogo", "Back to game"), "", true, true};
         hint = L("O jogo fica pausado enquanto este menu está aberto. O idioma das falas e menus do jogo muda ao abrir de novo. A velocidade volta ao normal quando o jogo fecha; para acelerar só um trecho, segure a tecla da aba Teclas (Espaço).",
@@ -1141,6 +1164,7 @@ static void close_panel()
     api_armed_until = 0;
     if (panel) { KillTimer(panel, 7); ShowWindow(panel, SW_HIDE); }
     if (game) SetForegroundWindow(game);
+    apply_video();   /* with the panel gone: changing the window under it left the screen black */
 }
 
 /* ---- system dialogs (save / load slot lists, confirmations) ------------------------------------------------ *
@@ -1697,7 +1721,7 @@ static void attach()
     if (cfg.show_fps) ensure_fps_window();
     ensure_dialog_window();
     ensure_toast_window();
-    if (!getenv("D2_PRESENT_INTERVAL")) _putenv_s("D2_PRESENT_INTERVAL", cfg.vsync ? "1" : "0");
+    if (const char* e = getenv("D2_VSYNC"); !(e && *e)) d2_graphics_set_vsync(cfg.vsync ? 1 : 0); else d2_graphics_set_vsync(*e != '0');
     game_proc = (WNDPROC)SetWindowLongPtrA(game, GWLP_WNDPROC, (LONG_PTR)game_hook);
     if (!game_proc) { fprintf(stderr, "[d3d12][ui] options panel unavailable: could not hook the window\n"); return; }
     attached = true;

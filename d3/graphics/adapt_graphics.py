@@ -290,8 +290,12 @@ def generate(source, output):
     s_d3d.vp_parity ^= 1;  /* next frame's records go to the other half */
     }
 ''')
+    text = replace(text, '''        static int d2_interval = -1;
+        if (d2_interval < 0) {''', '''        int d2_interval = d2_graphics_vsync();   /* F1 > Video changes it while playing */
+        if (d2_interval < 0) {''')
     text = replace(text, '        if(d2_display_present(s_d3d.swap_chain,', '        d3_interp_pace(d3_pass, d2_interval);\n        if(d2_display_present(s_d3d.swap_chain,')
-    text = replace(text, '    move_to_next_frame();\n\n', '    move_to_next_frame();\n    }\n    d3_ip_ms += (perf_now() - s_ip_start) * 1000.0;\n\n')
+    text = replace(text, '    move_to_next_frame();\n\n', '    move_to_next_frame();\n    }\n    d3_ip_ms += (perf_now() - s_ip_start) * 1000.0;\n    d3_live_apply();\n\n')
+    text = replace(text, '\nstatic void render_frame(void)\n{', '\n#include "live_adapter.inc"\nstatic void render_frame(void)\n{')
     # Disgaea 3: screens wider than 16:9 (wide_adapter.inc).
     text = replace(text, '    int uses_c03;\n} VPVSEntry;', '    int uses_c03;\n    int d3_screen;          /* vertices already in screen space: no world matrix */\n} VPVSEntry;')
     text = replace(text, '    s_d3d.vp_vs[slot].uses_c03 =', '    s_d3d.vp_vs[slot].d3_screen = strstr(hlsl, "vp_c[256]") == NULL;\n    s_d3d.vp_vs[slot].uses_c03 =')

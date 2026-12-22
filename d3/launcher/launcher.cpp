@@ -8,6 +8,7 @@
 #include <shellapi.h>
 #include <tlhelp32.h>
 #include <xinput.h>
+#include <winhttp.h>
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
@@ -17,10 +18,11 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 #include "../d3_vidro.inc"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "0.8"
+#define D3_PORT_VERSION "0.9"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -314,6 +316,8 @@ static std::wstring status; static ULONGLONG status_until = 0;
 static std::unique_ptr<Image> art;
 static std::unique_ptr<Bitmap> back, veil;            /* the disc art at window size: sharp and blurred */
 static SaveInfo now_save; static std::vector<std::pair<fs::path, SaveInfo>> list;
+constexpr int kPages = 6; static const int kNav[kPages] = {0, 5, 1, 2, 3, 4};      /* pages in the order of the menu; 5 = what's new */
+static int next_page(int step) { for (int i = 0; i < kPages; i++) if (kNav[i] == page) return kNav[(i + step + kPages) % kPages]; return 0; }
 struct Item { int id; RectF r; };
 static std::vector<Item> items;
 enum { B_PLAY = 1, B_BACKUP, B_SAVES, B_SHORTCUT, B_FOLDER, B_SHOTS, B_LOGS, B_SHADER, B_GUIDE, B_KEYRESET, B_LANG = 20, B_LIGHT = 26, B_DARK, B_MIN = 30, B_CLOSE, B_PAGE = 40, B_KEY = 60, B_ROW = 100, B_USE = 200 };
@@ -323,6 +327,7 @@ static const int kDefaultKeys[kKeys] = {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, 'Z', 
 
 static void repaint() { InvalidateRect(wnd, nullptr, FALSE); }
 static void say(const std::wstring& s) { status = s; status_until = GetTickCount64() + 6000; repaint(); }
+#include "novidades.inc"
 static void refresh_saves()
 {
     now_save = read_save(saves_dir()); list.clear();
@@ -342,13 +347,15 @@ static int preset_index()
     for (int i = 0; i < 3; i++) if (num("d3_scale", 100) == kPresets[i][0] && num("d3_fsr", 0) == kPresets[i][1] && num("hd", 1) == kPresets[i][2]) return i;
     return 3;
 }
+/* What the game picks by itself while nothing is chosen: the language of Windows. */
+static int game_language() { return PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_PORTUGUESE ? 0 : 1; }
 static const int kOrder[kRows] = {0, 1, 2, 3, 10, 4, 5, 6, 7, 12, 8, 9, 11};
 static void row_text(int i, std::wstring& name, std::wstring& value)
 {
     wchar_t b[64];
     switch (i) {
     case 0: { name = tPreset.get(); const T4* p[4] = {&tP1, &tP2, &tP3, &tP4}; value = p[preset_index()]->get(); break; }
-    case 1: name = tGameLang.get(); value = num("lang", lang == PT ? 0 : 1) ? L"English" : L"Português"; break;
+    case 1: name = tGameLang.get(); value = num("lang", game_language()) ? L"English" : L"Português"; break;
     case 2: name = tScreen.get(); value = num("fullscreen", 0) ? tFull.get() : tWindow.get(); break;
     case 3: { name = tRes.get(); const int o = num("d3_out", -1); if (o < 0 || o > 4) value = tAuto.get(); else { swprintf(b, 64, L"%d × %d", num("wide", 0) == 2 ? kResH[o] * 64 / 27 / 2 * 2 : num("wide", 0) == 3 ? kResH[o] * 32 / 9 : kResW[o], kResH[o]); value = b; } break; }
     case 4: name = tInner.get(); swprintf(b, 64, L"%d%%", num("d3_scale", 100)); value = b; break;
@@ -368,7 +375,7 @@ static void row_change(int i, int d)
     load_options();
     switch (i) {
     case 0: { const int n = preset_index(), k = n > 2 ? 1 : (n + d + 3) % 3; set_num("d3_scale", kPresets[k][0]); set_num("d3_fsr", kPresets[k][1]); set_num("hd", kPresets[k][2]); break; }
-    case 1: set_num("lang", num("lang", lang == PT ? 0 : 1) ? 0 : 1); break;
+    case 1: set_num("lang", num("lang", game_language()) ? 0 : 1); break;
     case 2: set_num("fullscreen", !num("fullscreen", 0)); break;
     case 3: { int o = num("d3_out", -1); if (o > 4) o = -1; o = (o + 1 + d + 6) % 6 - 1; if (o < 0) opt.erase("d3_out"); else set_num("d3_out", o); break; }
     case 4: { int k = 0; for (int j = 0; j < 5; j++) if (kPct[j] <= num("d3_scale", 100)) k = j;
@@ -478,6 +485,7 @@ static void nav_icon(Graphics& g, int i, float x, float y, Color c)
     case 1: { GraphicsPath s; d2glass::shape(s, RectF(x, y + 2, 18, 12), 2.5f); g.DrawPath(&p, &s); g.DrawLine(&p, x + 5, y + 17.5f, x + 13, y + 17.5f); break; }
     case 2: { GraphicsPath s; d2glass::shape(s, RectF(x - 1, y + 4, 20, 11), 5.5f); g.DrawPath(&p, &s); g.DrawLine(&p, x + 3, y + 9.5f, x + 7, y + 9.5f); g.DrawLine(&p, x + 5, y + 7.5f, x + 5, y + 11.5f); g.FillEllipse(&b, x + 11.f, y + 9.5f, 2.6f, 2.6f); g.FillEllipse(&b, x + 14.f, y + 7.f, 2.6f, 2.6f); break; }
     case 3: { PointF q[] = {{x + 1, y + 1}, {x + 13, y + 1}, {x + 17, y + 5}, {x + 17, y + 17}, {x + 1, y + 17}}; g.DrawPolygon(&p, q, 5); g.DrawRectangle(&p, x + 5, y + 10, 8.f, 7.f); g.DrawLine(&p, x + 6, y + 1, x + 6, y + 5); g.DrawLine(&p, x + 6, y + 5, x + 11, y + 5); break; }
+    case 5: { PointF q[] = {{x + 1, y + 6}, {x + 6, y + 6}, {x + 14, y + 1}, {x + 14, y + 17}, {x + 6, y + 12}, {x + 1, y + 12}}; g.DrawPolygon(&p, q, 6); g.DrawLine(&p, x + 17.5f, y + 7.f, x + 17.5f, y + 11.f); break; }
     default: for (int k = 0; k < 4; k++) { GraphicsPath s; d2glass::shape(s, RectF(x + (k & 1) * 10.f, y + (k >> 1) * 10.f, 7.5f, 7.5f), 2); g.DrawPath(&p, &s); }
     }
 }
@@ -508,10 +516,11 @@ static void paint(Graphics& g)
     pane(g, RectF(16, 16, NAV, H - 32), 22);
     text(g, L"DISGAEA 3", RectF(34, 30, NAV - 36, 44), 32, ink());
     text(g, L"Absence of Justice", RectF(36, 70, NAV - 36, 22), 14, accent(), StringAlignmentNear, FontStyleRegular);
-    const T4* nav[5] = {&tHome, &tVideo, &tKeys, &tSavesTab, &tExtras};
-    for (int i = 0; i < 5; i++) { RectF r(28, 116 + i * 50.0f, NAV - 24, 42); const bool h = add(B_PAGE + i, r);
+    const T4* nav[kPages] = {&tHome, &tVideo, &tKeys, &tSavesTab, &tExtras, &tNews};
+    for (int k = 0; k < kPages; k++) { const int i = kNav[k]; RectF r(28, 112 + k * 48.0f, NAV - 24, 42); const bool h = add(B_PAGE + i, r);
         if (page == i) d2glass::active(g, r, 1); else if (h) soft_box(g, r, 11, true);
-        const Color c = page == i ? Color(255, 255, 255, 255) : h ? ink() : ink2(); nav_icon(g, i, 44, r.Y + 12, c); text(g, nav[i]->get(), RectF(76, r.Y, NAV - 80, r.Height), 16, c); }
+        const Color c = page == i ? Color(255, 255, 255, 255) : h ? ink() : ink2(); nav_icon(g, i, 44, r.Y + 12, c); text(g, nav[i]->get(), RectF(76, r.Y, NAV - 80, r.Height), 16, c);
+        if (i == 5 && (update_ready() || news_unseen())) { SolidBrush dot(Color(255, 255, 77, 109)); Pen rim(Color(255, 255, 255, 255), 1.6f); g.FillEllipse(&dot, r.X + r.Width - 24, r.Y + 15, 12.f, 12.f); g.DrawEllipse(&rim, r.X + r.Width - 24, r.Y + 15, 12.f, 12.f); } }
     for (int i = 0; i < 4; i++) { RectF r(28 + (i & 1) * 108.0f, H - 172 + (i >> 1) * 38.0f, 104, 32); const bool h = add(B_LANG + i, r);
         if (i == lang) d2glass::active(g, r, 1); else soft_box(g, r, 10, h); text(g, kLangName[i], r, 13, i == lang ? Color(255, 255, 255, 255) : ink2(), StringAlignmentCenter); }
     for (int i = 0; i < 2; i++) { RectF r(28 + i * 108.0f, H - 90.0f, 104, 32); const bool h = add(i ? B_DARK : B_LIGHT, r), on = (i == 0) == light;
@@ -524,6 +533,7 @@ static void paint(Graphics& g)
 
     const bool note = GetTickCount64() < status_until;
     if (page == 0) {
+        if (update_ready() || news_unseen()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_ready() ? tNewer.get() + release.tag : tSeeNews.get() + widen(D3_PORT_VERSION), 15, true);
         pane(g, RectF(CX, H - 176, CW, 160), 22);
         save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
         pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
@@ -560,6 +570,19 @@ static void paint(Graphics& g)
             text(g, b.second.leader + L" Lv " + std::to_wstring(b.second.level) + L"   •   " + grouped(b.second.hl) + L" HL   •   " + b.second.playtime + L"   •   " + b.second.chapter, RectF(r.X + 18, r.Y + 31, r.Width - 190, 22), 13, ink2(), StringAlignmentNear, FontStyleRegular);
             pill(g, B_USE + scroll + i, RectF(r.X + r.Width - 146, r.Y + 12, 132, 36), tUse.get(), 14, false, !running); }
         if (list.size() > 5) { const float h = 324, th = h * 5 / list.size(); SolidBrush b(Color(light ? 120 : 110, light ? 90 : 255, light ? 60 : 255, light ? 120 : 255)); GraphicsPath p; d2glass::shape(p, RectF(CX + CW - 9, 254 + (h - th) * scroll / (list.size() - 5), 4, th), 2); g.FillPath(&b, &p); }
+    }
+    else if (page == 5) {
+        const std::wstring st = release.state == 1 ? tChecking.get() : update_ready() ? tNewer.get() + release.tag : release.state == 2 ? tUpToDate.get() : release.state == 3 ? tNoRelease.get() : release.state == 4 ? tNoNet.get() : L"Disgaea 3 PC  •  v" D3_PORT_VERSION;
+        text(g, st, RectF(CX + 22, 80, CW - 44 - 440, 38), 15, update_ready() ? accent() : ink());
+        pill(g, B_ONSTART, RectF(CX + CW - 22 - 428, 80, 224, 38), std::wstring(tOnStart.get()) + (num("launcher_check", 1) ? tOn : tOff).get(), 13, false, !running);
+        if (update_ready()) pill(g, B_GET, RectF(CX + CW - 22 - 194, 80, 194, 38), tGet.get(), 14, true); else pill(g, B_CHECK, RectF(CX + CW - 22 - 194, 80, 194, 38), tCheckNow.get(), 14, false, release.state != 1);
+        auto lines = update_ready() ? news_lines(release.notes, kThisVersion) : std::vector<NewsLine>{}; { static const std::string own = bundled_news(); auto mine = news_lines(own, 0); lines.insert(lines.end(), mine.begin(), mine.end()); }
+        const RectF area(CX + 22, 130, CW - 52, H - 16 - 42 - 130 - 6); Region keep; g.GetClip(&keep); g.SetClip(area, CombineModeIntersect);
+        FontFamily fam(lang == JA ? L"Yu Gothic UI" : L"Segoe UI"); Font f(fam.IsAvailable() ? &fam : FontFamily::GenericSansSerif(), 15, FontStyleRegular, UnitPixel); float y = area.Y - news_scroll;
+        for (auto& l : lines) { if (l.title) { y += 10; text(g, l.text, RectF(area.X, y, area.Width, 30), 18, accent()); y += 34; continue; }
+            RectF m; g.MeasureString(l.text.c_str(), -1, &f, RectF(0, 0, area.Width - 4, 2000), &m); const float h = ceilf(m.Height) + 6; if (y + h > area.Y && y < area.Y + area.Height) text(g, l.text, RectF(area.X, y, area.Width, h), 15, ink(), StringAlignmentNear, FontStyleRegular, true); y += h; }
+        g.SetClip(&keep); const float total = y + news_scroll - area.Y; news_max = std::max(0.f, total - area.Height); if (news_scroll > news_max) { news_scroll = news_max; repaint(); }
+        if (news_max > 0) { const float th = area.Height * area.Height / total; SolidBrush b(Color(light ? 120 : 110, light ? 90 : 255, light ? 60 : 255, light ? 120 : 255)); GraphicsPath p; d2glass::shape(p, RectF(CX + CW - 13, area.Y + (area.Height - th) * news_scroll / news_max, 4, th), 2); g.FillPath(&b, &p); }
     }
     else {
         const struct { int id; const T4 *t, *d; } kTools[8] = {{B_SHORTCUT, &tShortcut, &tShortcutD}, {B_FOLDER, &tFolder, &tFolderD}, {B_SHOTS, &tShots, &tShotsD}, {B_SAVES, &tSaves, &tSavesD},
@@ -659,10 +682,14 @@ static void act(int id, int dir)
     if (id >= B_USE) { if (!running) do_restore(id - B_USE); return; }
     if (id >= B_ROW) { row_change(kOrder[id - B_ROW], dir); return; }
     if (id >= B_KEY && id < B_KEY + kKeys) { if (!running) listening = id - B_KEY; }
-    else if (id >= B_PAGE && id < B_PAGE + 5) { go(id - B_PAGE); return; }
+    else if (id >= B_PAGE && id < B_PAGE + kPages) { go(id - B_PAGE); return; }
     else if (id >= B_LANG && id < B_LANG + 4) { lang = id - B_LANG; if (!running) { load_options(); set_num("launcher_lang", lang); save_options(); } }
     else switch (id) {
     case B_PLAY: play(); break;
+    case B_CHECK: check_updates(); break;
+    case B_GET: if (update_ready()) ShellExecuteW(wnd, L"open", (kReleasePage + release.tag).c_str(), nullptr, nullptr, SW_SHOW); break;
+    case B_ONSTART: if (!running) { load_options(); set_num("launcher_check", !num("launcher_check", 1)); save_options(); } break;
+    case B_BANNER: go(5); return;
     case B_BACKUP: if (!running) do_backup(); break;
     case B_SAVES: open_folder(saves_dir()); break;
     case B_SHORTCUT: do_shortcut(); break;
@@ -680,9 +707,15 @@ static void act(int id, int dir)
 }
 
 /* ---- keyboard and controller: the nearest item in that direction ------------------------------------------------ */
-static void go(int p) { page = p; listening = -1; if (p == 0 || p == 3) refresh_saves(); repaint(); }
+static void go(int p)
+{
+    page = p; listening = -1; news_scroll = 0;
+    if (p == 5 && news_unseen() && !running) { load_options(); set_num("launcher_seen", kThisVersion); save_options(); }
+    if (p == 0 || p == 3) refresh_saves(); repaint();
+}
 static void move(int dx, int dy)
 {
+    if (page == 5 && dy && news_max > 0 && !(hot >= B_PAGE && hot < B_PAGE + kPages) && ((dy > 0 && news_scroll < news_max) || (dy < 0 && news_scroll > 0))) { news_scroll = std::clamp(news_scroll + dy * 60.f, 0.f, news_max); repaint(); return; }
     const Item* cur = nullptr; for (auto& i : items) if (i.id == hot) cur = &i;
     if (!cur) { hot = page ? B_PAGE + page : B_PLAY; repaint(); return; }
     if (dx && cur->id >= B_ROW && cur->id < B_USE) { row_change(kOrder[cur->id - B_ROW], dx); return; }
@@ -692,7 +725,7 @@ static void move(int dx, int dy)
         if (ahead < 4) continue; const float d = ahead + side * 2; if (d < best) { best = d; id = i.id; } }
     hot = id; repaint();
 }
-static void back_to_menu() { if (listening >= 0) { listening = -1; } else if (hot >= B_PAGE && hot < B_PAGE + 5) go(0); hot = B_PAGE + page; repaint(); }
+static void back_to_menu() { if (listening >= 0) { listening = -1; } else if (hot >= B_PAGE && hot < B_PAGE + kPages) go(0); hot = B_PAGE + page; repaint(); }
 static void poll_pad()
 {
     typedef DWORD(WINAPI * Get)(DWORD, XINPUT_STATE*); static Get get = nullptr; static bool tried = false; static WORD last = 0xFFFF; static ULONGLONG next = 0;
@@ -706,7 +739,7 @@ static void poll_pad()
     const WORD down = last == 0xFFFF ? 0 : (WORD)(b & ~last); last = b;
     if (down & XINPUT_GAMEPAD_DPAD_UP) move(0, -1); if (down & XINPUT_GAMEPAD_DPAD_DOWN) move(0, 1);
     if (down & XINPUT_GAMEPAD_DPAD_LEFT) move(-1, 0); if (down & XINPUT_GAMEPAD_DPAD_RIGHT) move(1, 0);
-    if (down & XINPUT_GAMEPAD_LEFT_SHOULDER) go((page + 4) % 5); if (down & XINPUT_GAMEPAD_RIGHT_SHOULDER) go((page + 1) % 5);
+    if (down & XINPUT_GAMEPAD_LEFT_SHOULDER) go(next_page(-1)); if (down & XINPUT_GAMEPAD_RIGHT_SHOULDER) go(next_page(1));
     if (down & XINPUT_GAMEPAD_A) act(hot < 0 ? B_PLAY : hot, 1); if (down & XINPUT_GAMEPAD_B) back_to_menu(); if (down & XINPUT_GAMEPAD_START) act(B_PLAY, 1);
 }
 
@@ -725,7 +758,9 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
         EndPaint(w, &ps); return 0; }
     case WM_MOUSEMOVE: { const int h = hit(lp); if (h != hot) { hot = h; repaint(); } TRACKMOUSEEVENT t{sizeof t, TME_LEAVE, w, 0}; TrackMouseEvent(&t); return 0; }
     case WM_MOUSELEAVE: hot = -1; repaint(); return 0;
-    case WM_MOUSEWHEEL: if (page == 3) { scroll = std::clamp(scroll - (short)HIWORD(wp) / WHEEL_DELTA, 0, std::max(0, (int)list.size() - 5)); repaint(); } return 0;
+    case WM_APP + 1: { std::unique_ptr<Release> r((Release*)lp); release = *r; repaint(); return 0; }
+    case WM_MOUSEWHEEL: if (page == 5) { news_scroll = std::clamp(news_scroll - (short)HIWORD(wp) * 60.f / WHEEL_DELTA, 0.f, news_max); repaint(); return 0; }
+        if (page == 3) { scroll = std::clamp(scroll - (short)HIWORD(wp) / WHEEL_DELTA, 0, std::max(0, (int)list.size() - 5)); repaint(); } return 0;
     case WM_LBUTTONDOWN: { const int h = hit(lp); if (listening >= 0) { listening = -1; repaint(); }
         if (h < 0) { ReleaseCapture(); SendMessageW(w, WM_NCLBUTTONDOWN, HTCAPTION, 0); }
         else act(h, h >= B_ROW && h < B_USE && (short)LOWORD(lp) / S < CX + CW - 12 - 200 && (short)LOWORD(lp) / S > CX + CW - 12 - 380 ? -1 : 1); return 0; }
@@ -734,7 +769,7 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
     case WM_KEYUP: if (wp == VK_SNAPSHOT && listening >= 0) { take_key(VK_SNAPSHOT); return 0; } break;
     case WM_KEYDOWN: if (listening >= 0) { if (!(lp & (1 << 30))) take_key((int)wp); return 0; }
         switch (wp) { case VK_UP: move(0, -1); break; case VK_DOWN: move(0, 1); break; case VK_LEFT: move(-1, 0); break; case VK_RIGHT: move(1, 0); break;
-        case VK_TAB: go((page + (GetKeyState(VK_SHIFT) & 0x8000 ? 4 : 1)) % 5); break;
+        case VK_TAB: go(next_page(GetKeyState(VK_SHIFT) & 0x8000 ? -1 : 1)); break;
         case VK_RETURN: case VK_SPACE: act(hot < 0 ? B_PLAY : hot, 1); break; case VK_ESCAPE: if (page) { go(0); } else DestroyWindow(w); break; } return 0;
     case WM_TIMER:
         if (wp == 1) { const bool r = game_running(); if (r != running) { running = r; if (!r) { load_options(); refresh_saves(); ShowWindow(w, SW_RESTORE); SetForegroundWindow(w); } repaint(); }
@@ -753,8 +788,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED); d2glass::start();
     wchar_t me[MAX_PATH * 2] = L""; GetModuleFileNameW(nullptr, me, MAX_PATH * 2); home = fs::path(me).parent_path();
     load_paths(); load_options();
-    const WORD ui = PRIMARYLANGID(GetUserDefaultUILanguage());
-    lang = num("launcher_lang", ui == LANG_PORTUGUESE ? PT : ui == LANG_JAPANESE ? JA : ui == LANG_SPANISH ? ES : EN); if (lang < 0 || lang > 3) lang = EN;
+    lang = num("launcher_lang", EN); if (lang < 0 || lang > 3) lang = EN;
     light = num("launcher_light", 0) != 0; load_art(); running = game_running(); refresh_saves();
     HDC dc = GetDC(nullptr); S = GetDeviceCaps(dc, LOGPIXELSX) / 96.0; ReleaseDC(nullptr, dc);
     const int sw = GetSystemMetrics(SM_CXSCREEN), sh = GetSystemMetrics(SM_CYSCREEN); if (sh >= 1400 && S < 1.5) S = 1.5;
@@ -764,6 +798,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
     wnd = CreateWindowExW(WS_EX_APPWINDOW, c.lpszClassName, L"Disgaea 3", WS_POPUP | WS_MINIMIZEBOX | WS_SYSMENU, (sw - w) / 2, (sh - h) / 2, w, h, nullptr, nullptr, inst, nullptr);
     if (HMODULE d = LoadLibraryW(L"dwmapi.dll")) if (auto f = (HRESULT(WINAPI*)(HWND, DWORD, LPCVOID, DWORD))(void*)GetProcAddress(d, "DwmSetWindowAttribute")) { const int round = 2; f(wnd, 33, &round, sizeof round); }
     ShowWindow(wnd, SW_SHOW); SetTimer(wnd, 1, 1000, nullptr); SetTimer(wnd, 2, 50, nullptr);
+    if (num("launcher_check", 1)) check_updates();
     MSG m; while (GetMessageW(&m, nullptr, 0, 0) > 0) { TranslateMessage(&m); DispatchMessageW(&m); }
     CoUninitialize(); ExitProcess(0);
 }

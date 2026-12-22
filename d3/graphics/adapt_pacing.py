@@ -1,0 +1,62 @@
+"""Remove only the audited presentation gate in an isolated SDK build copy."""
+from pathlib import Path
+import hashlib
+import re
+import sys
+
+EXPECTED = '0b975ccca098ec6ddee738618dfc83354ac5753de7c3478297deacaca58cd038'
+
+def replace(text, old, new):
+    if text.count(old) != 1:
+        raise RuntimeError('GCM timing anchor changed: '+old[:80])
+    return text.replace(old,new)
+
+def generate(source, output):
+    source=Path(source).resolve()
+    data=source.read_bytes()
+    if hashlib.sha256(data).hexdigest()!=EXPECTED:
+        raise RuntimeError('Pinned GCM differs; original SDK preserved')
+    text=data.decode()
+    text=replace(text,'int cellGcm_take_flip_pending(void)', '''static int d2_gcm_unlimited(void)
+{
+    static int enabled=-1;
+    if(enabled<0){
+        const char* value=getenv("D2_GCM_UNLIMITED");
+        enabled=value && strcmp(value,"1")==0;
+        fprintf(stderr,"[D2GCM] unlimited-presentation=%d vblank-clock=60Hz\\n",enabled);
+    }
+    return enabled;
+}
+
+int cellGcm_take_flip_pending(void)''')
+    text=replace(text,'''    if (s_flip_pending && !s_flip_queue[slot].waiting_fifo &&
+        s_presented_flip_count == completed &&
+        (s_flip_mode != CELL_GCM_DISPLAY_VSYNC ||
+         (d2_gcm_immediate() && vblank > s_last_present_vblank) ||
+         (vblank >= s_flip_queue[slot].earliest_vblank && vblank > s_last_present_vblank))) {''',
+        '''    if (d2_flip_eligible(s_flip_pending,s_flip_queue[slot].waiting_fifo,
+        s_presented_flip_count,completed,s_flip_mode==CELL_GCM_DISPLAY_VSYNC,
+        vblank,s_flip_queue[slot].earliest_vblank,s_last_present_vblank,
+        d2_gcm_immediate(),d2_gcm_unlimited())) {''')
+    text=replace(text,'if(d2_ready_wake_enabled()) {','if(d2_ready_wake_enabled() || d2_gcm_unlimited()) {')
+    text=replace(text,'''int d2_ready=d2_ready_wake_predicate(s_flip_pending,
+            s_flip_queue[d2_slot].waiting_fifo,s_presented_flip_count,d2_completed,
+            s_flip_mode==CELL_GCM_DISPLAY_VSYNC,gcm_vblank_at(gcm_vblank_elapsed_ns()),
+            s_flip_queue[d2_slot].earliest_vblank,s_last_present_vblank,d2_gcm_immediate());''',
+        '''int d2_ready=d2_flip_eligible(s_flip_pending,
+            s_flip_queue[d2_slot].waiting_fifo,s_presented_flip_count,d2_completed,
+            s_flip_mode==CELL_GCM_DISPLAY_VSYNC,gcm_vblank_at(gcm_vblank_elapsed_ns()),
+            s_flip_queue[d2_slot].earliest_vblank,s_last_present_vblank,d2_gcm_immediate(),d2_gcm_unlimited());''')
+    # Disgaea 3: game speed (F1). The console's 60 Hz clock runs faster; the host clock stays as it is.
+    text=replace(text,'    return now >= epoch ? now - epoch : 0;\n','    return d2_game_clock(now >= epoch ? now - epoch : 0);\n')
+    text=replace(text,'    return (unsigned)((gcm_vblank_remaining_ns() + 999999) / 1000000);','    return (unsigned)(((u64)((double)gcm_vblank_remaining_ns() / d2_game_speed()) + 999999) / 1000000);')
+    text=replace(text,'static u64 gcm_vblank_elapsed_ns(void)\n','unsigned long long d2_game_clock(unsigned long long elapsed_ns);\ndouble d2_game_speed(void);\nstatic u64 gcm_vblank_elapsed_ns(void)\n')
+    def include(match):
+        path=source.parent/match[1]
+        return '#include "'+path.resolve().as_posix()+'"' if path.is_file() else match[0]
+    text=re.sub(r'#\s*include\s*"([^"\n]+)"',include,text)
+    output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text('#include "flip_policy.h"\n'+text,encoding='utf-8',newline='\n')
+
+if __name__=='__main__':
+    generate(sys.argv[1],sys.argv[2])

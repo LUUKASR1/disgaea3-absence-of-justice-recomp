@@ -1,0 +1,94 @@
+diff --git a/runtime/ppu/ppu_fs.cpp b/runtime/ppu/ppu_fs.cpp
+index b917995f..be2f5337 100644
+--- a/runtime/ppu/ppu_fs.cpp
++++ b/runtime/ppu/ppu_fs.cpp
+@@ -277,6 +277,9 @@ static DIR* fd_dir(int fd)
+     return fd >= 0 && fd < FS_MAX ? __atomic_load_n(&g_dirs[fd], __ATOMIC_ACQUIRE) : nullptr;
+ }
+ 
++extern "C" int (*g_ps3_fs_open_hidden)(const char* guest_path) = nullptr;
++/* The port may open another host file in place of this one (e.g. a translated copy): rewrites host_path in place. */
++extern "C" int (*g_ps3_fs_open_redirect)(const char* guest_path, char* host_path, size_t cap) = nullptr;
+ /* ---- handlers ---- */
+ static void cellFsOpen(ppu_context* ctx)
+ {
+@@ -322,6 +325,10 @@ static void cellFsOpen(ppu_context* ctx)
+     }
+     if ((flags & CELL_FS_O_CREAT) && strncmp(gpath, "/dev_hdd1/", 10) == 0)
+         ps3_vfs_ensure_parent_dirs(hpath);
++    if (g_ps3_fs_open_hidden && g_ps3_fs_open_hidden(gpath)) {   /* the port hides this file (e.g. a skipped movie) */
++        ctx->gpr[3] = (uint64_t)(int64_t)CELL_FS_ENOENT; return;
++    }
++    if (g_ps3_fs_open_redirect && acc == CELL_FS_O_RDONLY) g_ps3_fs_open_redirect(gpath, hpath, sizeof hpath);
+     int hfd = open(hpath, oflags | O_BINARY, 0666);
+     if (hfd < 0) {
+         fprintf(stderr, "[fs] open FAIL '%s' -> '%s' flags=0x%X: %s\n",
+@@ -1068,6 +1075,9 @@ public:
+     }
+ };
+ 
++/* Set by a port whose title marks the request busy AFTER the submit returns (Disgaea 3). */
++extern "C" int g_ps3_aio_read_async = 0;
++
+ static void cellFsAioTransfer(ppu_context* ctx, bool write)
+ {
+     uint32_t aio = (uint32_t)ctx->gpr[3], id_ptr = (uint32_t)ctx->gpr[4];
+@@ -1104,7 +1114,7 @@ static void cellFsAioTransfer(ppu_context* ctx, bool write)
+                 write ? "write" : "read", id, fd, (unsigned long long)offset,
+                 (unsigned long long)size, n, (uint32_t)err);
+     ctx->gpr[3] = CELL_OK;
+-    if (cb_opd && write) {
++    if (cb_opd && (write || g_ps3_aio_read_async)) {
+         static FsAioWriteCompletions completions;
+         completions.submit(cb_opd, aio, err, id, n);
+     } else if (cb_opd) {
+diff --git a/runtime/spu/spu_channels.c b/runtime/spu/spu_channels.c
+index 463c4af7..7e105b13 100644
+--- a/runtime/spu/spu_channels.c
++++ b/runtime/spu/spu_channels.c
+@@ -193,6 +193,16 @@ void spu_halt(spu_context* ctx)
+             fprintf(stderr, " r%d=%08X", r, ctx->gpr[r]._u32[0]);
+         fprintf(stderr, " r80=%08X r85=%08X\n",
+                 ctx->gpr[80]._u32[0], ctx->gpr[85]._u32[0]);
++        { const char* e = getenv("SPU_HALT_LS");   /* <hex LS address>: dump 0x100 bytes, with the link register */
++          if (e && *e) {
++            uint32_t a = (uint32_t)strtoul(e, NULL, 16) & 0x3FF00u;
++            fprintf(stderr, "[spu-halt] lr=%05X sp=%05X tid=%X", ctx->gpr[0]._u32[0], ctx->gpr[1]._u32[0], ctx->spu_id);
++            for (int k = 0; k < 0x100; k += 4) {
++                if (!(k & 15)) fprintf(stderr, "\n   %05X:", a + k);
++                fprintf(stderr, " %02X%02X%02X%02X", ctx->ls[a+k], ctx->ls[a+k+1], ctx->ls[a+k+2], ctx->ls[a+k+3]);
++            }
++            fprintf(stderr, "\n");
++          } }
+         fflush(stderr);
+       } }
+     if (s_spu_halt_armed) { s_spu_halt_armed = 0; SPU_LONGJMP(s_spu_halt_env, 1); }
+diff --git a/runtime/syscalls/lv2_register.c b/runtime/syscalls/lv2_register.c
+index 39901bf1..3391c95c 100644
+--- a/runtime/syscalls/lv2_register.c
++++ b/runtime/syscalls/lv2_register.c
+@@ -2171,6 +2171,8 @@ static int64_t sys_spu_image_import_handler(ppu_context* ctx)
+      * raw-SPU layer resolves the lifted entry from the same workload registry
+      * SPURS jobs use (runtime/spu/spu_raw.c). No-op for a SPU-thread image. */
+     spu_raw_note_image(src_ea, entry);
++    { extern void ps3_spu_image_record(uint32_t, uint32_t);   /* thread groups pick the lift by these bytes */
++      ps3_spu_image_record(img_ea, src_ea); }
+     uint32_t phoff   = vm_read_be32(src_ea + 0x1C);
+     uint16_t phentsz = vm_read_be16(src_ea + 0x2A);
+     uint16_t phnum   = vm_read_be16(src_ea + 0x2C);
+@@ -2313,6 +2315,15 @@ static int64_t sys_spu_image_open_handler(ppu_context* ctx)
+     char host_path[1024];
+     sys_fs_translate_path(ps3_path, host_path, sizeof(host_path));
+ 
++    {   /* A retail .self is encrypted: use the owner's decrypted .elf beside it. */
++        size_t hl = strlen(host_path);
++        if (hl > 5 && strcmp(host_path + hl - 5, ".self") == 0) {
++            char elf_path[1024];
++            snprintf(elf_path, sizeof elf_path, "%.*s.elf", (int)(hl - 5), host_path);
++            FILE* probe = fopen(elf_path, "rb");
++            if (probe) { fclose(probe); memcpy(host_path, elf_path, sizeof host_path); }
++        }
++    }
+     FILE* f = fopen(host_path, "rb");
+     if (!f) {
+         fprintf(stderr, "[SPU] image_open img=0x%08X path='%s' (host: %s) — open failed\n",

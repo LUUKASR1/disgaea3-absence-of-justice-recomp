@@ -1,0 +1,99 @@
+0:Lista de Representantes|Mostra os Reps. que já foram às reuniões.
+1:Criar Novo Personagem|Um novo personagem será transferido para cá.
+2:Apagar um Personagem|O personagem será transferido para longe.
+3:Mudar Nome|Muda o nome do personagem.
+4:Reencarnação|Reencarna o personagem e recomeça do Nv 1.
+5:Produtos Mais Caros|Libera itens caros e de nível alto.
+6:Produtos Mais Baratos|Libera itens baratos e de nível baixo.
+7:Inimigos Mais Fortes|Deixa os inimigos mais fortes.
+8:Inimigos Mais Fracos|Deixa os inimigos mais fracos.
+9:Fundar [Honor Students]|Ganha 10% do EXP dos alunos sentados por perto.
+10:Fundar [Robber Shop]|Ganha 50% da Mana dos alunos sentados por perto.
+11:Fundar [Lift Inspectors]|Permite usar o comando: [Arremesso Duplo]
+12:Fundar [Corner Res. Group]|Ganha 25% mais EXP sentado em qualquer canto.
+13:Fundar [The Punk Org.]|Ganha 50% mais HL sentado no fundo da sala.
+14:Fundar [Magintology]|Aumenta turnos e efeito das armas no Magichange.
+15:Fundar [Gods of Cookery]|Itens de uso têm o dobro do efeito.
+16:Fundar [Nursing Club]|Pode ser favorecido na enfermaria.
+17:Fundar [True Robber Store]|Rouba toda a Mana dos alunos por perto. (Ficam com 0)
+18:Fundar [Hall Monitors]|Confisca os itens dos Reps. na Assembleia.
+19:Fundar [Tora no ana]|Permite desafiar o treino da Dimensão X.
+20:Fundar [Music Club]|Abre a Loja de Música para ouvir as trilhas.
+21:Fundar [Comrade! Club]|Soma 10% da força dos túmulos por perto.
+22:Fundar [Wednesday Team]|Mais chance de achar Cidades Inocentes nos Itens.
+23:Fundar [Birdmen Watchers]|Mais força de pulo na base.
+24:Fundar [GlassesGirlLovers]|Dedicados a encher as lojas de [Glasses].
+25:Fundar [Justice Legion NW]|Enchem a loja de [Belts]...
+26:Fundar [Shoe Artisans]|Vivem só para fornecer [Shoes] às lojas.
+27:Fundar [Student Council]|Permite procurar no Mundo das Classes.
+28:Fundar [Election Committee]|Manda um membro à Assembleia como Rep.
+29:Fundar [School Board]|Escolha um professor para receber o efeito dele.
+30:Fundar [PPP]|Vira Pirata Reverso no Mundo dos Itens.
+31:Fundar [Shura Support Grp]|Usa Magichange com apoio de arma por 1 turno.
+32:Liberar Archer Homem|Permite criar um Archer homem.
+33:Liberar Archer Mulher|Permite criar uma Archer mulher.
+34:Liberar Gunner Homem|Permite criar um Gunner homem.
+35:Liberar Gunner Mulher|Permite criar uma Gunner mulher.
+36:Liberar Ninja Homem|Permite criar um Ninja homem.
+37:Liberar Ninja Mulher|Permite criar uma Ninja mulher.
+38:Liberar Samurai Homem|Permite criar um Samurai homem.
+39:Liberar Samurai Mulher|Permite criar uma Samurai mulher.
+40:Liberar Geo Master|Permite criar um Geo Master.
+41:Liberar Beast Master|Permite criar um Beast Master.
+42:Liberar Brute Warrior|Permite criar um Brute Warrior.
+43:Liberar Sorcerer|Permite criar um Sorcerer.
+44:Liberar Masked Hero|Permite criar um Masked Hero.
+45:Liberar Magic Knight|Permite criar um Magic Knight.
+46:Liberar Majin|Permite criar um Majin.
+47:Liberar Cheerleader|Permite criar uma Cheerleader.
+48:Liberar Armor Knight|Permite criar um Armor Knight.
+49:Fazer uma Excursão|EXP triplo no primeiro inimigo derrotado.(só uma vez)
+50:Fazer um Passeio|A Barra de Bônus já começa cheia.(só uma vez)
+51:Dia dos Prinnies|Só Prinnies podem lutar no próximo mapa. Mas...
+52:Desviar a Verba dos Clubes|Recolhe HL dos membros do clube.
+53:Uma Sala Grande|Consegue uma sala grande e aumenta o número de colegas.
+54:Uma Sala Maior|Consegue uma sala maior e aumenta o número de colegas.
+55:A Maior Sala de Todas|Consegue a maior sala e a enche de mais colegas.
+56:Mana extra no Mundo Classes|Os inimigos de lá ficam mais fortes e dão mais Mana.
+57:Voltar à Mana Inicial|A força e a Mana de lá voltam ao padrão.
+58:Mais EXP no Mundo das Classes|Os inimigos de lá ficam mais fortes e dão mais EXP.
+59:Voltar ao EXP Inicial|A força e o EXP de lá voltam ao padrão.
+60:Reforçar Magintology|Evolui o comando [Magichange] para quem é do clube.
+61:Abrir a Mansão das Provações|Permite visitar a Mansão das Provações.
+62:Encontrar Master Big Star|Permite encontrar Master Big Star, líder do segundo ano.
+63:Encontrar Salvatore Magnífica|Permite encontrar Salvatore, dos Diez Gentlemen.
+64:Encontrar o Cara Fantasiado|Você pode encontrar alguém com uma fantasia estranha.
+65:Encontrar Outro Protagonista|Você pode encontrar alguém com cara de herói de outro jogo.
+66:Encontrar uma Garota Perdida|Você pode encontrar uma garota perdida nos Submundos.
+67:Encontrar um Cara Comediante|Querendo ou não, você pode encontrar um comediante.
+68:Encontrar Outro Overlord|Você pode encontrar um Overlord vindo de outro Submundo.
+69:Encontrar o Overlord Tirano|Encontra o Overlord que se gaba do nível máximo.
+70:Vamos Suar a Camisa!|Encontra o Muscle Preacher [Bo Tie], dos Diez Gentlemen.
+71:Brincar no Reino dos Monstros!|Encontra o Animal King [Goro], dos Diez Gentlemen.
+72:Ver um Clássico da Animação!|Encontra a Orphan Girl [Pauline], dos Diez Gentlemen.
+73:Um Duelo de Cartas Feroz!|Encontra o Duelist Master [Se-to-oh], dos Diez Gentlemen.
+74:Brincar com a Breezy!|Encontra a Classroom Queen [Satina], dos Diez Gentlemen.
+75:Ver um Final Diferente|Talvez você possa ver um final alternativo...
+76:Mudar Nome do Item|Permite mudar o nome de um item.
+77:Um Pouco Mais de HP|Quando o item sobe de nível, o HP aumenta um pouco.
+78:Um Pouco Mais de SP|Quando o item sobe de nível, o SP aumenta um pouco.
+79:Um Pouco Mais de ATK|Quando o item sobe de nível, o ATK aumenta um pouco.
+80:Um Pouco Mais de DEF|Quando o item sobe de nível, a DEF aumenta um pouco.
+81:Um Pouco Mais de INT|Quando o item sobe de nível, a INT aumenta um pouco.
+82:Um Pouco Mais de RES|Quando o item sobe de nível, a RES aumenta um pouco.
+83:Um Pouco Mais de HIT|Quando o item sobe de nível, o HIT aumenta um pouco.
+84:Um Pouco Mais de SPD|Quando o item sobe de nível, a SPD aumenta um pouco.
+85:Mais HP|Quando o item sobe de nível, o HP aumenta.
+86:Mais SP|Quando o item sobe de nível, o SP aumenta.
+87:Mais ATK|Quando o item sobe de nível, o ATK aumenta.
+88:Mais DEF|Quando o item sobe de nível, a DEF aumenta.
+89:Mais INT|Quando o item sobe de nível, a INT aumenta.
+90:Mais RES|Quando o item sobe de nível, a RES aumenta.
+91:Mais HIT|Quando o item sobe de nível, o HIT aumenta.
+92:Mais SPD|Quando o item sobe de nível, a SPD aumenta.
+93:Aumentar o Pulo|A força de pulo do item aumenta.
+94:Aumentar o Movimento|O alcance de movimento do item aumenta.
+95:Aumentar o Alcance de Ataque|O alcance de ataque do item aumenta.
+96:Aumentar os Contra-ataques|O número de contra-ataques do item aumenta.
+97:Aumentar a Taxa Crítica|A taxa crítica do item aumenta.
+98:Aumentar a População|A população do item aumenta.

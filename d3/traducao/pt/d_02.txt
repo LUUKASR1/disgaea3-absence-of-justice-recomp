@@ -1,0 +1,244 @@
+893:......
+3351:Não sei o que cê tá pensando, mas não vai achando que é o Líder dos Calouros por vencer o Chewie e o Cholo.
+3352:Mais um? Quantos irmãos vocês são?
+3353:Até super-heróis formam equipes hoje em dia. Por que não vieram logo como um trio de alunos exemplares?
+3354:Que ideia pequenininha... Cê pensa muito pouco na escala da maldade...
+3355:O que você disse!?
+3356:Beleza! Eu, Churro, o mais velho dos irmãos Vato, vou te mostrar maldade em grande escala, bacana!
+3357:Ha! O que você poderia fazer!?
+3358:Galera!
+3359:É a mesma coisa! Vocês, irmãos, só sabem fazer isso!?!?
+3360:Heh, cê tem coragem. Mas o mais velho dos irmãos Vato não ia ficar só nisso, bacana.
+3361:E agora, como vai escapar desta armadilha do mais malvado dos irmãos Vato!?
+3362:Muahaha...
+3363:Qual é a graça!?
+3364:Hahahaha! Você desafia a mim, que tenho QM de 1,8 milhão, com um enigma maligno? Não me faça rir!
+3365:Uma armadilha feita por você é brincadeira de criança para mim!
+3366:É simples demais perto dos jogos que passei meses jogando! Verá agora um verdadeiro aluno exemplar!
+3367:Chamei. Geoffrey, como me livro destes Blocos no meu caminho?
+3368:Jovem Mestre? O senhor não dizia agora mesmo que era "brincadeira de criança" e "simples demais"?
+3369:Hm? Ah, não leve tão a sério. Só perguntei por curiosidade.
+3370:Oh, é mesmo? Então explicarei... por curiosidade.
+3371:Estes [Painéis Geo] são terreno formado pelos elementos espirituais que compõem o Submundo.
+3372:E estes blocos em forma de cubo são cristais dos mesmos elementos, chamados [Blocos Geo].
+3373:[Tutorial: Painéis Geo] Batalhas com [Efeitos Geo] exigem mais estratégia.
+3374:Observe os painéis coloridos no mapa. São os [Painéis Geo].
+3375:No alto da tela aparece [Inimigo +Forte +50%].
+3376:Ou seja: num painel azul, [o ataque e a defesa dos inimigos sobem 50%].
+3377:O quê!? Só os inimigos ficam mais fortes!? Isso não é justo!
+3378:Sim, é injusto. Assim a desvantagem é grande, por isso é preciso usar a cabeça.
+3379:Deixe com meu intelecto superior.
+3380:...Já sei! É para destruir todos os blocos, certo!?
+3381:É uma das maneiras, mas...
+3382:Foi uma piada. O certo é atraí-los para fora dos painéis que os fortalecem, não é?
+3383:Exato, Jovem Mestre. Por isso o senhor é um aluno exemplar do Submundo.
+3384:Mas, Jovem Mestre, sabia que existe um jeito de destruir todos os Painéis Geo daqui?
+3385:Claro que eu sabia!
+3386:Cof, vou supor que não sabe. Permita-me explicar.
+3387:Primeiro, preste atenção neste Bloco Geo.
+3388:Está escrito... [Bloco Geo: Mudar Verde].
+3389:[Mudar Verde] quer dizer que, ao destruir este Bloco Geo, os Painéis Geo ficam verdes.
+3390:Se destruir este Bloco [Mudar Verde] no Painel Azul, todos os painéis azuis ficam verdes.
+3391:Todos mudam?
+3392:Sim, todos. E a mudança de cor causa dano a inimigos, aliados e Blocos Geo que estiverem em cima.
+3393:Entendi, então causa dano. Mas o que isso tem a ver com destruir todos os Painéis Geo?
+3394:Bem, para destruir todos os Painéis, só blocos que mudam a cor não bastam. É preciso um Bloco [Nulo].
+3395:Então aquele é um Bloco Geo Nulo? Entendi, está escrito [Bloco Geo: Nulo].
+3396:Sim, e ele está num Painel Vermelho. Se destruir esse Bloco, todos os Painéis Vermelhos somem.
+3397:Em vez de mudar de cor, eles somem. Isso quer dizer...
+3398:Posso usar as mudanças para deixar todos da mesma cor e então destruir o Bloco Nulo!
+3399:Correto. O senhor é mesmo um gênio de QM 1,8 milhão.
+3400:Haha, é o normal♪
+3401:Neste mapa, Blocos e Painéis estão posicionados para uma limpeza perfeita e facílima... por algum motivo.
+3402:Coloque primeiro o Bloco Geo Verde no Painel Azul e então o destrua.
+3403:Então ergo o Bloco Geo verde, jogo num Painel Azul e destruo tudo, numa devastação completa.
+3404:Pois bem, sinta com as próprias mãos a alegria de uma limpeza perfeita.
+3405:Quanto mais mudar cores e anular painéis, mais a Barra de Bônus enche.
+3406:Ao concluir o mapa, receberá um belo bônus. Pode esperar por isso também.
+3407:Escapar das garras dos irmãos Vato... É a primeira vez que vejo um aluno exemplar como cê...
+3408:Se gente como vocês passa por aluno exemplar aqui, nem imagino como são os alunos comuns.
+3409:Heh, aproveita enquanto pode, mas tem muito aluno perigoso na Academia do Mal. Cê vai ver.
+3410:Oh? Um aluno exemplar à altura? Que emocionante. Por que não traz um desses na próxima?
+3411:Nem todos são exemplares, bacana. Tem uma caloura delinquente que vai te deixar de cabelo em pé...
+3412:O quê...!?
+3413:Heh. Boa sorte por aí!
+3414:...Uma caloura delinquente?
+3415:...Não, isso não me importa. Devo concentrar todos os meus sentidos malignos em achar o herói lendário.
+3416:Bem-vindo de volta, Mestre! As salas de aula estão prontas!
+3417:...Salas de aula? E daí? Não acha que eu vou mesmo assistir às aulas, acha?
+3418:N-não, dood. A sala de aula é mais uma base secreta.
+3419:Base secreta... *arf* *arf* Isso soa muito bem.
+3420:Lá dá pra [Trocar Lugares] e, em [Definir Clube], montar formações de batalha, dood.
+3421:Abrindo uma [Assembleia], você pode propor vários temas, dood.
+3422:Com um tema na [Assembleia] dá até pra ganhar novos aliados. Passa lá, dood.
+3423:Hmm, então eu vou.
+3424:Bem-vindo à Sala de Aula, dood.
+3425:Esta é a [Sala de Aula], seu quartel secreto pra bolar estratégias, dood. Vou explicar como funciona.
+3426:Primeiro, [Trocar Lugares], dood. Olha só a posição das carteiras.
+3427:Aliados sentados lado a lado têm mais chance de fazer Ataque em Equipe.
+3428:Se quem luta junto também sentar junto, você leva mais vantagem nas batalhas.
+3429:Hmpf. Que coisa de amiguinhos. Me dá até enjoo...
+3430:Em seguida, a [Assembleia], dood. Nela você consegue aprovar temas.
+3431:Mas, pra aprovar um tema, os Representantes da Classe têm que concordar.
+3432:E se forem contra?
+3433:Bom, hã, aí você vai ter que convencer à força, como os demônios que somos.
+3434:Espera aí, Mestre. Deixa eu explicar um pouco sobre os clubes, dood.
+3435:Em [Definir Clube], você põe aliados em clubes e cargos com vários efeitos.
+3436:Quem é do mesmo clube se ajuda como equipe na batalha.
+3437:O presidente do clube, por exemplo, usa as magias dos membros que estiverem ao lado dele.
+3438:Ele também ganha atributos dos membros. É injusto, mas o presidente fica com todas as vantagens.
+3439:E humanos e monstros do mesmo clube podem se transformar em batalha. Isso se chama [Magichange].
+3440:E, pra piorar, tem um Sistema Misterioso escondido nos clubes. Experimenta de tudo, dood.
+3441:Finalmente em casa. Herói Lendário... Onde está você?
+3442:Jovem Mestre. O Heródar está apitando. O herói deve estar escondido por aqui.
+3443:Entendi. Então vou encontrá-lo com meu raciocínio maligno e meus dotes de detetive.
+3444:Pode parar aí, Mao.
+3445:Você! Você é...!
+3446:Meu nome é Raspberyl. Mas me chame de Beryl. Sou caloura da Academia do Mal, igual a você.
+3447:Também sou sua amiga de infância, e somos rivais desde o primeiro dia... Sou a heroína deste jogo.
+3448:Oh, incrível, Milady. Apresentar-se primeiro, que delinquente modelo...
+3449:E quanta explicação de uma vez... Como você é gentil com os clientes que jogam pela primeira vez.
+3450:...Senhorita Raspberyl, o Jovem Mestre não deve ser incomodado por uma delinquente. Retire-se.
+3451:Heh. Pelo visto, estou deslocada por aqui.
+3452:Beryl... o que você quer?
+3453:Vocês dois precisam melhorar esses cumprimentos. Só vim manter você no bom caminho dos exemplares.
+3454:Acha que eu vou deixar de ser um aluno exemplar?
+3455:Não se faça de bobo. Ouvi dizer que quer o poder de um herói. Vai derrotar o Overlord, é?
+3456:Isso é coisa de delinquente como a gente. Não é truque para um aluno exemplar ter na manga.
+3457:Sabe, heróis são aparições raríssimas, até para quem quebra as regras.
+3458:É exatamente como disse nossa Milady. Virar herói significa se tornar o Delinquente No.1.
+3459:Alunos exemplares devem continuar certinhos e se ater às suas maldades.
+3460:Entendi. Um demônio virar herói para derrotar o Overlord pode, de certo ângulo, parecer delinquência...
+3461:Que se dane o ângulo! Que audácia, ignorar a maior delinquente desta escola! Hã!
+3462:Cale-se! Eu não ajo por motivos tão mesquinhos!
+3463:Sou o Aluno Exemplar No.1! Penso e ajo num plano superior, muito além da sua compreensão!
+3464:Saiba que é impossível me medir com a mesma régua que você!
+3465:Muito bem dito, Jovem Mestre. Ouvir tais palavras me enche de alegria.
+3466:Ooh! Achei uma moeda. Hoje deve ser meu dia de sorte!
+3467:Hmm!? Aquilo é...! Uma briga entre demônios!?
+3468:Ei...!! Tem um menininho e uma menininha também!
+3469:Mesmo sendo demônios, não posso ignorar crianças tão pequenas sendo atacadas...
+3470:Mas estou sozinho...! Ah, o que eu faço numa hora destas...!?
+3471:...Isso mesmo. É agora que devo lembrar as palavras do Sir Aurum, o juramento do herói!
+3472:"Não importa o perigo que venha, um herói deve ficar de pé e encará-lo de frente!"
+3473:Isso. Fugir é fácil... Mas só eu posso salvar aquelas crianças agora... Só eu!
+3474:Certo! Eu vou conseguir! Vocês vão ver!
+3475:Demônios, para trás! Se encostarem um dedo nessas crianças, eu- eu- eu nunca vou perdoar!
+3476:...Hã? E quem é você?
+3477:E- eu sou Almaz von Almandine Adamant!
+3478:E- eu sou... um heeeróóói!!!
+3479:V-você, hã, disse... herói!?
+3480:...I-isso mesmo! Sou um herói! Vou salvar vocês agora, aguentem firme!
+3481:Ele é um... herói de verdade?
+3482:Sim. O Heródar está reagindo. Não há dúvida: ele é o herói lendário.
+3483:Hmm, ele mesmo diz que é, e o nome até soa digno e heroico, mas...
+3484:Jovem Mestre... Observe o status dele, por favor.
+3485:Ahh! Esse título de brilho sinistro! *arf* *arf* Não há dúvida! Ele é mesmo um herói!
+3486:Ahh! Por que essa baba e esses olhões de predador? Estou com um mau pressentimento...
+3487:Uau! Demais! Um herói de verdade! Que aparição raríssima!
+3488:Oh, oh, Milady! Acalme-se, por favor!
+3489:Ah, é mesmo! Duronas como nós têm que manter a pose!
+3490:Mas encontrar um herói de verdade é um sonho realizado!
+3491:Ei, Mao! Não sei o que está tramando, mas eu vou proteger esse cara!
+3492:Maldita Beryl! Vai mesmo ficar no meu caminho, custe o que custar!?
+3493:Heh, claro! Para trás, herói! Eu protejo você! Mas em troca... Vai me dever um autógrafo!
+3494:Hein? Hã, o que está acontecendo? Por que olham para mim? O alvo... sou eu!?
+3495:Muhahahahaha! Não precisa ter medo... Basta me obedecer!
+3496:Ugh... nada mal, Mao. Você melhorou um pouco desde a última vez...
+3497:Hmpf! Vai à aula todo dia e é só isso? A Delinquente No.1 da escola não é páreo para mim!
+3498:Oh, ainda não! Nossa Milady nem usou sua verdadeira força!
+3499:Heh... isso mesmo! Foi só o aquecimento. Sem alongar antes, no dia seguinte dói tudo!
+3500:Hã... que delinquência minuciosa! Para um demônio de verdade... Você é temível.
+3501:Muito bem, vou mostrar minha verdadeira força! Espero que esteja pronto!
+3502:Vocês dois! Não sei bem o que está havendo, mas não briguem!
+3503:Ah, framboesas! O sinal tocou! Vamos nos atrasar para a aula!
+3504:Milady, precisamos correr! A próxima é aula de inglês!
+3505:Droga, temos que ir! Foi salvo pelo gongo! Kyoko, Asuka, vamos!
+3506:Chegar à aula na hora, custe o que custar... Que coisa assustadora...
+3507:Nenhum atraso nem falta até hoje. Os professores estão preocupados: nunca houve isso na escola.
+3508:Hmpf, maldita delinquente...
+3509:Hã, hum... Não entendi direito, mas acho que você está a salvo agora.
+3510:O que um menino como você faz num lugar tão perigoso?
+3511:...Herói. Sugiro que não chegue muito perto de mim.
+3512:Hã? Por quê?
+3513:...Certo. Limpe bem os ouvidos e escute com atenção.
+3514:Tá bom?
+3515:Eu. Odeio! Odeio! Odeeeeeeeeeio! Heeeeeróóóóis!!!
+3516:Aaaai!? P-por... quê...?
+3517:Hã!? Achei que esse cara fosse um herói lendário. É tão fraco que desmaia com isso?
+3518:Deve ter baixado a guarda, achando que o senhor fosse uma pessoa comum. Hmhmhm.
+3519:...Bem, capturei o herói. Como será que vou cozinhá-lo? Hahaha. Meu cérebro maligno já trabalha.
+3520:...Já posso ver! A cena em que viro herói e derroto meu pai no final!
+3521:Pelos meus objetivos, usarei até ele... Geoffrey, ainda sou um aluno exemplar?
+3522:Sim, Jovem Mestre. Hoje também, o senhor é o verdadeiro Aluno Exemplar No.1 do Submundo.
+3523:Ehh... Pr-princesa...
+3524:*suspiro* Então você é o filho do Overlord, é?
+3525:Mas o que o filho da maldade quer comigo?
+3526:Certo, ouça e acredite depois. Preciso derrotar o Overlord. Para isso, preciso do poder de um herói.
+3527:O poder de um herói? Mas o Overlord... não é seu pai...?
+3528:Isso mesmo.
+3529:Hã, certo, tá bom. Simples assim...
+3530:(Não sei o que ele está pensando, mas parece que não vai me matar. Pelo menos não agora, ufa!)
+3531:(Se esse menino é filho do Overlord, talvez consiga vencê-lo. ...Será minha grande chance?)
+3532:(Certo! Vou juntar coragem e me jogar no fogo... pela princesa também!)
+3533:Hum. Se quer virar herói, posso ser, tipo, seu tutor...
+3534:Não é preciso.
+3535:...Hã? Por que não?
+3536:Já virei um herói.
+3537:...Hã? Não acredito.
+3538:Olhe bem para o meu título!
+3539:Ah, é verdade! Está escrito Herói! Mas como?
+3540:Para virar herói rápido e sem dor, tomei a liberdade de roubar seu título e abrir meu coração a ele.
+3541:Odeio este título vergonhoso, mas derrotar meu pai é prioridade. É um passo inevitável.
+3542:O quê!? Espera um pouco! Você pegou sem minha permissão. Que coisa horrível!
+3543:"Para saciar a curiosidade, um demônio deve fazer uma maldade por dia!"
+3544:Hã...?
+3545:É um juramento de demônio que eu inventei.
+3546:Como aluno exemplar, tenho que fazer essas coisas "horríveis" de bom grado.
+3547:Aliás, sou o Aluno Exemplar No.1 do Submundo. Ninguém me vence em vilania e descaramento.
+3548:Não acredito! Devolve meu título! O que vai ser de mim!?
+3549:Calma. Já cuidei do seu emprego.
+3550:Ah, é? Que alívio...
+3551:Olhe melhor para si mesmo. A partir de hoje, você é um demônio. É meu escravo.
+3552:Quê!? Pensando bem, minhas presas estão mais compridas! E minhas unhas, bem mais afiadas...!
+3553:E-e meu título é Demônio em Treinamento!?
+3554:Hmhmhm. Mudou de carreira, de herói para demônio?
+3555:I-isso é o pior de tuuudooo!!!
+3556:Maravilhoso!! O poder do herói está em minhas mãos! Agora posso dar uma surra no meu pai!
+3557:O Capítulo 1 é também o último... Que jogo econômico! Muhahahahaha...!
+3558:Almaz foi forçado a virar escravo de Mao!
+3559:O título de Almaz agora é [Demônio em Treinamento]!
+3560:Cheguei.
+3561:...Hã!? Eu acabei de soltar um "cheguei"!?
+3562:Como pude!? Isso faz de mim um delinquente bem-educado!
+3563:Deve ser um efeito do título de herói.
+3564:Pelo visto é verdade: quando um demônio carrega o título de herói, coisas terríveis acontecem...
+3565:Sem o tratamento adequado, o senhor pode cair morto. Hmhmhm.
+3566:O quê!? O título de herói é tão perigoso assim!?
+3567:...É o que parece.
+3568:Não fale como se não fosse com você. Não foi você quem disse que eu precisava desse poder?
+3569:Hã, oh, fui eu? Ando esquecido ultimamente.
+3570:Bem, basta destrocar assim que atingir seu objetivo. Hmhmhm...
+3571:Droga. Quer dizer que essa baboseira de amor e justiça vai brotar em mim? Eca...
+3572:Vou me livrar deste título idiota assim que derrotar meu pai!
+3573:Hã, hum...
+3574:É Lorde Mao.
+3575:...Hã?
+3576:Nada de "Hã?". Você agora é meu escravo. É seu dever me chamar de Lorde Mao.
+3577:Hã, tá... Lorde Mao, então. Por que quer derrotar o Overlord? Ele não é mesmo o seu pai?
+3578:É, ele é meu pai de verdade. Mas preciso derrotá-lo.
+3579:Por quê?
+3580:Aquele homem... meu pai... Pisoteou e esmagou meu precioso videogame e todos os meus jogos!
+3581:Hã? E qual é o problema?
+3582:Qual é o problema!? Foram 4 milhões de horas jogadas, e todos os dados foram destruídos!
+3583:É imperdoável! Que tipo de pai faz isso!? Ele não pode reclamar se eu o derrotar!
+3584:(Isso é ruim... Que motivo mais idiota para querer bater no próprio pai...)
+3585:(Esses demônios não têm jeito mesmo.)
+3586:(Eles que se batam. Qualquer motivo serve para brigar.)
+3587:(E se ele cair junto com o Overlord, alcanço meu objetivo, e a princesa...)
+3588:(...Hã!? Essa não! Acabei de pensar no plano mais maligno do mundo!)
+3589:(Será que o título de "Demônio em Treinamento" fez nascer um demônio no meu coração...?)
+3590:(Não! Não posso me manchar com ideias demoníacas! Sou humano! Sou um herói!)
+3591:(Pela princesa... nunca vou me deixar virar um demônio!)
+3592:Hã!? Os lacaios do meu pai estão aqui! Ele percebeu nossa invasão!
+3593:Muhahaha! Se estão sob o comando direto do Overlord, é a chance perfeita de testar meu poder de herói!

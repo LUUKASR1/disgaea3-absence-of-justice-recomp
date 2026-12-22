@@ -1,0 +1,280 @@
+890:O quê?
+3813:Que aluno exemplar incrível! Que falta de esportividade, usar o herói como escudo!
+3814:Senhor Herói... Sinto muito. Nossa missão de resgate fracassou...
+3815:Bom, como eu disse... Já estou quase recuperando meu título, então não façam nada desnecessário.
+3816:Droga! O toque de recolher!
+3817:Oh, não! Perder a hora de voltar deixaria nossos pais muito felizes!
+3818:Sim, fomos nós que criamos esse horário, contra a vontade dos nossos pais.
+3819:Acho que isso já nem conta como toque de recolher...
+3820:Tsk. Desta vez eu deixo passar. Salvo pelo gongo de novo, Mao!
+3821:Demônios que respeitam toque de recolher? Isso é estranho, não é?
+3822:Por isso são delinquentes.
+3823:Ah. Bom, não é tão grave perder a hora de vez em quando.
+3824:He he he... Agora você pensa como um demônio normal. Pode até entrar nos Hall Monitors.
+3825:Você acabou de dizer, por conta própria, que não é grave. É assim que age um aluno exemplar.
+3826:Hã- Não pode ser... Eu? Um demônio exemplar?
+3827:S-só pode ser piada! É culpa do título!
+3828:Não seja tão modesto. Você é meu escravo. Eu me preocuparia se não fosse pelo menos malvado assim.
+3829:Mas eu seria um péssimo demônio! Vim aqui derrotar o Overlord para proteger a princesa!
+3830:...O quê!?
+3831:(Quê!? Essa não! Deixei escapar minha missão e contei tudo! Será que ele vai me matar!?)
+3832:Essa princesa... é tão importante assim?
+3833:Hã?
+3834:Por mais que tente, você nunca venceria meu pai.
+3835:Está dizendo que essa princesa vale mais do que a sua vida?
+3836:I-isso mesmo. Não há ninguém mais encantadora e maravilhosa que a princesa.
+3837:Ela é linda, nobre, corajosa... Uma dama muito bondosa que ajuda quem precisa.
+3838:É tão encantadora que não me admira o cruel Overlord querer raptá-la.
+3839:Está me dizendo que meu pai está atrás dessa sua princesa?
+3840:É. Bom, é o que dizem os boatos. Parece que a própria princesa contou, então deve ser verdade.
+3841:Por isso vim derrotar o Overlord... para ser útil a ela de alguma forma.
+3842:"Um herói deve agir com coragem para proteger o que lhe é precioso!"
+3843:Hm?
+3844:Não vou deixar um demônio imundo... Não vou deixar o Overlord levar minha princesa!
+3845:Eu, Almaz von Almandine Adamant, estou disposto a morrer pela minha princesa!
+3846:...... Se é pela sua princesa, você não precisa derrotar meu pai.
+3847:Por quê? É porque você vai derrotá-lo, Lorde Mao?
+3848:Exato! Bem, esse é o plano!
+3849:Aliás, me diga uma coisa. Essa princesa sabe que você está no Submundo agora?
+3850:Eh, bom, hã... na verdade eu a protejo de longe, então ela nem deve me reconhecer...
+3851:O quê!? Quer dizer que ela nem sabe que você existe!?
+3852:Eeeh, é...
+3853:Hmmm... então deve haver alguma vantagem em salvá-la, certo?
+3854:Status, recompensa, honra... E você ainda fica com a princesa?
+3855:Ficar com a princesa!? Ohhh, não não não não! Claro que não! Só quero p-p-protegê-la!
+3856:O quê!? Você é um delinquente maluco!? Ou só um idiota!?
+3857:Por que arriscar a vida por quem nem sabe que você existe? É burro!? É incompreensível!
+3858:...Não precisa ser tão cruel.
+3859:Mas, digam o que disserem, aguento qualquer sofrimento para ajudar a princesa... eu acho.
+3860:Hmmmm... Um covarde como você dizer uma coisa dessas...
+3861:Aha! Já sei! Isso é aquela coisa de "amor" ou sei lá!
+3862:Qu-qu-que história é essa!? Não posso ter esse tipo de ambição com uma princesa!
+3863:*arf* *arf* *baba* E pensar que um herói falso teria essa misteriosa quantidade de "amor".
+3864:Você é mesmo uma cobaia interessante. Se der tudo certo, posso até observar esse "amor" de perto...
+3865:Vou precisar de você como escravo mesmo depois de devolver o título falso. He he he... *baaaaaba*
+3866:Ah, bom... Por favor, não crie expectativas. Quero voltar para casa um dia.
+3867:Uau. Que porta ENORME. Que lugar é este?
+3868:Esta é a parte mais profunda do coração.
+3869:Que coração pequenininho! Já é o fim? Ouvi dizer que corações são enormes e complicados. Era mentira?
+3870:Espera, hã? Quem é você? Outro Lorde Mao!?
+3871:Sou o guardião da porta. O que vieram fazer aqui?
+3872:Procuro o título de um herói falso. Sabe onde está?
+3873:O título de herói está guardado com todo o cuidado dentro deste cofre.
+3874:Então abra esta porta agora! Preciso esbofetear esta fraude com o título falso dele!
+3875:Não abrirei. Este cofre só se abre e se fecha quando eu quero.
+3876:Sou seu verdadeiro coração. Se você não desejar do fundo do coração, este cofre não se abrirá.
+3877:O que está acontecendo? Você disse que quer abrir. Quer dizer que, no fundo, não quer?
+3878:Não é verdade! Quero, do fundo do coração, enfiar o seu título falso bem no meio do seu-
+3879:Não importa o que pense na superfície: esta porta só abre se o seu verdadeiro coração desejar.
+3880:C-como assim? Achei que você fosse devolver meu título...
+3881:Não vê que estou ocupado? Eu realmente não quero um título de herói falso! Quero mesmo me livrar dele.
+3882:Oh? E o que lhe dá tanta certeza?
+3883:Mrrrgh! Abra esta porta! Se recusar, vou arrombá-la!
+3884:É inútil usar a força. Mesmo que abrisse, garanto que o conteúdo-
+3885:Fim de papo! Cofres não foram feitos para serem abertos! Foram feitos para serem arrombados!
+3886:Tem algo errado... De todo jeito, não acho que força seja um bom modo de resolver as coisas.
+3887:"Um demônio deve cometer atos proibidos para continuar descolado e popular!"
+3888:Mais do Juramento do Demônio? Parece o completo oposto do Juramento dos Heróis...
+3889:Então deve entender que é perfeitamente razoável eu arrombar este cofre.
+3890:Além disso, o coração é meu! Faço o que eu quiser!
+3891:Ei! Quem eram aqueles caras!?
+3892:Eram os mecanismos de defesa do seu coração.
+3893:Como aqui se guardam itens preciosos de verdade, levamos a segurança muito a sério.
+3894:O quê!? Aquele título de herói falso é precioso? É só uma porcaria!
+3895:...Quem decide isso sou eu, o verdadeiro coração.
+3896:(O que será que está acontecendo... Mao parece ter certeza de que não quer meu título, mas...)
+3897:(Será que ele e o coração dele têm mentes separadas?)
+3898:(Será que demônios, na verdade, têm um coração complicado?)
+3899:(...Ou será que só o Mao é especialmente complicado?)
+3900:Seja como for, o que vem parar aqui não sai tão fácil.
+3901:Então existe um jeito de tirar. Chega de opiniões, diga logo como abrir essa porta idiota.
+3902:...Certo. Para abrir esta porta, você terá que abrir seu coração com pensamentos sinceros.
+3903:Abrir meu coração!? De jeito nenhum... Como é que- Só de pensar me dá arrepios!
+3904:Mas... isso não é fácil?
+3905:Você se ouve falando!? Abrir o coração é se render. Qualquer demônio preferiria morrer!
+3906:Nunca nem pensei num ato tão humilhante! Sou o Aluno Exemplar No.1, pelo amor de Mao!
+3907:Uau... ser demônio parece bem difícil. Talvez devesse perguntar àquelas delinquentes.
+3908:Ah, sim. Elas devem conhecer uma superdelinquência de abrir corações. Excelente. É só perguntar.
+3909:He he he... Cérebro maligno: faça os outros suarem antes de tentar. Que trama perversa!
+3910:Mas a ideia foi minha...
+3911:Um demônio sábio disse: "O que é seu é meu, e o que é meu é meu também."
+3912:Algum problema? Ou não quer seu título de volta?
+3913:...Não, nenhum problema.
+3914:Então fique quieto e me obedeça. Vamos.
+3915:(*suspiro* Que deprimente. Não consigo nem responder a um moleque. Proteger a princesa vai ser um milagre...)
+3916:...Mao, abra seu coração por inteiro ou jamais escapará da maldição do sofrimento interior.
+3917:...Ah. Então ele nem é um herói de verdade?
+3918:Que pena... Achei que finalmente tinha encontrado uma aparição rara.
+3919:Desculpa. Sou só uma aparição... comum.
+3920:Não é culpa sua. Meus olhos estavam turvos. Desculpa por achar que você era alguém especial.
+3921:Aceite nossas desculpas, Herói Falso.
+3922:...Hum, dá para parar de me chamar de Herói Falso? É o que eu faço, não quem eu sou.
+3923:E aí, Mao, o que quer de mim? Duvido que tenha vindo só esclarecer isso. ...É sobre o título dele?
+3924:É. Mesmo com meu intelecto maligno, há uma coisa que não consigo descobrir.
+3925:Heh, e o que seria?
+3926:Como abrir meu coração!
+3927:Abrir seu coração!?!?
+3928:Nem nossa Milady ousaria um ato tão ultrajante!
+3929:Eca! Que horror! Acabei de vomitar um pouquinho!
+3930:Heh... Você tem cada ideia maluca. Olha só... Meus punhos não param de tremer.
+3931:Hmm, pelo visto abrir o coração é uma coisa enorme para os demônios...
+3932:Milady, por que não conta a eles sobre a terra proibida? Sobre o que há no prédio antigo da esc-
+3933:Para, Kyoko.
+3934:Mas, Milady, não podemos ignorar o drama do herói falso. Ele precisa de nós.
+3935:...O prédio antigo da escola, você diz?
+3936:Ora, vocês não conhecem? Diz a lenda que um dragão maligno vive lá...
+3937:Asuka!
+3938:Por que não, Milady? Um aluno exemplar quer fazer o que nenhum delinquente conseguiu. Vamos ajudar.
+3939:...Tá, me convenceram. Vocês duas são duronas sinceras. Por isso são tão legais.
+3940:Milady...
+3941:Mao, se quer mesmo abrir seu coração, procure o dragão lendário no prédio antigo da escola.
+3942:E o que acontece depois?
+3943:Dizem que, se você comer o ovo dele frito, com a gema mole, seu coração se abre.
+3944:I-isso é incrível.
+3945:Entendi... E é para comer com molho de pimenta, certo?
+3946:Molho de pimenta!?
+3947:...Herói Falso, você é desses que comem ovo com sal e pimenta? Porque eu mato todos que encontro.
+3948:Claro que não! Me passa o molho!
+3949:...Mao, aconselho fortemente que não vá, a não ser que aceite desperdiçar o resto da sua vida.
+3950:Muitos durões tentaram abrir o coração e se perderam naquele prédio. Ninguém voltou vivo.
+3951:Muhahaha! Ah, Beryl. Está com medo?
+3952:Nem um pouco. Só estou dizendo que acho que você não aguenta.
+3953:Hmpf, aposto que eram todos uns fracotes. Que incômodo, ser tratado como todo mundo.
+3954:Meus olhos malignos viram o futuro. Comi o ovo e contemplei o mal terrível do meu coração se abrindo.
+3955:Por que seu coração abriria um mal tão terrível?
+3956:Heh... Confiança nunca te faltou. Bom, eu avisei. O que acontecer é culpa sua. Kyoko, Asuka, vamos.
+3957:Sim, Milady. Tenham um bom dia... vocês dois.
+3958:Até mais, Mao. Vou rezar cem vezes pelo seu sucesso.
+3959:Um dragão lendário que se aninha no prédio proibido... He he he. Que tema de pesquisa interessante.
+3960:Hum, a gente vai mesmo lá?
+3961:Claro. Não quer seu título de volta?
+3962:Claro que quero. Mas...
+3963:Então vamos andando. Não esqueça o molho de pimenta, Herói Falso.
+3964:Bem-vindo de volta, Mestre! A entrada do Mundo dos Itens tá pronta, dood!
+3965:Mundo dos Itens, você diz...?
+3966:O Mundo dos Itens é um mundo alternativo que existe dentro de um item, dood.
+3967:Quanto mais fundo você vai, mais o nível do item sobe. É o lugar perfeito pra ficar forte.
+3968:Também ajuda a subir de nível, mas só dá pra sair a cada 10 fases. Vai preparado, dood.
+3969:Se quiser mais detalhes, pergunta pra Item Worlder.
+3970:Eu o esperava, Jovem Mestre. Previ que faria isso e preparei um portal para a escola antiga.
+3971:Que rápido. Estava espionando a gente?
+3972:Hmhmhm. Dizem que o prédio proibido é muito perigoso. Fiz uma conexão direta com o ninho do dragão.
+3973:Hmm, bem como eu esperava, Geoffrey. Eficiência anormal, como sempre. Venha, Herói Falso.
+3974:Espera aí! Não dá para pular direto no covil do dragão. Sempre tem que subir uns níveis antes...
+3975:Idiota! Nem conheço o significado de "subir níveis"!
+3976:Preciso comer aquele ovo e abrir meu coração logo. Não tenho tempo para batalhas repetitivas!
+3977:(Hã, para começar, eu nem acredito muito nessa história de comer o ovo...)
+3978:(...Mas, se eles passeiam dentro do próprio coração, pode ser que funcione com demônios... de algum jeito.)
+3979:Espera aí, Mao.
+3980:...Ah, você de novo.
+3981:Então vai mesmo, é? Para alunos exemplares como você, a terra proibida é um cemitério bem prático.
+3982:Hmpf, se suas palavras me assustassem, eu nem seria louco de tentar abrir meu coração.
+3983:Estou totalmente preparado para a jornada. E não vou deixar que fique no meu caminho.
+3984:(...Não parece que ele queira abrir o coração, então por que está tão decidido?)
+3985:(É impossível. Não há nem um raio de esperança...)
+3986:(Acho que ele odeia mesmo o meu título. Se bem que foi o que ele disse. Devia prestar mais atenção...)
+3987:...Você parece mesmo preparado, Mao. Não vou impedir. Mas, em troca, nós vamos junto.
+3988:O quê!? Por quê? Isso não tem nada a ver com vocês. Vão para a aula, como sempre.
+3989:Para nossa sorte, é fim de semana.
+3990:Sim, já fizemos a lição de casa e até lemos a matéria da próxima aula.
+3991:Que situação, senhorita Raspberyl. Prefiro que não interfira com o Jovem Mestre.
+3992:Ah, Sr. Geoffrey, o senhor entendeu errado. Não quero me juntar a ele.
+3993:Só quero ver com meus próprios olhos se a lenda é verdadeira.
+3994:E quero ver se o grande aluno exemplar Mao consegue mesmo essa proeza absurda.
+3995:Contudo...
+3996:Não se preocupe. Eu cuido do Mao pelo senhor.
+3997:De algum modo, você acaba tendo que viajar com a Beryl!
+3998:Isto é muito perturbador. Nem eu esperava que acontecesse...
+3999:Está tudo bem, Geoffrey. Elas só estão com medo de mim.
+4000:Se um aluno exemplar como eu abrir o coração, a Delinquente No.1 não terá mais do que se gabar.
+4001:Relaxe. Eu acredito em mim.
+4002:...Se insiste, Jovem Mestre. Rezarei pela pior das sortes.
+4003:O Sr. Geoffrey se importa muito com você, né, Lorde Mao?
+4004:Só percebeu agora? Claro. É meu mordomo pessoal, escolhido a dedo. O melhor no ramo.
+4005:Este prédio está ficando bem velho...
+4006:Já me livrei dos dragões, então é hora de tocar a reconstrução.
+4007:Hã!? Sinto gente por perto! Que ótimo, sou supertímido!
+4008:Ouvi muitos boatos sobre este lugar. O mais famoso é de um aluno exemplar que comeu um ovo de dragão...
+4009:E virou um delinquente lendário. Não fica curioso, sendo um aluno exemplar?
+4010:Está bem, conte.
+4011:Mas só se disser se ele comeu com sal e pimenta ou com molho.
+4012:...Você encucou mesmo com isso, né?
+4013:É minha maior preocupação no momento. Quero tornar o molho de pimenta o tempero oficial dos ovos.
+4014:Ainda odeia sal e pimenta?
+4015:Não gostar das coisas é essencial para um aluno exemplar. Quem quer comer todas as verduras?
+4016:Nós comemos tudo o que está no prato, seja o que for! Nenhum exemplar pode dizer isso.
+4017:Nossa Milady come a merenda de todos os colegas que faltam.
+4018:E, como todo mundo sempre falta, são umas 30 merendas por dia...
+4019:...Como isso é possível?
+4020:Quando eu tiver aula de culinária, vou te fazer um banquete que você vai comer até a última garfada.
+4021:Hmpf, mais uma das suas intromissões inúteis...
+4022:Hã? Então nunca teve aula de culinária, senhorita Beryl? Mas você não tem presença perfeita...?
+4023:Tenho, mas Economia Doméstica é um caso à parte nesta escola.
+4024:Ninguém sabe onde fica a cozinha, e nenhum professor jamais viu quem dá essa aula.
+4025:Os durões destemidos que saíram à procura da aula de culinária nunca mais foram vistos.
+4026:...Esta escola é cheia de histórias de gente que nunca mais foi vista.
+4027:Lá está! É o ovo de dragão, certo!?
+4028:Foi bem fácil...
+4029:Nem vimos a sombra do tal dragão lendário. Não devia ter mais ação e aventura?
+4030:Idiota, pare de sonhar acordado! A realidade nunca é tão romântica.
+4031:Ei, parados aí!
+4032:Hm!? Quem ousa me dizer o que fazer!?
+4033:Sei! Yah! Hah! Cozinhar é amor!
+4034:Sei! Yah! Hah! Cozinhar é poder!
+4035:Sei! Yah! Hah! Cozinhar é serenidade!
+4036:*suspiro* Mais esquisitos... Será que são comediantes?
+4037:Hoatah! Somos chefs! Por ordem do nosso mestre, levaremos o ovo do dragão!
+4038:He he he... Planejam roubar de um aluno exemplar?
+4039:Hahaha! Vou fatiar e defumar vocês para acompanhar meu café da manhã de ovo de dragão!
+4040:Então este é o lendário ovo de dragão...
+4041:Se... Se eu comesse... este ovo...
+4042:Seria a Delinquente No.1 de Todos os Tempos.
+4043:Sim. Em toda a nossa longa história, nenhum demônio jamais conseguiu abrir o coração.
+4044:...Se eu comer, impeço o Mao de virar durão e fico com o título de Delinquente No.1 para sempre.
+4045:Mas, mesmo que resolva tudo, não consigo fazer isso. Roubar é coisa de aluno exemplar.
+4046:Mesmo que eu abrisse o coração assim, não estaria seguindo o Caminho dos Durões.
+4047:Seria tão sem graça que eu não teria coragem de encarar a luz do dia.
+4048:Se por acaso o Mao abrir o coração, só me resta achar um jeito de ser mais durona que ele.
+4049:É por isso que somos bons inimigos, e amigos. E, no fim das contas... rivais.
+4050:Incrível, Milady! Fico feliz que pense assim!
+4051:Ei, Beryl. O que há de errado com este ovo? Não consigo quebrar.
+4052:Sério? Não quebra nem um ovo indefeso e se diz aluno exemplar?
+4053:Grh... Está dizendo que uma delinquente consegue?
+4054:Com o que faço todo dia, eu quebro de primeira.
+4055:Heh heh... É impossível. Vocês não vão quebrar esse ovo.
+4056:Vocês ainda estão aqui?
+4057:O único em todo o Submundo que sabe preparar esse ovo de dragão é o nosso mestre.
+4058:Se eu tivesse mais tempo, acharia a emenda harmônica, seu ponto mais vulnerável.
+4059:Mas, já que há um jeito mais rápido, digam onde está o seu mestre.
+4060:Na cozinha de Economia Doméstica. Mas é quase impossível achá-la. Pode levar uma vida inteira.
+4061:Muhahaha! Não sabem quem eu sou? O Aluno Exemplar No.1 da Academia! Achar a cozinha será moleza!
+4062:...Para o meu mordomo!
+4063:Você não vai procurar pessoalmente?
+4064:Vamos voltar por enquanto. Herói Falso, venha rolando esse ovo!
+4065:*suspiro* Este ovo vai mesmo abrir o coração do Mao?
+4066:Talvez seja melhor desistir do título e virar demônio. Com certeza seria mais fácil.
+4067:Que foi, Herói Falso? Quer que a gente ajude?
+4068:Hã? Ah, obrigado, mas tudo bem. Eu mesmo carrego, não se preocupe.
+4069:Tem certeza? Você está meio pálido. Se precisar conversar, estou sempre aqui. É só me procurar.
+4070:(Um demônio preocupado comigo? Como pude pensar em desistir do meu título!?)
+4071:(É tudo culpa desse título demoníaco! Preciso agir rápido, ou viro demônio sem nem perceber!)
+4072:(Tenho que fazer o Mao abrir o coração com aquele ovo frito e voltar ao meu corpo de verdade!)
+4073:Perdoe a demora, Jovem Mestre. Enfim consegui encontrar a cozinha de Economia Doméstica.
+4074:Por que demorou tanto? Você costuma ser muito mais eficiente.
+4075:...Peço sinceras desculpas. O sigilo dele me deu algum trabalho.
+4076:Ele escapou da minha vasta rede. Não o subestimem. Não é um professor de culinária qualquer.
+4077:Para lhe dar trabalho, deve ser um profissional habilidoso.
+4078:Pelo menos o mistério da aula de culinária finalmente será revelado.
+4079:Parece que vou poder ir a todas as minhas aulas. Tudo graças à minha saudável ética de trabalho.
+4080:...O mérito não devia ser todo do Sr. Geoffrey?
+4081:Hmhmhmhmhm. Ora, bobagem. Foi tudo a serviço do nosso Jovem Mestre. Hmhm.
+4082:Lorde Mao, em vez de reclamar da demora, não devia ao menos agradecer a ele?
+4083:...De jeito nenhum! Um demônio nunca agradece! Um demônio só toma!
+4084:*susto*
+4085:Um verdadeiro demônio é sempre mau e cruel! E forte! Forte! Forte! O caminho do Overlord é de sangue!
+4086:Desculpa, eu não sabia...
+4087:Ah, perdão... Cof. Agradecer é um ato de delinquência leve.
+4088:Desejo que nosso Jovem Mestre seja logo o maior demônio do Submundo. É só o que quero.
+4089:Bom, custe o que isso custar, o senhor gosta mesmo do Lorde Mao, não é, Sr. Geoffrey?
+4090:Ora, óbvio. É para isso que serve um mordomo. Não é? Continuarei usando você até o limite.
+4091:Sim, é claro. Peça-me o que quiser, Jovem Mestre.

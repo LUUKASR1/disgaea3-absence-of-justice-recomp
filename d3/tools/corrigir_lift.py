@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Correcoes do Disgaea 3 (BLES00452 1.00) sobre o codigo gerado. Cada trecho precisa existir exatamente uma vez."""
+import sys
+from pathlib import Path
+
+CORRECOES = [
+    # func_001EB7AC (envio direto) e func_001EBC20 (fila de tarefas da SPU): o jogo marca status=1 ANTES de copiar os parametros e conta com a
+    # latencia do PS3. No PC a SPU le a ficha pela metade, perde a area de controle e para. Libera depois da copia.
+    ("SPU: libera a tarefa depois de copiar os parametros", [
+        ("loc_001EBD94:\n        ctx->gpr[0] = (int64_t)(int32_t)(1);\n        vm_write32(ctx->gpr[11] + 0x0, ctx->gpr[0]);\n",
+         "loc_001EBD94:\n        ctx->gpr[0] = (int64_t)(int32_t)(1);   /* status liberado em loc_001EBE08 */\n"),
+        ("loc_001EBE08:\n",
+         "loc_001EBE08:\n        PPU_FENCE(release);\n        vm_write32((uint32_t)ctx->gpr[7], 1);\n"),
+        ("        vm_write32(ctx->gpr[4] + 0x4, ctx->gpr[15]);\n",
+         "        /* status liberado em loc_001EBA98 */;\n"),
+        ("loc_001EBA98:\n",
+         "loc_001EBA98:\n        PPU_FENCE(release);\n        vm_write32((uint32_t)ctx->gpr[4] + 0x4, 1);\n"),
+    ]),
+    # Multiplicador de EXP do menu F1: age antes de o jogo conferir se a unidade subiu de nivel.
+    ("Cheats: aviso ao subir de nivel", [
+        ("void func_000796F0(ppu_context* ctx) {\n",
+         "void d3_cheat_exp(uint32_t);\nvoid func_000796F0(ppu_context* ctx) {\n    d3_cheat_exp((uint32_t)ctx->gpr[3]);\n"),
+    ]),
+]
+
+def main(pasta):
+    arquivos = {p: p.read_text(encoding="utf-8") for p in sorted(Path(pasta).glob("ppu_recomp_*.cpp"))}
+    mudou = set()
+    for nome, trocas in CORRECOES:
+        for antes, depois in trocas:
+            if sum(t.count(depois) for t in arquivos.values()) == 1:
+                continue  # ja aplicada
+            donos = [p for p, t in arquivos.items() if antes in t]
+            if len(donos) != 1 or arquivos[donos[0]].count(antes) != 1:
+                sys.exit(f"Correcao nao encaixa neste codigo gerado: {nome}")
+            arquivos[donos[0]] = arquivos[donos[0]].replace(antes, depois)
+            mudou.add(donos[0])
+        print("ok:", nome)
+    for p in mudou:
+        p.write_text(arquivos[p], encoding="utf-8")
+
+if __name__ == "__main__":
+    main(sys.argv[1])

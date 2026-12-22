@@ -1,0 +1,595 @@
+2257:Não me diga que você também gosta daquelas arqueiras.
+2258:Se vai mandar um desafio, deixe comigo. Eu disparo a flecha aonde você quiser.
+2259:Se gosta de alguém comprometido, fale comigo. Serei o cupido que garante o término.
+2260:Meu gosto para mulheres? O exato oposto das arqueiras. Com um belo corpo sensual, por favor.
+2261:Quer se livrar de alguém? Mesmo que seja um colega, atiro sem hesitar.
+2262:Hoje me atrasei porque demorei para arrumar o cabelo. O professor vibrou.
+2263:Torçam pela minha falta de curvas!
+2264:Cansei de sempre fazer maldades. Talvez eu tente ser delinquente...
+2265:Arqueiros homens? ...Credo, qualquer um menos eles.
+2266:Minha carteira está cheia de segredos de garota￥
+2267:Heh heh heh. Quer duelar no saque? Sou mais rápido que um raio, parceiro.
+2268:Não servem salsaparrilha no almoço... Leite é pra mulher e criança.
+2589:Hmhmhmhm. Estou só falando sozinho...
+2590:Estou muito interessado em [#]. Se alguém me der, estou disposto a recompensar a gentileza...
+2591:Ding dong dang dong♪
+2592:Atenção, por favor. Kotter Sensei, há uma ligação para o senhor. Compareça à sala dos professores.
+2593:"O que você quer, seu tolo!?"
+2594:"O quê? Uma briga entre alunos?"
+2595:"Ótimo, uma chance de castigar alunos! Já estou indo ajudar!"
+2596:Atenção, por favor. Srta. Machiko, há uma ligação para a senhora. Compareça à sala dos professores.
+2597:"Oh? Precisa de alguma coisa?"
+2598:"Ora, ora, outras crianças estão machucando você?"
+2599:"Que pirralhos trabalhosos. Já vou aí castigá-los￥"
+2600:Atenção, por favor. Sr. Prism Indigo, há uma ligação. Compareça à sala dos professores.
+2601:"E-ei! Precisa de alguma coisa...?"
+2602:"Q-q-quêêêê!? Você quer entrar nos Prism Rangers!?"
+2603:"Enfim... um substituto! Já estou indo, parceiro!"
+2604:Atenção, por favor. Mr. Rotten, há uma ligação. Compareça à sala dos professores.
+2605:"Ei, o que quer? Eu, ex-Prism Red e atual Mr. Rotten, resolvo seus problemas!"
+2606:"Quê!? Alguém talvez queira mesmo ser meu amigo!?"
+2607:"Não posso ficar parado! Largo tudo e corro até você agora mesmo!"
+2608:Atenção, por favor. Mr. Lee, há uma ligação. Compareça à sala dos professores.
+2609:"Hwaaahh waataah! Quer algo de mim!?"
+2610:"O quê? Há alguém igualzinho a mim?"
+2611:"Não! O verdadeiro é ele! Preciso ir pegar o autógrafo dele agora mesmo!"
+2612:Atenção, por favor. Sr. Samson, há uma ligação. Compareça à sala dos professores.
+2613:"Hm? Precisa de algo?"
+2614:"Quê!? Há um menino se afogando no rio!?"
+2615:"Aguente firme! Já estou indo!"
+2616:Atenção, por favor. Srta. Scarlet, há uma ligação. Compareça à sala dos professores.
+2617:"Sim, aqui é Scarlet, a Heroína."
+2618:"Está em perigo e precisa de ajuda? Não devo nada a um demônio, mas, se é dever de herói..."
+2619:"Está bem. Espere aí."
+2620:Atenção, por favor. Srta. Aiko, há uma ligação. Compareça à sala dos professores.
+2621:"Alô, sou eu, a professora Aiko."
+2622:"Hm? Está me esperando sob a árvore lendária? Oh, nem sei como reagir..."
+2623:"...Tudo bem. Já estou indo, então espere aí!"
+2624:Atenção, por favor. Sr. Redshirt, há uma ligação. Compareça à sala dos professores.
+2625:"O que é tão importante para me chamar pessoalmente?"
+2626:"Ajudar você? Que piada é essa? O que eu ganho fazendo uma coisa dessas? Diga."
+2627:"Sou brutal, sinistro e cruel. Ganho algo com isso, não ganho? Espero muito, sabia?"
+2628:Atenção, por favor. Sr. Kotaro, há uma ligação. Compareça à sala dos professores.
+2629:"Hah! Aqui é Kotaro, o Herói!"
+2630:"O que disse!? Precisa de uma mãozinha!?"
+2631:"Quanto pagam por hora? Tem bônus por desempenho? Inclui benefícios?"
+2632:Atenção, por favor. Srta. Kittycat, há uma ligação. Compareça à sala dos professores.
+2633:"Fracote! Tem tanto medo do inimigo que precisou pedir ajuda, miau!?"
+2634:"Vou aí pessoalmente mostrar o que é uma batalha de verdade. Grave isso nos olhos!"
+2635:Atenção, por favor. Dr. Prinny, há uma ligação. Compareça à sala dos professores.
+2636:"O que cê quer? Ia me chamar pro beco atrás do prédio, dood?"
+2637:"Hã!? Levar um Suco de Prinny? Isso não é tão difícil, dood!"
+2638:"E onde cê tá? ...Hm, ahã, ahã, dood. Certo! Já tô levando!"
+2639:Atenção, por favor. Artista Nu, há uma ligação. Compareça à sala dos professores.
+2640:"O-o que você quer comigo?"
+2641:"Quer que eu desenhe para você? Eu odeio desenhar."
+2642:"Vai me dar comida? E-então eu vou."
+2643:Atenção, por favor. Mr. Devil II, há uma ligação. Compareça à sala dos professores.
+2644:"O quêêê? Meus poderes psíquicos são falsos!?"
+2645:"Então vou provar agora mesmo! Nem pense em sair daí!"
+2646:Atenção, por favor. Sr. Prism Orange, há uma ligação. Compareça à sala dos professores.
+2647:"Oiii! No que eu poder ajudar você?"
+2648:"Quê!? Você não saber usar hashi!?"
+2649:"Oh, certo! Eu ir aí agora! Não sair daí, OK!?"
+2650:Atenção, por favor. Sr. Boarpig, há uma ligação. Compareça à sala dos professores.
+2651:"Aqui fala o famoso Blackbelt Boarpig!"
+2652:"Quê!? Meus garotos estão em perigo!? Deixe comigo! Vou jogar todos por cima do ombro!"
+2653:Atenção, por favor. Mr. Togo, há uma ligação. Compareça à sala dos professores.
+2654:"Trabalho...?"
+2655:"...Certo. Deposite minha recompensa na minha conta no banco suíço do Submundo."
+2656:Atenção, por favor. Mr. Mask, há uma ligação. Compareça à sala dos professores.
+2657:"Aqui é Mr. Mask, o Detetive Espacial sul-americano. Precisa de mim?"
+2658:"Quê!? Supervilões estão invadindo nossas terras!?"
+2659:"Então deixe comigo! Vou mostrar os golpes aéreos que aprendi na autêntica lucha libre!"
+2660:Atenção, por favor. Instrutor Crown, há uma ligação. Compareça à sala dos professores.
+2661:"Có?" (Quem ousa me acordar?)
+2662:"Có? Có." (Com quem pensa que fala? Diga meu nome, tolo.)
+2663:"Có, cocoricó." (Hmpf, esqueça. Vou realizar seu desejo.)
+2664:Atenção, por favor. Mr. Kaibeara, há uma ligação. Compareça à sala dos professores.
+2665:"Aqui é a equipe de alta gastronomia. O que quer?"
+2666:"O quê? Ousa pedir uma entrega a mim, Kaibeara, o rejeitador de comida!?"
+2667:"Hmm, refeição para dois? Pedido aceito! Espere só para ver!"
+2668:Você usa os alto-falantes da escola para pedir uma entrega da Nether Pizza!
+2669:Atenção, parceiros comerciais. Nether Pizza, Lorde Mao quer uma pizza. Se não querem ser dissecados...
+2670:"Aqui é a Nether Pizza... Que tipo de louco pede entrega pelos alto-falantes...!?"
+2671:"E ele vai nos dissecar? Nem pensar! Já estou levando!"
+2672:Você usa os alto-falantes da escola para falar com a Zenisky Financeira!
+2673:Atenção, parceiros comerciais. Zenisky Financeira. Lorde Mao quer dinheiro. Calem a boca e tragam.
+2674:"Sim. Aqui é a Zenisky Financeira... Que audácia pedir dinheiro com essa atitude!"
+2675:"Mas negócios são negócios! Empresto com os juros mais altos que se possa imaginar!"
+2676:Atenção, parceiros comerciais. Zenisky Financeira. Lorde Mao quer dinheiro. Entreguem logo.
+2677:"Errrr. Que cliente arrogante. Nem pagou o que deve."
+2678:"Vou ter de tomar o que ele já pegou, e mais tudo o que ele tem!"
+2679:Você usa os alto-falantes para avisar o Clube Alraune sobre o próximo tema!
+2680:Atenção, membros do Clube Alraune, aliado de todos os fracos.
+2681:O próximo tema da Assembleia será: [Bullying é para perdedores]. Aprovem, por favor.
+2682:"Entendi. Bom, com esse temos que concordar! Deixe conosco!"
+2683:Você usa os alto-falantes para avisar o Clube da Galinha sobre o próximo tema!
+2684:Atenção, membros do Clube da Galinha, cujo lema é render-se ao poder.
+2685:O próximo tema da Assembleia será: [Bajule quem tem poder]. Aprovem, por favor.
+2686:"Có! Quem diabos convoca Assembleia com um tema tão óbvio!?"
+2687:"O quê? Gente com cara de forte? Então concordamos na hora! Có!"
+2688:Você usa os alto-falantes para avisar o Clube Eryngi sobre o próximo tema!
+2689:Atenção, membros do Clube Eryngi, amantes de mulheres apesar da aparência adorável.
+2690:O próximo tema será: [Todos vestidos de garota, menos os Eryngi]. Aprovem, por favor.
+2691:"É duvidoso que só se vistam de garota, e não virem garotas. Mas tudo bem."
+2692:"Vamos garantir a aprovação. Juramos pela honra do Clube Eryngi!"
+2693:Você usa os alto-falantes para avisar o Clube Succubus sobre o próximo tema!
+2694:Atenção, membros do Clube Succubus, amantes de homens￥
+2695:O próximo tema será: [Só Succubus e Rapazes Bonitos]. Aprovem, por favor.
+2696:"Uau! Disseram rapazes bonitos! Tem que ser aprovado, nem que matemos os outros Reps.!"
+2697:Você usa os alto-falantes para avisar o Clube dos Gatinhos sobre o próximo tema!
+2698:Atenção, membros do Clube dos Gatinhos, grupo de gatos amigáveis.
+2699:O próximo tema será: [Todos devem dizer "miau" no fim de cada frase].
+2700:Aprovem este tema, por favor.
+2701:"Uau, que incrível, miau! O mundo todo vai miar o dia inteiro, miau!"
+2702:"Com esse temos que concordar, miau!"
+2703:Você usa os alto-falantes para avisar o Clube Warslug sobre o próximo tema!
+2704:Atenção, membros do Clube Warslug, reunião de quem ama monstros de coração.
+2705:O próximo tema da Assembleia será: [Transformar todo ser vivo em monstro].
+2706:"Enfim chegou este dia! Chegou a era dos monstros!"
+2707:"Juramos pela honra da espécie que o próximo tema será aprovado!"
+2708:Você usa os alto-falantes para avisar o Clube da Morte sobre o próximo tema!
+2709:Atenção, membros do Clube da Morte, reunião dos supremacistas do diploma.
+2710:O próximo tema será: [Todos terão QI de 180 milhões]. Aprovem, por favor.
+2711:"Ah-ha. Parece que a nossa era enfim chegou."
+2712:"Maravilha. Garantiremos que o próximo tema seja aprovado."
+2713:Você usa os alto-falantes para avisar o Clube da Chama sobre o próximo tema!
+2714:Atenção, membros do Clube da Chama, que amam o brilho do suor e dos músculos.
+2715:O próximo tema da Assembleia será: [Todos vão ficar musculosos]. Aprovem, por favor.
+2716:"Hahaha! Ótimo! Musculosos, disseram! Festa dos músculos!"
+2717:"Nós, do Clube da Chama, vamos dominar o próximo tema! Ninguém ousará discordar!"
+2718:Você usa os alto-falantes para avisar os Reps. bêbados independentes sobre o próximo tema!
+2719:O próximo tema será: [Todo dia será Ano-Novo e todos vão beber juntos].
+2720:"Err, o que dissheram...? *hic* Ano-Novo todo dia? Vai sher demaish!"
+2721:"Claro que concordamosh! Mal poshho eshperar a Ashembleia... *hic* Grahahahahaha!"
+2722:Você usa os alto-falantes da escola para chamar um ajudante forte!
+2723:Atenção, por favor. Alguém forte, qualquer um. Lorde Mao procura um ajudante. Venham imediatamente.
+2724:...E então, 30 minutos depois.
+2725:Nenhum ajudante apareceu! Parece que Lorde Mao não é muito popular!
+2726:Nenhum ajudante apareceu! Devem ter sido educados e evitado interferir de fora!
+2727:Vai voltar ao Mundo dos Itens, miau?
+2728:・Voltar ao Mundo dos Itens
+2729:・Ficar aqui
+2730:Vai voltar ao Mundo das Classes, miau?
+2731:・Voltar ao Mundo das Classes
+2732:Bem-vindo ao Hospital do Mundo dos Itens.
+2733:Olá. Este é o Hospital do Mundo dos Itens, um lugar de cura nesta terra árida.
+2734:Eu já dissssse, é o Hospital do Mundo dos Itens, seu... seu... bobãããão!
+2735:Olá. Bem-vindo à RosenQueen Co.
+2736:Só dá para comprar e vender conosco uma vez. Compre o suficiente para não se arrepender depois.
+2737:Muito obrigada. Estaremos à sua espera na próxima.
+2738:Volte sempre.
+2739:Eu disse para voltar outra hora!
+2740:A celebridade da Academia do Mal! Sou eu, DJ Yuichi, o locutor da hora do almoço, dood!
+2741:Ah, mas não é só notícia do almoço! Também mexo com informações por fora! ...Dood.
+2742:Meu microfone é feito sob medida pros alunos exemplares! Usa o quanto quiser! ...Dood.
+2743:Ei, dood! Cê tá atrapalhando a transmissão! Vai pra casa quando terminar, dood!
+2744:Ei, ei, ei, dood! Não importa quem cê é, ninguém atrapalha minha transmissão! ...Dood.
+2745:Olá. Bem-vindo à Loja de Subornos.
+2746:A impaciência estraga tudo￥
+2747:Olá. Bem-vindo à Loja de Mana Potion.
+2748:Odeio gente insistente!
+2749:Olá. Bem-vindo ao refúgio paradisíaco, o [Quarto da Empusa II]￥
+2750:Vamos garantir sonhos muito divertidos￥￥
+2751:Então, qual pacote deseja?
+2752:・O pacote de 1000 HL
+2753:・O pacote de 100000 HL
+2754:・Fugir
+2755:Volte sempre. Hehehe￥
+2756:Odiamos homens insistentes! Vamos castigá-lo com o pacote físico especial!
+2757:Vou acrescentar um serviço especial. Espero que goste. Hehehe￥
+2758:Oh, você não tem HL suficiente. Lave o rosto e volte outra hora￥
+2759:Oh, você gosta mesmo disso, hein? Fique à vontade e aproveite￥
+2760:Hoje vou me divertir muito com você. Não vai para casa esta noite￥
+2761:Vou lhe mostrar um sonho maravilhoso. Não dá medo, então relaxe...￥
+2762:Hmhm￥ Bem-vindo ao seu mundo dos sonhos.
+2763:Você veio de longe. Sou a vidente dos itens.
+2764:Vou ler a sorte deste item em que você está...
+2765:Quer saber?
+2766:・Sim, por favor
+2767:・Não, obrigado
+2768:Hmm... Ah... A sorte deste item é...
+2769:Muita sorte!
+2770:Volte sempre.
+2771:Que pena... Volte quando tiver vontade.
+2772:Por hoje fechei. Volte outro dia.
+2773:Eu disse para ir embora! O castigo divino cairá sobre você!
+2774:Boa sorte!
+2775:Má sorte!
+2776:Péssima sorte!
+2777:Mwahahahahahaha! Sou o Rei do Baú do Guardião do meu Coração!
+2778:Jovem imprudente! Terá de me derrotar para obter o baú valioso!
+2779:...Vai aceitar este desafio, certo?
+2780:・Claro que vou lutar
+2781:・Desta vez eu passo
+2782:Isso é que é homem! Agora, em guarda!
+2783:Covarde! Dê um tapa em si mesmo!
+2784:O baú está trancado...
+2785:Não force...￥
+2786:Bem-vindo ao Festival do Mundo dos Itens! Há muitas barracas, então dê uma olhada!
+2787:Acabou a diversão... Você vai para casa conosco.
+2788:Ora, ora? Que coincidência encontrar você aqui.
+2789:Que tal o Mundo dos Itens? Acho bem divertido.
+2790:Deve ser o destino. Vou lhe dar um [Mr. Gency Exit]. Bom, cuide-se... se puder.
+2791:O que foi agora? Quer mais alguma coisa?
+2792:O quê? Quer lutar? Está bem. Acho que ia acontecer mesmo.
+2793:Esta é a Sala de Música♪ Ouça minhas obras-primas à vontade, camarada!
+2794:Como você é indeciso!
+2795:Aqui é a Pousada do Prinny, dood! Minha cabeça é assim, mas não sou um Prinny suspeito, dood!
+2796:Pra provar, vou te dar uma coisa boa. Escolhe um destes três cestos de bambu!
+2797:...Dood! Baú!? Que é isso, dood! São "cestos de bambu"!!!
+2798:...É um cesto de bambu, dood!
+2799:Tá, baú, tanto faz, dood! Não quero mais fazer isso!
+2800:É prova de amizade. Volta sempre, dood!
+2801:Ah, esse... não tem muita graça, dood. Da próxima cê ganha algo melhor! Volta sempre!
+2802:Veio até aqui? Nada mau, devo dizer.
+2803:Como prêmio, vou vender itens preciosos que não se acham facilmente.
+2804:E então? Boas compras, né? Volte outra vez.
+2805:Ah, bem-vindo. Aqui é a RosenQueen Co. Trabalhamos com raridades.
+2806:Mas só dá para comprar aqui uma vez. Então não vá se arrepender depois.
+2807:Hoh hoh hoh. Espero que volte.
+2808:Heh heh heh... Tenho uns ingressos bons. Quer comprar?
+2809:Oh, não avisei? Só dá para comprar comigo uma vez por visita.
+2810:Sabe, você devia ouvir o que os outros dizem.
+2811:Sou um dos que vivem nas trevas do Mundo dos Itens.
+2812:Você... Por acaso pensa em alguém que gostaria que sumisse?
+2813:・Tenho um favor a pedir...
+2814:・Não é verdade
+2815:Hoh hoh. Assassinar o Guardião do Portal, hmm?
+2816:Está bem. Mas vai precisar de uns 50.000 HL...
+2817:・Claro que pago
+2818:・Não posso pagar tanto
+2819:Hm? Parece um peso grande demais para você.
+2820:Certo, eu aceito. Vou eliminá-lo imediatamente.
+2821:É mesmo? Bem, que pena...
+2822:Heh, entendo. Então é isso que você quer.
+2823:Coleciono [Level spheres], que raramente se acham no Mundo dos Itens.
+2824:Se tiver uma, posso ver? Não se preocupe, não vou roubar.
+2825:Hã? Que eu mesmo procure? Que grosseria! Não precisa ser tão malvado...
+2826:Hoje foi um dia divertido. Junte mais Level spheres e volte.
+2827:Ainda precisa de algo? Vejamos...
+2828:Gostaria de mudar de cor
+2829:para variar um pouco?
+2830:Não foi refrescante?
+2831:Q-q-que foi!? Vai me atacar!?
+2832:Hã! Quem são vocês!?
+2833:Serão fãs malucos desesperados pelo meu autógrafo!? Ou serão...
+2834:Espiões da organização maligna [Weaselkreutz]!?
+2835:Hã? O que estou fazendo!?
+2836:O Detetive das Trevas deve estar sempre investigando as cenas!
+2837:Ah, já sei! Vocês se perderam! Que tal? Se forem meus assistentes, posso ajudar.
+2838:(O que há com ele...? Será que a cabeça coça por dentro...?)
+2839:Heh, não precisa. Não tenho tempo para o seu teatrinho bobo.
+2840:Que fique claro: não estou aqui por não conseguir voltar. Faz parte da investigação, tá!?
+2841:Então eram espiões da Weaselkreutz!? Nesse caso, o Herói das Trevas resolve num instante!
+2842:Há muito tempo...
+2843:Num lugar distante, Aur- ...Ei, tenho clientes?
+2844:Por hoje é só. Espero que volte!
+2845:Opa, opa, opa, opa! Não perdoo quem atrapalha meu trabalho!
+2846:Enfim fez amizade com um monstro... mas o Magichange não combina com ele. Acontece, né?
+2847:Este item põe esses monstros rebeldes na linha, à força! Como cortesia especial, é seu!
+2848:Equipe o [Magichange Weight] naquela coisinha adorável... E uhuuul! Não aguento!
+2849:Quer ser disciplinado por mim?
+2850:Shluurrpp...
+2851:Bloop...
+2852:Oinc! Oinc oinc! (Inimigos! Os inimigos chegaram!)
+2853:Oinc goinc goinc! Oincc! (Com força total! Avançaaar!)
+2854:Oinc goinc! Oinc oinc oinc! (Nada mau! Vocês não são gente comum!)
+2855:Oinc oinc woinc! Oinc goinc! (Queria tê-los conhecido em outro lugar! Adeus, camaradas!)
+2856:Ei, deve ter dado trabalho vir até aqui.
+2857:Mas, já que está aqui, vamos a uma rodada.
+2858:Que tal? Está revigorado?
+2859:Se tiver vontade, será bem-vindo de novo.
+2860:Gii, gii!
+2861:Gii...
+2862:Opa, opa, opa! Que audácia pisar no nosso território!
+2863:Subestimam a gente porque acham que somos lixo. Que tal ver com os próprios olhos, hein!?
+2864:Hein, hein, hein! Que tal? Agora entenderam nosso verdadeiro poder.
+2865:Por hoje eu deixo passar. Nunca mais mostrem a cara por aqui!
+2866:Miau miau!
+2867:Miau...
+2868:Q-que susto, dood! Cê não viu o que tem dentro da gente, viu, dood...?
+2869:Cê sabe nosso segredo, dood. Não pode sobreviver! Temos que te matar, dood!
+2870:*arf* *arf* Hã, por que a gente tava lutando mesmo, dood?
+2871:...Já esqueci. Não devia ser importante, dood...
+2872:Ahh urr. Quero comer carne...
+2873:Me deixe comer você...
+2874:Ahh urr. Vocês não têm gosto bom...
+2875:Quero comer carne gostosa...
+2876:É perigoso andar pelo Mundo dos Itens sem cuidado...
+2877:Porque pode acontecer isto!
+2878:Você é bem forte.
+2879:Mas lembre: sempre há alguém melhor que você. Hehehe...
+2880:Ahh! Como ousa olhar! Agora que espiou minha vida particular...
+2881:Não posso deixar que saia!
+2882:Senti seu olhar apaixonado durante a luta. Agora entendi tudo. Tudo...
+2883:...Você se apaixonou por mim, né?
+2884:Esta gosma é que é boa. Pegajosa, viscosa, escorrendo...
+2885:Veio tirar minha gosma, não é? Pois não vou deixar...
+2886:Hmm... Você também leva jeito com a gosma. Não é uma pessoa comum...
+2887:Vou treinar mais a minha gosma para não perder da próxima vez...
+2888:Cóóó, có có!
+2889:Não me assuste assim. Me fez fazer xixi nas calças.
+2890:Da próxima, ataque sem me dar chance de reagir. É o mínimo entre demônios...
+2891:Ora, olá e bem-vindo.
+2892:Eu lhe dou o presente da maior das mortes.
+2893:Não precisa resistir tanto assim...
+2894:Ora, ora, chapeuzinho. Está perdido? Então deixe a vovó loba...
+2895:Devorar você inteirinho!!
+2896:Eu ia deixar você ver sua vovó também. Que pena.
+2897:Não quero mais nem ver sua cara! Vá para casa!
+2898:Você veio de longe...
+2899:Verei por mim mesmo se sua coragem é real ou não...!
+2900:Reconheço sua coragem...!
+2901:Foi uma honra lutar com um herói como você. Se houver chance, vamos nos ver de novo...
+2902:Hã? Que grosseria, entrar no quarto de uma dama sem nem bater...
+2903:Vou castigar você por isso￥
+2904:Gostou do meu castigo?
+2905:Se quiser mais, da próxima vez dou uma aula particular￥
+2906:Me sugue até o osso￥
+2907:Vamos, não se contenha￥
+2908:Que tal￥ Sentiu o gosto da espinha￥
+2909:Se gostou, venha buscar mais￥
+2910:A terra resta mesmo após os sonhos ruírem... Desafiei a Land of Carnage, mas era fraco demais...
+2911:Se quer ir mais alto, mostre que pode me derrotar com facilidade...
+2912:Hm, perfeito...
+2913:Com esse poder, talvez você consiga agitar a Land of Carnage...
+2914:Nas batalhas sem fim, às vezes penso: "Por que nasci?" Mas nunca há resposta.
+2915:...Afinal, só me resta lutar. Vou lutar, lutar e lutar até o fim! Woooooooohh!
+2916:Lutar é tão divertido, né!? É por isso que não consigo deixar de ser demônio!
+2917:Demônios são demaaaais, yo!!!
+2918:Chegou o dia em que enfim vou queimar você... Que dia feliz!
+2919:Esta dor, jamais esquecerei...
+2920:...O rancor dos Diez Gentlemen? Quanto trabalho tiveram para me perseguir até aqui?
+2921:Não venci nem a maldição dos Diez Gentlemen. Devo não ser bom o bastante ainda...
+2922:Hah! Bem-vindo ao Dojo RosenQueen!
+2923:Pagando, passo as habilidades na hora!! Porém! Você só tem uma chance!
+2924:O treino não tem fim! Aprimore ainda mais suas habilidades!
+2925:Oinc oinc! Hoje é nossa folga da pirataria.
+2926:De vez em quando é bom esquecer as lutas e relaxar no tempo livre.
+2927:Oinc oinc! Ouvi esta história do capitão faz tempo, mas...
+2928:Se juntar todos os pedaços de um mapa, abre-se o caminho para a Land of Carnage.
+2929:Oinnccc! Um dia quero ser esperto e elegante como nosso capitão.
+2930:Oiiinc! Dizem que no fundo do Mundo dos Itens vive um pirata do nível de um Tyrant Overlord.
+2931:Como piratas, esperamos enfrentá-lo um dia.
+2932:Oinc-tralalá! Pirataria é tão divertida. A gente não precisa estudar!
+2933:Conhece a Land of Carnage? Se quer lapidar sua virilidade, vá para lá...
+2934:Ah, você sofre com a falta de
+2935:mobilidade, não é!? Que bom que veio me visitar!
+2936:Dedique-se! Ande todos os dias pela sua saúde!
+2937:Isto também deve ser o destino...
+2938:Vou lhe ensinar os segredos do grande salto ninja.
+2939:Agora você é um membro digno da família ninja!
+2940:Se baterem em você, bata de volta!
+2941:A esta altura isso devia ser senso comum￥
+2942:Olho por olho, dente por dente! É o lema de quem contra-ataca!
+2943:Arremesse o mais longe que puder!
+2944:Mire no recorde do Submundo! A arte do arremesso é profunda!
+2945:Crítico! Um golpe que satisfaz!
+2946:É tão gostoso!
+2947:Crítico em um golpe! Você consegue!
+2948:Aqui você pode herdar as habilidades
+2949:especiais de colegas do mesmo clube.
+2950:Até a próxima. Agora que sabe que há lugares assim, nunca descuide dos preparativos.
+2951:[Tutorial: Herdar Habilidades] Aqui você pode herdar Habilidades Especiais dos colegas.
+2952:O anfitrião ganha uma habilidade de alguém do seu clube. (Algumas exclusivas não passam.)
+2953:Assim, certos personagens ganham habilidades que normalmente nunca teriam.
+2954:Porém, a Mana necessária é umas 10 vezes a normal...
+2955:Deseja herdar ou passar
+2956:adiante uma Evility?
+2957:Só membros do mesmo comitê ou clube podem passar Evilities. Não se esqueça.
+2958:[Tutorial: Herdar Evility] Aqui você pode passar uma Evility a um colega.
+2959:O anfitrião herda uma Evility de alguém do mesmo comitê ou clube.
+2960:São Evilities que você normalmente não teria. Então 10 vezes a Mana não é problema, certo?
+2961:De que cor é a sua facção?
+2962:Meu objetivo é um grande carisma.
+2963:Habilidades ancestrais, é hora
+2964:de renascer... dood!
+2965:Itens antigos concentram o saber dos antigos donos... Eu acho, dood!
+2966:[Tutorial: Herança Ancestral] Aqui cuidamos de habilidades que o Centro de Evility não ensina.
+2967:Esta habilidade passou de geração em geração na minha família. Aprenda com respeito.
+2968:Sabe como é importante a diferença
+2969:de um painel!? Se sabe, seja bem-vindo!
+2970:Saboreie cada passo! Também faz bem à saúde!
+2971:Não há limites para demônios!
+2972:Se quiser, pode saltar a alturas tremendas!
+2973:Saltar é vencer obstáculos! Supere-os e cresça!
+2974:No contra-ataque, o que importa é
+2975:a emoção! É normal se irritar quando acertam você!
+2976:Apanhar é frustrante! Na vida é importante contra-atacar!
+2977:Você despertou para a alegria de
+2978:arremessar! Nunca mais vai escapar dela!
+2979:Agora vá. Arremesse, arremesse, arremesse e arremesse à vontade!
+2980:Você também é um guerreiro louco
+2981:por batalhas, apaixonado por críticos!?
+2982:Mire no ponto fraco! Esse é o verdadeiro segredo!
+2983:Também quer dominar a
+2984:arte das habilidades?
+2985:Maximizar várias habilidades é quase infinito, sabia? ...Bem, é impossível fazer tudo.
+2986:[Tutorial: Herdar Habilidades] Aqui você passa Habilidades Especiais aos colegas.
+2987:Algumas exclusivas não passam, mas qualquer um do mesmo clube pode herdar as outras.
+2988:É tão prático. Mesmo custando 10 vezes a Mana normal, não dá para reclamar, né?
+2989:Só quem ama Evilities de coração
+2990:pode me encontrar. ...Você parece ser assim, certo?
+2991:Hmm, você tem mesmo o potencial que eu esperava. Aguardo nosso próximo encontro...
+2992:[Tutorial: Herdar Evility] Aqui você passa Evilities aos colegas.
+2993:Se forem do mesmo clube, qualquer um pode herdar. Incrível, não é?
+2994:Espero que entenda por que custa 10 vezes a Mana normal...
+2995:Bem-vindo à Sala dos Itens, gii!
+2996:Aqui dá para propor um tema sobre itens, uma única vez, gii.
+2997:Quer ir à Sala dos Itens?
+2998:・Ir à Sala dos Itens
+2999:A Sala dos Itens está fechada, gii. Volte outra hora, por favor, gii.
+3000:Vai fugir do Mundo dos Itens, miau?
+3001:・Sair do Mundo dos Itens
+3002:・Voltar ao Mundo dos Itens
+3003:Quer voltar, miau?
+3004:・Sair do Mundo das Classes
+3005:・Voltar ao Mundo das Classes
+3006:・Ficar mais um pouco
+3007:Dizem que não é sonho causar mais de 100 milhões de dano de uma vez, mas...
+3008:Violência é coisa feia, né?
+3009:ABC Gum soa como o alfabeto... Você também não acha?
+3010:Roubaram [100000HL] do Mao!
+3011:...Talvez!
+3012:Ontem eu beliscava a comida antes do jantar. E aí...
+3013:Meu papai disse "Bom menino!" e me deu mesada.
+3014:Bem-vindo à Cidade Inocente.
+3015:Você seria um aventureiro famoso, vindo de tão longe?
+3016:Outro dia meu namorado me pediu em casamento.
+3017:As palavras dele foram...
+3018:"Vou amaldiçoar você!" Ele é tão ousado, tehee￥
+3019:Quero tomar suco de zumbi.
+3020:Use os seus monstros também, tá?
+3021:Pessoal! Estão usando Magichange!?
+3022:Ah, quero me casar logo!
+3023:Conhece o arremesso diagonal?
+3024:Na hora de arremessar, aperte os direcionais e...
+3025:Sonhei que fazia trabalho voluntário. Acordei encharcado de suor.
+3026:Alguém se una comigo!
+3027:Uma vez me pediram uma doação.
+3028:Sim, claro que minhas pernas tremiam. Nunca senti tanto medo.
+3029:É bem bom morar dentro de um item. Não se paga aluguel.
+3030:Não chove no Mundo dos Itens, então posso estender a roupa.
+3031:Refrigerantes abertos estão cheios das emoções dos outros.
+3032:Você não é do tipo que cria só garotas como colegas, é?
+3033:Hã? Reformar? Me reforma, me reforma￥
+3034:...De qual clube você é? Eu sou do Animal Creeper.
+3035:Vou logo avisando. Eu não sou reciclável.
+3036:Sabia? Juntando muitos tickets, dá para ir a um lugar especial.
+3037:Ooh! Achei um garoto de óculos! *arf* *arf*
+3038:Visitem também a RosenQueen Co., filial de Akihabara!
+3039:Por que a senhorita Pleinair não entra em grupo nenhum!?
+3040:Já viu um Prinny de black power? Se vir, fale com ele.
+3041:Hesito em comer chiclete já mascado e grudado no chão.
+3042:Não se esqueça de [Salvar]♪
+3043:Aviso desde já: se perguntarem se sou reciclável ou não...
+3044:Com certeza não sou reciclável.
+3045:Ao entrar no Mundo dos Itens, leve sempre um [Mr. Gency Exit].
+3046:Hehehe, dood. Me pega se for capaz.
+3047:...Quer que eu reforme você?
+3048:Não, dood! Não conhece a lenda da escola?
+3049:Lenda sobre o quê?
+3050:A lenda de que quem se declara num certo lugar do Mundo dos Itens fica junto a vida toda, dood.
+3051:...Então, é, me pega se for capaz, dood￥
+3052:Pegar você, tudo bem, mas desde quando somos namorados?
+3053:Ah, quem liga pra detalhes?
+3054:Eu ligo!
+3055:Hehehehehe♪ Me pega se for capaz, dood￥
+3056:Hã, achei que isto contasse como pegar você, mas... ...Não basta?
+3057:Hehehe, dood￥ Sou uma borboleta, vem logo me pegar.
+3058:...Aonde desvio esta vontade de matar?
+3059:Ah, vai, dood! Me pega logo ou vou acabar te traindo, dood￥
+3060:...São suas últimas palavras?
+3061:Da próxima vez, te espero no lugar lendário das nossas memórias￥
+3062:...Por mim, ótimo. Farei desse lugar a sua cova!
+3063:Eu tava te esperando, Mao.
+3064:Enfim nos encontramos, dood. Parece que esperei por este dia há tanto tempo.
+3065:Agora se declara pra mim neste lugar lendário e ficaremos juntos pra sempre￥
+3066:...Era só isso que queria dizer?
+3067:Hã, é? Cê tá bravo, dood?
+3068:Claro que estou! Como ousa um mero Prinny brincar comigo!
+3069:Opa, calma aí. Na verdade, esta era uma das provas de recuperação de que cê precisava, dood.
+3070:Preparei um prêmio, então me perdoa, dood.
+3071:Mao recebeu um [Lollipop Candy]!
+3072:Heh, heh, haha, hahahaha!
+3073:É a primeira vez que vejo um imbecil ousar zombar tanto de mim...!
+3074:Obrigaaaaaaado! Vou levar como elogio, dood.
+3075:Surpresa, é prova relâmpago, gii. É hora do [Acerte o Eryngi], gii.
+3076:Se me acertar 10 vezes no Mundo dos Itens, dou um prêmio, gii.
+3077:Então, que comece o jogo, gii!!
+3078:Aiii... Faltam 9 vezes, gii.
+3079:Ai ai ai... Faltam 8 vezes, gii.
+3080:Doeu, você não pega leve, gii... Faltam 7 vezes, gii.
+3081:Estou começando a ficar tonto, gii... Faltam 6 vezes, gii.
+3082:Oh, bateu mais leve, gii? Você tem coração, gii. Faltam 5 vezes, gii.
+3083:Pensando bem, nem precisa bater, gii. Seja gentil e faça carinho. Faltam 4 vezes, gii.
+3084:Ufa, carinho é bem melhor, gii. Só mais 3 vezes, gii.
+3085:Graças ao carinho, acho que cresci um pouco, gii. Faltam 2 vezes, gii.
+3086:Muito bem, gii! Só falta 1 vez. Mais um esforço até o prêmio, gii.
+3087:Parabéns, gii. Você passou na prova relâmpago [Acerte o Eryngi], gii.
+3088:Como prêmio, vou lhe dar isto, gii.
+3089:Mao recebeu um [Baked Potato]!
+3090:Talvez nos vejamos em outro Mundo dos Itens, gii. Quando esse dia chegar... prova relâmpago, gii.
+3091:Já reformei quase todo o campus. Chegou o dia de avançar ao Mundo dos Itens...
+3092:Não chegue mais perto! Mesmo vestido assim, sou antissocial!
+3093:Me diz, o que acha de garotas que fazem cosplay?
+3094:Acha que o título "Hellman do Supergolpe" seria incompreensível?
+3095:Aonde foi parar meu dinheiro do lanche...?
+3096:Há décadas mudo de escola atrás do meu dinheiro do lanche. Pensando bem, isso saiu mais caro...
+3097:Nin! Com disciplina, não é preciso respirar! E ninguém ousará zombar de você...
+3098:Nin! Com disciplina, vive-se sem dormir! Eis a maestria do Jutsu da Disciplina... Zzz
+3099:Ei, recrutas! Também vieram suar!? Da próxima, venham ao nosso dojo muscular!
+3100:Quer entrar no dojo muscular!? Muito bem, então vamos nos exercitar!
+3101:Caramba. Monstros são tão incríveis e fofos.
+3102:Caramba. Vim ao Mundo dos Itens em busca de mais amigos.
+3103:Será sempre o meu turno!
+3104:Com minha técnica de duelista, até o Overlord cai em um turno!
+3105:Procuro o meu "Que bom". Sabe onde está?
+3106:Em que devo gastar a herança do vovô?
+3107:Bom dia! Agora todo mundo junto! Bom dia!
+3108:Bom dia! Vamos todos brincar do "Jogo do Assassino"!
+3109:Não responde. É só um Bloco Geo.
+3110:Parece que há um casamento. Os votos ecoam no clima solene...
+3111:Noivos: "Juramos nos amar, na alegria e na tristeza, na saúde e na doença, até que a morte nos separe."
+3112:Parece que há um casamento. Os votos ecoam num clima sedento de sangue...
+3113:Noivos: "Juramos viver, lutar e morrer juntos em batalha! Morte à traição! Uma lâmina para o ódio!"
+3114:Parece que há um casamento. Os votos ecoam num clima desanimado...
+3115:Noivos: "Por que diabos temos que casar...? Quem disse que demônios amam alguém?"
+3116:Parece que há um casamento. Os votos ecoam num clima enlouquecido...
+3117:Noivos: "Ahh, dane-se o voto! Não resisto mais! Vou te devorar agoraaaaa!"
+3118:Parece que há um casamento. Os votos ecoam num clima inquietante...
+3119:Noivos: "Juramos nos odiar, na alegria e na tristeza, na saúde e na doença, até que um mate o outro."
+3120:Parece que há um casamento. Os votos ecoam num clima refrescante...
+3121:Noivos: "Nós, atletas, juramos lutar aqui com espírito esportivo, de forma limpa e justa!"
+3122:Parece que há um casamento. Os votos ecoam sob os pessegueiros...
+3123:Noivos: "Juramos aos céus! Nascemos em dias diferentes, mas morreremos no mesmo dia!"
+3124:Parece que há um casamento. Os votos ecoam num clima relaxado...
+3125:Noivos: "Jura de dedinho♪ Jura de dedinho♪ Quem quebrar a promessa fica sem dedinho♪"
+3126:Parece que há um casamento. Os votos ecoam num clima fanático...
+3127:Noivos: "De pé, demônios! Transformem o ódio em poder, demônios! Viva a Academia do Mal!"
+3128:Parece que há um casamento.
+3129:...Você sente o pulsar de uma nova vida.
+3130:Meu docinho...￥
+3131:Mesmo que a morte nos separe!
+3132:Por que justo com ela...?
+3133:Estou com fome! Me deixem comer!
+3134:Eu não vou perdoar...!
+3135:Morte à traição!
+3136:Para o homem, o casamento é a provação de passar o resto da vida com uma só mulher.
+3137:Será que isto estava mesmo certo?
+3138:Encontrei a maior parceira da minha vida!
+3139:Hah! Estou muito feliz!
+3140:Eu te amo, querido...￥
+3141:Continuaremos lutando juntos no inferno!
+3142:Totalmente impossível!
+3143:Hehehe, parece tão delicioso...￥
+3144:Eu vou te matar...!
+3145:Primeiro preciso fazer um seguro de vida para ele e...
+3146:O casamento é o túmulo da vida.
+3147:A verdadeira batalha começa aqui!
+3148:Hehehe, estou tão feliz...￥
+3149:Poder me casar de verdade é como um sonho.
+3150:Hoh hoh. Você parece ter bastante potencial para um Innocent.
+3151:Permita-me despertar suas habilidades.
+3152:Heh heh heh. Você aí. Deixe-me reformá-lo... incrivelmente.
+3153:Hwah tah! Vou lhe ensinar a luta no estilo Innocent!
+3154:Não há nada a temer! É moleza, hahahaha!
+3155:Eu lhe apresento minhas 48 técnicas mortais (mentira)!
+3156:Quer ser mais forte? Então me siga, jovem! Um novo caminho se abrirá!
+3157:O treino mal começou! Whoa tah!
+3158:Se quer ficar mais forte, venha comigo, discípulo!
+3159:Sou Innosensei, o "Artista Marcial No.1 do Mundo"! Meu método é rigoroso e severo.
+3160:Não tenho mais nada a ensinar... Você dominou tudo!
+3161:Hehehe. É questão de tempo até você me superar.
+3162:Oi, mestre! Pegue leve comigo!
+3163:Se é para ficar mais forte... faça como quiser￥
+3164:Incrível! Não sabia que havia tanto poder escondido em mim!
+3165:Parece que renasci! Hahahaha!
+3166:Está perto o dia em que superarei o lendário Deus Overlord!
+3167:Eu não vou perder!
+3168:O que há no fim da força? Ficarei mais forte para descobrir!
+3169:Hahahahaha! Agora acho que não perco para ninguém!
+3170:Sim, treinador! Vou dar o meu melhor￥
+3171:Bom, como não há mais nada a aprender, acho que está na hora de o Mestre bater as botas.

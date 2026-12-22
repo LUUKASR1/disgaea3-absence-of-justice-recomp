@@ -1,0 +1,4 @@
+1 ICON "disgaea3.ico"
+#ifdef D3_LAUNCHER
+1 24 "launcher.manifest"
+#endif

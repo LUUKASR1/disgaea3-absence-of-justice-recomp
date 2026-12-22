@@ -1,0 +1,123 @@
+/* Visual "vidro" do menu F1, das caixas de salvar/carregar e dos avisos. O fundo e a propria imagem do jogo, copiada da tela
+ * quando a janela abre e desfocada aqui; os cantos usam a copia nitida, entao nao ha serrilhado. Tudo em GDI+. */
+#include <objidl.h>
+namespace Gdiplus { using std::max; using std::min; }
+#include <gdiplus.h>
+namespace d2glass {
+using namespace Gdiplus;
+
+static bool start()
+{
+    static const bool ok = [] { GdiplusStartupInput in; static ULONG_PTR token; return GdiplusStartup(&token, &in, nullptr) == Ok; }();
+    return ok;
+}
+
+struct Backdrop {
+    std::unique_ptr<Bitmap> sharp, blur; POINT origin = {0, 0};
+    /* client area of the game, taken while our own window is still hidden */
+    void take(HWND game)
+    {
+        sharp.reset(); blur.reset();
+        RECT c; if (!start() || !GetClientRect(game, &c) || c.right < 16 || c.bottom < 16) return;
+        origin = POINT{0, 0}; ClientToScreen(game, &origin);
+        HDC screen = GetDC(nullptr), mem = CreateCompatibleDC(screen); HBITMAP bmp = CreateCompatibleBitmap(screen, c.right, c.bottom); HGDIOBJ old = SelectObject(mem, bmp);
+        const BOOL copied = BitBlt(mem, 0, 0, c.right, c.bottom, screen, origin.x, origin.y, SRCCOPY); SelectObject(mem, old);
+        if (copied) sharp.reset(Bitmap::FromHBITMAP(bmp, nullptr));
+        DeleteObject(bmp); DeleteDC(mem); ReleaseDC(nullptr, screen);
+        if (!sharp || sharp->GetLastStatus() != Ok) { sharp.reset(); return; }
+        soften();
+    }
+    void soften()
+    {
+        const struct { int right, bottom; } c = {(int)sharp->GetWidth(), (int)sharp->GetHeight()};
+        const int k = std::max(4, (int)(c.bottom / 135)), w = c.right / k, h = c.bottom / k;
+        auto small = std::make_unique<Bitmap>(w, h, PixelFormat32bppRGB);
+        { Graphics g(small.get()); g.SetInterpolationMode(InterpolationModeHighQualityBilinear); g.SetPixelOffsetMode(PixelOffsetModeHalf); g.DrawImage(sharp.get(), Rect(0, 0, w, h), 0, 0, (INT)c.right, (INT)c.bottom, UnitPixel); }
+        BitmapData d; Rect all(0, 0, w, h);
+        if (small->LockBits(&all, ImageLockModeRead | ImageLockModeWrite, PixelFormat32bppRGB, &d) == Ok) {
+            std::vector<BYTE> tmp((size_t)w * h * 4);
+            auto pass = [&](BYTE* src, int ss, BYTE* dst, int ds, int n, int lines, int step, int line, int dstep, int dline) {
+                (void)ss; (void)ds; const int r = 4;
+                for (int y = 0; y < lines; y++) for (int ch = 0; ch < 3; ch++) {
+                    const BYTE* s = src + y * line + ch; BYTE* o = dst + y * dline + ch; int sum = 0;
+                    for (int i = -r; i <= r; i++) sum += s[std::clamp(i, 0, n - 1) * step];
+                    for (int x = 0; x < n; x++) { o[x * dstep] = (BYTE)(sum / (2 * r + 1)); sum += s[std::min(x + r + 1, n - 1) * step] - s[std::max(x - r, 0) * step]; }
+                }
+            };
+            BYTE* p = (BYTE*)d.Scan0;
+            for (int i = 0; i < 3; i++) { pass(p, 0, tmp.data(), 0, w, h, 4, d.Stride, 4, w * 4); pass(tmp.data(), 0, p, 0, h, w, w * 4, 4, d.Stride, 4); }
+            small->UnlockBits(&d);
+        }
+        blur = std::move(small);
+    }
+};
+
+static void shape(GraphicsPath& p, RectF r, float a)
+{
+    a = std::min(a * 2, std::min(r.Width, r.Height));
+    p.AddArc(r.X, r.Y, a, a, 180, 90); p.AddArc(r.X + r.Width - a, r.Y, a, a, 270, 90);
+    p.AddArc(r.X + r.Width - a, r.Y + r.Height - a, a, a, 0, 90); p.AddArc(r.X, r.Y + r.Height - a, a, a, 90, 90); p.CloseFigure();
+}
+static void round(Graphics& g, RectF r, float a, Color top, Color bottom)
+{
+    GraphicsPath p; shape(p, r, a);
+    LinearGradientBrush b(PointF(0, r.Y - 1), PointF(0, r.Y + r.Height + 1), top, bottom); g.FillPath(&b, &p);
+}
+static void edge(Graphics& g, RectF r, float a, Color top, Color bottom, float w)
+{
+    GraphicsPath p; shape(p, RectF(r.X + w / 2, r.Y + w / 2, r.Width - w, r.Height - w), a);
+    LinearGradientBrush b(PointF(0, r.Y - 1), PointF(0, r.Y + r.Height + 1), top, bottom); Pen pen(&b, w); g.DrawPath(&pen, &p);
+}
+
+/* The sheet of glass itself. win: the window's top-left corner on the screen. */
+static void sheet(Graphics& g, const Backdrop& bd, POINT win, int w, int h, float s, float radius)
+{
+    g.SetSmoothingMode(SmoothingModeAntiAlias); g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit); g.SetPixelOffsetMode(PixelOffsetModeHalf);
+    const float ox = (float)(bd.origin.x - win.x), oy = (float)(bd.origin.y - win.y); const RectF all(0, 0, (float)w, (float)h);
+    if (bd.sharp) g.DrawImage(bd.sharp.get(), RectF(ox, oy, (float)bd.sharp->GetWidth(), (float)bd.sharp->GetHeight()), 0, 0, (float)bd.sharp->GetWidth(), (float)bd.sharp->GetHeight(), UnitPixel);
+    else g.Clear(Color(255, 14, 10, 28));
+    GraphicsPath p; shape(p, all, radius * s);
+    if (bd.sharp && bd.blur) {
+        g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
+        TextureBrush t(bd.blur.get(), WrapModeClamp); const float k = (float)bd.sharp->GetWidth() / bd.blur->GetWidth(), v = (float)bd.sharp->GetHeight() / bd.blur->GetHeight();
+        Matrix m(k, 0, 0, v, ox, oy); t.SetTransform(&m); g.FillPath(&t, &p);
+    }
+    LinearGradientBrush tint(PointF(0, -1), PointF(0, (float)h + 1), Color(120, 46, 34, 84), Color(172, 10, 10, 30)); g.FillPath(&tint, &p);
+    { Region keep; g.GetClip(&keep); g.SetClip(&p, CombineModeIntersect);                   /* light falling on the upper part */
+      LinearGradientBrush sh(PointF(0, 0), PointF(0, h * 0.42f + 1), Color(46, 255, 255, 255), Color(0, 255, 255, 255)); g.FillRectangle(&sh, 0.f, 0.f, (float)w, h * 0.42f); g.SetClip(&keep); }
+    edge(g, all, radius * s, Color(170, 255, 255, 255), Color(46, 255, 255, 255), std::max(1.f, 1.3f * s));
+}
+
+static void text(Graphics& g, const std::wstring& t, RectF r, float px, Color c, StringAlignment al = StringAlignmentNear, bool bold = true, bool wrap = false)
+{
+    if (t.empty()) return;
+    static const wchar_t* const names[] = {L"Segoe UI", L"Tahoma", L"Arial"};
+    std::unique_ptr<FontFamily> fam; const INT st = bold ? FontStyleBold : FontStyleRegular;
+    for (auto n : names) { fam = std::make_unique<FontFamily>(n); if (fam->IsAvailable() && fam->IsStyleAvailable(st)) break; fam.reset(); }
+    Font f(fam ? fam.get() : FontFamily::GenericSansSerif(), px, st, UnitPixel);
+    StringFormat sf(wrap ? 0 : StringFormatFlagsNoWrap); sf.SetAlignment(al); sf.SetLineAlignment(wrap ? StringAlignmentNear : StringAlignmentCenter);
+    sf.SetTrimming(StringTrimmingEllipsisCharacter);
+    SolidBrush sh(Color((BYTE)(c.GetA() * 110 / 255), 0, 0, 0)), b(c); RectF o(r.X, r.Y + std::max(1.f, px / 18), r.Width, r.Height);
+    g.DrawString(t.c_str(), -1, &f, o, &sf, &sh); g.DrawString(t.c_str(), -1, &f, r, &sf, &b);
+}
+static float width(Graphics& g, const std::wstring& t, float px, bool bold = true)
+{
+    FontFamily seg(L"Segoe UI"); const FontFamily* fam = seg.IsAvailable() ? &seg : FontFamily::GenericSansSerif();
+    Font f(fam, px, bold ? FontStyleBold : FontStyleRegular, UnitPixel); RectF b; g.MeasureString(t.c_str(), -1, &f, PointF(0, 0), &b); return b.Width;
+}
+static void chevron(Graphics& g, float x, float y, float s, int dir, Color c)
+{
+    Pen p(c, 2.f * s); p.SetStartCap(LineCapRound); p.SetEndCap(LineCapRound); p.SetLineJoin(LineJoinRound);
+    PointF q[3] = {{x - 3 * s * dir, y - 5 * s}, {x + 3 * s * dir, y}, {x - 3 * s * dir, y + 5 * s}}; g.DrawLines(&p, q, 3);
+}
+static void toggle(Graphics& g, float right, float cy, float s, bool on, bool enabled)
+{
+    const RectF r(right - 46 * s, cy - 12 * s, 46 * s, 24 * s); const BYTE a = enabled ? 255 : 90;
+    if (on) round(g, r, 12 * s, Color(a, 255, 104, 176), Color(a, 178, 74, 240)); else round(g, r, 12 * s, Color(70, 255, 255, 255), Color(40, 255, 255, 255));
+    edge(g, r, 12 * s, Color(90, 255, 255, 255), Color(40, 255, 255, 255), s);
+    SolidBrush k(Color(a, 255, 255, 255)); g.FillEllipse(&k, (on ? r.X + r.Width - 21 * s : r.X + 3 * s), cy - 9 * s, 18 * s, 18 * s);
+}
+const Color kWhite(255, 255, 255, 255), kSoft(255, 214, 208, 232), kDim(255, 150, 144, 172), kAccent(255, 255, 178, 214);
+static void highlight(Graphics& g, RectF r, float s) { round(g, r, 11 * s, Color(74, 255, 255, 255), Color(40, 255, 255, 255)); edge(g, r, 11 * s, Color(120, 255, 255, 255), Color(30, 255, 255, 255), s); }
+static void active(Graphics& g, RectF r, float s) { round(g, r, 11 * s, Color(225, 255, 104, 176), Color(205, 150, 70, 236)); edge(g, r, 11 * s, Color(170, 255, 255, 255), Color(50, 255, 255, 255), s); }
+} // namespace d2glass

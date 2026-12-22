@@ -1,0 +1,56 @@
+0:Dano|Causa dano aos personagens a cada turno
+1:Recuperação|Cura os personagens a cada turno
+2:EXP|Ganha mais EXP ao derrotar um personagem
+3:Hell|Ganha mais Hell ao derrotar um personagem
+4:ATK|Aumenta o ATK dos personagens
+5:ATK|Diminui o ATK dos personagens
+6:DEF|Aumenta a DEF dos personagens
+7:DEF|Diminui a DEF dos personagens
+8:Combo|Aumenta o número de golpes dos personagens
+9:Esquiva|Aumenta a esquiva dos personagens
+10:Silêncio|Os personagens não podem usar golpes especiais
+11:Inimigo +Forte|Aumenta atributos e habilidades dos inimigos
+12:Turbo Inimigo|Aumenta muito atributos e habilidades dos inimigos
+13:Clone|Cria um clone de um personagem por turno
+14:Teleporte|Teleporta todos ao acaso a cada turno
+15:Sem Entrada|Não dá para passar nem arremessar por cima
+16:Não Erguer|Não dá para erguer personagens
+17:Cor Fixa|Proíbe a mudança de cor
+18:Dano Aliado|Causa dano só aos aliados a cada turno
+19:Invencível|Os personagens não sofrem dano
+20:Mover|Aumenta o movimento dos personagens
+21:Mover|Diminui o movimento dos personagens
+22:Sem Curta Dist|Os personagens não podem atacar de perto
+23:Sem Longa Dist|Os personagens não podem atacar à distância
+24:Elemento Fire|Aumenta o elemento Fire dos personagens
+25:Elemento Fire|Diminui o elemento Fire dos personagens
+26:Elemento Wind|Aumenta o elemento Wind dos personagens
+27:Elemento Wind|Diminui o elemento Wind dos personagens
+28:Elemento Water|Aumenta o elemento Water dos personagens
+29:Elemento Water|Diminui o elemento Water dos personagens
+30:Deathblow|Um único golpe mata na hora
+31:Sem Torre|Os personagens não podem atacar em torre
+32:Invasão|Os painéis se expandem a partir do Bloco.
+33:Nv Inim. Sobe|Os inimigos sobem de nível a cada turno
+34:Fase Concluída|Conclui a fase no fim do turno com aliado no painel
+35:Fim de Jogo|Fim de Jogo no fim do turno com alguém no painel
+36:Fusão|Os inimigos se fundem
+37:Dano Invertido|O dano é invertido para o personagem
+38:Mana|Ganha mais Mana ao derrotar um personagem
+39:Dispersar Dano|O dano é dividido entre os do mesmo lado
+40:Reforço Nv. 7|Atributos sobem se o nível termina em 7.
+41:Fraqueza Nv. 4|Atributos caem se o nível termina em 4.
+42:Troca HP/SP|O dano em HP e SP é trocado
+43:Inocente|Ganha mais inocência ao derrotar um Inocente
+44:Painel Feliz|Ganha EXP ao passar por cima
+45:Painel Tchau|Explosão suicida no fim do turno do personagem
+46:Inimigo Fraco|Diminui atributos e habilidades dos inimigos
+47:Painel Tesouro|Sempre surge um baú ao derrotar inimigos
+48:Alc. Mágico|Aumenta o alcance mágico dos personagens
+49:Alc. Mágico|Diminui o alcance mágico dos personagens
+50:Força de Pulo|Aumenta o pulo dos personagens
+51:Contra-ataques|Aumenta os contra-ataques dos personagens
+52:Reforço Aliado|Aumenta atributos e habilidades dos aliados
+53:Inim. Poderoso|Os inimigos não sofrem dano
+54:Dano Aliado|Causa dano enorme aos aliados a cada turno
+55:Área Absoluta|Invencível, Não Erguer e Entrada Proibida

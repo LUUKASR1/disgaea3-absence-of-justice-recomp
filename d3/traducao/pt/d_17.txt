@@ -1,0 +1,326 @@
+7650:*suspiro* Que saco.
+7651:Hã? Por que esta menina está sozinha?
+7652:Olá. Você é... uma menina humana, certo?
+7653:É perigoso ficar aqui sozinha. Afinal, isto é o Submundo.
+7654:Quem... é você?
+7655:Eu sou o Almaz. Qual é o seu nome?
+7656:...Não tenho que responder a você.
+7657:Haha... Você parece bem malcriada, apesar da aparência.
+7658:Me deixe em paz. Se quer reclamar, vá falar com quem roubou meu coração inocente.
+7659:O Overlord lendário atacou de novo?
+7660:Isso é imperdoável, roubar o coração puro de uma garotinha indefesa!
+7661:Mas com que propósito...? Que sentido há nisso?
+7662:Vocês também vão roubar algo de mim? Não vou deixar!
+7663:Ah, droga. Perdi.
+7664:...Ah, tanto faz. Vão em frente: me cozinhem, me queimem, me reformem, façam o que quiserem.
+7665:Aceito a oferta de reformá-la. Seu cabelo vai captar sinais de satélite.
+7666:Espera, Mao... Ela também deve ser vítima do Overlord lendário. Vamos levá-la com a gente.
+7667:Oh, Almaz! Você a defende com tanto ardor. É desse tipo de garota que gosta!?
+7668:Não, claro que não. Sou dedicado só a você, princesa.
+7669:Ah, sim, eu tinha esquecido: não somos recém-casados em lua de mel? E já à beira do divórcio!
+7670:Q-qu-quêêêêê!? Espera, você esqueceu que somos recém-casados!?
+7671:Era brincadeira. Sei que, como herói, você não ignora quem precisa. Só quis provocar um pouquinho.
+7672:Ah, para com isso, princesa￥ Você me assustou tanto￥
+7673:Hehehe, seu bobinho￥ Nunca vou me cansar de você￥
+7674:Ugh, arrumem um quarto antes que eu vomite.
+7675:Concordo. Heh... Você parece mais útil do que esse casal meloso em lua de mel.
+7676:Certo. Você será minha serva.
+7677:Marona foi arrastada para o seu caminho do mal!
+7678:(...Vou só usar esses caras para recuperar meu coração puro.)
+7679:(Mas, sério... Eles vão me fazer... blergh!)
+7680:Hahhaah! Eu, o Detetive das Trevas, resolvi este mistério! Já sei quem é o culpado!
+7681:Escute, cliente! Este cadáver é toda a prova que o criminoso deixou! Olhe bem para ele!
+7682:D-Detetive das Trevas, não me deixe nesse suspense! Diga, quem fez isto!?
+7683:Heheheh, não há mais o que esconder. O culpado é... Euuu!
+7684:Que diabooos!?
+7685:Hahahaha! Eu plantei todas as provas! E ele nem está morto! É o meu pai!
+7686:Olá. Vejo que conhece meu filho.
+7687:Hehehe. Se um grande detetive esbarra em mistérios a toda hora, que os crie e resolva ele mesmo!
+7688:Que tal!? A verdadeira essência do mal, o trabalho do verdadeiro Detetive das Trevas!
+7689:...Uau!?
+7690:Hã, olá! Estavam assistindo esse tempo todo? Deviam ter dito alguma coisa.
+7691:Foi realmente vanguardista.
+7692:Dizem que há uma linha tênue entre gênio e idiota, mas você está claramente do lado do idiota.
+7693:Hahaha... Bom, eu só estava ensaiando para meu próximo papel no drama.
+7694:Vai transformar esse monólogo num drama...? Uau, que coragem.
+7695:Então querem meu autógrafo? Hoje é um dia especial. Dou quantos quiserem!
+7696:...Não quero seu autógrafo idiota. Quem diabos é você?
+7697:Hã? Não me conhece!? Sou Axel, o Herói das Trevas mundialmente famoso!
+7698:Ah, não.
+7699:Não conhece mesmo!? O Herói das Trevas que conquistou o mundo e fez um showzaço em Veldime! Não brinca!
+7700:Bem, e você não sabe quem sou eu? O grande Overlord que governa a Academia do Mal!
+7701:Então... você é o Overlord lendário!? Foi você quem roubou meus preciosos pertences!?
+7702:Pertences? Então também é vítima...? Deve ser bobagem, mas vou perguntar. O que roubaram?
+7703:Meu trono de superestrela!
+7704:...Você chegou a ter isso? Está me cheirando a fraude de seguro.
+7705:Claro que tive! Só o Overlord lendário ousaria roubar o estrelato de mim, o Herói das Trevas!
+7706:Ou seja, o culpado é você! Viram só!? A grande dedução do Detetive das Trevas!
+7707:Ora, dizer-se estrela com tão pouca elegância... Puxa, que nível baixo.
+7708:...Ah!? Esse nome! Sem dúvida você é uma estrela!
+7709:Viu? Mesmo sem um "a", uma estrela irradia elegância.
+7710:Infelizmente, não vejo isso em você.
+7711:Eu disse que me roubaram! Assim que eu recuperar, vou brilhar de novo!
+7712:E agora achei o criminoso! Como imaginei, a culpa é de vocês!
+7713:Vou fazê-los devolver meu estrelato agora mesmo!
+7714:...Entendeu agora? Não preciso roubar de você. Eu nasci com esta aura de estrela.
+7715:Heh... Eu sabia desde o começo que não eram vocês os culpados.
+7716:Mas você parecia ter tanta certeza ao nos chamar de criminosos...
+7717:Só estava fazendo um teste para ver se eram dignos de ser meus parceiros.
+7718:Todos vocês tiveram algo roubado pelo Overlord lendário, certo?
+7719:Mas é impossível achá-lo sozinhos. Precisam da dedução do Detetive das Trevas.
+7720:Pelo contrário, acho que é a única coisa de que não precisamos.
+7721:Heh heh, não se preocupem. Não precisam ficar nervosos. Sou famoso, mas continuo gente boa.
+7722:E não consigo deixar de achar que há algo muito errado nisso...
+7723:Bom, mesmo sendo meio esquisito, é melhor que nada, né? Como dizem, até verme tem coragem.
+7724:Já foi comparado a um verme, é? Imagino que estaríamos bem melhor sem ele...
+7725:Enfim perceberam meu valor, ainda que tarde! Muito bem! Já que insistem, eu entro no grupo!
+7726:Axel entrou no grupo, sem perguntas.
+7727:...Ei. Que parte da conversa você ouviu? Não dissemos nada disso!
+7728:Haaaahahahahaha!! Enfim achei você!
+7729:Você é...
+7730:Esses olhos turvos, sujos e maus, esse rosto torto e horrível e esse fedor de pura arrogância!
+7731:Não há dúvida! Eu estava atrás de você, Overlord lendário!!
+7732:Eu, o Overlord lendário...? Muhaha, fiquei tão famoso assim, é?
+7733:Mas esse olhar podre, essas presas e antenas demoníacas, e essa risada arrogante!
+7734:O Overlord lendário só pode ser você!
+7735:Que besteira é essa!? O Overlord lendário é você!
+7736:Ih. Agora não tem como saber qual dos dois é o verdadeiro Overlord lendário.
+7737:É mesmo! O que a gente faz? Fica sentado assistindo, de braços cruzados!?
+7738:Parece complicado demais. Por que não matamos os dois? Aí o problema estará resolvido.
+7739:Ooh, boa! Que esperta!
+7740:Hum... alguém já pensou que talvez nenhum dos dois seja o Overlord lendário?
+7741:Arrgh! Vamos resolver com os punhos! Quem perder é o verdadeiro Overlord lendário! Entendeu!?
+7742:Pode vir! Vou obrigá-lo a ser o Overlord lendário, queira ou não!
+7743:*arf* *arf* Nada mau. Como esperado do Overlord lendário.
+7744:*arf* *arf* Você também. Um demônio digno de ser o Overlord lendário.
+7745:Ora, não seja modesto. Combina mais com você. Então devolva o que roubou.
+7746:Não, combina mais com você. Então devolva logo "aquilo".
+7747:Que batalha incrível. E qual deles é o verdadeiro Overlord lendário?
+7748:Nem eu sei mais. Acho que o único que sabe mesmo... é Deus.
+7749:Sir Laharl, dê o seu melhor pelas coisas que nos roubaram!
+7750:Você consegue, Sir Mao. Se perder, será o Overlord lendário.
+7751:Hum... posso dizer uma coisa?
+7752:Mesmo empurrando o papel de Overlord lendário um para o outro, não vamos recuperar nossas coisas...
+7753:...Tem razão!
+7754:Droga! Como não percebi isso!?
+7755:...O que o Overlord lendário roubou de vocês três?
+7756:Ele roubou minha altura! Na verdade, eu tenho dois metros!
+7757:Minha poupança de um bilhão de HL!
+7758:Ah, roubaram meu box de DVD comemorativo do [Ninja do Esforço Gorillian], edição limitada.
+7759:Sabem... Vocês são piores ainda que aquele tal de Axel!
+7760:Tá, tudo bem! Mas me roubaram algo ainda mais importante! Meu tempo de tela neste jogo!
+7761:Eu sou o Overlord mais maligno, sabia!? Não pode me tratar assim!
+7762:Calma, calma, Principinho. Já está ótimo termos achado um cantinho para aparecer.
+7763:Isso mesmo, Sir Laharl. Somos mais profundos. É só esperar que eles baixem a guarda.
+7764:...Tem razão. Certo, decidi que vamos com vocês. E... quero o camarim grande.
+7765:Laharl, Etna e Flonne ganharam mais tempo de tela!
+7766:Haaaahahaha!! Agora vou aparecer mais vezes!!
+7767:Estão prontos? Vamos procurar o Tyrant Overlord Baal!
+7768:Maldito! Pare de nos dar ordens!!
+7769:O Tyrant Overlord... Baal!? Ele desceu à Academia do Mal!?
+7770:O Tyrant Overlord Baal!? Não era só um truque para fazer jogarem mais 100 horas!?
+7771:Não sabia, Mao? O Tyrant Overlord Baal é um Overlord que existe de verdade.
+7772:Todo demônio conhece essa encarnação do medo. É o tirano dos Overlords de todos os Overlords.
+7773:Não esperava ouvir o nome dele como adversário de verdade. Aposto que alguém fez xixi nas calças.
+7774:Sí! Fiz um pouquinho, véi...
+7775:Bom, eu não fiz! Só derramei um pouco de suco de laranja nas calças! É, é isso...
+7776:Ha hoh! Existe um Overlord tão apavorante? Devemos matá-lo antes que ele nos mate?
+7777:O Overlord lendário é o Tyrant Overlord Baal...? Interessante. Um oponente à altura, eu diria.
+7778:Hmpf, não procurem encrenca. Dizem que nenhum demônio sobreviveu a esse avatar das trevas.
+7779:De fato. Se Baal está aqui, a Academia do Mal vai derreter como raspadinha no fogo.
+7780:Que horror... Esse tirano pode mesmo estar aqui?
+7781:Espera aí! Se você sabia, por que confundiu o Mao com ele?
+7782:Foi uma jogada estratégica para prolongar meu tempo de tela!
+7783:Bom, hã, que bom para você...
+7784:Na verdade, viemos de outro Submundo perseguindo o Baal.
+7785:Escapou por pouco, o maldito, e se escondeu aqui. Dizem que mudou de forma e acumula poder.
+7786:Será que ele roubou nossas coisas preciosas para...
+7787:É. Ele quer usá-las para juntar a energia de que precisa e recuperar toda a força.
+7788:Maldito Tyrant Overlord Baal...!
+7789:Não podemos ficar esperando! Não vou deixar que use meu item precioso para o mal!
+7790:...Bem-vindos, gii. Eu sou o Tyrant Overlord Baal supremo, gii.
+7791:...Quem é este? O Tyrant Overlord é mesmo este cogumelo?
+7792:Foi assim que ele se apresentou.
+7793:Hahaha, isso é que é anticlímax...
+7794:Vamos fatiá-lo e acabar com isto! ...Mas dá um pouco de pena. Ele é bem fofinho.
+7795:Não baixem a guarda. Quem subestima a arte de cozinhar cogumelos morre por eles.
+7796:Muitos idiotas acharam que um cogumelo era comestível e acabaram envenenados. Olhem bem o nível dele.
+7797:O que é esse nível dele!?
+7798:Quêêêê!? Mas isso é... trapaça!
+7799:Hahaha! Surpresa! Curvem-se e implorem pela vida, gii! Senão vai chover o sangue de vocês, gii!
+7800:A força e a aparência dele não combinam nada, cara...
+7801:O Baal virou um cogumelinho desses, é? Por isso eu não conseguia achá-lo!
+7802:Hahaha! Enquanto curava as feridas da última batalha, me escondi nesta forma temporária, gii!
+7803:Mas não conseguiu me enganar! Esta será sua cova, Tyrant Overlord Baal!
+7804:Minha coisa preciosa... e o que quer que tenha roubado deles. Devolva tudo!
+7805:Eu também gostaria de ter de volta meu espaço e minha letra "a"!
+7806:Não esqueça minha "feminilidade"!
+7807:Devolva meus amigos!
+7808:Devolva o jogo em que eu sou a protagonista!
+7809:E meu coração puro também...
+7810:Se não for incômodo, podia devolver meu estrelato, por favor!
+7811:Vai pagar por roubar minha altura e meu tempo de tela! Hoje é um ótimo dia para cobrar!
+7812:Devolva meu um bilhão de HL!
+7813:E meu box de DVD comemorativo!
+7814:Não me lembro de ter roubado isso tudo, mas tanto faz, gii! Se querem de volta, me derrotem, gii!
+7815:É exatamente o que vou fazer! Como demônio, vou tomar tudo de volta à força!
+7816:Venci! Se quer viver, devolva logo "aquilo"!
+7817:...E acho que as coisas deles também.
+7818:...Eu já devolvi, gii.
+7819:O que vocês queriam de verdade... eu já devolvi, gii.
+7820:Perguntem ao coração. Nesta aventura, vocês ganharam muitas coisas preciosas, gii.
+7821:Hã? Do que está falando...?
+7822:Amigos. Encontros. Um coração que confia... E mais tempo de tela.
+7823:Não era isso que todos vocês queriam de verdade, gii?
+7824:É verdade que estávamos separados havia um tempo...
+7825:Mas nos reunimos de novo sob o Overlord Mao...
+7826:Ah...! Achei que tivesse perdido meus amigos!
+7827:Mas... eles estavam à minha volta! E agora me sinto Prismático!
+7828:...Não me inclua nisso.
+7829:Acho que... Depois de tanto reclamar, até que apareço bastante em vários jogos...
+7830:Só de pensar, sinto meu coração sendo purificado. Ahh, que refrescante...
+7831:Heh, bom, eu sabia desde o começo! Certas coisas importam mais que a fama!
+7832:Bom... Ganhei mesmo mais tempo de tela. Considere-se com sorte.
+7833:Nunca mais vou ver meu bilhão de HL, mas fazer o quê?
+7834:Mas... eu jamais vou desistir do meu box de DVD comemorativo!
+7835:Hahahahaha, como é bom fazer isto de vez em quando, gii!
+7836:Hah hah hah hah hah!
+7837:...Ele fugiu. Não conseguimos acabar com ele.
+7838:Ele só injetou um clima de história comovente e fugiu. Mas nada foi resolvido...
+7839:Quer dizer, roubaram mesmo alguma coisa ou vocês são só um bando de bobões!?
+7840:E, mais importante, vamos comemorar que estamos todos juntos de novo!
+7841:Ela tem razão. Jovens devem ser sempre positivos. É isso que dá um sabor tão bom.
+7842:Rapazes, continuem ambiciosamente maus. Academia do Mal para sempre!
+7843:Ei! Por que está encerrando assim!? O que vai ser do meu item precioso!?
+7844:Com licença, mas algum dia terei de volta meu espaço e minha letra "a"?
+7845:Hã!? Que umidade anormal é esta!?
+7846:Hmm! Sinto um toque salgado. Um sabor denso, mas gentil... Concluo que é tudo natural.
+7847:Para mim, aqui só fede a suor.
+7848:Bem-vindos, novos recrutas! Também vieram suar de felicidade!?
+7849:Obviamente suspeito! Quem diabos é você!?
+7850:Quem sou eu? Pessoal, eduquem este garoto!
+7851:Ele é dos Diez Gentlemen! O suador feliz, o único Pregador Musculoso Bo Tie, dood!
+7852:Muito bem! Agora digam onde estamos!
+7853:No Dojo Muscular do Bo Tie, dood!
+7854:Mais uma vez! Ainda mais alto!
+7855:No Dojo Muscular do Bo Tie, dood!!
+7856:Isso, ótimo! Bem-vindos ao santuário muscular, onde recrutas fracos treinam pesado!
+7857:Ele também é dos Diez Gentlemen? Eles têm variedade demais.
+7858:Você aí! É só um recruta, mas parece suar maravilhosamente! Faz tempo que não me empolgo assim!
+7859:Do que está falando agora!? Pare de me encarar desse jeito!
+7860:*inspira* *expira*
+7861:Oohhh, ééééé! Que aroma delicioso!
+7862:Vamos lá! Deixe-me cheirar mais do seu suor!
+7863:Eeeehh!? Pare! Não chegue mais perto de mim!
+7864:Hmm. O índice de desconforto está em 120%, com certeza.
+7865:Sou a favor de suar com exercícios saudáveis, mas o objetivo dele não parece nada saudável.
+7866:Não é verdade! O seu maravilhoso cheiro de suor é a prova!
+7867:Vai entender quando se juntar a nós! Vamos nos exercitar!
+7868:Estou pasmo por terem aguentado seu primeiro Treino Casca-Grossa do Bo Tie!
+7869:A partir de hoje, vocês também são membros do Dojo Muscular! Parabéns!
+7870:Nós vencemos e ainda somos obrigados a entrar!?
+7871:Hora do abraço coletivo! Deixem a modéstia e aceitem! Saltem no meu peito suado!
+7872:Este aqui dispensa mais pesquisas! Fugir em velocidade máxima!
+7873:Para o Mao fugir com o rabo entre as pernas... os Diez Gentlemen devem ser mesmo assustadores.
+7874:Mas não creio que sejam bem eles que devamos temer.
+7875:Ora, ora, ora. Bem-vindos ao meu reino.
+7876:Sou membro dos Diez Gentlemen. Meu nome é Goro, o Rei dos Animais, caramba.
+7877:Diez Gentlemen!? ...Então o senhor é veterano, certo? Mas parece bem velho...
+7878:Não há limite de idade na Academia do Mal. Com tantos monstros, deve ser um grande domador!
+7879:É! Nada nos impede de lutar com um oponente desses!
+7880:Heh heh heh. Estes são meus escravos fiéis. E são uma delícia de comer.
+7881:Você os come?
+7882:Vocês não sabem como estes monstros são deliciosos. Mas fiquem aí com a comida de micro-ondas.
+7883:Um Diez Gentleman que entende de comida? Deve ser um belo gourmet!
+7884:Não entendo o que isso tem a ver com lutar, mas é um homem incrível, certo!?
+7885:É, sinto o ar sedento de sangue. Estou com um arrepio no pescoço.
+7886:Pronto, pronto. Hm? O que foi, Jordan? Está com fome?
+7887:Hã, hum, pode ser impressão minha, mas ele está mordendo o senhor.
+7888:Ah, caramba. Pessoal, a comida são eles.
+7889:Esse cara é mesmo um dos Diez Gentlemen?
+7890:Jordan... Eu disse para não morder... seu... dono...
+7891:Nunca vi ninguém ser tão pouco respeitado...
+7892:Bom, ele vivia comendo monstros, então é só o carma, hahaha.
+7893:Foi culpa dele. Não cuidou do próprio grupo e por isso acabou assim.
+7894:Outra pessoa também devia tomar cuidado, não acha?
+7895:Por que está olhando para mim? Eu não como vocês.
+7896:É claro que não!
+7897:Ahh! Minha sala pegou fogo de novo. Vivo mudando de escola, mas sempre acontece... Por quê?
+7898:Grrr!? ...Que poder mais idiota! Uma Diez Gentleman!?
+7899:Mas, se eu continuar acreditando, meus sonhos vão se realizar... Né, vovô?
+7900:Ei, não nos ignore.
+7901:Se eu continuar chorando, meu pai, que morreu na nossa longa jornada, vai rir de mim.
+7902:Hmm, aquele poder deve ter sido só imaginação minha.
+7903:Oh! Encontrei a felicidade!
+7904:Grahh!
+7905:Não vou mais chorar! Até eu encontrar a mamãe!
+7906:Ur, ugh, ungh, eu me descuidei...
+7907:Todos me chamam de Pauline, a Órfã. Vou cantar para vocês.
+7908:Ela é tão aleatória em tudo... Vive num mundo só dela.
+7909:Caldo de carne! Que gosto será que tem♪ Cochichei para a massa do bolinho♪
+7910:Ooh! Tirando a melodia, a letra merece um boom!
+7911:Mas eu sou feliz♪ Porque tenho casca de pão♪
+7912:De fato, um coração grato pela comida! Até a casca do pão tem vida! Será que também é chef!?
+7913:...Hã, duvido muito.
+7914:Hrm, mnn, que sono... Vo... vó...
+7915:Ela fugiu...
+7916:...Aliás, a gente pode parodiar isso?
+7917:Acho que não.
+7918:Bem-vindos ao meu campo de batalha!
+7919:Essa presença... Você também é dos Diez Gentlemen!?
+7920:Isso mesmo! Aviso logo: não sou tão fácil de vencer quanto os outros Diez Gentlemen!
+7921:...Duvido. Diz isso tudo, mas aposto que é paródia de alguma coisa, não é?
+7922:Que grosseria! Não me trate como os outros Diez Gentlemen!
+7923:Ficar tão ofendido assim me deixa ainda mais desconfiada.
+7924:Vão perder essa pose ao ver meu verdadeiro poder! Com esta compra, acabo com vocês em um turno!
+7925:Agora, eu começo!
+7926:Ei, isso não é justo.
+7927:Eu invoco Blazard, o Demônio do Purgatório!
+7928:Em seguida, invoco Dramble, Guardião da Árvore do Mundo!
+7929:E então invoco Dark King, Descendente do Imperador Maligno!
+7930:São...!? Ele preparou três monstros demônios super-raros... Todos ao mesmo tempo!
+7931:Como se espera de um Diez Gentleman, devo dizer!
+7932:Mas, unindo nossos poderes, ainda temos chance de vencer!
+7933:Heh heh heh... Não estão otimistas demais?
+7934:Meu turno ainda não acabou!
+7935:Agora, sacrifico estes três demônios... para ativar uma invocação especial!
+7936:Contemplem! Meu Prinny Azul de Olhos Negros!
+7937:Olá, doods.
+7938:Hã... podemos matá-lo, né?
+7939:Podemos, sim.
+7940:Foi bem rápido...
+7941:Não aceito isto! Eu não posso perder! Essa batalha não valeu!
+7942:Vamos, mais uma! Vocês têm que me dar outra chance!
+7943:...Lembro que antigamente havia uns caras assim.
+7944:Vocês compraram carta depois que eu joguei! É trapaça! Vamos, só mais uma!
+7945:Idiota! Foi você que quis começar!
+7946:Vamos indo embora.
+7947:É. E pensar que este também era um Diez Gentleman. Que critérios usam para escolher?
+7948:Tenho quase certeza de que são todos paródias.
+7949:Esperem! Não é justo ganhar e sair correndo!
+7950:Hã, quem está aí?
+7951:Moça, você é dos Diez Gentlemen?
+7952:Isso mesmo. Bom dia.
+7953:Como?
+7954:Bom... dia!
+7955:Xi, xi! Não estou ouvindo vocês!
+7956:Agora, com mais energia! Booom diiiaaa!
+7957:...Bom... dia.
+7958:Grh!! ...Caí no cumprimento dela! Será parte do plano!?
+7959:Não, acho que ela é assim mesmo.
+7960:Senhorita Sat, do que vamos brincar hoje, miau?
+7961:Hoje vamos brincar de Jogo da Matança.
+7962:Uau! Parece divertido, miau.
+7963:...Como se isso fosse apropriado para crianças.
+7964:Claro que é. Meu trabalho é me divertir enquanto estudo com as crianças.
+7965:Nossa, que admirável. A gente pode brincar também?
+7966:Claro, todos são bem-vindos. Vamos aprender juntos.
+7967:Aliás, o que é o Jogo da Matança? Nunca ouvi falar. Quais são as regras?
+7968:É simples: é só bater uns nos outros. Agora, todo mundo socando♪ Todo mundo matando♪
+7969:Isso não é um bom programa educativo!
+7970:...Tsk, gato inútil. Perdemos por sua culpa.
+7971:Hmpf! Que tola! Culpa um gato pela derrota e se diz apresentadora infantil? Não me faça rir!
+7972:Uma forma de vida inferior discutindo comigo!? Vou calar essa boca de vez antes que piore!
+7973:Cansei da sua hipocrisia! E um lembrete: você está velha demais para aparecer na TV!
+7974:Que briga horrorosa...
+7975:Quem diabos escolheu esses caras para os Diez Gentlemen?

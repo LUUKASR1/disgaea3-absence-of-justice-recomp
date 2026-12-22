@@ -1,0 +1,402 @@
+6098:Por que resistem? A lavagem cerebral é muito refrescante.
+6099:Vocês estão errados, irmãos Vato! Durão de verdade não é quem age porque está sendo controlado!
+6100:Não entendo o que quer dizer. Somos ambos delinquentes. Não temos os mesmos sentimentos?
+6101:Ser forçado por alguém e escolher por vontade própria são coisas totalmente diferentes!
+6102:Não pense tanto. Vou libertá-los da hipnose com meu punho de ferro. Não vai doer. Venham cá.
+6103:Um chefe veterano disse para não chegar perto de estranhos. Então, adiós.
+6104:Armamos várias armadilhas pelo prédio. Cuidado onde pisam.
+6105:...Ah, eles fugiram. Você também precisa convencê-los, Mao. É o Líder deles, certo?
+6106:Ignore-os. Não preciso de servos inúteis.
+6107:Mas, Mao...
+6108:Mais importante: você viu, Almaz? Meu poder latente não é incrível!?
+6109:Com tanto poder maligno, venço os Diez Gentlemen e até meu pai!
+6110:Não esperava ter tanto poder escondido... Muito interessante. De onde vem este poder?
+6111:Mao...!
+6112:Nada do que disser alcança o Mao agora. O curry fica melhor no dia seguinte. Deixe-o por enquanto.
+6113:(Por que o Mao só pensa em si? Achei que enfim estivesse mudando. Foi imaginação minha?)
+6114:(Ou será porque encontrou Sir Aurum dentro do coração...?)
+6115:(Mao... Por favor. Olhe para quem está ao seu redor. Desse jeito, talvez eu o abandone...)
+6116:Hm? O que é aquilo? Tem algo escrito...
+6117:Vejamos... "Podem levar à vontade."
+6118:Oh hoho! Será que se referem àquele boneco fofinho?
+6119:Princesa, não acha estranho um boneco largado aí? Só pode ser uma armadilha.
+6120:Mas, quanto mais olho, mais fofinho ele fica. Essa fofura está implorando um abraço...
+6121:Hã!? Você já está encostando nele!
+6122:Cuidado, boom! Isso não é boneco nenhum!
+6123:Cuidado, princesa!
+6124:Huk!
+6125:Almaz!? Almaz! Não morra!
+6126:Almaz! ...Você morreu?
+6127:Ahh, levar nosso herói! Como os deuses podem ser cruéis!
+6128:Nunca vi isso. Será a técnica suprema das 48 expressões de afeto, o "Autossacrifício"...?
+6129:Obrigada, Herói Almaz! Nunca vamos te esquecer! Você viverá para sempre em nossos corações.
+6130:Descanse em paz... Perdemos um homem divertido.
+6131:Hum, eu não morri.
+6132:Almaz! Você está bem? Onde se feriu? Deixe-me ver.
+6133:Estou bem, não foi nada, sério.
+6134:...Mas você está meio pálido.
+6135:Acho que foi só uma picada de agulha. Não se preocupe. Não há nada errado.
+6136:Mais importante, princesa... Você se machucou?
+6137:Graças a você, estou perfeitamente bem.
+6138:Ufa. Que bom que está a salvo. Por favor, cuide-se mais.
+6139:De fato. Foi um descuido meu. Mas era tão fofinho. Desculpe.
+6140:Não, tudo bem, se eu estiver por perto! "O herói deve agir com coragem e proteger o que é precioso!"
+6141:Estou sempre pronto para morrer por você, princesa!
+6142:Mas tente não ser tão imprudente. Se não der para evitar, faça isso só quando eu estiver por perto.
+6143:Certo, entendi. ...Mas não vou perdoá-lo se você morrer.
+6144:Haha, não se preocupe. Não é como se eu quisesse morrer.
+6145:*cof* *cof*
+6146:O-o que foi?
+6147:Ah, não é nada... Devo ter pegado um resfriado.
+6148:Talvez aquela ferida tenha infeccionado. Aqui, deixe-me ver.
+6149:N-n-não! É mais do que eu mereço!
+6150:Se não está bem, vai descansar na enfermaria. Ninguém vai te culpar por faltar.
+6151:Obrigado, mas estou bem. De verdade.
+6152:A Beryl tem razão, Almaz. Não preciso da sua ajuda. Só meus poderes dão conta disto.
+6153:...Não é mesmo, Salvatore, a Magnífica?
+6154:...Sentiu minha presença? Você evoluiu muito em tão pouco tempo.
+6155:Onde está seu líder? Vamos acabar logo com isto. Quero um duelo de líder contra líder.
+6156:Hmpf, moleque convencido de cabelo branco. Melhorou um pouco, mas não chega nem perto do nosso líder.
+6157:Heh heh heh heh... É assim que você se faz de importante? Que covarde.
+6158:Muito bem... Vou dar uma surra em você e obrigá-la a arrastar esse líder para cá!
+6159:Não seja tão arrogante, moleque! Há poderes neste mundo muito além da sua imaginação!
+6160:Interessante! Quero ver esse poder!
+6161:Vamos, filho do Overlord! Crie mil braços e dispare socos-foguete! E grite "Soco-Foguete!"
+6162:Certo, isso eu posso fazer! Neste momento sinto que posso tudo!
+6163:Mao, em tantos sentidos... Acho que não consigo mais acompanhar você.
+6164:Hahahahaha! Viram meu poder furioso? Uma onda transbordante de energia maligna!
+6165:Os lendários Diez Gentlemen não são de nada! Nenhum inimigo pode mais ficar no meu caminho!
+6166:Este é meu verdadeiro poder! As batalhas passadas não contam! Esta foi minha primeira luta a sério!
+6167:Uau, ele é totalmente narcisista.
+6168:No fundo você sabe que esse poder não é só seu, né? Seja um pouco mais sincero.
+6169:Não sabem de nada!? Sou o herdeiro do Submundo e Aluno Exemplar No.1! Só importa o meu poder!
+6170:Talvez tenha razão... Além do nosso líder, nenhum demônio me venceu com meu poder total.
+6171:Heh heh heh... Viram? Até minha inimiga entende meu poder melhor que vocês.
+6172:Mas, Sir Mao, alguns dos maiores poderes nascem da cooperação. Não percebe?
+6173:Não percebo. E, felizmente, nem preciso. Vou provar isso derrotando o resto dos Diez Gentlemen.
+6174:Infelizmente, os outros membros estão em excursões e retiros escolares. Só eu estou aqui.
+6175:Ah, não sabia que os Diez Gentlemen iam a esses eventos...
+6176:Então traga seu líder. Eu a venci, então exijo vê-lo.
+6177:...Ele também está ausente. É bem esquivo. Nem eu sei onde está ou o que costuma fazer.
+6178:Heh heh heh heh heh... Ele me teme tanto que trama fugir para salvar a vida?
+6179:Não vou deixar! Onde está escondido!? Mostre-se imediatamente!
+6180:...Chamou por mim, Jovem Mestre?
+6181:Ah, Geoffrey, excelente. Chegou na hora perfeita, e mais que suspeita.
+6182:Pode trazer o Líder dos Veteranos, como sempre?
+6183:Hmhmhm. Previ que isto aconteceria e vim preparado.
+6184:Ótimo. É assim que deve ser.
+6185:Valeram a pena todos esses longos anos criando, cultivando...
+6186:Hã, do que ele está falando?
+6187:Hmhmhm. Demorou tanto, fui tão paciente... Errei os cálculos tantas vezes, e no entanto... aqui estamos.
+6188:O que está dizendo, Sr. Geoffrey?
+6189:Erros de cálculo? Qual é o seu plano?
+6190:...O que foi? Chega de conversa, traga logo o líder. Cansei de esperar.
+6191:Cansou de esperar!? Mas fico feliz... Fico tão feliz por você ter crescido tanto...
+6192:Mao, eu sou o Líder dos Veteranos!
+6193:V-você!?
+6194:Chegou a hora...!
+6195:O título de Almaz agora é [Quase Demônio]!
+6196:O perigo chegou ao Submundo! Agora Almaz só tem 99 horas de vida!
+6198:É, vamos desistir.
+6199:Não dá para simplesmente desistir!
+6200:Ainda há uma chance! Gire o Submundo no sentido horário e volte no tempo!
+6201:Isso nunca vai funcionar!
+6202:Ainda há outros métodos! Como virar 99 horas de cabeça para baixo e fazer 66 horas!
+6203:Isso não faz o menor sentido! E aí vou ter menos tempo!
+6204:Em "Hora da Superbatalha Feliz"! Episódio final: ~A Última Piada de Almaz~ Comédia sem lágrimas!
+6205:Adeus, Almaz. Jamais esqueceremos você...
+6206:...Só não me matem.
+6207:...Não esperava que o Sr. Geoffrey fosse o Líder dos Veteranos. E, na verdade, o Super Hero?
+6208:Me pegou de surpresa! E pensar que eu admirava aquele traidor como um modelo?
+6209:Ele nos enganou e traiu o Mao! Que exemplar assustador! Envergonha até os demônios!
+6210:Mas ainda não entendo por que os veteranos transformam os calouros em delinquentes.
+6211:Melhor não pensar pelos padrões dos demônios. O Super Hero é humano. E humanos são complicados.
+6212:Tem razão. Pensando bem, o Sr. Geoffrey não agia mesmo como um demônio.
+6213:De fato. Com entusiasmo nada demoníaco, ele criava o Mao para ser um grande demônio... não, Overlord.
+6214:Criar um demônio...? Nunca ouvi falar disso.
+6215:...É mentira.
+6216:É mentira! É mentira! Tem que ser mentira! Aquele não pode ser o verdadeiro Super Hero!
+6217:Sir Aurum, o lendário herói da justiça e da coragem, nunca faria coisas tão horríveis!
+6218:Almaz...
+6219:Eu sei! Aquele é falso! É um ultraje! Está mentindo ao se dizer herói!
+6220:Não, esse seria você.
+6221:Kiiiiaaaahhhh!
+6222:Almaz! É tão tolo que só vê os pratos servidos à sua frente!?
+6223:...Oh! Mao!
+6224:(...Criar? ...Plano? Por 200 anos... ele me enganou!? Não pode ser!)
+6225:(Eu, enganado!? Inconcebível! Isso... naquela vez também! Não só uma... mas duas vezes!)
+6226:(É o inimigo que mais odeio! E esteve sempre ao meu lado sem eu saber!? Que tolo eu sou!)
+6227:(Droga! Nem percebi a mentira dele! Ele me fez de bobo! ...O que eu sou!?)
+6228:Heróis! Humanos! São todos uns imprestáveis!
+6229:Por um instante parece amigo, e depois me insulta além da conta! Como descontar esta humilhação!?
+6230:Hum...
+6231:Hmpf. Isso mesmo, tenho um bem aqui. Um humano e herói falso!
+6232:Calma, Mao...
+6233:Não suporto você! Morra de uma vez!
+6234:Sir Mao! Pare com isso!
+6235:Ele vai me matar!
+6236:Quê!? Ele parou?
+6237:Hmm? Meus braços... não se movem... Por quê!?
+6238:...Entendo. Aquele título de herói falso deve estar me atrapalhando.
+6239:Ser inútil é uma coisa, mas atrapalhar tudo o que faço!? O que faço com esta onda de raiva!?
+6240:Mao... Você parou de propósito?
+6241:Não seja idiota! Impossível! Sem a maioria dos subconscientes, eu devia ter controle total!
+6242:Se há alguma exceção, é o título de herói falso que peguei de você, mentiroso!
+6243:...Não dá para saber. Talvez só não perceba, mas seu coração na verdade é...
+6244:Urrrgh! Cale-se! Não tente transformar isto na sua história sentimental perversa!
+6245:Já sei! Vou provar com minhas próprias ações o quanto odeio os humanos agora!
+6246:O que você vai-
+6247:"Um demônio deve espalhar medo entre o máximo de humanos possível!"
+6248:Muh heh heh heh! Decidi! Para me vingar de todo esse tempo me fazendo de bobo...
+6249:Vou destruir... o mundo humano!!
+6250:Quê!? Destruir o mundo humano!?
+6251:Não pode fazer isso! Mesmo sendo um aluno exemplar, isso já é demais!
+6252:Entendo como deve se sentir, mas isso não vai fazê-lo se sentir melhor.
+6253:Tem razão! Não basta! Hehehe, vejamos. Posso reunir todos os humanos num grande experimento!
+6254:Quem me atinge recebe um milhão de vezes mais! Olho por olho, experimento por experimento!
+6255:Tem certeza de que você não quer só fazer experimentos...?
+6256:Esperem só, humanos! Vou mostrar como minha vingança pode ser assustadora!
+6257:Nada bom! O equilíbrio do sabor está desandando!
+6258:Será por ter liberado potencial demais, sem consultar a receita?
+6259:Desse jeito, nosso precioso prato vai ficar intragável!
+6260:Será que isto também fazia parte do plano dele?
+6261:Urrrrgghh! Como pude deixar isto acontecer?
+6262:Droga, que irritante. Não está ligado direto ao mundo humano.
+6263:Quero aterrorizar esses humanos malditos e ver o horror e a dor no rosto do Super Hero!
+6264:E-ei, Mao. Por que odeia tanto o Super Hero? Você já o conhecia, certo?
+6265:...Por que eu deveria contar alguma coisa?
+6266:Não adianta esconder, Mao. Se a gente vasculhar suas memórias, vai saber de qualquer jeito.
+6267:Heh heh heh, suas ameaças não funcionam comigo! Façam o que fizerem, jamais contarei!
+6268:Então vou fazê-lo querer falar. Golpe infernal? Ou motosserra? Pode escolher o seu veneno.
+6269:Rrrgh. Que audácia, ameaçar um demônio. Só por isso, vou contar.
+6270:Você cedeu bem rápido!
+6271:...Preciso derrotar o Super Hero para vingar meu pai.
+6272:Há 200 anos, o Super Hero veio ao nosso Submundo para derrotar meu pai.
+6273:Ele prometeu que só daria uma surra nele, para lhe ensinar uma lição...
+6274:Mas quebrou a promessa!
+6275:Então a memória que vimos no seu coração era mesmo seu encontro com o Super Hero...
+6276:Entendi. Você brigou com seu pai e quis que o Super Hero desse uma surrinha nele.
+6277:Qual foi o resultado da batalha? Você disse vingar. O Overlord perdeu?
+6278:Bom, pelo que vimos, o Mao contou o ponto fraco dele, então imagino que Sir Aurum venceu...
+6279:Mas... o Overlord está vivo. Ele nos deu uma surra no capítulo 1.
+6280:...Não, meu pai está morto.
+6281:Minha nossa, então o Overlord morreu há 200 anos?
+6282:Sim. Desde então virou um fantasma preso a este mundo. Nem morrer ele consegue...
+6283:Como assim, não consegue morrer?
+6284:Meu pai... guarda rancor de mim.
+6285:O que lhe dá tanta certeza disso?
+6286:Como não guardaria? Se o vissem, entenderiam! Preso a este mundo, incapaz de morrer!
+6287:O que vocês viram não era ele. Ele é o Overlord mais forte, maligno e o melhor que já existiu!
+6288:E quem me enganou e transformou meu pai naquilo... foi um humano. Um herói.
+6289:Jamais o perdoarei! Agora entendem?
+6290:...Se entendem, então saiam do meu caminho.
+6291:Hehehe, nem pensar. Depois de ouvir isso, não posso te abandonar. Para que servem os rivais?
+6292:Vingança não choca nada novo! Se vai botar, bote ovos frescos! Mesmo sendo macho!
+6293:...Hmm. Seja como for, por que o Super Hero simplesmente nos deixou ir?
+6294:Também achei estranho. Se tivéssemos lutado ali, ele teria acabado com todos nós...
+6295:Nosso líder é o Super Hero!?
+6296:Recue, Salvatore. Guarde sua arma. Não vai precisar dela agora.
+6297:Ordens superiores não são absolutas?
+6298:Mrrr...! Você é... o Super Hero!
+6299:Hahaha... Há quanto tempo, velho amigo.
+6300:Que amigo!? Não brinque comigo!
+6301:Você me odeia? Está frustrado? Quer me matar? Então sinta raiva! Rancor! Amaldiçoe-me!
+6302:...Heh... hehehehe! Está tentando me provocar?
+6303:Como quiser. Vou reformar seu corpo e transformá-lo num boneco em tamanho real!
+6304:Ora... Essa eu vou ter de dispensar. Ainda não é "a hora".
+6305:Faltam os toques finais. Agora você não cortaria nem um fio do meu cabelo.
+6306:Aguardo nosso próximo encontro... Estarei esperando.
+6307:Espere, Super Hero! Eu jamais vou perdoá-lo!
+6308:...Nosso líder é o Super Hero? Eu, Salvatore, a Magnífica, recebia ordens de um herói?
+6309:Por que recuou? Por que não os destruiu? Ele não me contou esse plano...
+6310:Abandonaremos este prédio. Meus comandados, aguardem instruções. Aulas canceladas! Dispensados!
+6311:Ele disse "a hora"... O que quis dizer? Por que nos deixou ir?
+6312:Hmm, as ações do Super Hero são cheias de mistério.
+6313:*ofega* *arf* *ofega* *arf*
+6314:Hm? Por que seu corpo parece precisar tanto de ajustes?
+6315:Tem febre? Tontura? Tosse? Quer uma cirurgia? Eu lhe dou um corpo imortal.
+6316:Eu... recuso... respeitosamente. *cof* *cof*
+6317:Só pode ser resfriado. Toma, bebe isto. É um suco de zumbi que eu fiz. Dá energia... dizem.
+6318:Oh, está tremendo, Herói. Se quiser, aceite este suéter tricotado com pelo das costas de cadáveres.
+6319:Oh, então farei mil tsurus para que descanse em paz.
+6320:O-obrigado, mas a intenção já é mais que suficiente.
+6321:Almaz, não devia se forçar. Um corpo saudável é o bem mais precioso de um herói.
+6322:Estou bem! Estou sempre pronto para sacrificar este corpo por você, quando for preciso!
+6323:Eu, Almaz von Almandine Adamant, juro entregar minha vi-
+6324:Tolo! Já disse que não pode. Não fale em morrer assim, tão à toa.
+6325:E achei que tivesse dito que eu ficaria triste se você morresse. Não disse?
+6326:É, desculpa...
+6327:Mas, sabe... Mesmo que você morra, provavelmente ainda não vou conseguir chorar.
+6328:Quero chorar, mas não consigo. É uma sensação terrivelmente triste e miserável...
+6329:Então não morra. Não quero me sentir assim.
+6330:...Não se preocupe, não vou morrer. Não vou fazer nada que a deixe triste.
+6331:Não vai morrer mesmo? Promete?
+6332:...Prometo.
+6333:Hmpf... Promessa? Não existe herói que cumpra promessas!
+6334:Mao...
+6335:Poxa, o clima estava ótimo. Você precisa aprender a sentir o ambiente.
+6336:Hum, Mao? Não pretendo morrer, mas, se... Só se acontecer alguma coisa comigo...
+6337:Cuide da princesa por mim.
+6338:Almaz?
+6339:Ha! O que está dizendo? Tem certeza de que está pensando direito?
+6340:Talvez você esteja mesmo com febre. O Mao anda bem perturbado. Não deve ser boa ideia.
+6341:É. Queria uma promessa minha, justo de quem mais odeia humanos e heróis?
+6342:Promessas não valem nada. Que sentido elas têm?
+6343:Não é uma promessa. Mao, eu confio em você.
+6344:Confia!? Isso é... nojento! Sabe que vou destruir seu mundo, certo? Qual é a sua?
+6345:Bom, infelizmente não tenho muito tempo.
+6346:Hã? Ah, claro. Heh heh heh. Seu título já é "Quase Demônio".
+6347:Acha que não vai manter a sanidade quando virar demônio por completo, não é?
+6348:Ah, você sabia? Bom, é, é mais ou menos isso.
+6349:...Quando chegar a hora, conto com você, Mao.
+6350:...Confiança, é? Que coração fraco e indefeso.
+6351:Mas é esse coração que dá um sabor tão rico. Não concorda?
+6352:O quê!? Quando foi que- Como deixei alguém chegar pelas minhas costas?
+6353:Nenhum de nós mostrou o verdadeiro poder ainda. Espero que não me subestime.
+6354:Hmpf. Parece que ambos temos nossos motivos. Por que alguém como você ajuda o filho do Overlord?
+6355:Um homem não precisa de motivos para ajudar outro! Basta seguir o que o coração acredita!
+6356:O que meu coração acredita?
+6357:De fato. Na última batalha, mesmo com todo o potencial do Mao, você devia ter vencido na técnica.
+6358:Perdeu porque acreditou que a amizade pesava mais que sua pura força. Acertei?
+6359:Um demônio normalmente vive livre e despreocupado, seguindo o próprio coração.
+6360:Se viver se conformando, seu poder inevitavelmente cairá pela metade.
+6361:Desde quando vocês, demônios exemplares, se conformam em agir como delinquentes?
+6362:Isso deve ter dado a ele a chance de levar vantagem sobre todos nós. É o que eu acho, boom.
+6363:...Quem é você, afinal?
+6364:Hahaha, sou só o cozinheiro.
+6365:Grrr, onde fica o mundo humano!? Já chegamos!? É longe demais!
+6366:Ei, Mao, tem certeza de que é dos humanos e heróis que você tem raiva?
+6367:Hã? Como assim?
+6368:Vimos seu coração, e não parecia que você odiava humanos e heróis tanto quanto diz.
+6369:Ela tem razão. Aliás, o pai dentro do seu coração culpava você, não o Super Hero.
+6370:Será que no fundo você se culpa por ter contado ao Super Hero o ponto fraco do seu pai?
+6371:Se sente responsável e agora quer dar descanso ao seu pai com as próprias mãos?
+6372:Você não odeia humanos nem heróis, odeia? Só se arrepende do passado.
+6373:O quê? Não! Humanos e heróis são o alvo do meu ódio!
+6374:E, para me vingar do Super Hero, vou destruir o mundo dele! É só isso!
+6375:Não acho que seja bem assim.
+6376:Se odeia tanto o Super Hero, o lógico seria encarar ele de frente e resolver isso.
+6377:Hmm. Lady Beryl tem razão. Destruir o mundo humano seria só descontar sua raiva neles.
+6378:Ou acha que não pode vencer o Super Hero que derrotou seu pai e prefere maltratar os humanos?
+6379:Isso é baixo demais. Nunca imaginei que você fosse um exemplar tão mesquinho. Que decepção...
+6380:Estão todos errados! Eu poderia vencer meu pai, ou até o Super Hero, agora mesmo, se quisesse!
+6381:Então por que se vingar de humanos inocentes? Isso não tem sentido nenhum.
+6382:Grrrrrr... Tem sentido, sim! Destruir o mundo natal dele causará um enorme dano psicológico!
+6383:Então está mesmo sendo mesquinho.
+6384:Cale-se! Meu cérebro maligno nunca falhou! Destruirei o mundo humano! É o alvo mais eficaz!
+6385:Eu vou fazer isso! Vou aniquilá-los!
+6386:(...Isso é mau. Talvez eu não esteja tão bem assim. Só mais... um pouco.)
+6387:(O Mao só está confuso com o surgimento repentino do inimigo do pai.)
+6388:(Se ele se acalmar e se recompor, tenho certeza de que vai entender.)
+6389:...Hm!? Almaz! O que é isso no seu pulso!?
+6390:Não, não olhe!
+6391:Mostre-me!
+6392:Hã!? O que é esta mancha verde-azulada-
+6393:Hã... Hahaha... Parece que você descobriu.
+6394:Seja lá o que for, está horrível. É daquela ferida?
+6395:Por que não disse nada antes de ficar tão ruim?
+6396:Bom, eu não queria preocupar ninguém, então...
+6397:Tolo! Isso não é motivo para esconder uma coisa dessas!
+6398:Deixe-me ver seu braço.
+6399:Tá...
+6400:Esta cor... esplêndida. É provavelmente uma forte maldição de efeito imediato.
+6401:Uma maldição!? Quem é que amaldiçoa os outros hoje em dia?
+6402:Fiquem tranquilos. Como ex-representante de turma, vou levar ele à enfermaria.
+6403:Isso não se cura na enfermaria!
+6404:Professor! Por que não se cura?
+6405:Vi que o Almaz estava estranho. Então investiguei em segredo.
+6406:Resumindo... que pena! Essa maldição é forte demais! Não há como curá-la!
+6407:O quê!? Então... é tudo culpa minha!
+6408:...Hmpf. É um servo inútil mesmo. Vire demônio, seja amaldiçoado, morra: para mim dá no mesmo.
+6409:O lado bom: se morrer da maldição, posso dissecá-lo. Enfim me será útil.
+6410:Mao! Mesmo sendo um aluno exemplar, há coisas que se diz e coisas que não se diz!
+6411:...Tsk. Foi embora.
+6412:T-tudo bem. Isto não é maldição. É só um sinal de que estou virando demônio.
+6413:Nesse ritmo, há pouca esperança de impedir. Preciso ajudar o Mao a abrir o coração.
+6414:É verdade?
+6415:É. Eu nunca mentiria para você, princesa.
+6416:Não tenho muito tempo. Não posso descansar agora. Venham, vamos.
+6417:(Para proteger a princesa... E pelo Mao, que está prestes a sair de vez do caminho...)
+6418:(Tenho que ir, custe o que custar! É o melhor que posso fazer...)
+6419:Que postura firme, Almaz. Parece mesmo um herói.
+6420:Haha, por favor. Não brinque comigo, princesa.
+6421:Mas não é bom carregar tudo sozinho. Para que acha que servem os amigos?
+6422:Isso mesmo, Herói. Somos amigos, certo?
+6423:Eu também sou sua amiga!
+6424:Também sou sua amiga!
+6425:Senhorita Beryl... Pessoal...
+6426:Não se preocupe, Almaz. Abro facilmente um ou dois corações do Sir Mao.
+6427:...Quer dizer, tipo, com uma broca?
+6428:Hehe. Se ainda consegue brincar, está bem.
+6429:Haha, é a única coisa em que sou bom.
+6430:Mas, falando sério, pessoal... obrigado. Têm razão. Tenho amigos em quem confiar.
+6431:...E outro dos nossos amigos está prestes a seguir sozinho pelo caminho errado do coração.
+6432:Precisamos mostrar que ele também tem ótimos amigos e que não está só!
+6433:É! Você era falso, mas entendo o que te fez um herói! Depois me dá um autógrafo!
+6434:Almaz. No coração, você já é um grande herói.
+6435:Obrigado, princesa... Mas preciso ser um no título também.
+6436:(O Almaz fez bem em disfarçar a maldição incurável culpando a transformação em demônio...)
+6437:(Que espírito de sacrifício pelos amigos e por quem ama! Esplêndido!)
+6438:(Pois bem! Este prato depende do seu toque final! Assistirei até o fim!)
+6439:Estou vendo! O mundo humano! O berço do detestável Super Hero!!
+6440:Muhahahaha! Se eu destruir este lugar, ele vai se arrepender de ter me feito de bobo!
+6441:E vai arruinar o valor do imóvel dele! Muhahaha!
+6442:Esta noite, que chova sangue sobre esta terra! Humanos, conhecerão o medo!
+6443:Vocês. Todos. Vão. Morrer!
+6444:Mao? Ele está estranho! Tem algo errado!
+6445:O que deu em você, Mao?
+6446:Huaaaaaaaaaahhhh!
+6447:Oh, não! Ele enlouqueceu! O Mao não pode ir mais fundo nas trevas! O gosto vai ficar horrível!
+6448:Nãããão! Milady!
+6449:Lady Beryl! Afaste-se do Sir Mao!
+6450:Grh...! Foi mal, não quero!
+6451:Milady! Por favor, solte-o! Rápido!
+6452:Se o Mao vai enlouquecer, só eu posso parar ele!
+6453:Não é mesmo, Mao?
+6454:Solte ou vai ver!
+6455:Hehe, vai me matar? Tá bom, vai em frente.
+6456:Mas não vou largar estas mãos! Esse é o laço entre mim e você!
+6457:...Err! Me solte! Berrryl...!
+6458:Parece que você se acalmou... de algum jeito.
+6459:Hã? Beryl, como ousa me deter! Eu estava prestes a ganhar um poder ainda maior!
+6460:Fique no meu caminho de novo e não terei pena!
+6461:Agora está descontando em mim!? Chega de besteira, demônio miserável!
+6462:Eu, um demônio miserável? O Aluno Exemplar No.1 de todo o Submundo?
+6463:É, isso mesmo. Mas atacar um mundo inocente e indefeso não é coisa de aluno exemplar!
+6464:É coisa de escória!
+6465:Grh!
+6466:Seu único inimigo é o Super Hero. Olho por olho, dente por dente, mas não o olho de qualquer um.
+6467:Não! Não estou errado! É o que mais machucaria o Super Hero!
+6468:...Não é, não! Você só está fugindo!
+6469:Almaz! Quem você pensa que é!?
+6470:Desde quando meu herói falso ficou tão atrevido?
+6471:Mao, olhe bem para o seu coração. Raiva e ódio são tudo o que vê?
+6472:Fala do que se revira no meu estômago? Ora, é feito de pura raiva e puro ódio!
+6473:Então você... nunca percebeu?
+6474:...Por que está chorando?
+6475:Porque estou triste.
+6476:Triste!?
+6477:Isso mesmo. Você não está triste também?
+6478:!?
+6479:Quando alguém da família morre, é triste. Ser traído é triste. Não poder confiar nos amigos...
+6480:Você está tão triste, sofre tanto... Só não sabe o que fazer com essas emoções, acertei?
+6481:Não seja idiota! Não sinto isso! Essa emoção não existe no meu coração!
+6482:É fácil se enganar. Desviar os olhos do que não queremos ver é um mau hábito de todos nós.
+6483:Mas agora você não está sozinho. Tem amigos. Se dói, pode ser sincero e dizer que dói.
+6484:Se está sofrendo, pode reclamar. Ninguém vai zombar de você.
+6485:Isso mesmo. Gente como eu não chora nem quando quer. Mas, se está triste, chore o quanto quiser.
+6486:...Hmpf, isso é a saída dos covardes.
+6487:Não é fraqueza. Fugir dos fortes e descontar nos fracos é bem mais covarde.
+6488:O que disse!? Me segura e ainda me chama de covarde?
+6489:Ei, Mao, sabia que eu desprezava os demônios?
+6490:Quando você me transformou em um, eu odiei. Achava os demônios incompreensíveis e nada confiáveis.
+6491:Mas eu estava errado. Ao negar o que não entendia, tentei fugir pelo caminho mais fácil.
+6492:Sim. Supor que "demônios são maus" é muito cômodo. E no começo eu também era assim.
+6493:É mesmo? E ainda odeia demônios?
+6494:Não. Passei a conhecê-los. E até comecei a gostar deles.
+6495:Se eu puder ficar com vocês, não me importo de nunca mais ser humano. Pelo menos, eu acho.
+6496:Hmpf...
+6497:Sim! No instante em que conheci Lady Beryl, meu coração ￥disparou￥ na hora!
+6498:Umph! Ei, Princesa, para de me abraçar!
+6499:Haha. Viu? Demônio, humano, não importa. Foi o que enfim entendi depois de estar com vocês.
+6500:Não há dúvida. Somos todos amigos. E quem me ensinou isso... foi você, Mao.

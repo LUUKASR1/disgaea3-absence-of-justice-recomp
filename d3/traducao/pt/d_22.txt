@@ -1,0 +1,283 @@
+1692:[Dicas do Disgaea]
+1693:Pretendo publicar umas curiosidades avulsas para curtir a vida na Academia do Mal.
+1694:Para os avançados... Hã, foi mal! Duvido que algo aqui sirva. Viva como quiser!
+1695:[Dicas do Disgaea: Intervalo]
+1696:Não estou a fim, então vou tirar uma folga.
+1697:A dica para o Mundo dos Itens é passar correndo!
+1698:Nem pense em tentar derrotar todos os inimigos.
+1699:Para jogar um aliado no portal do Mundo dos Itens, use o comando [Arremessar].
+1700:Aliás, sabia que, inclinando a direção bem na hora do arremesso, dá para arremessar na diagonal?
+1701:Essa técnica é muito útil. Não fique aí parado! Treine e vire Mestre do Arremesso Diagonal!
+1702:Há um "chão" no Mundo dos Itens onde coisas boas acontecem se todos subirem.
+1703:Não tenho detalhes. Vá procurar você mesmo!!
+1704:Seu Healer tem dificuldade para ganhar Mana? Entre no clube [Robber Store]!
+1705:Você rouba... digo, divide a Mana de quem senta ao seu lado (máx. 4). A Mana deles é sua, beleza?
+1706:Equipar um cajado dá +1 de alcance à magia. Não +2, como nos jogos anteriores.
+1707:Para aumentar mais, reforce a magia no Centro de Pesquisa de Evility. Dá... muito trabalho.
+1708:Não é bug. Chama-se cancelar o movimento.
+1709:Quem ainda não agiu pode mover e refazer o movimento quantas vezes quiser.
+1710:Usando quem ainda não agiu nos Ataques em Equipe, dá para fazer vários em 1 turno.
+1711:Erga os inimigos do caminho e passe por eles. Depois é só arremessá-los para longe.
+1712:Sabia que dá para pedir inimigos mais fortes na Assembleia?
+1713:As armas deles não ficam mais fortes. É bem prático para subir de nível, não acha?
+1714:Muitas técnicas de punho empurram o inimigo. E o efeito acontece mesmo se você errar!
+1715:Com um soco nos inimigos que atrapalham, dá para ir mais fundo no Mundo dos Itens!!
+1716:Sabia que derrotar um inimigo com Ataque em Equipe rende um baú?
+1717:Quanto mais gente na equipe, maior a chance de o baú aparecer!
+1718:Atacar com machado reduz a DEF do inimigo. É útil contra os fortes.
+1719:Atacar com pistola reduz a SPD do inimigo.
+1720:Diminui a esquiva dele. E, se o inimigo usa punhos, o dano dele também cai!
+1721:Se sair do Mundo dos Itens com um [Mr. Gency Exit], dá para recomeçar dali.
+1722:Mesmo sem ele, há uma saída a cada 10 fases. Se a coisa apertar, desça para fugir!
+1723:Nunca se sabe o que pode acontecer no Mundo dos Itens.
+1724:Você pode cair numa Sala Misteriosa cercado de inimigos fortes. Sério, acontece.
+1725:Se acontecer, não entre em pânico. Mande umas unidades de sacrifício e ganhe tempo. Vai que dá certo!?
+1726:Dizem que os Innocents que vivem nos itens às vezes se casam.
+1727:E às pressas, por acidente. O que andam fazendo dentro dos meus itens...? E quem é o noivo e a noiva?
+1728:Dizem que alguns Innocents que vivem nos itens são educadores fanáticos.
+1729:Eles educam e treinam outros Innocents e aumentam seus poderes. É o cúmulo da delinquência.
+1730:Sabe as cenas das técnicas especiais? São iradas, mas demoram.
+1731:Dá para pular nas opções, mas pular tudo deixa meio sem graça...
+1732:Então aperte o botão ю bem na hora da técnica e encurte um pouco. Ainda é meio esquisito.
+1733:Já falou sem querer com alguém da base mais de uma vez?
+1734:E justo com quem fala muito... Resolva com o botão ю! Errou → Aperte ×+ю → Avanço rápido!
+1735:...Teste. Aperte os botões × e ю.
+1736:Todo mundo erra. Não tem jeito.
+1737:O importante não é como evitar os erros...
+1738:Mas fazer com que o erro não seja um problema. Isso é gentileza.
+1739:Só que o mundo não é tão gentil. Vão mandar você ter cuidado. Que palavras irresponsáveis.
+1740:Aliás, por que você joga este jogo?
+1741:Para ser hardcore até o fim? Para matar o tempo? Qualquer um servia?
+1742:É porque é o [Disgaea3] ...certo?
+1743:Este caminho não leva a lugar nenhum, mas não tem fim. Ah, amigo! Siga em frente! Cuide-se!
+1744:...E, enfim, é isso. É assim que funciona. Melhor que esmagar os botões, né?
+1745:Olá a todos. Jogando não sei quantas horas por dia?
+1746:Não tem nada a ver com isso, mas já notou a opção [Exibição dos Personagens]?
+1747:Ao mudá-la, talvez se surpreenda ao ver os sprites dos personagens com mais nitidez.
+1748:É um mistério se isso é necessário, mas é uma espécie de obsessão. Quem gosta de sprites vibra, não?
+1749:Sabe o que são sacrifícios? É, são os inúteis.
+1750:Quando for lutar contra inimigos muito fortes, prepare seus sacrifícios.
+1751:Enquanto eles olham os cordeirinhos, você ataca por trás. Limpo e justo, estilo demônio!
+1752:O último estado negativo é o que fica. Ex.: [ωVeneno] e [ξSono] não se acumulam.
+1753:Assim como é inútil lançar Braveheart duas ou três vezes no mesmo alvo.
+1754:Até o jogo anterior, lanças bloqueavam ataques pela frente.
+1755:Mas em Disgaea3 essa função de bloqueio sumiu completamente!!!
+1756:...... Aposto que você nem ligou.
+1757:A maioria das técnicas de lança muda a posição de quem as usa.
+1758:Com isso dá para passar por muros altos e obstáculos!
+1759:Se atacar com uma arma de Magichange...
+1760:Surra contínua! Não é Combo, nem Equipe, nem Merge!
+1761:É fácil. Fique parado e continue atacando! Ataque normal, especial, vale tudo.
+1762:Alguns Blocos Geo têm uma contagem até o efeito simplesmente sumir.
+1763:Erga e arremesse, monte uma torre e arremesse. Arremessar é melhor que andar.
+1764:Dizem que no Mundo dos Itens há um deus que vende água que aumenta atributos. Hein?
+1765:Cuidado com o Painel Base vermelho! Saem inimigos dele.
+1766:...Mas isso é detalhe. Ele só fica ali, esperando ser destruído. Como descrever isso senão "triste"?
+1767:Agora o arremesso tem altura. Venha para o clube [Lift Inspectors]!
+1768:Experimente o Arremesso Duplo. Recrutamos monstros. Você sabe que quer testar o Throw-Serve erguido!
+1769:Alguns comitês e clubes fazem efeito só por ter alguém neles.
+1770:Sugiro pôr alguém, qualquer um, num clube desses! Mas pensar num membro solitário... Que triste...
+1771:Mana, Mana, Mana, eu disse Mana, Mana!!! Você precisa de Mana para tudo.
+1772:Você viu o Herói das Trevas!?
+1773:Será verdade o boato de que O Herói das Trevas está no campus!?
+1774:Já conheceu Sir Pri, o administrador das classes? Ele vive vagando sem rumo.
+1775:Para entrar no Mundo das Classes, é preciso achar Sir Pri. Ele deve estar em algum lugar da base...
+1776:Se não estiver, só resta esperar. Ele é caprichoso, então uma hora deve aparecer.
+1777:Melhore itens no Mundo dos Itens e personagens no Mundo das Classes.
+1778:Assim dá para aumentar direto atributos como o [Жmovimento]. Mas há limite, então use bem.
+1779:O Extra Gain permite usar a magia dos amigos, lembra? Mas não é igual.
+1780:Vocês precisam ser do mesmo clube, e só o presidente do clube usa a magia dos outros na batalha.
+1781:Achou um painel [Invencível] no Mundo dos Itens? Suba de nível em segurança!
+1782:Não dá para erguer Blocos Geo da mesma cor empilhados ou lado a lado.
+1783:...É meio inconveniente.
+1784:Aliás, dizem que o Mr. Tenpay está aqui de férias. Onde será que ele está?
+1785:Em alguns clubes, quanto mais membros, mais forte o efeito.
+1786:Criar um monte de personagens só para um clube... é meio triste.
+1787:Em algum lugar do Submundo, alguém coleciona aquelas [sei-lá-o-quê-Spheres].
+1788:Armas esquisitas são raras. Algumas têm um Innocent especial.
+1789:O nome costuma não ter sentido, mas os bônus são fortes. Se conseguir uma, veja os efeitos!
+1790:Membros do clube podem herdar Especiais e Evilities no Mundo das Classes.
+1791:Lá dá para aumentar os membros do clube ou aprender Especiais exclusivos. São funções secretas!
+1792:Na batalha, segure o botão × ao mover o cursor para ele andar mais rápido.
+1794:Chegou um aluno transferido!
+1795:Sou um guerreiro transferido hoje. Quero estreitar laços no combate. É um prazer conhecer todos!
+1796:Vamos todos ser bons amigos!
+1797:Não precisam pegar leve porque sou garota! Meu estilo é lutar na linha de frente! É isso aí!
+1798:Contem comigo para tudo o que for magia. Mas não sou bom de briga, então não me mandem na frente.
+1799:Vamos mandá-lo na frente!
+1800:Pop! Vim para batalhas mágicas. Mato o inimigo de longe! Mas cuidado quando meu SP acabar￥
+1801:Vivo para curar, mesmo sendo demônio. Desejo salvá-los com meus poderes. Deixem-me curá-los.
+1802:Duvido que ele pense isso de verdade,
+1803:mas vamos todos ser bons amigos!
+1804:Curar os feridos é minha razão de ser. Se machucar, é só chamar. Estarei sempre bem ali...
+1805:Wah tah! Homem de verdade luta com os punhos! Venham comigo! Atah!
+1806:Atah! Vamos ser bons amigos!
+1807:Ni hao! Alguém aqui é bom de briga? Espero conhecer uns caras fortes, hiyah!
+1808:Sejam bons amigos, hiyah!
+1809:Oi, prazer. Se quiserem se livrar de alguém, é só me pedir a qualquer hora.
+1810:Oi, sou arqueira, boa com o arco. Meu hobby é acertar pontos vitais. Meu forte são estes cachos incríveis.
+1811:Vamos todos cachear o cabelo!
+1812:...Vim parar, não, vaguei até esta academia. Espero que a gente se dê bem, parceiros. Ganho de qualquer um no saque.
+1813:Opa, e aí, pessoal! A pistoleira chegou! Vou pular pra lá e pra cá, mas cês me tratem bem, ouviram!?
+1814:Como veem, sou um ninja. E, como sabem, um ninja é uma arma. Não me deixem virar seu inimigo.
+1815:Nin nin￥ Assassinato e sedução são meu forte. Como kunoichi, servirei com minha vida, meu mestre.
+1816:Vamos ser bons amigos! Nin nin!
+1817:Meu desejo sincero é dedicar a vida à espada. Quero um amigo a quem confiar minhas costas...
+1818:Sigo o caminho da maestria da espada. Fico feliz em lutar e estudar ao lado de todos.
+1819:Cavaleiro de armadura, duro como rocha. Ando devagar, então me arremessem. Deixem-me ser seu escudo!
+1820:Olá! Sou eu, sua ladra camarada♪ Se notarem que sumiu alguma coisa, provavelmente fui eu￥
+1821:Ela é uma criminosa. Sejam amigos!
+1822:Hoh hoh hoh. Por muitos anos me transferi de escola em escola. Olhem como fiquei velho.
+1823:Vamos ser gentis com os idosos!
+1824:Uhuuuul! Tem algum monstro malcriado por aqui? Eu adestro rapidinho!
+1825:Heh heh... como imaginei, isso aqui é um lixo. Ei, você me achou louco agora, né! Eu te mato! Heh heh!
+1826:Vamos ao menos fingir que somos amigos!
+1827:Carne, bom! Carne, muito, muito bom! Que carne? É meu segredinho!
+1828:...Quer que eu amaldiçoe você!?
+1829:Olá, pessoal! Se acharem que precisam de ajuda, podem gritar meu nome a qualquer hora!
+1830:Mesmo sendo demônios, vou protegê-los como amigos! Vou arriscar minha vida!!
+1831:Sinto um poder maligno nesta classe... Talvez cruzemos espadas um dia, mas por ora lutarei por vocês.
+1832:Dispenso cumprimentos. Só se curvem a mim. Hahahaha!
+1833:Vamos todos nos curvar a ele!
+1834:Olá, pessoal♪
+1835:Se ficarem cansados da batalha, vou animar vocês com meu número de canto e dança♪
+1836:Sabe, nem eu sei direito como funciona a estrutura do meu corpo.
+1837:Bom, tanto faz. Vou ficar por aqui, eu acho...
+1838:Yo! Sou o famoso aluno transferido! Não zombem de mim só porque sou pequeno!
+1839:Estou disputando o Recorde do Submundo de trotes por telefone!
+1840:Ei, cheguei, o aluno transferido. Este pó de escamas é presente meu. Podem pegar. Não é sujo.
+1841:Vão em frente, podem bater nele.
+1842:Ereeree. Nasci de um pedaço de pão esquecido na carteira de alguém.
+1843:Vim tomar o lugar dos Prinnies como mascote.
+1844:Sim, sou um fantasma. Mas levo dano de um soco comum e também posso desmaiar.
+1845:Então vamos testar!
+1846:Eba, quantos amigos novos. Sejam bonzinhos comigo, pessoal, miau.
+1847:(Com minha fofura, faço estes tolos fazerem o que eu quiser... Miauhahaha)
+1848:E aí, doods! Vou ser Prinny por aqui! Só... por favor, não me arremessem!
+1849:Vamos arremessá-lo primeiro!
+1850:Eu podia ser uma múmia... Mas prefiro ser popular em todo tipo de jogo e filme como zumbi!
+1851:Ele é podre, mas sejam bons amigos!
+1852:Olha, olha, está vendo minha franja? Não irrita um pouco?
+1853:A cabeça dele cai, mas sejam bons amigos!
+1854:Podem soltar suas fantasias comigo como homem ou mulher, como preferirem... Hehehe.
+1855:Muahahaha. Vejam só minha pele linda, lisa e úmida.
+1856:...Oooh, nossa! Sua pele é tão áspera.
+1857:Ele me irrita, mas sejam bons amigos!
+1858:Cocoricó! Ei! Você aí, comendo na aula! Acho bom não ser frango!
+1859:...Recolherei suas almas quando chegar a hora. Percam a vida em batalha com tranquilidade...
+1860:...Hehehe. Que emoção ver qual de vocês morre primeiro...
+1861:Ufa. Um moleque quase atrapalhou minha estreia como lobo solitário.
+1862:Mas, é, sou o lobo solitário que vai mandar nesta escola a partir de hoje. Não cheguem muito perto.
+1863:Pareço um cachorro, mas sou um dragão! Não confundam. Au!
+1864:Hehe, assustei vocês? Desculpem. Aceitem minhas desculpas e um servicinho...￥
+1865:Não me arrependo de nada na vida!
+1866:Fiz uma entrada boba. Tehe￥
+1867:Olá, gigigigigi. Tenho muita força, mas sou gentil no fundo, gigigigigi.
+1868:É mentira, mas sejam bons amigos!
+1869:Isto na minha barriga não é uma ameixa. Chama-se núcleo. Não confundam com comida, tá?
+1870:Vamos tentar comer!
+1871:Ah, opa. Está quente demais para quem está na frente? Desculpem.
+1872:Sei que sou meio desajeitado, mas espero que me aceitem.
+1873:   Chegou um novo professor!
+1874:Sou Kotter Sensei. A partir de hoje, serei seu professor.
+1875:Escutem bem. Sobreviver é a chave do jogo da vida. Após a batalha sangrenta, seja o último de pé.
+1876:Por isso eu sugiro...
+1877:Lutem!
+1878:Sou a Srta. Machiko, a nova professora. Já descobriram quem sou, mas vim pelos meus alunos fofos￥
+1879:Escutem, crianças, não venham à aula, tá?
+1880:Vão para casa jogar uns jogos bem hardcore￥
+1881:Sou a Srta. Machiko, a nova professora. Estou tão feliz por ter tantos alunos fofos￥
+1882:Hã, hum... Me obrigaram a vir para cá, mas, hã...
+1883:Sou o Prism Indigo. Acho que sou o professor responsável por vocês, ou algo assim...
+1884:Espero que alguém troque comigo logo. Dizem que aqui trocam muito de professor, então...
+1885:Se alguém assumisse como Prism Indigo, ajudaria ainda mais, mas...
+1886:Acho que vou aproveitar minha antiga
+1887:experiência como empresário e dar o meu melhor...
+1888:Chegou quem vai cuidar de vocês: eu, o Prism Red original!
+1889:Minha aura, fruto de anos de treino no Submundo, pode arder no nariz, mas não liguem!
+1890:Agora que vou lhes dar aula, todos vocês também são Prism Rangers a partir de hoje.
+1891:Vamos proteger juntos
+1892:a paz do universo!
+1893:Hoahhhh, ataahhh!
+1894:Só vim me banhar em atenção.
+1895:Na verdade, nem professor eu sou. Mas o nome é Mr. Lee! Me chamem de Dragão!
+1896:Vou lhes ensinar algo sempre útil! O 8 continua sendo 8 de cabeça para baixo!
+1897:Porém, deitado de lado,
+1898:ele esconde um número infinito de possibilidades!
+1899:Sou a Srta. Scarlet. Vim de outro jogo, além do tempo e do espaço. Quero deixar claro...
+1900:Não há nada que eu queira ensinar
+1901:a nenhum de vocês, diabos nojentos!
+1902:Sou a Srta. Aiko, sua nova professora a partir de hoje.
+1903:Às vezes sou meio desastrada,
+1904:mas vou dar o meu melhor. Obrigada￥
+1905:    Chegou um novo professor!
+1906:Deviam ficar felizes por ter aula comigo, o vice-diretor desta escola. Hmhmhmhmhm.
+1907:Hoje aprenderão o jeito certo de estudar sozinhos. Vamos, façam como quiserem, por conta própria.
+1908:Nem pensem em me incomodar.
+1909:Estou ocupado demais lendo a nova edição da Bolsa de Valores Mensal.
+1910:Hah! Sou Kotaro, o Herói! Não perco para ninguém em força, resistência e peso!
+1911:Quê? Velocidade...?
+1912:Não perco para ninguém
+1913:em velocidade de comer!
+1914:Sou a Srta. Kittycat e decidiram que hoje a aula é comigo! Miau!
+1915:Dizem que o leão joga o filhote do
+1916:penhasco para testar seu valor. Eu só quero jogar vocês de um penhasco. Boa sorte!
+1917:Oi, sou um Prinny, dood! Eu tava andando no corredor e me obrigaram a virar professor!
+1918:Já que tô aqui, quero ensinar a cês
+1919:resistência, paciência e perseverança pra aguentar qualquer maus-tratos!
+1920:O-o-olá. Eu, hã, vou ser o professor.
+1921:É, é, prazer em conhecer todos, é.
+1922:É, aparecemos em bando, mas eles são só meus escravos. O único professor aqui sou eu.
+1923:Não me tratem como aqueles outros
+1924:caras de segunda geração.
+1925:Oi! A partir de hoje, eu ser professor aqui. OK?
+1926:Samurai! Harakiri! Fujiyama! Gueixa!
+1927:Bushido é... eu achar que é seppuku!
+1928:A partir de hoje, eu, Blackbelt Boarpig, vou treinar vocês, seus tolos!
+1929:A vida é feita de altos e baixos!
+1930:O caminho do judô não acaba em um dia!
+1931:Não ousem ficar atrás de mim...
+1932:Não haverá outro aviso...
+1933:Sou Mr. Mask, um detetive espacial do Hades do Sul.
+1934:Sei que têm muitos comentários para mim,
+1935:mas não escuto a opinião de ninguém, então poupem o fôlego.
+1936:Có! (Não tenho nada a lhes ensinar!)
+1937:Cocoricó!
+1938:(Porém, se insistem, permito que olhem para a minha crista!)
+1939:O que há de errado com esta turma!? Chega um professor novo e nem oferecem uma marmita de frios!?
+1940:Vejo que me subestimaram,
+1941:a mim, Mr. Kaibeara! Ahahahahahaha!
+1942:Este lugar é meu, véi.
+1943:Não deixa ninguém sentar do meu lado.
+1944:Homem é fedido, suado e horrível! Eu odeio, véi!
+1945:Este lugar é meu, maluco.
+1946:Ugh, que nojo. Não quero ninguém perto de mim.
+1947:Não! Uma garota!? Que nojento!
+1948:Este lugar é meu, bacana.
+1949:Não quero ninguém chegando perto de mim.
+1950:Tá apertado! Ficar espremido dos dois lados é sacanagem!
+1951:Olá! Quer entrar no nosso esquadrão?
+1952:Os Prism Rangers recebem todos de coração ardente!
+1953:Mas eu achei que a gente ia criar uma amizade duradoura!
+1954:Heh. Parece que você também nasceu para lutar por um motivo.
+1955:Bem-vindo a bordo. Sou o Prism Blue. Me chame de Blue. ...Desculpe. Não dou autógrafos.
+1956:E eu achando que seríamos bons companheiros. Parece que isto é um adeus...
+1957:Urp... O cheiro de bacon me atraiu até aqui.
+1958:Você também gosta de bacon?
+1959:Umph! Mais uma porção, por favor!
+1960:Então não fazer a lição é ser aluno exemplar? Para mim, parece desculpa.
+1961:Por que não estuda como eu? Assim você nunca vai arrumar um bom emprego.
+1962:Eu me recuso a estudar numa escola dessas, de qualquer jeito!
+1963:Ah, olá! Você deve ser o maligno. Mas não é culpa sua. Na minha opinião...
+1964:...A culpa é dos pais.
+1965:Sentar do seu lado?! Um monstro! Acho que não, querido!
+1966:Qual sala devo reformar e tomar agora? A enfermaria e a loja da escola parecem bons alvos.
+1967:Fala comigo sem nem tremer? Ainda está longe do nível de aluno exemplar.
+1968:Quer ser minha cobaia? Não se preocupe. Só vai acabar soltando laser pelos olhos.
+1969:Um aluno exemplar sempre deve esquecer o material! Nem pense em encostar nesses livros.
+1970:*arf* *arf* Não me importa quem é! Deixe-me dissecá-lo!
+1971:Ooh! Achei uma moeda! ...Aah, é só uma tampinha.
+1972:Hum, a aula já não começou? Você não devia estar sentado?
+1973:Este é o famoso [Caos na Sala]. No Submundo deve ser uma coisa boa, mas eu me sinto meio mal...
+1974:*suspiro* Como fui acabar assim...? Minha barriga dói.
+1975:Levaram meu dinheiro do lanche... *buá*

@@ -1,0 +1,167 @@
+0:Indefinido|Indefinido|Indefinido
+1:Gênio do Submundo com QM de 1.800.000.|Seu típico cientista louco do Submundo.|Domínio: ΒSword, ΓSpear, ΖAxe, ΗStaff
+2:Aspirante a herói com um nome decente.|Como se vê, é um fracassado.|Domínio: ΒSword, ΓSpear, ΔBow, ΕGun
+3:A heroína do jogo e a grande rival.|Nunca atrasa nem falta. Quebra regras.|Tipo Magichange: Aquilo, você sabe...
+4:Mestre do Punho da Cozinha Caos de Fogo.|Chef misterioso, só fala em culinária.|Domínio: ΑFist, ΒSword, ΓSpear
+5:A princesa briguenta, sonho do Almaz.|Lema: quem bate primeiro, vence.|Domínio: ΔBow, ΖAxe, ΕGun, ΗStaff
+6:O maior herói do mundo humano.|Sumido há 200 anos.|
+7:Herói distorcido que busca o Overlord.|Tem vários Deuses do Mal e Deuses|Demônios do lado dele.
+8:Uma estrela elegante, genial e radiante.|"Mestre" é só o primeiro nome dele.|Domínio: ΑFist, ΒSword, ΔBow
+9:A lendária dama líder dos veteranos.|Manda em aliados e em inimigos.|Domínio: ΒSword, ΖAxe, ΕGun
+10:Ninja confiável que adora a Raspberyl.|Tricota muito bem.|Domínio: ΑFist, ΒSword, ΗStaff
+11:Samurai gentil que adora a Raspberyl.|O passatempo dela é dobrar tsurus.|Domínio: ΒSword, ΓSpear, ΔBow
+12:Calouro exemplar, de certa forma.|Nada de mais a destacar.|
+13:Calouro exemplar, de certa forma.|Sem traços marcantes.|
+14:Calouro exemplar, de certa forma.|Dizem que é o irmão Vato mais velho.|
+15:Educadora maluca que passou do limite.|Uma criminosa em todos os sentidos.|
+16:Lenda veterana. Positivo. Faz o que quer|Forte. Mas foge dos holofotes.|
+17:O coração maligno que espreita em Mao.|Espera a chance de tomar o lugar dele.|
+18:Mao com um jeito de falar irritante.|Parece proteger o Mao, do jeito dele...|
+19:Subconsciente do Mao que ama molho.|A missão dele é acabar com o seco.|
+20:O ovo de um dragão lendário.|Dizem que abre o coração de quem|o come com a gema mole.
+21:O polegar do papai.|Admirável. E sem igual.|
+22:O indicador do papai.|Admirável. E violento.|
+23:O dedo do meio do papai.|Admirável. E cruel.|
+24:O anelar do papai.|Admirável. E ultrajante.|
+25:O mindinho do papai.|Admirável. E atroz.|
+26:Detetive espacial tagarela sem licença.|Vive reconstruindo academias.|Os Prinnies o louvam como messias.
+27:Garota que se transforma pelo campus.|Uma das maiores agentes secretas.|Dizem que é só maníaca por cosplay.
+28:Aluno andarilho transferido que procura|seu inimigo mortal. E também o dinheiro|do lanche que ele já gastou.
+29:Um homem que faz milagres com esforço.|Ele insiste que é jutsu, mas na verdade|só tem uma paciência anormal.
+30:Grande motivador que surgiu para pregar|sobre músculos e suor.|Seu lema é "Mais uma série!"
+31:Mestre gourmet que defende os monstros.|Bom de comer e de ser comido.|Pena que até os monstros o odeiam.
+32:Maior invocador do Submundo.|Apesar da aparência, é muito imaturo.|E bem fraco...
+33:Garota alegre que segue firme na vida.|A família dela toda morreu, assim como|todo mundo que anda com ela.
+34:Vive de estudar crianças e se diverte.|Apesar de alegre, é bem maldosa.|É inimiga secreta da Meowskers.
+35:Uma assassina do Conselho Escolar.|Título: Assassina Treinada à Perfeição.|Assistente social do Dep. de Educação.
+36:||
+37:Sacrifique 3 deuses e invoque um Prinny|comum. Não pode atacar com|White Lightning.
+38:A gata assistente da Satina.|Também é maldosa, igual à Satina.|Quer afogá-la no oceano.
+39:Igualzinha à Raspberyl em tudo,|mas é uma impostora...|Ou é o que parece. Hahaha!
+40:Uma parte do coração de Mao.|Filhinho do papai que vive dizendo|"Papai."
+41:A verdadeira mente de Mao, que guarda o|cofre no coração dele. A personalidade|parece o completo oposto do Mao...
+42:O gato de estimação do Goro.|Apesar da aparência, é um gato|supertalentoso.
+43:Overlord de fora que quer aparecer.|Diz ser o garoto mais forte e malvado.|Domínio: ΒSword, ΓSpear, ΖAxe
+44:Lorde Demônio rival dos Overlords.|Tem língua afiada e adora doces.|Domínio: ΓSpear, ΖAxe, ΕGun
+45:Anjo caído de outro Submundo.|Fanática por amor e por heróis.|Domínio: ΔBow, ΕGun, ΗStaff
+46:Diz ser o Herói mais Sombrio do Universo|Popular com todos os públicos.|Domínio: ΑFist, ΒSword, ΓSpear
+47:Uma garota doida que fala com fantasmas.|Não parece ser daqui.|Domínio: ΓSpear, ΗStaff
+48:Garota que ainda espera o jogo dela.|Será só uma personagem secreta?|Domínio: ΔBow, ΕGun
+49:Líder dos Prism Rangers.|Cheio de paixão, propósito e justiça.|Tipo Magichange: Patente Pendente
+50:Membro dos Prism Rangers.|Exibido e descolado. Já foi rival do Red|
+51:Membro dos Prism Rangers.|Um glutão que ama embutidos.|
+52:Membro dos Prism Rangers.|Um nerd covarde. Chora o tempo todo.|
+53:Membro dos Prism Rangers.|Um homem com sensibilidade de dama.|
+54:Membro dos Prism Rangers.|Um estrangeiro alegre que topou entrar.|
+55:Membro dos Prism Rangers.|Uma pessoa comum arrastada para isso.|
+56:O culpado de todas as desgraças.|Roubou algo importante de todos.|
+57:Professor que ignora alunos-problema.|Castigo é a matéria preferida dele.|Prioriza o crescimento de HP.
+58:Uma professora sexy até demais.|Adora fantasias juvenis.|Prioriza o crescimento de SP e devaneios
+59:Ex-executivo forçado a ser Prism.|Procura um aluno para o lugar dele.|Prioriza o crescimento de ATK.
+60:O que restou do Prism Red original.|Vaga para sempre em busca de amigos.|Prioriza o crescimento de DEF.
+61:Imitador de lutador que grita feito ave.|Só quer atenção. Não é professor.|Prioriza o crescimento de INT.
+62:Instrutor demônio de algum exército.|Já deu aulas a um tal super-homem.|Prioriza o crescimento de SPD.
+63:Professora lendária de outro jogo.|Procura uma garota desaparecida.|Prioriza o crescimento de HIT.
+64:Professora e lendária membro do clube.|Exemplo que "educa" os alunos.|Prioriza o crescimento de RES.
+65:Diz ser o vice-diretor.|Sinistro e adorado pelos alunos.|Prioriza o crescimento de HP.
+66:Professor que diz ser um herói.|Sua especialidade é nunca se render.|Prioriza o crescimento de SP.
+67:Severa, apesar da aparência.|Professora ruim de gramática.|Prioriza o crescimento de ATK.
+68:Um Prinny escolhido ao acaso.|Mestre em aguentar... quase tudo.|Prioriza o crescimento de DEF.
+69:Palestrante da Academia do Mal|Dizem que é um artista famoso.|Prioriza o crescimento de INT.
+70:Ensina poderes paranormais de uma terra|de tempestades de areia. 3 capangas.|Prioriza o crescimento de SPD.
+71:Um alegre professor japonês.|Adora ensinar inglês.|Prioriza o crescimento de HIT.
+72:Um mestre de judô renomado.|O verdadeiro pai dos irmãos Vato.|Prioriza o crescimento de RES.
+73:Professor e atirador famoso.|Cuidado: quem discute leva tiro.|Prioriza todos os crescimentos.
+74:Um luchador do Brasil.|Acha que é um detetive espacial.|Prioriza todos os crescimentos.
+75:Só uma galinha comum. Frase favorita:|"Có! (Não tenho nada a te ensinar)"|Prioriza todos os crescimentos.
+76:Maior artista de todos e chef gourmet.|Grita muito e só come enlatado.|Prioriza todos os crescimentos.
+77:Guerreiro robusto de espírito firme.|Profissional do combate corpo a corpo.|Domínio: ΒSword, ΓSpear, ΖAxe
+78:Uma dama flexível e forte.|Gosta de romper tudo num único ponto.|Domínio: ΒSword, ΓSpear, ΔBow
+79:Um jovem mago dedicado. Gasta mais SP|em magias e golpes poderosos.|Domínio: ΗStaff
+80:Uma maga inocente. Usa bem o SP e|tem muitas magias e habilidades.|Domínio: ΗStaff
+81:Aprendiz de sacerdote que encara trevas.|Alivia ataques elementais.|Domínio: ΓSpear, ΗStaff
+82:Uma clériga que cura os aliados.|Protege contra magia com suas preces.|Domínio: ΔBow, ΗStaff
+83:Lutador mestre em artes marciais.|Luta com contra-ataques fortes.|Domínio: ΑFist, ΓSpear
+84:Dama que luta com elegância brutal.|Consegue conter contra-ataques.|Domínio: ΑFist, ΒSword
+85:Atirador solitário de olhar frio.|Tiros de arco fortes de lugares altos.|Domínio: ΒSword, ΔBow
+86:Uma caçadora gentil do Submundo.|Ótima para acertar de muito longe.|Domínio: ΓSpear, ΔBow
+87:Um pistoleiro de saque rápido.|Bons combos com outros atiradores.|Domínio: ΑFist, ΕGun
+88:Caçadora de recompensas atrás de grana.|Consegue mais dinheiro e itens.|Domínio: ΔBow, ΕGun
+89:Um assassino que vive nas sombras.|Orgulha-se da alta esquiva.|Domínio: ΑFist, ΒSword, ΗStaff
+90:Uma bela garota ninja.|Movimentos ilusórios zombam do inimigo.|Domínio: ΑFist, ΒSword, ΗStaff
+91:Um orgulhoso devoto da espada.|Odeia táticas covardes.|Domínio: ΒSword, ΓSpear
+92:Donzela da espada que exorciza o mal.|Brilha de verdade nos duelos.|Domínio: ΒSword, ΔBow
+93:Um cavaleiro de defesa sólida.|Tem a maior defesa entre as profissões.|Domínio: ΓSpear, ΖAxe
+94:Um ladrão que vive de caçar tesouros.|Nível por nível, ninguém rouba melhor.|Domínio: ΔBow, ΕGun
+95:Um sábio que dominou a terra.|Luta melhor com Geo Effects fortes.|Domínio: ΑFist, ΗStaff
+96:Guerreira selvagem que vive com monstros|Ataca bem em equipe com monstros.|Domínio: ΓSpear, ΖAxe, ΔBow
+97:Guerreiro insano que curte batalhas.|Quanto mais dói, mais forte ele fica.|Domínio: ΒSword, ΖAxe
+98:Um feiticeiro que espalha desgraça.|Reduz o poder de todos os inimigos.|Domínio: ΓSpear, ΗStaff
+99:Diz ser um herói. Identidade secreta.|Ninguém foge como ele.|Domínio: ΑFist, ΕGun
+100:Guerreiro antigo de poder espiritual.|Usa bem magia e espada.|Domínio: ΒSword, ΗStaff
+101:Guerreiro com poder além do humano.|Todos os atributos são altos, mas...|Domínio: Nenhum
+102:Ídolo que leva os aliados à vitória.|Fortalece todos os aliados de uma vez.|Domínio: ΕGun, ΗStaff
+103:Monstro primitivo de corpo gosmento.|Ataques não mágicos são inúteis.|Tipo Magichange: ΒSword
+104:Um pequeno brigão de pavio curto.|Quanto mais deles, melhor eles ficam.|Tipo Magichange: ΖAxe
+105:Inseto diabólico que confunde as pessoas|Prevê ataques de perto.|Tipo Magichange: ΔBow
+106:Cogumelo que gosta de lugares úmidos.|Solta feromônios que enfraquecem damas.|Tipo Magichange: ΓSpear
+107:Fantasma trapaceiro. Absorve o mal do|espaço e o converte em poder mágico.|Tipo Magichange: ΗStaff
+108:Criatura misteriosa parecida com um gato|Acalma os inimigos com sua fofura.|Tipo Magichange: ΑFist
+109:O servo do Submundo.|Destinado a explodir se arremessado!|Tipo Magichange: ΕGun
+110:Um cadáver que despertou do túmulo.|Ganha energia comendo gente viva.|Tipo Magichange: ΕGun
+111:Boneca mágica que se move sozinha.|O corpo é imune a efeitos de status.|Tipo Magichange: ΔBow
+112:Uma flor maligna do Submundo.|Solta um aroma que cura.|Tipo Magichange: ΓSpear
+113:Um anfíbio sinistro.|Conhecido por ser muito perigoso.|Tipo Magichange: ΗStaff
+114:Uma ave imunda que traz má sorte.|Solta miasma sombrio sem motivo algum.|Tipo Magichange: ΖAxe
+115:Um mensageiro do além.|Convida inimigos fracos para a morte.|Tipo Magichange: ΗStaff
+116:Uma fera orgulhosa envolta em vento.|Quanto mais veloz, mais afiado o ataque.|Tipo Magichange: ΒSword
+117:Um dragão celeste que controla o vento.|Quanto mais alto, mais forte fica.|Tipo Magichange: ΔBow
+118:Uma diaba que seduz os homens.|Brinca com o coração e os enfraquece|Tipo Magichange: ΓSpear
+119:Um dragão revivido por uma maldição.|O corpo fóssil é difícil de perfurar.|Tipo Magichange: ΖAxe
+120:Uma manifestação da fúria da terra.|Nasceu com poder de regeneração.|Tipo Magichange: ΑFist
+121:Demônio invocado de outra dimensão.|Às vezes ganha ataques extras.|Tipo Magichange: ΕGun
+122:Demônio de fogo com corpo em chamas.|Batalha intensa pede mais poder.|Tipo Magichange: ΒSword
+123:Indefinido|Indefinido|
+124:Um baú do tesouro.|Ataque para pegar o conteúdo.|
+125:O Deus que governa o Mundo dos Itens.|Pode ser mais forte que o Overlord.|
+126:O Rep. que governa o Mundo das Classes.|Pode ser mais forte que o Overlord.|
+128:Geo Effect|Causa dano a cada turno.|
+129:Geo Effect|Recupera HP a cada turno.|
+130:Geo Effect|Ganha mais EXP ao derrotar.|
+131:Geo Effect|Ganha mais HL ao derrotar.|
+132:Geo Effect|Aumenta o ATK.|
+133:Geo Effect|Diminui o ATK.|
+134:Geo Effect|Aumenta a DEF.|
+135:Geo Effect|Diminui a DEF.|
+136:Geo Effect|Aumenta o número de ataques.|
+137:Geo Effect|Aumenta a taxa de esquiva.|
+138:Geo Effect|Não pode usar habilidades.|
+139:Geo Effect|Atributos dos inimigos sobem.|
+140:Geo Effect|Atributos dos inimigos sobem muito.|
+141:Geo Effect|Surge um clone do personagem.|
+142:Geo Effect|Teleporta ao acaso a cada turno.|
+143:Geo Effect|Não dá para passar.|
+144:Geo Effect|Não dá para erguer.|
+145:Geo Effect|Proíbe a mudança de cor.|
+146:Geo Effect|Só aliados sofrem dano a cada turno.|
+147:Geo Effect|Não sofre dano de ataques.|
+148:Geo Effect|Aumenta o movimento.|
+149:Geo Effect|Diminui o movimento.|
+150:Geo Effect|Proíbe ataques de perto.|
+151:Geo Effect|Proíbe ataques à distância.|
+152:Geo Effect|Aumenta o elemento Fire.|
+153:Geo Effect|Diminui o elemento Fire.|
+154:Geo Effect|Aumenta o elemento Wind.|
+155:Geo Effect|Diminui o elemento Wind.|
+156:Geo Effect|Aumenta o elemento Water.|
+157:Geo Effect|Diminui o elemento Water.|
+158:Geo Effect|Morte instantânea se o ataque acertar.|
+159:Geo Effect|Proíbe ataques em torre.|
+160:Geo Effect|Os painéis se expandem.|
+161:Geo Effect|Só inimigos sobem de nível a cada turno.|
+162:Geo Effect|Conclui a fase se um aliado pisar aqui.|
+163:Geo Effect|Fim de Jogo se alguém ficar no painel.|
+164:Geo Effect|Os inimigos se fundem.|
+165:Geo Effect|Dano e cura são invertidos.|
+166:Geo Effect|Ganha mais Mana ao derrotar.|
+167:Geo Effect|O dano é dividido entre o mesmo lado.|

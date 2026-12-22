@@ -1,0 +1,266 @@
+4367:Cê tá atrasado! A gente tava esperando! Por que demorou tanto, véi!?
+4368:Hmpf! Vocês de novo.
+4369:Hahahaha! O título de Líder dos Calouros vai ser dos irmãos Vato!
+4370:A gente já sabe tua fraqueza! Se prepara, maluco!
+4371:Calem-se! Eu não tenho fraqueza!
+4372:Heh... Então não se importa se eu contar, né?
+4373:O que será...?
+4374:É que... cê não tem amigos, bacana!
+4375:...E daí? Acham que existe alguém à altura do futuro soberano? Idiotas!
+4376:É, mas tipo, cê não quer ter pelo menos um ou dois amigos?
+4377:Não! Fracotes só servem para uma coisa: serem meus servos!
+4378:Mas e teus pais e irmãos? Cê não acredita nem na tua família?
+4379:Um verdadeiro demônio só depende de si! Descartei esse afeto de pai e filho há muito tempo!
+4380:Esse cara é de verdade, maluco! Nunca vi um aluno exemplar assim!
+4381:Só perceberam agora? Idiotas! Estou em outro nível!
+4382:(...Uau. Chego a sentir pena dele.)
+4383:(Esse menino cresceu sozinho, sem ter em quem confiar...)
+4384:Demônios sem convicção como vocês serão punidos quando eu for o Líder!
+4385:Primeiro, vou rabiscar a testa de vocês com caneta permanente! Muhahahaha!!
+4386:Ahhhhh! Que maldade! Socorro, galera!
+4387:(Argh, o que ele está fazendo...? Enquanto perdemos tempo, a senhorita Beryl pode estar em perigo.)
+4388:(Será que ela está bem...)
+4389:O que acharam!? Se aprenderam a lição, nunca mais fiquem no meu caminho. Entenderam?
+4390:Grh! Não vai achando que já ganhou! A gente ainda tem muito amigo, véi!
+4391:Preparamos uns amigos incríveis pra campanha das eleições de hoje.
+4392:...Pronto? Cê tá pronto, né? Apareçam! Os convidados surpresa de hoje!
+4393:...Bom dia, Mao.
+4394:Vocês... Então ainda não desistiram?
+4395:Escute, Mao! Nossa Milady foi levada pela PTA. É bem provável que volte como aluna exemplar.
+4396:...Deviam ficar felizes por ela. Qual é o problema?
+4397:Essa não seria nossa Milady! Nós a seguimos porque será a maior delinquente de todos os tempos!
+4398:Vai ficar de braços cruzados enquanto sua rival é raptada e sofre lavagem cerebral!?
+4399:E, sem uma rival, não vai deixar de servir como protagonista!?
+4400:Hmmm, então a Beryl vai sofrer uma lavagem cerebral?
+4401:Viu! Você se importa, sim!
+4402:Tonto! Não ligo para o que acontece com ela! Só acho as palavras "lavagem cerebral" muito românticas!
+4403:Entendi. Bom, esse é outro problema, mas dele a gente cuida depois.
+4404:Mas mesmo que essa Beryl vire o suprassumo do mal, para mim nunca será uma aluna exemplar!
+4405:Trapaça feita pelos outros não vale! Além disso, ela seria só um fantoche do School Board!
+4406:(Será que ele só está sendo teimoso?)
+4407:(Mas demônios não costumam ser sinceros. Talvez...)
+4408:Ei, Lorde Mao, você não gosta do jeito do School Board, né?
+4409:Claro que não. Odeio tudo e qualquer coisa que vá contra meus princípios.
+4410:Então por que você simplesmente não... os esmaga?
+4411:Hã? ...Esmagar?
+4412:É. As eleições foram criadas pelo School Board, certo?
+4413:Se quebrar as regras e destruir o School Board, a escola inteira saberá como você é mau de verdade.
+4414:E, se por acaso alguém for salvo no processo, ninguém pode acusar você de ter feito o bem.
+4415:Você...
+4416:(Será que ele caiu?)
+4417:Gostei, gostei, gostei! Violência, destruição, rebeldia! É a trinca do mal!
+4418:Você é bem malvado, Herói Falso. Ou era Almaz? Seu talento de demônio está melhorando.
+4419:Oh... Haha, viva eu...
+4420:Alto lá! Um demônio deve ser cruel, impiedoso e só! Ajudar os outros? Que atrocidade!
+4421:Demônios nunca estendem a mão! Ajudar é para ingênuos e tolos! Não admito isso de um demônio!
+4422:Hã!? Sr. Geoffrey?
+4423:...Cof. Perdão. Eu me exaltei um pouco.
+4424:Jovem Mestre, ser Líder dos Calouros é um marco importante. Não pode perder o foco agora.
+4425:Hmpf. Alunos exemplares adoram vadiar. Diga o que disser, já decidi. Vou esmagar o School Board!
+4426:Mas, Jovem Mestre...
+4427:Você só precisa abrir meu caminho. Eu faço maldades até me fartar... Não há mais o que falar.
+4428:...Ai, ai. Quando o senhor decide, não há nada que eu possa fazer. Isto não vai acabar bem.
+4429:Não me responsabilizo pelo que resultar disto...
+4430:...O Trio dos Perdedores ainda está aqui?
+4431:Somos os irmãos Vato, véi.
+4432:Como devem ter ouvido, vou abandonar a disputa. Vocês cuidam do resto.
+4433:Cê vai mesmo desistir de ser o Líder dos Calouros?
+4434:Cê acha mesmo que vai ser fácil esmagar o School Board, bacana?
+4435:É, cê vai acabar sofrendo lavagem cerebral também, véi!
+4436:...Percebi que o caminho de um demônio leva à rebeldia. Devo trilhar minha própria estrada.
+4437:Ugh... Cê é irado demais, véi. Mais irado que todo mundo que a gente conhece!
+4438:Hmpf. E então, onde fica esse School Board?
+4439:No nível mais baixo do campus... No Departamento de Educação!
+4440:Ahh, obrigada, Deus. Finalmente vi com meus próprios olhos a amizade entre rivais.
+4441:Isto não é amizade!
+4442:Calma, calma. Agora vamos logo destruir o School Board!
+4443:Ah, como posso agradecer? Jamais conseguiríamos sozinhas...
+4444:Ora, não achei que fossem mesmo nos ajudar. Só pode ser um milagre de Deus...
+4445:Ei, quem está fazendo isto sou eu, não Deus. E me agradeçam com algo concreto.
+4446:Ah, e não me entendam mal. Meu alvo é o School Board. A Beryl é problema de vocês.
+4447:Sim, claro. Nós entendemos￥
+4448:...Hmpf. Vou na frente.
+4449:Haha, lá vai ele. Como é teimoso...
+4450:Caro senhor Herói Falso... Muito obrigada.
+4451:Hã? Ah, de nada.
+4452:Devo-lhe por ter convencido o Mao. Deixe-me agradecer... Aceita este cachecol tricotado em nó de forca?
+4453:Ora, assim não vale. Então aceite estes tsurus de maldição que dobrei...
+4454:O-obrigado, mas não precisa. Valeu a intenção.
+4455:Ooh, viu isso, Asuka? Isso é ser humilde. É a primeira vez que vejo ao vivo. Uau...
+4456:Hahaha. Não sei se é um elogio ou uma ironia nada sutil...
+4457:Beryl...?
+4458:Milady! Você está bem?
+4459:Milady!?
+4460:Esperem, tem algo errado.
+4461:Ei, gente... Vamos aprontar umas travessuras?
+4462:Vamos apostar corrida nos corredores. Ou almoçar no meio da aula, e nem pagar.
+4463:Milady...? Mas está agindo como...
+4464:Uma aluna exemplar! Nossa Milady, delinquente de corpo e alma...
+4465:O School Board fez lavagem cerebral nela... Que horror! Não acha, Lorde Mao!?
+4466:...Lorde Mao?
+4467:*arf* *arf* Oh, desculpe. É um trabalho tão caprichado que me empolguei um pouco.
+4468:Você devia mesmo procurar ajuda... Em mais de um sentido.
+4469:Bobagem. Estou perfeitamente bem.
+4470:Huyahhh!!
+4471:Quê!? Você não está nada bem! O que está fazendo!?
+4472:Não! Milady!?
+4473:Ahh... Vou desmaiar...
+4474:Mao! Por que você fez isso!?
+4475:Não se preocupe. Era só uma falsa.
+4476:Olhem em volta... com atenção!
+4477:Hehehe... Vamos matar aula e contatar óvnis no telhado da escola.
+4478:Tehehehe... Vou queimar meus livros para assar batatas.
+4479:Quê!? São muitas senhoritas Beryl...
+4480:São... todas impostoras?
+4481:Mas são idênticas! Que prova você tem de que a que matou não era nossa Milady de verdade!?
+4482:Não há prova! Foi tudo instinto!
+4483:Quêêê!? Você não tem certeza!? E como pode estar tão orgulhoso!?
+4484:Analisei-as com minha sabedoria maligna e soube por instinto que não eram a Beryl. Precisa de mais?
+4485:Que... irresponsável!
+4486:Seu bom senso não funciona comigo. Não fui rival dela à força por tantos anos à toa!
+4487:E eu sinto isso com o coração! A verdadeira não está aqui!
+4488:...Não entendo em que critério você se baseia, mas parece mesmo confiante...
+4489:(O Mao acabou de dizer que sentiu com o coração? Tenho certeza que sim...)
+4490:(Será que é um grande passo no progresso dele?)
+4491:Mesmo assim... não consigo! Mesmo sendo impostoras, não posso lutar contra minha Milady!
+4492:Então fiquem aí de braços cruzados, assistindo.
+4493:Não espero que nenhum de vocês acredite em mim mesmo.
+4494:...Não! Eu acredito em você!
+4495:Hmpf, você é meu servo. Não precisa acreditar, só obedecer.
+4496:Viram? Entenderam agora? A verdadeira Beryl não está aqui.
+4497:Como você sabia? Nem nós conseguimos diferenciar...
+4498:Eu sei como, Kyoko. É porque nossa Milady e o Mao se reconhecem como rivais.
+4499:Oh, deve ser isso! Dizem que rivais se reconhecem e contam um com o outro, no coração.
+4500:Que bobagem. Guardem o falatório para depois.
+4501:...Acho que minha opinião sobre o Mao mudou... Um pouquinho.
+4502:Hehe, acho que ele tem potencial para ser um grande delinquente. Só está com vergonha e disfarça.
+4503:Hmm. Acho que o coração do Mao é mesmo complicado e do contra.
+4504:(Um coração bom e mau é um prato complicado, mas refinado, como massa ao molho rosé! Boom!)
+4505:(E o verdadeiro coração é o tempero secreto oculto nas profundezas do subconsciente!)
+4506:...Hã? Quem está aí?
+4507:...Deve ser imaginação minha.
+4508:Milady! Você está bem!?
+4509:...Meninas!? Por que estão aqui?
+4510:Está com boa cara, Beryl. Já terminaram sua lavagem cerebral?
+4511:Mao!? Tsk! Por que trouxeram ele!?
+4512:Desculpe, Milady. Só nós duas não tínhamos força suficiente...
+4513:Quem são vocês!? Eu ia começar a reeducação. Se interferirem, o castigo será severo!
+4514:Hmpf... Se vai ser a vilã, ao menos arranje falas melhores. Precisa revisar o básico do mal.
+4515:O quê!? Com quem acha que está falando!? Sou a presidente do prestigioso School Board!
+4516:Se não dá um exemplo melhor de vilania demoníaca, você é inútil! Que desperdício de espaço!
+4517:Melhor eu ser o presidente do School Board. Vou disciplinar o Submundo e encharcá-lo de maldade!
+4518:Você não entende o coração dos demônios! Tentou mudá-los com lavagem cerebral e reeducação!
+4519:Dá para trocar a mão por uma broca e lançar mísseis dos joelhos, mas nunca mudar o coração de verdade!
+4520:Você, que não sabe nada disso, não tem direito de presidir o School Board!
+4521:(É impressão minha ou ele está mais bravo do que deveria...?)
+4522:(Será que, no fundo, estava preocupado com a senhorita Beryl?)
+4523:Hyahyahya! Falou bonito, boom!
+4524:Quem mais está aí!?
+4525:Aroma de peixe grelhado... Um perfume delicado, porém rústico. Será que é!?
+4526:Kiiiiiaaaaahhhhh!
+4527:Eu sabia! Sr. Champloo!
+4528:Está livre das amarras. Escape como macarrão de geleia que escorrega pela garganta, boom.
+4529:Valeu, professor. Você me salvou!
+4530:Você aí! Tenho tanto a reclamar que nem sei por onde começar! Quem é você, afinal!?
+4531:Me chame de Champloo, Mestre do Punho da Cozinha Caos de Fogo e professor de Economia Doméstica!
+4532:Ouvi boatos de lavagem cerebral nos alunos, e aqui estou!
+4533:Champloo? Nunca ouvi falar de um professor com esse nome! Você não consta no corpo docente!
+4534:Heh, não ligo para o School Board! Sou um professor sem licença!
+4535:O que disse!? Não posso deixá-lo sair sem plano de saúde! Pouco me importa se tem licença!
+4536:Então ele pode dar aula... desde que receba os benefícios corretos?
+4537:Não vou assinar plano nenhum! Hya! Já provou a diferença entre galinha de concurso e caipira!?
+4538:Pouco me importa o gosto da galinha! Delinquentes estragam o sistema! Precisamos nos livrar deles!
+4539:Presidente! Se cair sal no seu café, você entra em pânico e põe um monte de açúcar!?
+4540:No meu café? Isso acabaria com ele! Não prestaria!
+4541:Mas é exatamente o que você está fazendo! Seu café é horrível!
+4542:Urgh! Mas... O que devo fazer!?
+4543:Se é mesmo uma educadora, tomaria a xícara inteira, salgada mesmo!
+4544:Sei lá... isso também é nojento.
+4545:Já não sei mais em quem acreditar...
+4546:Vocês tentam analisar com o cérebro! Aceitem com o coração e sintam as emoções! Boom!
+4547:Grr! Chega! Estou farta dos seus métodos de ensino sem licença!
+4548:Membros da PTA! É a vez de vocês! Aconselhem a delinquente e punam o professor sem licença nem seguro!
+4549:Esses caras são fortes! Temos que nos ajudar nesta luta!
+4550:Quem é que quer lutar uma batalha vergonhosa dessas!?
+4551:Hyahyahya! Não temam, alunos! Relaxem, como uma tigela gigante de pudim!
+4552:Provem uma colherada do verdadeiro poder do meu Punho da Cozinha Caos de Fogo!
+4553:Ugh, vocês são muito fortes... Admitimos a derrota.
+4554:Mas não desisti. Um dia vou acabar com cada delinquente e pôr todos os alunos no quadro de honra.
+4555:Hmpf... Acho que ela tentava trazer ordem ao Submundo do jeito dela.
+4556:Mas ela foi bem cruel...
+4557:Mao... Não achei que viesse me salvar. Devo agradecer?
+4558:Prefiro que não. Só retribuí o favor do ovo. É perigoso ficar devendo a você.
+4559:...Ops! Não era para dizer isso! Não vim te salvar de jeito nenhum. Vim esmagar o School Boar-
+4560:Ah, é mesmo? Então estamos quites. Haha.
+4561:Espere, não tire conclusões! Eu disse que não vim te salvar!
+4562:Hehehe... Tá bom, Mao. Fica assim então.
+4563:Um dia vou fazer um voluntariado para você que nunca vai querer retribuir. Até.
+4564:Kyoko, Asuka, vamos.
+4565:Tenham todos um bom dia.
+4566:Hmm. Parecem delinquentes, mas acho que não sofreram lavagem cerebral.
+4567:Tem razão. São foras da lei que escolheram, por vontade própria, o caminho da delinquência.
+4568:Entendi. Se é assim, tudo bem. Mas...
+4569:Aliás, por que está aqui, Sr. Champloo?
+4570:...Sério? Expliquei há uns 2 minutos. Além disso, uma luz distorcida começa a envolver a escola.
+4571:Uma luz distorcida?
+4572:Boom! Vocês logo verão. Desejem o caminho do sabor! Coração delicioso é tempero de verdade! Lembrem!
+4573:Hyahyahya! Ahyahyahyahyahya! Adeus.
+4574:Você entendeu alguma coisa?
+4575:Nadinha.
+4576:...Hm? O que está havendo? As eleições já acabaram?
+4577:Acabaram, sim, véi.
+4578:E então, quem é o Líder dos Calouros?
+4579:O líder é o Mao. Ou seja, cê, maluco.
+4580:Parabéns, Mao.
+4581:Eu sabia que você conseguiria.
+4582:Hehe. Que bom para você, Mao. É por isso que é meu rival.
+4583:Não me digam que armaram para todos perderem de propósito e eu virar o líder...
+4584:Hmpf! Adoro roubar, mas não suporto ganhar as coisas de graça! Espere, Beryl!
+4585:Calma lá. Quem presume faz papel de presunto, bacana.
+4586:Quem diabos é Presunto?
+4587:Pra nós, calouros, o School Board era um saco que ameaçava nossa liberdade. A gente comemora.
+4588:E, na real, tem um monte de demônio que já foi salvo pela Beryl.
+4589:Pra falar a verdade, ela já me salvou três vezes...
+4590:A gente tinha medo de levar fama de delinquente, mas queria salvar ela também. Todo mundo, maluco.
+4591:Ela tinha tantos fãs secretos assim, é? ...Meh.
+4592:Ela é meio esquisita, mas é uma boa menina.
+4593:E enquanto a gente enrolava, cê foi lá e salvou a Ber-
+4594:Eu não a salvei! Foi só coincidência!
+4595:...Enfim, tua coragem de não ligar pra fama de delinquente tocou nosso coração, bacana.
+4596:Os irmãos Vato e todos os calouros da Academia do Mal reconhecem cê como nosso Líder.
+4597:Cê é o único demônio que merece, véi.
+4598:Vocês...
+4599:...Chefe!
+4600:Hm...?
+4601:A gente pode te chamar de Chefe?
+4602:...Hmpf, façam como quiserem.
+4603:Chefe!
+4604:Chefe! Chefe! Chefe! Chefe! Chefe! Chefe! Chefe! Chefe! Chefe!
+4605:...O quê?
+4606:Uau... Parece que a escola inteira está tremendo.
+4607:*funga* Estou tão feliz por você...
+4608:Por que está chorando de repente?
+4609:P-porque... estou tão feliz...
+4610:Você não tinha amigos e agora tem todos os do Submundo... Estou muito contente. *funga*
+4611:Eles não são meus amigos! Já cansei de dizer: demônios apreciam a solidão!
+4612:Hã, tá bom, servos então. Todos aceitaram você, Lorde Mao. Estão te chamando de Chefe.
+4613:...Hmm. Bem, podia ser pior.
+4614:He he he... Esmaguei o School Board como queria e virei Líder dos Calouros.
+4615:Dois coelhos com uma cajadada! Meus cálculos malignos não falharam! Tudo conforme o plano! Hahaha!
+4616:...Ora, ora. Meus cálculos falharam.
+4617:O futuro soberano do Submundo não deveria se contentar com uma multidão...
+4618:A solidão é a fonte do poder. Depois de tantas lições sobre servos serem meras ferramentas...
+4619:Não posso deixar assim. Isto definitivamente... não é bom.
+4620:(Aconteceu muita coisa hoje, mas...)
+4621:(...Começo a achar que não é impossível um demônio abrir o coração!)
+4622:(Ele nunca é sincero e não admite nada, mas já não acho um objetivo absurdo.)
+4623:(Serei eu quem vai fazê-lo abrir o coração!)
+4624:O título de Almaz agora é [Demônio Mal Passado]!
+4625:Sob a tutela do Mestre Champloo, Mao, o Jovem Chef Escolhido, tornou-se o Líder dos Calouros!
+4627:Nem sei por onde começar a corrigir isso.
+4628:Mas os Gods of Cookery tramam dominar o mundo abusando do talento de Mao!
+4629:Não existe deus nenhum aqui!
+4630:Para aprender uma receita, Mao desafia a maré alta! Após muito treino, domina o Arremesso Giratório!
+4631:Isso já nem é comida!
+4632:Nos próximos [3 Minutos na Cozinha Inferior]! Episódio final: ~A Última Ceia de Mao~ Delicioso, boom!
+4633:Não venha com "boom" para o meu público!

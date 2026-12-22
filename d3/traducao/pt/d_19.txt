@@ -1,0 +1,253 @@
+569:Há um túmulo. [Aqui jaz Slappo]
+570:Ei, aluno exemplar. Queridinho do professor, é? Nós, calouros, não achamos você grande coisa.
+571:Diria o mesmo se eu contasse que nunca lavei as mãos... desde que nasci?
+572:Grh...! Que aluno exemplar. Nascer com um talento desses...
+573:Hmpf... Queira ou não, um dia vai reconhecer que sou o Aluno Exemplar No.1 da Academia.
+574:Demônio maldito, usando título de herói... Não é diferente daquela delinquente da Beryl, né?
+575:Soube que um amigo de um amigo pôs o título de herói de brincadeira e se deu mal. Vá se machucar, vá.
+576:Um amigo de um amigo? É lenda urbana típica... Não acredito em boatos tão idiotas.
+577:Aliás, é você quem fica fazendo amigos. Quem é o delinquente agora?
+578:Grh...
+579:Heh heh, não conseguiu vencer o diretor, né? Achou mesmo que venceria o Overlord só virando herói?
+580:Mrrhh... Não foi culpa minha. É tudo por causa deste título falso! Meus cálculos eram perfeitos!
+581:Ei, exemplar. Vai derrotar o dragão lendário? Duvido que consiga...
+582:E não entendo. Abrir seu coração? Virou namorado delinquente da Beryl, é?
+583:Heh... você não entenderia. Penso num nível que jamais compreenderia. Ser gênio é solitário.
+584:Você... abriu o coração?
+585:Heh, não dá para ver?
+586:Maldito delinquente...! É melhor tomar cuidado!
+587:Só porque é filho do Overlord não quer dizer que eu o aceite como Líder!
+588:Então tente me impedir à força. Se conseguir, claro.
+589:Pode vir! Vou vencer esta eleição! A "Luz Azul Atrás do Ginásio" sou eu!
+590:O que eu faço, chefe? Estou apaixonado. Pela garota fantasma do banheiro masculino.
+591:Ela costuma amaldiçoar quem entra, mas, depois da surra na eleição, me cobriu com uma capa vermelha...
+592:Quê!? Amor!? E com o poder do amor você abriu o chacra lendário!?
+593:Hum, o que se abre é o coração, não o chacra.
+594:O que é que está acontecendo!?
+596:Só pode ser brincadeira...
+597:Bom dia, pessoal! Que tal catarmos lixo na praia no nosso evento voluntário?
+598:Quem diabos iria!?
+599:...Que mudança repentina é essa? Que nojo.
+600:Isso não é ser durão de verdade... Essa boa vontade não tem alma.
+601:Os Prinnies atrapalham, então seu quarto é o único que não consigo limpar. Arrgh, é tão nojento...
+602:Pare, delinquente. Não saia limpando o quarto dos outros.
+603:Por que não? Tem algo que não quer que os outros vejam?
+604:Não! Não há nada disso! Só não gosto da ideia de ele ser limpo!
+605:O aluno que ficava aqui? Tá tão ocupado com voluntariado que me pediu pra ficar no lugar dele, dood.
+606:Isso é... estranhamente responsável, eu acho.
+607:Ouvi dizer que os irmãos Vato vão ganhar um prêmio de superdelinquentes.
+608:Vão poder andar com os veteranos superdelinquentes. Que inveja. Bom, para você tanto faz.
+609:Que ridículo...
+610:Uau, um prêmio! Droga, que inveja!
+611:Espera. Isso não é tipo ser refém?
+612:Estou de prontidão, por ordem dos veteranos. Dizem que pode haver guerra com o mundo humano...
+613:É fácil vir de lá, mas difícil ir daqui. Dizem que o Overlord restringiu a passagem.
+614:Por isso entramos tão fácil. ...Como é que eu volto?
+615:...Para ser sincero, estou aliviado por não ter havido guerra com o mundo humano. Por que será?
+616:É a natureza dos demônios. Ninguém quer isso de verdade.
+617:Hum, hã, é... Chefe, roubaram algo precioso de mim... Meu coração! A garota fantasma do banheiro...
+618:Hmm. Este roubo não tem nada a ver comigo.
+619:Mao, você é o chefe dele. Dá um consolo aí.
+620:Consolo...?
+621:Levei um fora da fantasma do banheiro... E ainda por cima ela roubou minha poupança...
+622:Não consigo mais confiar em garotas... ...Chefe, posso chorar?
+623:Não importa o que roubassem, eu jamais choraria. Nunca nem cogitei isso.
+624:Uau, chefe. Você mente bem.
+625:O Clube do Herói vive recrutando. Recusei e gritaram: "Você também vai me roubar!?"
+626:O que é que eu ia roubar...?
+627:Mais uma vítima dos roubos?
+628:[Prism-ish]? Que diabos, você é humano, né? Que nome idiota.
+629:Eu não escolhi este nome! Se não posso ser Red, me deixem ao menos ser Prism Gold!
+630:Você é um delinquente que não sabe o que é humildade.
+631:Chefe! Vi um assalto raro! De um lado havia uma garota humana!
+632:Uma garota humana? Essa não! Precisamos salvá-la!
+633:Não entenda errado. Quem estava assaltando era a humana.
+634:Aquela é humana!? Que fofa...! Acho que me apaixonei, chefe!
+635:Que tarado... Me olhando com esses olhos! Aposto que vai me empurrar quando eu me distrair.
+636:Eu... nem pensei nisso... Chefe, hum, hã, é...
+637:...Hã, anime-se.
+638:Ouvi dizer que havia um trio de demônios andando por aqui.
+639:Não me diga que um deles era o Overlord lendário, chefe?
+640:Chefe! Você consegue vencer o Baal, né!?
+641:É, deixe comigo.
+642:Heh heh. Você está agindo cada vez mais como um Overlord.
+643:Você é forte! É o que se espera de você, chefe!
+644:É.
+645:Aliás, chefe, vou contar com você, de homem para homem. Preciso falar sobre uma coisa...
+646:O quê? Ainda precisa de algo?
+647:...Haha, isso é trabalho de rei. Só mostra o quanto você é confiável.
+648:Há um túmulo. [Aqui jaz Popocha]
+649:Fui à aula sem querer e me dei mal, miau. Me deram bronca por preocupar todo mundo, purrr.
+650:Dizem que ensinam o básico do demônio nas aulas, mas os professores se negam até a isso? Nada mau.
+651:Farei a minha parte: matar aula e não pagar um HL de mensalidade.
+652:Dizem que ninguém sobreviveu ao supergolpe do diretor, miau. Acha mesmo que consegue vencer?
+653:...O [Assassino do Século] do meu pai, é?
+654:Ninguém sobrevive...?
+655:Não se preocupe. Calculei uma vitória perfeita.
+656:(Será que é verdade? Demônios mentem. Mas talvez eu possa confiar nessa segurança dele...?)
+657:Eu soube, miau. Você caiu na conversa de um herói falso, né, miau?
+658:Hehehe, bem feito, miau. É nisso que dá ser tão convencido, purrr.
+659:Grh. É tudo porque fui enganado pela mentira ardilosa deste farsante...
+660:Oh, que surpresa. Humanos também mentem na maior cara dura, é, miau?
+661:Eu não estava bem mentindo... E não é como se eu tivesse enganado você.
+662:Hmpf. Afinal, um herói humano é isso.
+663:Outro dia me perdi em outro prédio, miau. Aí a Beryl apareceu e me ajudou.
+664:Ela se mete na vida de todo mundo, aquela delinquente...
+665:Ah, claro que não agradeci, miau. Senão eu também seria delinquente.
+666:O School Board tomou meu jogo: "Jogo do Super Hero é coisa de delinquente", miau.
+667:Que motivo idiota para tomar. Devíamos usá-lo em pesquisas malignas.
+668:Mesmo com toda a sua pesquisa, você não venceu o Overlord...
+669:A Beryl foi pega pela PTA, miau. ...O School Board é maluco, miau...
+670:Hã? Está preocupada com a Beryl?
+671:De jeito nenhum! Não sou delinquente, miau! Ela me arrasta para doações e eu meio que a odeio, purrrr!
+672:Enfim, concentre-se nas eleições! Quero ganhar o "Adorável Espírito de Luta Depois da Aula"!
+673:Outro dia me apaixonei sem querer e roubaram um pedacinho do meu coração, miau.
+674:É porque você não depositou seu coração no banco.
+675:Chefe, você deposita tudo, miau? Que esperto. Assim não corre risco de se apaixonar.
+676:(Hã, demônios também se apaixonam?)
+677:Ei, ei, dizem que tem algo bem divertido na Sala Audiovisual, miau. Quer ir comigo?
+678:Desculpa. O Mao está deste jeito, então...
+680:Não vendem uniforme na loja da escola, miau. Por que será, miau?
+681:Idiota. Acha que existe uniforme na Academia do Mal?
+682:Quê!? A moral exige saia abaixo do joelho, meia dobrada e cabelo comportado, miau! Atualize-se!
+683:...E eu pergunto: como você ia usar um uniforme, afinal?
+684:Dizem que o Líder do Segundo Ano é muito bom em liderar, miau.
+685:Um estilo bem diferente do de alguém que eu conheço, miau.
+686:Grhh... Quer que eu enfie você no micro-ondas?
+687:Joguei o jogo do Super Hero, miau. Ele é maravilhoso, miau. Um modelo de delinquente, purrr.
+688:Jogos do Super Hero, é? Eu também usava como exemplo.
+689:Mas só se joga uma hora por dia. Tenho que seguir essa regra, miau.
+690:Claro. E não se esqueça de sentar longe da TV.
+691:Quê? As salas dos veteranos estão aqui? Preciso ir cumprimentá-los, miau.
+692:Você foi às salas dos veteranos, miau? Um veterano me disse que lá tem um item amaldiçoado...
+693:Todo aluno exemplar devia ser amaldiçoado, miau.
+694:Quem reza pela infelicidade dos outros não pode se dizer durão de verdade.
+695:Os Diez Gentlemen voltaram das excursões, miau. São delinquentes de muita confiança, miau.
+696:Oh hoh, os Diez Gentlemen, é? Será uma batalha decisiva. Ou caem eles, ou caímos nós.
+697:Hã? O Herói e a Princesa não tinham voltado ao mundo humano, miau?
+698:De fato. Voltamos para nossa lua de mel.
+699:Espero que a gente consiga voltar para casa...
+700:Os banheiros entupiram, miau... Overlord, dê um jeito nisso, por favor.
+701:Por que me faz um pedido tão reles?
+702:Overlord Mao, assim ninguém o seguirá. Aceite tudo e delegue o trabalho, como líder.
+703:Certo, então faça você!
+704:Dizem que o Overlord lendário é bem baixinho, miau. Que pouco digno, miau.
+705:Meu pai era bem alto...
+706:Baixo ou com chulé, não importa: se for forte, para mim serve!
+707:...Você só quer lutar, né?
+708:Por que não pergunta a um tabuleiro ouija, miau? É a maior febre na minha turma, miau.
+709:Nem com isso consegui achar minha letra "a".
+710:Eu vi o Overlord lendário, miau! Ele era, tipo, bem pequeno e fofo! Não é mentira, miau!
+711:Oh hoh, ele é fofinho, é? Como ele é? Tem alguma coisa na cabeça?
+712:Miau, hum... ...Só ouvi de um demônio que disse que viu, miau. Hehehe.
+713:Tem uma criança se gabando de ser Overlord, miau. Não pode ser o Overlord lendário, né?
+714:Uma criança não pode ser Overlord.
+715:Mas você também é praticamente uma criança.
+716:O que o Overlord lendário quer roubando essas coisas esquisitas, miau?
+717:Quê!? O Overlord lendário é o Tyrant Overlord Baal, miau!? É perigoso demais para mim, miau!
+718:Hahahaha! Se eu levar a sério, o Baal não é nada a temer!
+719:Tá bom, miau. Se o Overlord diz que está tudo bem, então está, né?
+720:Quantas vezes já fui enganado por essa confiança dele?
+721:Eu vi "aquilo", miau. Onde será que está agora?
+722:Você sabe mesmo o que é "aquilo"?
+723:Hehehe, é "aquilo", né? Claro que sei, miau. Não fique vermelho.
+724:Há um túmulo. [Aqui jaz Erynboi]
+725:Quem se destaca é esmagado. Acontece muito nesta escola, gii.
+726:Vi que está posando de lobo solitário, mas cuidado com as costas, gii.
+727:Heh heh heh heh... Assassinato? Pode vir! Vou transformá-lo em experimento!
+728:Banque o durão, mas evite os veteranos, gii. Não estou brincando... Você vai morrer, gii.
+729:Antigamente vinham tantos heróis derrotar o diretor, gii. Mas ultimamente não vem nenhum, gii.
+730:Ele é famoso como o Overlord mais forte, então devem evitá-lo. Só tolos imprudentes viriam, gii.
+731:Vejo um tolo imprudente bem aqui.
+732:É... E sou um idiota que foi pego pelo filho antes mesmo de ver o Overlord.
+733:Quem rouba seu coração controla tudo o que você faz, gii. Deposite no banco para protegê-lo.
+734:Existe mesmo a expressão "vender a alma ao diabo". Que medo...
+735:Nesta escola, salas aparecem e somem todo dia, gii.
+736:Por isso nunca vamos ao prédio desconhecido, gii. Mesmo assim, muitos alunos somem, gii.
+737:Que vida escolar mais assustadora...
+738:Conhece o Líder do Segundo Ano? Dizem que nunca perdeu uma Eleição Estudantil, gii.
+739:Oh...? Um líder firme, é?
+740:Mas o Líder dos Calouros muda todo ano nas eleições, gii. Quem será que ganha este ano, gii?
+741:Heh heh heh, que pergunta idiota...
+742:Nenhum calouro está do seu lado, gii. Do segundo ano, muito menos. Esforce-se para sofrer, gii.
+743:Então você também quer ser o Líder?
+744:Claro, gii. Não me confunda com um cogumelo comum, gii.
+745:Chefe. Vai continuar sendo o modelo exemplar dos calouros, gii?
+746:Há um boato de que você foi à aula, mas é mentira, né, gii? Confio em você, chefe, gii.
+747:Confia? Se quer ser aluno exemplar, não use essa palavra. Demônios nasceram para a traição.
+748:Ooh, essa frase é boa, chefe, gii.
+749:...Eu soube, gii. Você regrediu a bebê, gii.
+751:Ooooohh! Que fofinho, gii...￥
+752:Os veteranos me disseram, gii. Delinquentes não podem falar com alunos exemplares, gii.
+753:Mrrh. Há pouco tempo vocês viviam atrás de mim com "Chefe, chefe"...
+754:...Está se sentindo sozinho, Mao?
+755:Não seja idiota! Isso é emoção de fracos!
+756:A senhorita Beryl é a primeira formanda, gii. Mas não vai se destacar por muito tempo, gii.
+757:Planejamos repintar em breve as lendas que você criou, gii.
+758:Hehehe, tentem. Não perco para durões falsos.
+759:Preciso implorar e obrigar o professor a passar lição de casa hoje, gii.
+760:E têm que mudar a regra de só dar prova no fim de cada século, gii. *resmungo resmungo*
+761:Um delinquente tem que seguir as regras da escola, gii.
+762:Heh. A Academia do Mal só tem uma regra... "Não siga as regras da escola!"
+763:Como é que eu vou seguir uma regra dessas?
+764:Um delinquente tem que acreditar nos veteranos, aconteça o que acontecer, gii.
+765:E se eles o traírem? Confiar é um ato que só vai fazê-lo se sentir idiota.
+766:Um delinquente não pode questionar nada, gii.
+767:Está errado. Isso não é um demônio com orgulho. Vamos, acorda logo.
+768:Líd... não, Overlord Mao. Está procurando algo, gii? Tem havido tantos roubos ultimamente.
+769:É tão frequente assim? Quem faz isso, e por quê? Seja como for, vou reformá-los!
+770:Master Bigster sem a letra "a" é como macarrão sem queijo, gii
+771:Não, é queijo sem macarrão.
+772:Que segredo será que se esconde na letra "a" dele...?
+773:Um cara com fantasia estranha chorava por causa de amigos ou algo assim, gii.
+774:Amigos, é...?
+775:Se está preocupado, por que não vamos procurá-lo?
+776:Por que eu me preocuparia!? Se ele quer amigos, pode... *cof* Esqueça.
+777:O Sticky Monster é coberto de cogumelos e tem ventosas nos pés, gii. Pode acabar com ele, gii?
+778:Quem diabos encostaria nisso?
+779:Dizem que a Rosen Queen tem filiais por toda parte, gii.
+780:Estão empenhados em se expandir, é? Um dia, quando me der vontade, vou tomar conta de tudo.
+781:Há um trio estranho de demônios por aí, gii. São fortes. Acima de Demon Lord. Cuidado, Overlord Mao.
+782:Acima de Demon Lord e andando com outros demônios? Que raro. São um trio de amiguinhos?
+783:Líder, quem procurava o Overlord lendário voltou todo surrado. Escreveu isto e morreu, gii.
+784:"B"
+785:"B"... É a mensagem dele antes de morrer? Hmm... B, bê, ba...
+786:Ah, entendi! "O Overlord é um babaca"! É isso! Sem dúvida!
+787:Está falando de si mesmo?
+788:Tyrant Overlord Baal... Quem eu vi lá... era mesmo o Tyrant Overlord, gii?
+789:...Não, esqueça o que eu disse, gii. Lutar contra ele é pura idiotice, gii.
+790:Não precisa se preocupar. Eu vou vencer.
+791:Líder...
+792:Então o Tyrant Overlord não roubou nada, afinal, gii.
+793:Não, ele roubou nosso tédio.
+794:Hahaha. Boa, Mao.
+795:Há um túmulo. [Aqui jaz Saya]
+796:Outro dia conheci uma delinquente terrível. Frequência perfeita, contra o professor, e ainda faz faxina.
+797:Dizem que às vezes ela força outros alunos a fazer o bem. Que delinquente horrível...
+798:...Existem delinquentes? São o lixo do Submundo.
+799:E aí, como é ser um demônio?
+800:...A pior coisa do mundo.
+801:Com o tempo você se acostuma. Ninguém é mais livre que os demônios. Curta sua vida de demônio￥
+802:Acho que não tenho liberdade nenhuma...
+803:Já foi ao prédio antigo da escola?
+804:Meu primo foi e nunca voltou. Um delinquente vizinho também sumiu lá.
+805:Que escola terrível...
+806:É? Acontece bastante. Hahahaha.
+807:Existe um chef lendário que prepara uma refeição na velocidade da luz.
+808:Dizem que é o professor de Economia Doméstica, mas os boatos da escola erram tanto...
+809:Já que falou disso do nada, imagino que esse professor vai aparecer logo.
+810:Não diga isso. Vai estragar a surpresa...
+811:Por um instante, o estranho que falava com os irmãos Vato parecia o Super Hero. Mas não era.
+812:É jogo demais, ou anime demais.
+813:Hehe, deu para notar? Estou com quase 10 mil horas... Às vezes durmo jogando. E até sonho...
+814:Ah, eu entendo a sensação.
+815:Todos estão tão empolgados.
+816:...Eu? Não participo. Mas isso não quer dizer que sou delinquente. É só mais divertido assistir￥
+817:É o que se espera de um demônio. Tudo no seu ritmo...
+818:Cá entre nós, o School Board quase fez lavagem cerebral em mim.
+819:Fiz um zumbi prisioneiro do amor. O coração dele quase se abriu, e me levaram... Que bom que sumiram.
+820:Hoh, prisioneiro do amor? O que fez, e até onde? Quero ouvir cada detalhe. Heh heh heh...
+821:Chefe! Você é, tipo... meio tarado?
+822:Esbarrei no recrutador do Clube do Herói. Dizem que é do segundo ano, mas não parecia de alto nível.
+823:No Submundo vocês chamam isso de delinquente, né?
+824:Dizem que em outro Submundo havia alguém chamado Herói das Trevas.

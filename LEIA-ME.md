@@ -1,0 +1,61 @@
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.7
+
+## Jogar
+Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
+Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
+
+- F1 (ou Start+Select): menu do jogo com Video, Filtros, Teclas, Sistema, Cheats e Personagens.
+- Segurar Espaco: acelera o jogo (x3). A tecla muda em F1 > Teclas ou no launcher.
+- Registros de cada partida: `dados\logs`. Saves e opcoes: `dados`.
+- Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
+
+## Mudancas
+0.7
+- Corrigido: a musica podia parar de repente e a cena seguinte ficava em tela preta para sempre. Era um aviso perdido entre as threads de som.
+- Corrigido: textos de menu que passavam da caixa (cerca de 290 encurtados).
+- Launcher novo em vidro, claro ou escuro: Inicio com o ultimo save, Video com predefinicoes, Controles com troca de teclas, Saves com backups e Extras.
+- Icone novo no jogo e no launcher.
+- F1 em vidro, com cheats: HP e SP infinitos, derrotar com 1 golpe, HL, multiplicador de EXP. Por personagem: nivel, mana e atributos.
+- Retratos dos personagens refeitos por IA (367), em `texturas\retratos.d3p`. Aparecem com "Personagens e texturas" em HD. Para voltar aos originais, tire o arquivo da pasta.
+- Ultrawide: o mapa ocupa a tela toda; menus, textos e ilustracoes ficam no centro. F1 > Video > "Formato da tela".
+- Velocidade do jogo x1, x1.5, x2 e x3 em F1 > Sistema. Botoes Xbox ou PlayStation na tela, automatico pelo controle.
+
+0.6
+- Launcher em portugues, ingles, japones e espanhol. Funciona com mouse, teclado e controle Xbox.
+- Opcoes: idioma do jogo, tela, resolucao, resolucao interna, ampliacao, personagens, filtro, V-Sync e FPS.
+- Backup dos saves: automatico antes de cada partida aberta pelo launcher, quando algo mudou. Ficam os 20 mais novos em `dados\backup`. Da para restaurar pelo launcher.
+- Atalho na area de trabalho, pasta dos saves e troca da pasta do jogo.
+- F1 > Sistema: saiu o teste de aviso de trofeu, que era do Disgaea D2.
+
+0.5
+- F1 > Filtros > "Personagens e texturas": HD (padrao), Pixel perfeito ou Original. Troca na hora, sem reiniciar.
+- HD: contorno dos personagens, icones e retratos redesenhado na resolucao da tela; cenario e interface com ampliacao bicubica.
+- Pixel perfeito: pixels do PS3 nitidos, sem borrao.
+- Substitui "Contorno nos personagens", que era do Disgaea D2 e nao fazia efeito aqui.
+
+0.4
+- Traducao PT-BR: historia inteira, finais, pos-jogo, conversas da base, menus e guias. Nomes de magias, armas, itens, classes e clubes ficam em ingles.
+- Liga sozinha com o idioma Portugues no F1. Em English, o jogo fica como no disco. A troca vale ao abrir o jogo de novo.
+- O disco nao e alterado: o jogo monta uma copia traduzida em `dados\traducao` na primeira abertura (57 MB).
+- Se faltar `traducao\ptbr.d3t` ao lado do executavel, o jogo abre em ingles.
+
+0.3
+- Retangulos em volta de personagens e icones: corrigidos. O D3D12 agora usa o filtro e a repeticao que o jogo pede em cada textura.
+- Resolucao de saida: a do monitor, enquanto nada for escolhido no F1.
+- Registro vazio ou pela metade: corrigido (falta confirmar no Windows).
+
+0.2
+- Limite de desenhos por quadro: 2.048 -> 8.192. HUD e dialogos eram descartados nos mapas 3D.
+- Linha `[FPS]` no registro a cada 10 segundos.
+
+## Testado (executavel do Windows no Wine, D3D12 por software)
+0.7: launcher (5 paginas), menu F1, cheats em batalha (EXP x64, 1 golpe), retratos HD, ultrawide 21:9 na base, em cena e em batalha, pulo de cena repetido, musica com atraso forcado.
+Antes: titulo, saves, base, dialogos, tela cheia, filtros, batalha, traducao, backup e restauracao.
+
+## Ainda nao testado
+HP infinito levando um golpe, velocidade x2/x3 e a tecla de acelerar, troca de teclas no launcher novo, controle e troca de pasta no launcher. fps em placa de video real, som em caixas reais, video de abertura, ultrawide em monitor real.
+
+## Codigo
+`fonte-disgaea3.tgz`: projeto `d3`, correcoes do codigo gerado (`tools/corrigir_lift.py`) e do SDK (`sdk-disgaea3.diff`).
+Traducao: `traducao/`. Base: port do Disgaea D2 1.0.56 e ps3recomp (MIT).
+Nao distribua o executavel: ele contem codigo convertido do jogo. Publique so o codigo-fonte.

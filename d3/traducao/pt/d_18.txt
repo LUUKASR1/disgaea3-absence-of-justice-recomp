@@ -1,0 +1,567 @@
+0:Há um túmulo. [Aqui jaz Geoffrey]
+1:Há um túmulo. [Aqui jaz Prilin... dood]
+2:Escolha seu destino, Jovem Mestre.
+3:Oh? O senhor não ia ao Banco do Coração? Fale com a pessoa logo ali.
+4:Vai partir sem o Jovem Mestre? Está mesmo virando um demônio. Por favor, vá aonde quiser.
+5:...... O Banco do Coração é logo ali...
+6:Já foi à enfermaria? Recupere seu HP e SP, ou terá problemas na batalha.
+7:Sei muito bem disso. Pare de me tratar como criança.
+8:E lembre-se de salvar antes de entrar numa batalha...
+9:Sim, eu sei, eu sei! Vou salvar, não se preocupe.
+10:Francamente, você é um demônio e vive se metendo na minha vida.
+11:Igualzinho a... outra pessoa.
+12:O Banco do Coração ainda não abriu, então preparei umas aulas sobre combate.
+13:Hmpf... Como ousa um reles herói falso causar tantos problemas.
+14:Desculpa...
+15:Deixe disso, Geoffrey. Já decidi que vou. Ande logo e me conecte ao Departamento de Educação.
+16:...Entendido. Eu já previa e tentei conectar as dimensões, mas há uma trava de segurança.
+17:Segurança?
+18:Sim. O sistema exige um item de nível 10 ou mais para abrir a conexão com o Departamento.
+19:Qualquer item serve. Basta descer até o nível 10 do Mundo dos Itens para ele chegar ao nível 10.
+20:Que sistema mais com cara de jogo...
+21:Talvez você só esteja tentando nos atrapalhar.
+22:Não, não, nem um pouco.
+23:Alguém que deseja seu crescimento deve ter lhe dado estas provações de presente.
+24:Ótima ocasião. O Mundo dos Itens é essencial para um demônio crescer. Vá com calma e aproveite...
+25:O senhor precisará de um item de nível 10 ou mais para ir ao Departamento de Educação.
+26:Fale com a guia do Mundo dos Itens e entre em qualquer item, até o nível 10.
+27:Ah, assim é que se faz, Jovem Mestre. Vejo que conseguiu um item de nível 10 ou mais.
+28:O portal do Departamento de Educação vai se abrir. Não o impedirei. Cause o estrago que quiser.
+29:Soube do segundo ano? Previ que isto aconteceria e abri um portal para as salas deles.
+30:...Hmpf. E o que há de tão especial nisso?
+31:O portal para as salas deles é conhecido por estar sempre fechado.
+32:Dizem que além do portal há um lugar vasto e perigoso. Por favor, tenha cuidado.
+33:Previ que isto aconteceria e preparei um portal para o céu. Já pode atacar as salas dos veteranos.
+34:O senhor age mesmo rápido. Eu também já estou ficando mal-acostumado, Sr. Geoffrey.
+35:Hmhmhm...
+36:Previ que isto aconteceria e já conectei um caminho pro mundo humano também, dood.
+37:Certo! Nada mau para um Prinny.
+38:Não devia ter feito isso...
+39:Não fui eu, dood. Já tava conectado quando eu cheguei.
+40:Então... quem foi?
+41:Eu não me preocuparia muito com isso. Escolha seu destino, dood.
+42:Escolha seu destino, dood.
+43:Vai às profundezas do coração?
+44:Vou. Quero sacar o título daquele herói falso. Sabe onde está?
+45:Sim. Segundo testemunhas residentes, ele voou direto para a parte mais funda do seu coração.
+46:A parte mais funda...? Por que tudo em você tem que ser tão difícil?
+47:É tão longe assim?
+48:As profundezas do coração são vastas e complicadas. Por favor, cuidado para não se perderem.
+49:Também não é bom pegar as coisas nem mexer nelas.
+50:O importante só muda se o verdadeiro coração quiser, mas o resto muda fácil. Tenham cautela.
+51:Fique tranquila. Não vou deixá-lo encostar em nada e, mesmo que encoste, não mudo tão fácil.
+52:Deseja entrar nas profundezas do seu coração?
+53:Parece que faltam flags ativadas, dood. Mas, por via das dúvidas... (Talvez tenha vindo pelo [Teste])
+54:Você não tem direito de escolher... dood.
+55:Escolha o lugar da sua morte... dood.
+56:Você conseguiu, estou impressionado. Concluiu 100% da X-Dimension.
+57:Agora será respeitado e temido por todos os demônios como o Conquistador da X-Dimension.
+58:Este é um presente meu. Nada mais justo, Conquistador.
+59:Não se contente com isso. Mire ainda mais alto. A maestria de um demônio não tem fim...
+60:Você concluiu 80% da X-Dimension. Enfim começa a enxergar seu verdadeiro objetivo.
+61:Suas lutas são dignas de elogio. Tome isto.
+62:Tenho a honra de guiá-lo pela X-Dimension...
+63:Concluiu 60% da X-Dimension. Talvez um dia esteja no topo de uma pilha de demônios... Não, impossível.
+64:Ao menos lamento as provações que o aguardam. Tome isto.
+65:...Chegou até aqui. Não vá morrer tão fácil.
+66:Você concluiu 40% da X-Dimension. Devo dizer que é bem surpreendente.
+67:Eu o reconheço como adepto da X-Dimension. Eis a prova. Vamos, aceite.
+68:É cedo demais para achar que conquistou a X-Dimension.
+69:Lembre-se sempre: você é só um recém-nascido à luz de guerreiros mais poderosos.
+70:Você concluiu 20% da X-Dimension. Parece mais habilidoso do que pensei.
+71:Concedo-lhe isto como prova do seu direito de desafiar mais da X-Dimension.
+72:O caminho de carnificina só continua. Não pense que voltará vivo.
+73:Este é o destino dos ascetas tolos. De agora em diante, pode desafiar a X-Dimension de cada mapa.
+74:Deixo uma aberta como presente, mas tenha cuidado. Não me responsabilizo...
+75:Este é o covil do tigre, só para os mais fortes. Bem-vindo à X-Dimension. Creia nos seus poderes.
+76:Você também procura um lugar para morrer... dood?
+77:Há um túmulo. [Aqui jaz Pleinair]
+78:As aulas estão suspensas por motivos de adultos...
+79:Todos os Reps. pegaram resfriado... A Assembleia de hoje foi cancelada...
+80:Dia do Prinny... A Assembleia está fechada...
+81:Ir para a sala de aula...?
+82:・Ir para a Sala de Aula
+83:・Sair
+84:Qual tutorial...?
+85:・Salas de Aula
+86:・Trocar Lugares
+87:・Clubes
+88:・Assembleia
+89:・Como usar a Assembleia
+90:[Tutorial: Salas de Aula]
+91:A sala de aula é a base secreta onde cês tramam pra derrotar o Overlord, dood.
+92:Trocar lugares aumenta a chance de equipe, a Assembleia dá vantagens e os Clubes afetam a batalha...
+93:É na sala de aula que cê prepara tudo antes de entrar em batalha, dood.
+94:Coisas malucas e inesperadas podem acontecer, é um lugar cheio de manhas. Boa sorte, dood.
+95:[Tutorial: Trocar Lugares]
+96:Trocar Lugares é um sistema emocionante pra ficar mais perto da sua paixonite.
+97:Trocar lugares aumenta a chance de Ataque em Equipe na batalha, dood.
+98:Primeiro, em Trocar Lugares, escolhe com quem cê quer fazer equipe e põe do seu lado, dood.
+99:Isso aumenta a chance de a equipe se formar quando ele estiver ao seu lado no ataque.
+100:Preveja quem vai lutar mais vezes ao seu lado e arrume os lugares pra facilitar as batalhas.
+101:[Tutorial: Clubes]
+102:Escolhe [Definir Clube] no menu pra entrar nos clubes, dood.
+103:Clubes têm muitas funções e efeitos. Bem definidos, deixam as batalhas mais fáceis, dood.
+104:Personagens do mesmo clube se apoiam como equipe na batalha.
+105:Além das funções e dos efeitos do clube, também tem uma nova vantagem emocionante.
+106:Por exemplo, o presidente do clube pode usar a magia de qualquer membro ao lado dele na batalha.
+107:O presidente também ganha bônus dos membros. Não é justo, mas quem mais ganha é ele, dood.
+108:E, se um humano e um monstro são do mesmo clube, podem se transformar com [Magichange] na batalha.
+109:E tem ainda mais sistemas misteriosos(?) escondidos nos clubes, então experimenta tudo, dood.
+110:Quem sabe bem mais do que eu chama essa troca de vantagens dos clubes de [Extra Gain], dood.
+111:[Tutorial: Assembleia]
+112:A Assembleia da Academia do Mal é uma batalha sangrenta onde se arrisca a vida.
+113:Mas, bem usada, é um paraíso que realiza todos os seus desejos, dood.
+114:Primeiro escolhe quem abre a Assembleia, depois escolhe um tema, dood.
+115:Pra propor um tema, precisa de Mana. É gasta a Mana de quem abre a Assembleia.
+116:Dá pra criar colegas (aliados), mudar os produtos da loja ou a força do inimigo.
+117:Se conseguir a aprovação da maioria dos representantes, seu desejo é atendido, dood.
+118:Mas, se a maioria for contra, dá pra desistir ou convencer todos à força.
+119:Temas avançados são mais difíceis de aprovar, então propõe os que estão ao seu alcance, dood.
+120:Como usar a Assembleia. Qual deseja ver?
+121:・Como Ganhar Mana
+122:・Criar Colegas
+123:・Reencarnação
+124:・Propor Temas
+125:・Técnicas de Aprovação
+126:[Tutorial: Como Ganhar Mana]
+127:Pra usar a Assembleia, em geral cê precisa de Mana, dood.
+128:Mana é a energia que se ganha ao derrotar inimigos na batalha.
+129:Quanto mais forte o inimigo derrotado, mais Mana. É assim que funciona, dood.
+130:Só quem derrota o inimigo ganha a Mana, então pensa bem em quem vai dar o golpe final.
+131:Também dá pra usar [Mana Potions], à venda na Loja Geral, pra ganhar mais Mana, dood.
+132:Se tiver dinheiro sobrando, é um bom jeito de gastar, dood.
+133:[Tutorial: Criar Colegas]
+134:Sem colegas é solitário, né? Então bora criar uns.
+135:Na Assembleia, dá pra criar os colegas que cê quiser, dood.
+136:No começo cê tem pouca Mana, então só dá pra criar colegas de Nível de Entrada baixo.
+137:Mesmo com muita Mana, precisa da aprovação dos Reps. pra criar os de Nível de Entrada alto, dood.
+138:Tem alguns jeitos de aumentar a variedade de profissões dos colegas.
+139:Por exemplo, subindo uma Lady Fighter até certo nível, dá pra criar uma Valkyrie, dood.
+140:Subir dois personagens de profissões diferentes pode liberar uma nova que combina as duas.
+141:Dizem que há profissões ocultas também. Achá-las é uma tarefa importante. Boa sorte, dood.
+142:E os monstros que cê derrota na batalha também entram na lista dos que dá pra criar.
+143:Tem muitos jeitos de usar a gente, os monstros, então dá uma chance pra nós também, dood!
+144:[Tutorial: Reencarnação]
+145:Na Assembleia há um tema chamado "Reencarnação", dood.
+146:Reencarnar é começar uma nova profissão e recomeçar do nível 1, dood.
+147:Mesmo no nível 1, o nível da vida passada e o Nível de Entrada aumentam os atributos base.
+148:E, reencarnando em outra profissão, dá pra aprender habilidades e Evilities que a antiga não tem.
+149:Então, planejando bem as reencarnações, dá pra criar um personagem ainda mais forte.
+150:Reencarne várias vezes e crie o colega mais forte de todos, dood!
+151:[Tutorial: Propor Temas]
+152:Cumprir certas condições libera mais temas para propor na Assembleia.
+153:No começo é só criar colegas e mudar os itens da loja, mas depois cê vai querer mais.
+154:Os temas que precisam de aprovação são decididos pelos votos dos representantes.
+155:Os pontos do voto dependem da influência (nível) do Rep., então maioria nem sempre é aprovação.
+156:Abra o menu com o botão △ pra começar a votação, dood.
+157:Com mais pontos a favor do que contra, o tema é aprovado.
+158:Há temas úteis pra estratégia, outros que te fazem Rep. e outros bem estranhos e aleatórios.
+159:Enfim, se quer curtir a vida de demônio, tem que usar a Assembleia, dood.
+160:[Tutorial: Técnicas de Aprovação]
+161:Se cê é um demônio, use qualquer trapaça pra aprovar seu tema.
+162:Primeiro, olha os Reps. antes de votar. (Dá pra ver o status deles antes ou durante a Assembleia.)
+163:Se um Rep. influente (nível alto) for contra, um suborno pode fazer ele concordar.
+164:Põe o cursor no Rep. que vai receber o suborno e aperta ○ pra escolher o item.
+165:Há itens feitos especialmente pra suborno, então aproveite esses, dood.
+166:Se o Rep. influente aceitar o suborno, cê ganha um bom número de pontos a favor.
+167:Mas, se mandar algo que ele não quer, o efeito é o contrário, dood.
+168:A simpatia ou antipatia de cada Rep. continua nas próximas Assembleias, então não é desperdício.
+169:Além disso, o suborno também afeta os outros Reps. da mesma espécie.
+170:Há espécies rivais entre os Reps., então subornar um lado pode desagradar o outro.
+171:Quando terminar, aperta △ pra abrir o menu e escolhe [Votar] ou [Voltar à Sala de Aula].
+172:Se não tiver confiança, dá pra retirar o tema, mas a Mana usada não volta.
+173:Mesmo que gostem de cê, demônios são caprichosos, então há chance de votarem contra.
+174:Mas, se negarem depois de tanto suborno, dá raiva, né? Dá vontade de matar, né!?
+175:Nesse caso, [Convencer à força]! O que acontece... cê vai ter que descobrir, dood￥
+176:Bem-vindos à Assembleia, dood.
+177:Os Reps. já vão votar, mas antes é bom se preparar um pouco.
+178:Ou seja, mande seus subornos. Dê aos Reps. o que eles querem pra concordarem.
+179:Rep. azul tende a favor, vermelho é contra. Traga os Reps. influentes pro seu lado, dood.
+180:Subornar um Rep. afeta do mesmo jeito todos os Reps. da mesma espécie.
+181:Mas um Rep. que tende a favor nem sempre vota a favor. Afinal, são demônios.
+182:Quando terminar, aperta △ e escolhe [Votar] ou [Voltar à Sala de Aula].
+183:A Mana usada não volta, mas desistir quando não há confiança é uma estratégia importante.
+184:Bom, é melhor que morrer. Enfim, que comece a Assembleia, dood!
+185:Bem-vindos à Sala de Aula do Mundo dos Itens, dood.
+186:Tem gente animada a abrir Assembleia até num lugar destes, dood.
+187:Hoje é Dia do Prinny... dood. Aula cancelada... dood.
+188:Você não tem direito de entrar na aula... dood. Volte outro dia... dood.
+189:O que quer da aula, moleque... dood?
+190:・Entrar na Aula
+191:・Ver o tutorial
+192:Heh, ainda precisa de tutorial... dood?
+193:・Criar colegas
+194:・Traços dos Reps.
+195:[Tutorial: Assembleia] Está zombando de mim... dood?
+196:[Tutorial: Como Ganhar Mana] Recomece desde a sua vida passada... dood.
+197:[Tutorial: Criar Colegas] Me espanta que tenha sobrevivido até agora... dood.
+198:[Tutorial: Reencarnação] Hahaha, está brincando comigo, certo... dood?
+199:[Tutorial: Propor Temas] Não brinque com um guerreiro... dood. Mostre-me, faça as flores se abrirem... dood!
+200:[Tutorial: Técnicas de Aprovação] Covarde sem fibra... dood. Você não é samurai... dood.
+201:[Tutorial: Traços dos Reps.] Quer mesmo ouvir... dood? Caia morto... dood!
+202:Há um túmulo. [Aqui jaz Misha!]
+203:Esta é a entrada do Mundo dos Itens. Está em ajustes, então não dá para entrar. Pode esperar mais um pouco?
+204:Masmorras aleatórias ao seu dispor. Bem-vindo ao Mundo dos Itens, a escada do treino pesado.
+205:O Mundo dos Itens é perigoso. Um novato pode pôr o pé lá e perder a vida na hora.
+206:Terreno, painéis e blocos sempre mudam de lugar, então às vezes o caminho fica bloqueado.
+207:Se entrar sem um item de fuga, ninguém garante a sua vida.
+208:Por piedade, vou lhe dar de presente um item de fuga, o [Mr. Gency Exit].
+209:Hm? Precisa de um item de nível 10 ou mais?
+210:Se é iniciante, sugiro o Mundo de um item barato e de nível baixo.
+211:Lá dentro, só dá para sair a cada 10 níveis, então não se esqueça de salvar antes.
+212:Espere, você já tem um! Vá logo falar com o Sr. Geoffrey.
+213:Qual tutorial quer ver?
+214:・Básico do Mundo dos Itens
+215:・Transferir Residentes
+216:・Unir Residentes
+217:・Raridade
+218:・Loucuras do Mundo dos Itens
+219:・O que são Piratas Reversos?
+220:Qual tutorial queria ver?
+221:・O que é o Mundo dos Itens?
+222:・Status do Item
+223:・Subir o Nível do Item
+224:・Ache os [Innocents]!
+225:[Tutorial: O que é o Mundo dos Itens?]
+226:O Mundo dos Itens é um outro mundo que existe dentro de um item.
+227:Há muitos residentes lá, quase todos maus, os "Notorious", que você pode derrotar.
+228:Mas eles podem ser bem fortes. Suba bastante de nível antes de desafiá-los, ou vão matar você.
+229:Aliás, para entrar no Mundo de um equipamento que está usando, é preciso tirá-lo antes.
+230:Você entra no mundo daquele item, então não dá para levá-lo junto. Tenha equipamento extra pronto.
+231:[Tutorial: Status do Item]
+232:Todo item tem um status que mostra suas capacidades.
+233:Aqui vou explicar como ler o status do item.
+234:Ao escolher um item, o status aparece. Vou explicar de cima para baixo.
+235:Raridade é o valor do item. Quanto menor o número, mais raro ele é e maiores são os atributos.
+236:LV é o nível do item. Cada nível vencido no Mundo dos Itens vale 1 nível a mais para o item.
+237:POP é a população de residentes bons (Innocents) no item.
+238:HP, SP, MV, ATK, DEF, INT, RES, HIT e SPD são os atributos somados ao equipar o item.
+239:Agora vou explicar como ver os residentes do item.
+240:Por exemplo, [Master 7] indica um residente que soma 7 de SP aos atributos base do item.
+241:Não quer dizer que haja 7 residentes que aumentam SP. Não confunda.
+242:[Alchemists] somam dano de veneno após o ataque, e [Pharmacists] aumentam a resistência a veneno.
+243:O status muda de item para item, conforme a Raridade e os residentes.
+244:Ao fazer compras, veja o status do item e leve o que tem os atributos mais adequados.
+245:[Tutorial: Subir o Nível do Item]
+246:Cada nível vencido no Mundo dos Itens vale 1 nível a mais para o item.
+247:Quanto mais fundo, maior o nível do item, mas claro que os inimigos também ficam mais fortes.
+248:Não precisa derrotar todos. Se achar que está em apuros, vá direto ao portal do próximo nível.
+249:Só dá para voltar ao campus (base) a cada 10 níveis. (O item [Mr. Gency Exit] permite fugir)
+250:Se entrar sem estar totalmente preparado, pode morrer de verdade.
+251:Se voltar ao campus e entrar de novo, continua de onde parou. Boa viagem até o fundo.
+252:[Tutorial: Ache os Innocents!]
+253:Residentes maus são chamados de [Notorious], e os bons, de [Innocents].
+254:Vê no status do item algo como [Gladiator] e [Sentry]?
+255:Quer dizer que há no Mundo desse item um Innocent que aumenta seu ATK (ataque) ou DEF (defesa).
+256:Se aparecer [Gladiator 4], há um Innocent que aumenta o ATK do item em 4.
+257:No Mundo dos Itens, eles são uma força neutra: nem inimigos nem aliados.
+258:Se achar e derrotar um deles no Mundo dos Itens, ele passa a obedecer a você.
+259:Quando se submete, ele se fortalece e mostra ainda mais poder do que antes.
+260:Além disso, você poderá "transferi-lo" para outros itens!
+261:[Tutorial: Transferir Residentes]
+262:Depois de derrotar um Innocent, você pode transferi-lo para outro item pelo menu.
+263:O poder do Innocent passa para outro item... Ou seja, é a "Síntese de Itens"!
+264:Mas há limite de população. Cada item tem uma capacidade, e não dá para pôr mais que isso.
+265:Se o status mostra [POP 3/6], há 3 residentes numa capacidade de 6.
+266:Esse limite de população depende da Raridade do item.
+267:[Tutorial: Unir Residentes]
+268:Ao chegar ao limite de população, você pode unir Innocents para organizar.
+269:No menu do Mundo dos Itens, escolha "Unir Residentes" e o item cujos residentes quer unir.
+270:Só dá para unir quando há vários Innocents da mesma profissão num mesmo Mundo.
+271:O objetivo de unir residentes é organizar e fortalecer o item.
+272:Una Innocents da mesma profissão e ponha novos no espaço que sobrar para fortalecer o item.
+273:Mas, se unir com um Innocent que ainda não se submeteu, o resultado volta a ser desobediente.
+274:Para liberar o poder dele, terá de derrotá-lo e submetê-lo de novo.
+275:Unir dois Innocents obedientes mantém a obediência, então não se preocupe.
+276:Continue unindo e reforçando para criar um item ainda mais poderoso.
+277:[Tutorial: Raridade]
+278:A Raridade indica o quanto o item é raro.
+279:Quanto menor a Raridade no status, mais raro é o item, ou seja, mais valor ele tem.
+280:Às vezes há itens [Rare] e [Legend], de raridade muito alta.
+281:Itens Rare e Legend têm atributos maiores e mais capacidade de população.
+282:O Mundo deles é mais fundo, então o nível do item sobe ainda mais. Junte todos os itens raros que puder!
+283:Qual loucura queria conhecer?
+284:・Salas Misteriosas
+285:・Cidade Inocente
+286:・Piratas
+287:[Tutorial: Salas Misteriosas]
+288:No Mundo dos Itens há outros portais além do que leva ao próximo nível.
+289:São os portais das Salas Misteriosas. Há muitos tipos dessas salas.
+290:Há salas com enfermaria, salas onde se compra o bônus de pontos daquele nível etc...
+291:Há outros tipos, e nem sempre são bons. Mas isto é o Submundo, então azar o seu, né?
+292:[Tutorial: Cidade Inocente]
+293:No Mundo dos Itens há uma cidade onde vivem os residentes (Innocents).
+294:Lá há uma Sala dos Itens, onde a Assembleia pode melhorar os atributos do item, uma única vez.
+295:Claro, se todos aprovarem. Como só vale uma vez, pense bem antes de escolher o tema.
+296:[Tutorial: Piratas]
+297:Dizem que no Mundo dos Itens há foras da lei chamados Piratas.
+298:Eles surgem do nada enquanto você explora, então cuidado. ...Se bem que não dá para evitar.
+299:Ao vencer os Piratas, há chance de ganhar um [Illegal Ticket].
+300:É ilegal, então deve levar a um lugar assustador. Talvez seja melhor não se envolver muito.
+301:O que quer saber dos Piratas Reversos?
+302:・Condições da Pirataria Reversa
+303:・Roube um Navio Pirata!
+304:・Cuidados na Pirataria Reversa
+305:[Tutorial: O que são Piratas Reversos?]
+306:Aqui são vocês que viram Piratas e viajam pelo Mundo dos Itens.
+307:A aventura segue regras diferentes das do Mundo dos Itens normal.
+308:O objetivo dos Piratas Reversos é roubar baús de tesouro e Innocents.
+309:Você ganha itens ou Innocents conforme a quantidade e a variedade do que roubar.
+310:Alguns Innocents só aparecem na Pirataria Reversa, como [Statisticians] e [Sword Masters].
+311:Há limite de turnos, então ataque e arremesse para saquear tudo dentro do prazo￥
+312:[Tutorial: Condições da Pirataria Reversa]
+313:Há uma pequena condição para a Pirataria Reversa.
+314:Primeiro, crie seus Piratas Reversos: funde um clube na Assembleia e ponha membros nele.
+315:Mesmo criando o clube, a opção não aparece se ninguém tiver sido posto nele.
+316:Além disso, a cada 20 fases concluídas no Mundo dos Itens, você ganha uma Pirataria Reversa.
+317:Cada item tem um limite de Piratarias Reversas. Itens comuns só permitem uma, após a fase 20.
+318:Itens Rare permitem após as fases 20, 40 e 60, no máximo 3 vezes.
+319:Itens Legend permitem após as fases 20, 40, 60, 80 e 100: 5 chances de ser Pirata Reverso.
+320:Outra condição é ter um navio pirata, então leia o próximo tutorial, sobre roubar navios.
+321:Busque o topo! O Rei dos Piratas Reversos! ...Brincadeira.
+322:[Tutorial: Roube um Navio Pirata!]
+323:Pois bem, piratas precisam de um navio pirata. Então vamos roubar um.
+324:Dá para roubar navios dos piratas que aparecem no Mundo dos Itens normal.
+325:Quando os Piratas aparecerem, destrua todos eles￥ Aí você poderá roubar o navio.
+326:O limite de turnos e a capacidade para guardar o saque mudam conforme o tipo de navio.
+327:[Tutorial: Cuidados na Pirataria Reversa]
+328:Não morra￥ ...É só isso.
+329:Na verdade, os níveis inimigos e os Efeitos Geo são bem mais difíceis que no Mundo dos Itens.
+330:Há também Patrulhas que tentam prender os piratas arruaceiros, então cuidado ao saquear.
+331:E o mais importante é quando o limite de turnos chega.
+332:Passado o limite de turnos, todos os aliados fora do navio pirata morrem.
+333:É o preço da pirataria, não tem jeito, mas lembre-se de ter cuidado￥
+334:Você perdeu o rumo... dood.
+335:Vai desafiar o Mundo dos Itens da Land of Carnage? Um verdadeiro rufião... dood!
+336:Quer aprender antes de morrer... dood?
+337:Falarei, como presente de despedida... dood.
+338:[Tutorial: O que é o Mundo dos Itens?] Hahaha, sou um palhaço para você... dood?
+339:[Tutorial: Status do Item] Heheheh, suas habilidades são inúteis... dood.
+340:[Tutorial: Subir o Nível do Item] Subir de nível? Não sei... dood.
+341:[Tutorial: Ache os Innocents!] O que é isso em cima do seu pescoço, uma melancia... dood?
+342:[Tutorial: Transferir Residentes] Hehehe, é tudo o que você tem... dood?
+343:[Tutorial: Unir Residentes] Parece que seu destino é morrer... dood.
+344:[Tutorial: Raridade] Diante do poder, o saber é inútil... dood!
+345:Que decisão mais tola... dood.
+346:[Tutorial: Salas Misteriosas] Só o que você pode fazer é morrer... dood.
+347:[Tutorial: Cidade Inocente] Derrote! Mate! Isso é tudo... dood!
+348:[Tutorial: Piratas] Não precisa correr para a morte... dood.
+349:Há um túmulo. [Aqui jaz Tanlon]
+350:Sinto muito. Ainda estamos nos preparando. Por favor, espere mais um pouco.
+351:Olá. Bem-vindo à Rosen Queen Co.
+352:Ao equipar armas, sugiro escolher aquela em que o personagem tem aptidão.
+353:Por exemplo, as armas do Mao são [Sword], [Spear], [Axe] e [Staff]. Que tal começar pela espada?
+354:Cada um tem suas preferências, então veja a aptidão no status antes de comprar.
+355:Ao tirar a arma, as habilidades próprias dela não podem ser usadas. (Equipe de novo para usar)
+356:No começo, concentre-se em dominar uma única arma.
+357:Para saber mais sobre armas, fale com Zommie V, no campus.
+358:Para saber mais sobre armas, fale com Zommie V (coração), dentro deste coração.
+359:Por mais que se enfeite, não aprenderá o verdadeiro poder... dood.
+360:Zarpar rumo a outro Submundo?
+361:・Iniciar a navegação
+362:・Não, não quero me arrepender
+363:Voltar à sua dimensão normal?
+364:・Voltar à realidade
+365:・Ficar mais um pouco
+366:O Navio Dimensional ainda não está pronto...
+367:Você concluiu 25 X-Dimensions e agora pode ir à Land of Carnage!
+368:Você obteve um [Navio Dimensional] que leva à Land of Carnage.
+369:Há um belo navio. Irado!
+370:Há um túmulo. [Aqui jaz Meimei]
+371:Desculpe. Ainda estamos nos preparando.
+372:Nós, da Rosen Queen Co., trabalhamos dia e noite para lhe oferecer uma grande variedade de produtos.
+373:Os produtos mudam a cada visita à loja. Se não gostar de nada, saia e entre de novo.
+374:Boas compras.
+375:Quer comprar a vitória? Que audácia vir aqui com essa atitude... dood.
+376:Há um túmulo. [Aqui jaz Beatrice]
+377:Opa! Foi mal. Ainda estamos arrumando tudo.
+378:Em matéria de itens, todos priorizam armas e armaduras, mas os de cura também são importantes.
+379:Por isso você veio à Loja Geral, atrás de itens que salvam numa hora de aperto.
+380:Então, boas compras.
+381:Se quer tanto assim, tome de mim à força... dood.
+382:O que quer saber?
+383:・Básico das Compras
+384:・Dicas de Compra
+385:・Nível de Cliente
+386:・Roubar Itens
+387:[Tutorial: Básico das Compras]
+388:Basicamente, leve os itens caros. Caro = item de mais qualidade.
+389:Quem equipa um item mais caro (nível alto) fica mais forte.
+390:Os itens da Loja de Armas costumam aumentar o ataque (ATK), e cada um só equipa uma arma.
+391:Lá também se vendem [Staves], que os usuários de magia preferem.
+392:Os itens da Loja de Armaduras costumam aumentar a defesa (DEF), e cada um equipa até 3.
+393:Mais tarde você achará [Shoe], que aumentam o movimento (MV), e [Glasses], que aumentam a precisão (HIT).
+394:Itens da Loja Geral recuperam vida (HP) e magia (SP) na batalha e não podem ser equipados.
+395:Itens do tipo [Hand], usados para roubar do inimigo, também são vendidos aqui.
+396:[Tutorial: Dicas de Compra]
+397:Se é para comprar o mesmo item, melhor levar o melhor deles, certo?
+398:Compare os itens pelo status antes de escolher qual comprar.
+399:Por exemplo, veja o status de [Oven Mitts]. Há um com [Gladiator 2] e outro com [Sentry 2].
+400:Em relação ao [Oven Mitts] básico, Gladiator 2 = +2 pontos de ATK e Sentry 2 = +2 pontos de DEF
+401:...é isso que quer dizer. Quanto mais atributos, mais poderoso e mais útil ele é.
+402:Se nada parecer valer a pena, você pode sair da loja.
+403:Na próxima vez que entrar, haverá novos produtos.
+404:Se é para pagar, melhor comprar algo que você quer de verdade.
+405:[Tutorial: Nível de Cliente]
+406:Seu [Nível de Cliente] sobe conforme você compra mais itens.
+407:Ele é necessário para ter produtos melhores.
+408:Com o nível dos produtos mais alto, surgem itens mais caros e de mais qualidade.
+409:Com o Nível de Cliente alto, dá para propor na Assembleia o tema das [Coisas mais caras].
+410:Se o tema for aprovado, a seleção das lojas melhora.
+411:E lembre-se: o Nível de Cliente vale para todas as lojas.
+412:[Tutorial: Roubar Itens]
+413:Os itens [Hand] da Loja Geral servem para roubar o equipamento do inimigo.
+414:Vou lhe ensinar o segredo para roubar com sucesso.
+415:Primeiro, um [Thief] leva vantagem. Outras profissões também roubam, mas ladrões têm mais chance.
+416:A chance aumenta se o aliado tiver nível maior e o inimigo a ser roubado, nível menor.
+417:Além disso, quanto maior a precisão (HIT) do item Hand, maior a chance de sucesso.
+418:Quanto maiores o nível e a Raridade do item, mais difícil é roubá-lo.
+419:Mas, se falhar, o item Hand não é gasto, então roube sempre que puder.
+420:Planeje-se com isso em mente e a taxa de sucesso vai aumentar. Boa sorte￥
+421:Você também fala antes de agir... dood?
+422:[Tutorial: Básico das Compras] Inútil para quem vai morrer... dood.
+423:[Tutorial: Dicas de Compra] É só isso que tem a dizer... dood?
+424:[Tutorial: Nível de Cliente] É um bilhão de anos-luz cedo para bancar o cliente aqui... dood!
+425:[Tutorial: Roubar Itens] É essa a sua vontade... dood?
+426:O que cê quer saber, dood?
+427:Basicamente, leva os itens caros. Caro = item de mais qualidade, dood.
+428:Quem equipa um item mais caro (nível alto) fica mais forte, dood.
+429:Os itens da Loja de Armas costumam aumentar o ataque (ATK), e cada um só equipa uma arma, dood.
+430:Lá também se vendem [Staves], que os usuários de magia preferem, dood.
+431:Itens do tipo [Hand], usados pra roubar do inimigo, também são vendidos aqui, dood.
+432:Compara os itens pelo status antes de escolher qual comprar, dood.
+433:Por exemplo, vê o status de [Oven Mitts], dood. Tem um com [Gladiator 2] e outro com [Sentry 2].
+434:...é isso que quer dizer, dood. Quanto mais atributos, mais poderoso e mais útil ele é.
+435:Na próxima vez que cê entrar, vai ter novos produtos, dood.
+436:Se é pra pagar, melhor comprar algo que cê quer de verdade, dood.
+437:Seu [Nível de Cliente] sobe conforme cê compra mais itens, dood.
+438:Com o nível dos produtos mais alto, surgem itens mais caros e de mais qualidade, dood.
+439:Se o tema for aprovado, a seleção das lojas melhora, dood.
+440:E lembra: o Nível de Cliente vale pra todas as lojas, dood.
+441:Vou te ensinar o segredo pra roubar com sucesso, dood.
+442:Além disso, quanto maior a precisão (HIT) do item Hand, maior a chance de sucesso, dood.
+443:Quanto maiores o nível e a Raridade do item, mais difícil é roubar ele, dood.
+444:Se planeja com isso em mente e a taxa de sucesso vai aumentar. Boa sorte, dood￥
+445:Há um túmulo. [Aqui jaz Matildo]
+446:[Tutorial: Enfermaria] Bem-vindo à enfermaria, o lugar de descanso dos alunos exemplares.
+447:Aqui na enfermaria curamos todo o dano que professores e alunos sofrem em brigas etc.
+448:Cobramos um dinheirinho conforme o HP e o SP que você recuperar.
+449:Mas, se vier sempre se tratar, poderá ganhar prêmios. Machuque-se à vontade, só não dê Game Over￥
+450:Bem-vindo à enfermaria!
+451:Bons meninos não deviam ficar na escola. Vá lá fora se machucar￥
+452:Bem-vindo ao Hospital do Coração!
+453:Hahahaha...! Bem-vindo, moleque. Como será que vou consertar você... dood?
+454:Há um túmulo. [Aqui jaz Shawn]
+455:Ainda não há intimações para você. Só vira demônio de verdade quem é criminoso. Falta experiência.
+456:Veio receber sua intimação? Mas parece que você não consegue carregar mais itens.
+457:Venda seus itens na loja ou equipe-os para abrir espaço para a intimação.
+458:Há um belo navio. Irado!!
+459:Você juntou 25 Illegal Tickets e pode viajar à Land of Carnage!
+460:Busca a maestria das Evilities... dood? Então cruzemos espadas... dood!
+461:Não aceito perguntas idiotas... dood.
+462:・Como ganhar Mana
+463:・Aprender Habilidades Especiais
+464:・Reforçar Habilidades Especiais
+465:・Aprender Evilities
+466:[Tutorial: Como ganhar Mana] Hã? Não consigo ouvir uma só palavra sua... dood.
+467:[Tutorial: Aprender Habilidades Especiais] Você já parece morto... dood.
+468:[Tutorial: Reforçar Habilidades Especiais] Hmpf, que blasfêmia... dood.
+469:[Tutorial: Aprender Evilities] Como ousa ficar diante de mim com tamanha fraqueza... dood?
+470:Há um túmulo. [Aqui jaz Takehisa]
+471:Em preparação. Espere só mais um pouquinho.
+472:Que bom que veio. Este é o Centro de Pesquisa de Evility da Academia do Mal.
+473:Evilities são traços especiais que ajudam na batalha.
+474:Cada profissão tem uma Evility única, que lhe dá uma característica especial.
+475:Fora essa, cada personagem pode equipar mais uma Evility.
+476:Pagando com Mana, você compra Evilities como [Poison Vaccine] e [Sleep Vaccine].
+477:O melhor é escolher uma Evility que combine com o estilo de luta do personagem.
+478:Aqui no Centro também dá para comprar e reforçar Habilidades Especiais (técnicas e magias) com Mana.
+479:Equipe a Evility certa para o personagem e aprenda as Habilidades Especiais que combinam.
+480:Talvez seja melhor começar pelas habilidades da arma preferida de cada um.
+481:Parece que Sir Mao gosta de espada, então sugiro equipar uma e aprender [Blade Rush].
+482:Dominemos as Evilities juntos.
+483:[Tutorial: Como ganhar Mana]
+484:Você precisa de Mana para aprender e reforçar Habilidades Especiais e para aprender Evilities.
+485:Quanto mais forte o inimigo derrotado, mais Mana você ganha. É assim que funciona.
+486:As [Mana Potions], à venda na Loja Geral, também dão mais Mana. Lembre-se disso.
+487:[Tutorial: Aprender Habilidades Especiais]
+488:Isto é o Submundo. Pagando, consegue-se de tudo.
+489:Com técnicas e magias é igual. Pague Mana e aprenda as próprias de cada arma.
+490:Para criar um personagem forte, faça-o aprender muitas habilidades.
+491:Tendo Mana, é bom aprender em ordem, mas também dá para pular direto para uma habilidade forte.
+492:Decidir quem aprende qual habilidade e quando é uma estratégia importante.
+493:Aprender habilidades de armas que você não usa ou não domina é desperdício.
+494:Se usa espada e tem aptidão para ela, aprenda só as habilidades de espada.
+495:As informações listam as habilidades por seção. Confira o que precisa antes de aprender.
+496:[Tutorial: Reforçar Habilidades Especiais]
+497:Reforçando Habilidades Especiais, você aumenta o efeito das que já aprendeu.
+498:Nas de arma, aumenta o poder. Nas magias, aumentam o poder e o alcance.
+499:Reforçar a mesma ou aprender uma de nível mais alto é algo a se pensar.
+500:[Tutorial: Aprender Evilities]
+501:Evilities são traços especiais que podem ser equipados num personagem.
+502:Compram-se com Mana, como as habilidades. Ao equipar, o traço passa a valer na batalha.
+503:Há vários tipos, como [Poison Vaccine], que aumenta em 50% a chance de evitar veneno.
+504:Personagens nascem com Evilities únicas, próprias de cada profissão.
+505:Fora essa, você pode equipar mais uma Evility. É essa que se compra aqui.
+506:A compra (aprendizado) de uma Evility vale só para um personagem. Não é compartilhada.
+507:Se quer 2 personagens com [Poison Vaccine], ambos terão de comprar (aprender) separadamente.
+508:Busca o Mundo das Classes da Carnage... dood? Mostre-me sua garra... dood.
+509:Para que saber isso... dood?
+510:・Básico do Mundo das Classes
+511:・Como Concluir
+512:・Salas do Mundo das Classes
+513:[Tutorial: Básico do Mundo das Classes] E ainda ousa se dizer guerreiro... dood!?
+514:[Tutorial: Como Concluir] Lembrou de contar todos os pães que já comeu até hoje... dood?
+515:[Tutorial: Salas do Mundo das Classes] Não preciso de ajuda inútil... dood.
+516:Há um túmulo. [Aqui jaz Sir Pri]
+517:Quer ir ao Mundo das Classes? Infelizmente tá em reforma, dood. Volta quando estiver pronto.
+518:Junto com o vento que sopra, de repente despertam poderes adormecidos... É o [Mundo das Classes], dood!
+519:Qual tutorial cê quer ver, dood?
+520:[Tutorial: Básico do Mundo das Classes]
+521:O Mundo das Classes é como o Mundo dos Itens: uma série de masmorras aleatórias.
+522:Em vez de entrar num item, no Mundo das Classes cê entra no corpo(!?) do seu colega, dood.
+523:O Mundo dos Itens serve pra subir itens, e o Mundo das Classes, pra fortalecer personagens.
+524:No Mundo dos Itens, o número de fases e o nível inimigo dependem do nível do item, mas...
+525:No Mundo das Classes, a dificuldade muda conforme o colega que serve de anfitrião, dood.
+526:Os inimigos têm nível maior que no Mundo dos Itens, mas dão o dobro de EXP e Mana, dood.
+527:Quantas vezes alguém pode ser anfitrião depende do Nível de Entrada quando foi criado.
+528:Não dá pra passar do limite, mas se cê... Já sabe do que eu tô falando, né, dood?
+529:O Mundo dos Itens fortalece itens, o Mundo das Classes fortalece personagens. Só lembra disso.
+530:Mas é uma sala errante que vaga pelo campus, e ninguém sabe quando nem onde vai aparecer.
+531:[Tutorial: Como Concluir]
+532:Vou te contar como concluir um Mundo das Classes, dood.
+533:Derrote todos os inimigos da fase ou chegue ao Portal Dimensional.
+534:São 10 fases. Ao concluir todas, o anfitrião ganha aptidão conforme o nível.
+535:Apagar todos os Blocos Geo reduz a Mana necessária para o reforço na [Classe Misteriosa].
+536:O anfitrião ganha Mana conforme os Blocos Geo apagados, então apaga todos, dood.
+537:[Tutorial: Salas do Mundo das Classes]
+538:Como as Salas Misteriosas do Mundo dos Itens, aqui existem as [Classes Misteriosas].
+539:Elas surgem na fase 9 e aumentam um atributo já escolhido, dood. (O reforço gasta Mana)
+540:Esse reforço deve ser o principal motivo pra entrar num Mundo das Classes, dood.
+541:A Classe Misteriosa não tem pegadinha: com Mana, o personagem melhora com certeza.
+542:E apagar Blocos Geo reduz a Mana necessária, então tenta apagar todos, dood.
+543:Há um túmulo. [Aqui jaz Angelica]
+544:Olá. O coração do Lorde Mao está fechado no momento. Não posso permitir a entrada.
+545:Olá. O coração do Lorde Mao não está aberto agora. Por favor, volte quando estivermos prontos.
+546:Olá e bem-vindo. Proteja seu coração com o Banco do Coração.
+547:Eu estava à sua espera. Agora! Aceite minha maior obra-prima!
+548:Que tal minha maior obra-prima?
+549:Deseja uma vida livre, sem ter de bajular os poderosos?
+550:Vi muitos que desafiaram aquelas terras, como você, e pereceram.
+551:Hoh... Conseguiu Illegal Tickets.
+552:Então já não pode andar pelos caminhos da superfície, é?
+553:Aquelas terras se abrirão no fim do caminho sangrento que você trilha. Aguarde com gosto...
+554:Você não é o único destemido que deseja ir àquelas terras.
+555:Outros com Illegal Tickets virão atacá-lo. Então poderá roubá-los.
+556:E, se tigres com a mesma visão se reunirem, tudo ficará mais fácil. Se conseguirem se entender.
+557:Ainda está juntando aqueles Illegal Tickets?
+558:Mesmo que chegue àquelas terras, será muito inferior àqueles homens...
+559:Heh heh heh... Esse olhar me diz tudo. Enfim ganhou o direito de viajar àquelas terras, não foi?
+560:Pois bem. Vou lhe dar o Navio Dimensional que usei naquele tempo.
+561:Não precisa de modéstia. Meus sonhos já se desfizeram. Só queria confiá-los a você... Hahaha.
+562:Agora! Vá causar todo o estrago que quiser! Os homens daquelas terras não são fracos!
+563:Heh heh heh, está tremendo. Vejo que sentiu o terror daquelas terras... da Land of Carnage.
+564:Vislumbrou a forma final da vida de um demônio? Ainda me arrepio só de pensar...
+565:Desculpe, o navio está em manutenção.
+566:Há um botão suspeito. Vai apertar?

@@ -1,0 +1,24 @@
+0:O maior grupo de alunos exemplares da academia.|Querem trapacear até dominar o Submundo.|Ganha 10% do EXP dos alunos sentados por perto.
+1:O lar de um famoso valentão do Submundo.|Vende o que rouba das crianças do bairro.|Ganha 50% da Mana dos alunos sentados por perto.
+2:Maníacos que ardem de paixão por arremessar.|Amam especialmente erguer garotas.|Permite usar o comando: [Arremesso Duplo]
+3:Esquisitos que juraram pesquisar cantos de salas.|Solitários por opção, faltam a todos os eventos.|Ganha 25% mais EXP sentado em qualquer canto.
+4:Exemplo para todos os demônios delinquentes.|Seguem as tradições das gangues humanas.|Ganha 50% mais HL sentado no fundo da sala.
+5:Alunos dedicados a pesquisar o Magichange.|Já pesquisaram tudo. Hahahahaha!|Aumenta turnos e efeito das armas no Magichange.
+6:Clube de superchefs que deixa tudo gostoso.|Se reclamar, matam você sem pensar duas vezes.|Itens de uso têm o dobro do efeito.
+7:Anjos malvados que xingam guerreiros cansados.|O cheiro de desinfetante dá fome neles.|Pode ser favorecido na enfermaria.
+8:Loja de um valentão famoso que cresceu.|Não é mais só uma loja, é crime organizado.|Rouba toda a Mana dos alunos por perto. (Ficam com 0)
+9:Clube que mantém a ordem nos corredores e salas.|Mantém o poder com a [Revista de Mochila].|Confisca os itens dos Reps. na Assembleia.
+10:O clube mais popular da Academia do Mal.|Correm para casa para ver desenho depois da aula.|Sem efeito especial, mas cabe muita gente.
+11:Querem formar vilões para TV e desenhos.|A maioria dos vilões famosos passou por aqui.|Permite desafiar o treino da Dimensão X.
+12:Diz ser de música, mas é um clube de karaokê.|Juraram cantar só música de anime a vida toda.|Abre a Loja de Música para ouvir as trilhas.
+13:Lobos solitários que só confiam nas próprias presas.|Você pega emprestado o poder dos caídos.|Soma 10% da força dos túmulos por perto.
+14:Aventureiros em busca dos mistérios dos Itens.|Esperam ansiosos a transmissão de quarta-feira.|Mais chance de achar Cidades Inocentes nos Itens.
+15:Um grupo que leva o corpo ao limite.|Treinam para chegar ao lendário [Planeta Aéreo].|Mais força de pulo na base.
+16:Garotos que amam demais garotas de óculos.|Querem receitar óculos do amor a todas elas.|Dedicados a encher as lojas de [Glasses].
+17:Grupo chato que impõe a justiça que acha certa.|Para todos terem a mesma fantasia,|enchem a loja de [Belts]...
+18:Dizem ser artesãos, mas são só maníacos.|No fundo, todos amam cheiro de sapato.|Vivem só para fornecer [Shoes] às lojas.
+19:Gente que acredita ter um poder oculto.|Vivem comprando bolas de cristal na internet.|Permite procurar no Mundo das Classes.
+20:Grupo que sonha com uma Assembleia mais aberta.|Usam qualquer golpe sujo para vencer eleições.|Manda um membro à Assembleia como Rep.
+21:Rebeldes que odeiam ser mandados.|Resolveram ser eles a supervisionar tudo.|Escolha um professor para receber o efeito dele.
+22:Piratas que pirateiam piratas nos Itens. A senha|secreta: "Arr, num quero ouvir chororô."|Vira Pirata Reverso no Mundo dos Itens.
+23:Buscadores que dominaram o Magichange.|Transbordam de espírito de luta.|Usa Magichange com apoio de arma por 1 turno.

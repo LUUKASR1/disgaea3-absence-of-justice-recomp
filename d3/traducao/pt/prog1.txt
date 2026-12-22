@@ -1,0 +1,640 @@
+0:Dano
+1:Cura
+2:EXP
+3:HL
+4:ATK
+5:DEF
+6:Combo
+7:Esquiva
+8:Silêncio
+9:Inimigo +Forte
+10:Turbo Inimigo
+11:Clone
+12:Teleporte
+13:Entrada Proibida
+14:Não Erguer
+15:Cor Fixa
+16:Dano a Aliados
+17:Invencível
+18:Mover
+19:Sem Curta Dist.
+20:Sem Longa Dist.
+21:Elemento Fogo
+22:Elemento Vento
+23:Elemento Água
+24:Golpe Fatal
+25:Sem Ataque Torre
+26:Invasão
+27:Nv. Inimigo Sobe
+28:Fase Concluída
+29:Fim de Jogo
+30:Fusão
+31:Dano Invertido
+32:Mana
+33:Dispersar Dano
+34:Reforço Nv. 7
+35:Fraqueza Nv. 4
+36:Troca HP/SP
+37:Reforço Inocente
+38:Painel Feliz
+39:Painel Tchauzinho
+40:Inimigo Fraco
+41:Painel do Tesouro
+42:Alcance Mágico
+43:Pulo
+44:Contra-ataques
+45:Reforço Aliado
+46:Inimigo Poderoso
+47:Área Absoluta
+48:Nulo
+49:Vermelho
+50:Verde
+51:Azul
+52:Amarelo
+53:Roxo
+54:Ciano
+55:Branco
+56:Preto
+57:Sem Efeito
+58:Ataque + %d
+59:Mover + %d
+60:Mover - %d
+61:Alcance Mágico + %d
+62:Alcance Mágico - %d
+63:Contra-ataques + %d
+64:Você dominou um inocente!
+65:obtido!
+66:enviado ao depósito!
+67:obtido, mas não cabe na bolsa!
+68:General do Item derrotado!
+69:Rei do Item derrotado!
+70:Deus do Item derrotado!
+71:Deus do Item 2 derrotado!
+72:Secretário da Classe derrotado!
+73:Aptidão sobe ao concluir!
+74:Tesoureiro da Classe derrotado!
+75:Presidente da Classe derrotado!
+76:Repetente da Classe derrotado!
+77:[Mao]
+78:[Almaz]
+79:[Raspberyl]
+80:[Sr. Champloo]
+81:[Princesa Sapphire]
+82:[Geoffrey]
+83:[Mestre Big Star]
+84:[Salvatore]
+85:[Prinny]
+86:[Doninha Kreutz]
+87:A luz do disco pisca enquanto os dados são apagados.
+88:Não desligue enquanto a luz estiver piscando.
+89:A luz do disco pisca enquanto os dados são salvos.
+90:Não desligue enquanto a luz estiver piscando.
+91:Item
+92:Equipar
+93:Evility
+94:????
+95:Especial
+96:Status
+97:Ordenar
+98:?????
+99:Ajuda
+100:Opções
+101:Sair
+102:Apagar Dados
+103:Salvar Dados
+104:Executar
+105:Manualmente
+106:Nv
+107:HP
+108:ATK
+109:Magia
+110:Humano
+111:Monstro
+112:Clube Escolar
+113:Não pode usar
+114:%s!
+115:Bolsa de Itens
+116:Depósito
+117:㍉ Bolsa de Itens
+118:㌔ Depósito
+119:□ Para ㍉
+120:□ Para ㌔
+121:○ Escolher
+122:△ Ordenar
+123:○ Usar
+124:○ Trocar
+125:Mandar para o Depósito?
+126:Sim
+127:Não
+128:(Arma)
+129:(Outro)
+130:△ Desequipar
+131:△ Desequipar/ъэ Trocar
+132:△ Ordenar/ъэ ㌔ Depósito
+133:△ Ordenar/ъэ ㍉ Bolsa
+134:△ Ordenar/ъэ Trocar
+135:Para cima, o cursor vai para: [A] sup. esquerda, [B] sup. direita.
+136:[Pular] pula as animações de ataque dos aliados.
+137:[Pular] pula as animações de ataque dos inimigos.
+138:[Pular] pula animações de Painel Geo e Magichange.
+139:Ajusta a velocidade de movimento em batalha.
+140:Ajusta a velocidade do texto nas cenas.
+141:[Sim] permite pular animações e textos segurando ю.
+142:Escolhe o personagem do ícone do save.
+143:[Sim] deixa as janelas transparentes.
+144:Exibição dos personagens: [A] Suave, [B] Nítida (mais pixels).
+145:Escolhe entre som Estéreo e Mono.
+146:Escolhe a dublagem em inglês ou japonês.
+147:Ajusta o volume da música.
+148:Ajusta o volume dos efeitos sonoros.
+149:Ajusta o volume das vozes nas cenas.
+150:Ajusta o volume das vozes no jogo.
+151:Modo do Cursor
+152:[A]
+153:[B]
+154:Efeitos Aliados
+155:[Normal]
+156:[Pular]
+157:Efeitos Inimigos
+158:Efeitos do Sistema
+159:Veloc. de Batalha
+160:[Rápida]
+161:[Relâmpago]
+162:Veloc. do Texto
+163:[Tartaruga]
+164:[Patinete]
+165:[Guepardo]
+166:[Hiperveloz]
+167:Pular com ю
+168:[Sim]
+169:[Não]
+170:Ícone do Save
+171:Janela Transparente
+172:Personagens
+173:Som
+174:[Mono]
+175:[Estéreo]
+176:Idioma da Voz
+177:[Inglês]
+178:[Japonês]
+179:Volume da Música
+180:Volume dos Efeitos
+181:Volume Voz: Cenas
+182:Volume Voz: Jogo
+183:Tamanho dos números na tela de status: [G] Grande, [P] Pequeno.
+184:Números do status
+185:[P]
+186:[G]
+187:φ Mudar Opção/□ Restaurar Padrão
+188:Carregando
+189:Todas as Evilities
+190:Evilities Equipadas
+191:Especiais Equipados
+192:Especiais Aprendidos
+193:○ Posição
+194:□ Desequipar
+195:□ Equipar
+196:Repetente
+197:Baú
+198:EXP + %d
+199:(Nenhum)
+200:Área de Evento
+201:Personagens Necessários %d/%d
+202:(Não pode mover)
+203:(Pode mover)
+204:τ Equip.⇔Status
+205:□&ψ Girar
+206:□ Ver alcance de movimento
+207:τ Painel Sim⇔Não
+208:△ Menu Principal
+209:Personagem Aliado
+210:□&ψ Mover
+211:□ Girar Alcance
+212:Nulo
+213:Mudar %s
+214:%s
+215:%s Rep. Substituto
+216:Fã-Clube da Arqueira
+217:Rep. Classe Baixa
+218:Rep. Classe Média
+219:Rep. Classe Alta
+220:Rep. Classe Máxima
+221:Rep. Lendário
+222:Contra
+223:A favor
+224:Aptidão
+225:△ Trocar
+226:Bônus de Combo
+227:%d vezes
+228:Bônus de Movimento
+229:%d painéis
+230:Bônus de Recepção
+231:Bônus de Massa
+232:%d Inimigos
+233:Bônus de Abate
+234:Bônus de Contra-atq.
+235:Bônus de Distância
+236:Bônus de Altura
+237:%d dm
+238:Bônus Dano Crítico
+239:Bônus Taxa Crítica
+240:Bônus de Ataque
+241:Combo
+242:Mover
+243: painéis + 
+244:Receber
+245:Inimigo
+246:Derrotado
+247: inimigo + 
+248:Contra-ataque
+249:Altura
+250: dm + 
+251: painel, Dano Crítico + 
+252: painel, Taxa Crítica + 
+253:Precisão
+254:Sobre a Unidade
+255:Descrição da unidade.
+256:EXP
+257:Próximo
+258:Mana
+259:Super
+260:Outros %d
+261:Nenhuma técnica especial aprendida.
+262:Clube Afiliado:
+263:Mero Membro
+264:Subordinado
+265:Tem %d subordinados.
+266:Mero Membro, portanto sem subordinados.
+267:Não tem subordinados.
+268:Ver alcance de movimento.
+269:□ Trocar/ × Sair
+270:Efeito do Bloco
+271:Arma-Punho:
+272: Está se esforçando.
+273:Arma-Espada:
+274:Arma-Lança:
+275:Arma-Arco:
+276:Arma-Pistola:
+277:Arma-Machado:
+278:Arma-Cajado:
+279:Lista de Inocentes
+280:Lista de Status
+281:Concluído
+282: Nv
+283:Nenhum
+284:Nenhuma Evility equipável foi escolhida.
+285:O alcance efetivo pode
+286:variar com os reforços.
+287:Poder: %s
+288:Poder: %s x%d%
+289:ATK: +%d%
+290:DEF: +%d%
+291:RES: +%d%
+292:INT: +%d%
+293:SPD: +%d%
+294:HIT: +%d%
+295:Fogo: +%d%
+296:Vento: +%d%
+297:Gelo: +%d%
+298:Mover: +%d%
+299:Pulo: +%d%
+300:Contra: +%d%
+301:Arrem.: +%d%
+302:Alc.Mág.: +%d%
+303:Crítico: +%d%
+304:Poder: -
+305:Taxa de Sucesso: %d%
+306:Ef.: π
+307:Ef.: Э
+308:Ef.: η
+309:Ef.: ε
+310:Ef.: ヾ
+311:Ef.: λ
+312:Ef.: -
+313:Ef.: Ξ
+314:SP Gasto: %d
+315:Elem.: α
+316:Elem.: β
+317:Elem.: γ
+318:Elem.: δ
+319:Elem.: Nenhum
+320:Alcance: -
+321:O alcance muda conforme
+322:o número empilhado.
+323:Alcance: 3
+324:Alcance: %d
+325:(Reto)
+326:    ↓    
+327:Poder: %3d%
+328:Alcance + %3d
+329:Área + %3d
+330:Ao sair do jogo, você
+331:voltará à tela de título.
+332:O que não foi salvo será perdido.
+333:Quer mesmo sair?
+334:Nível de Bônus
+335:Vezes Concluída
+336:%d
+337:Mortes
+338:Situação do Mundo Sombrio
+339:Fases Disponíveis
+340:Fases Conquistadas
+341:Conquista:
+342:Lugar Vago
+343:Amigo Íntimo
+344:Taxa de Cadeia
+345:Membros
+346:Cargo
+347:Domínio: [Arma de Monstro]/%s
+348:Baú do Tesouro
+349:Guardião do Portal
+350:Vigia do Portal
+351:Super Esfera de Nível
+352:Efeito Amnésia
+353:Dano SP
+354:Golpe Fatal
+355:Raspão!
+356:Crítico!
+357:Não cabem mais itens!
+358:A RQ guardará o(s) item(ns) por um tempo!
+359:obtido, mas não cabe mais nada!
+360:[Pregador Musculoso Bo Tie]!
+361:[Rei Animal Goro]!
+362:[Órfã Pauline]!
+363:[Duelista Se-to-oh]!
+364:[Rainha da Classe, Satina]!
+365:todos os Cavalheiros Diez!
+366:Você derrotou
+367:Você derrotou [Baal],
+368:o Tirano!
+369:Agora você pode propor o tema
+370:Mapas Extras na Assembleia!
+371:Túmulo
+372:Herói
+373:Demônio em Treinamento
+374:Sabor Demônio
+375:Demônio de Cosplay
+376:Demônio Mal Passado
+377:Amante de Demônios
+378:Orador da Turma
+379:Ex-aluno
+380:Maníaco por Demônios
+381:Quase Todo Demônio
+382:Aluno Exemplar
+383:Overlord
+384:Herói Recém-casado
+385:Rainha Recém-casada
+386:Meio Prism
+387:Mestre Bigster
+388:Chefe Fracote
+389:Bebê
+390:apareceu!
+391:A patrulha de %s está vindo!
+392:O bônus da próxima fase
+393:já começa cheio!
+394:O limite de nível do item
+395:disparou!
+396:subiu!
+397:caiu!
+398:despencou!
+399:enviado em sinal de respeito!
+400:foi enviado, mas não cabe mais nada.
+401:HL
+402:Dívida paga a Hoggmeiser!
+403:Recebeu verba de Hoggmeiser!
+404:nasceu de
+405: um pai inocente!
+406: ficou mais forte
+407:com o treino!
+408:Os Reps. Alraune estão
+409:Os Reps. Cocatriz estão
+410:Os Reps. Eryngi estão
+411:Os Reps. Súcubo estão
+412:Os Reps. Gato estão
+413:Os Reps. Lesma estão
+414:Os Reps. Morte estão
+415:Os Reps. Demônio de Fogo estão
+416:Os Reps. Baciel estão
+417:tendendo a aprovar!
+418:Você encomendou o assassinato
+419:de um Guardião do Portal!
+420:Cria de Overlord
+421:Aspirante a Herói
+422:Delinquente No.1
+423:Princesa Valentona
+424:Capanga da Raspberyl
+425:Mestre Big Star
+426:Tutorial 3
+427:Sinalizador
+428:Demo
+429:Roteiro
+430:Efeitos
+431:Música
+432:Cursor SIM/NÃO
+433:Barra de HP SIM/NÃO
+434:Personagem SIM/NÃO
+435:Crescimento Rápido
+436:Números Úteis
+437:Reiniciar Painel Base
+438:→ Próxima Página
+439:Posição Pers.
+440:No. Pers.
+441:Nível
+442:Lado
+443:Direção
+444:Arma
+445:Armadura1
+446:Armadura2
+447:Armadura3
+448:← → Próxima Página
+449:← Página Anterior
+450:Aliado
+451:Inimigo
+452:Neutro
+453:Movimento Infinito NÃO
+454:Movimento Infinito SIM
+455:Nenhum
+456:NÃO
+457:SIM
+458:Ícone
+459:Sinal
+460:Pronto
+461:Sair
+462:Cancelar
+463:Aleatório
+464:Padrão
+465:△Apagar
+466:Digite o nome
+467:Hoje é o Dia dos Prinnies,
+468:não haverá Assembleia!
+469:Quem abre a Assembleia?
+470:Mana: %7d
+471:Mana:
+472:Mana: Muita
+473:Muita
+474:□ Câmera Fixa/△ Info do Item
+475:□ Câmera Fixa/△ Info do Orador
+476:□ Câmera Fixa
+477:Mana insuficiente!
+478:Limite atingido.
+479:Nível de cliente muito baixo.
+480:O pedido foi aprovado.
+481:Nenhuma sessão foi aberta ainda.
+482:Não pode mudar o nome.
+483:Não pode reencarnar como Prinny.
+484:O grupo está cheio.
+485:Nenhum Prinny disponível.
+486:Já aprovado.
+487:Escolha um tema.
+488:Uso de Mana
+489:Aprovação:
+490:□ Info do Item
+491:□ Info do Orador
+492:Membros do tipo Morte!
+493:Membros do tipo Golem de Madeira!
+494:Membros do tipo Demônio Atirador!
+495:Membros do tipo Demônio de Fogo!
+496:Não pode criar mais
+497:Imprestável
+498:Incompetente
+499:Mediano
+500:Habilidoso
+501:Distinto
+502:Gênio
+503:Bônus: %3d
+504:○ Pronto
+505:Distribua os pontos com φ (φ e □ para somar de 10 em 10).
+506:Distribua os pontos com φ.
+507:Bolsa e depósito cheios!
+508:A RQ guardará o(s) item(ns) por um tempo
+509:reencarnou!
+510:foi criado!
+511:○ Criar
+512:Escolha a profissão (espécie) do personagem.
+513:Mana Mínima
+514:Nível Inicial
+515:Bônus
+516:Taxa de Herança
+517:Sem herança
+518:Não precisa de aprovação.
+519:Precisa de aprovação.
+520:Reencarnações
+521:Nv Total
+522:Escolha a capacidade do personagem.
+523:Atributos Básicos
+524:Escolha um pedido.
+525:Nível
+526:Presença
+527:Mortes
+528:□ Ordenar
+529:...Por Nível
+530:...Por Presença
+531:...Por no. de mortes.
+532:O(a) imprestável 
+533:O(a) incompetente 
+534:O(a) mediano(a) 
+535:O(a) habilidoso(a) 
+536:O(a) distinto(a) 
+537:O(a) gênio 
+538:Em nome de
+539:e o equipamento dele(a)
+540:serão apagados.
+541:Tem certeza?
+542:Odeia
+543:Totalmente contra
+544:Muito contra
+545:Contra
+546:Tende ao não
+547:Tanto faz
+548:Tende ao sim
+549:A favor
+550:Muito a favor
+551:Apoio total
+552:Ama￥
+553:Ponha o cursor no Rep. e suborne com ○.  △: Votar
+554:Ponha o cursor no Rep.: suborne com ○, reviste com □.  △ Votar
+555:Influência
+556:Pontos
+557:Dormindo
+558:Bêbado
+559:Iniciar votação
+560:Voltar à Sala de Aula
+561:Voltar ao Mundo dos Itens
+562:Votar começando pelo Sim
+563:Votar começando pelo Não
+564:Não dá para votar deste ângulo.(○ Ajustar)
+565:Inicia a votação.
+566:Voltando à Sala de Aula. (A Mana não será devolvida!)
+567:Voltando ao Mundo dos Itens. (A Mana não será devolvida!)
+568:Não quer
+569:Pouco interesse
+570:Algum interesse
+571:Interessado
+572:Precisa ter!
+573:Não dá para subornar,
+574:ele(a) está dormindo!
+575:Acordou o Rep. com
+576:uma bomba!
+577:O Rep. explodido
+578:não gostou nada!
+579:O Rep. bêbado nem
+580:percebeu o que ganhou.
+581:Os Reps. rivais ficaram
+582:menos favoráveis!
+583:mais favoráveis!
+584:Bravo demais para
+585:aceitar suborno!
+586:Mandou birita!
+587:O Rep. está bêbado!
+588:Usou clorofórmio!
+589:O Rep. dormiu!
+590:Usou sais aromáticos!
+591:O Rep. acordou!
+592:O item enviado é o que
+593:ele(a) queria!
+594:O item não era o que
+595:ele(a) queria!
+596:Você e seus Reps. amigos
+597:estão mais favoráveis!
+598:menos favoráveis!
+599:Escolha o item para subornar.
+600:Item Preferido
+601:Punho
+602:Espada
+603:Lança
+604:Arco
+605:Pistola
+606:Machado
+607:Cajado
+608:Arma Monstro
+609:Armadura
+610:Cinto
+611:Calçado
+612:Orbe
+613:Óculos
+614:Músculo
+615:Peso
+616:Emblema
+617:Lanche
+618:Mão
+619:Sr. Saída
+620:Microfone
+621:Nenhum
+622:Jogar uma bomba
+623:Quer o item.
+624:Sem interesse.
+625: foi confiscado!
+626:O clube vai ficar com ele!
+627:Mas não cabem mais itens!
+628:A revista de mochila foi recusada!
+629:Revista de mochila. Escolha um item.
+630:Revista de mochila: restam %d.
+631:atacou o Rep. ao lado!
+632:solta uma aura rosa!
+633:usa magia de sono!
+634:O Rep. lendário parece
+635:feliz por ter o item.
+636:furioso por não ter o item.
+637:O Rep. solta um grito e começa a tremer!
+638:O Rep. sai atirando para todo lado!
+639:O Rep. começa a brincar de detetive espacial...

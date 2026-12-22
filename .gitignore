@@ -1,0 +1,23 @@
+# Nada do jogo, nada compilado, nada pessoal
+*.elf
+*.self
+*.bin
+*.pkg
+*.pup
+*.PUP
+*.iso
+*.lzs
+*.d3p
+*.d3t
+*.exe
+*.dll
+*.log
+PS3_GAME/
+PS3_UPDATE/
+dados/
+texturas/
+gen/
+build*/
+savedata/
+_diag/
+__pycache__/

@@ -1,0 +1,7 @@
+0:Uma nuvem, símbolo dos Piratas Z.|Só quem tem coração mau pode montar.|Fica 9 turnos. / Cabem: 5 unidades.
+1:Um disco voador estilo Adamski.|Vamos começar a produzir abduções!|Fica 2 turnos. / Cabem: 3 unidades.
+2:Elogiada pela força e pela estranheza.|Enjoa com facilidade.|Fica 1 turno. / Cabem: 4 unidades.
+3:Vista em filmes clássicos de faroeste.|Em círculo, serve de proteção.|Fica 1 turno. / Cabem: 13 unidades.
+4:Tesouros dos 7 Deuses da Sorte.|Deve estar lotado até a boca.|Fica 2 turnos. / Cabem: 37 unidades.
+5:Um grande navio dos séculos 16 a 18.|Navio de luxo amado pelos marujos.|Fica 3 turnos. / Cabe muita gente.
+6:O navio mais forte a cruzar as estrelas.|Este é um modelo em escala 1/100.|Fica 4 turnos. / Cabem: muitos.

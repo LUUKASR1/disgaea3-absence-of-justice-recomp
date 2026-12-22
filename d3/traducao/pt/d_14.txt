@@ -1,0 +1,443 @@
+6560:Mal puro... Era isso que me controlava?
+6561:Deixa eu ser claro. Foi você quem me criou. O rancor e o ódio no seu coração me fizeram crescer rápido.
+6562:Mas não é só isso! Alguém também teve de criar você de propósito! Alguém que o cultivou com todo o cuidado!
+6563:Heh, você é esperto. Nada mau.
+6564:Seria... o Geoffrey? O Super Hero!?
+6565:Heh heh heh, ele me deu tanta coisa. E a cada vez eu ficava mais forte!
+6566:Mas você ficou ainda mais... Acabou ganhando um poder maior que o mal puro, desgraçado.
+6567:Que poder foi esse?
+6568:Ah, qual é. Se continuar teimoso desse jeito, vou acabar saindo de novo.
+6569:Até mais. Estarei sempre no seu coração, esperando para tomar seu corpo. Desta vez, agradeça ao Almazinho.
+6570:Almaz... Desculpe. Sei que agora não adianta, mas me desculpe mesmo. Você morreu por minha culpa.
+6571:E mesmo agora, está vendo...? Não consigo derramar uma só lágrima por você...
+6572:É sempre assim. Um nó de ferro trava no meu coração... E, por mais que eu queira tirá-lo, ele não sai...
+6573:Haha... Viu, Almaz? É como eu disse. Aqui estou, triste com a sua morte.
+6574:O que devo fazer sem você agora? Não sei. Simplesmente não sei...
+6575:Mas... quem mais deve estar aflito é você, que teve de morrer por mim...
+6576:Desculpe, Almaz... Me desculpe, me desculpe mesmo...
+6577:Ehhh! Por que não consigo chorar!?
+6578:Princesa, para! Se ficar beliscando a bochecha, vai estragar esse rosto lindo! Mao, manda ela parar!
+6579:......Hmpf. Ele morreu mesmo, é? Almaz idiota.
+6580:Mao!? Ainda diz isso!?
+6581:Depois de tanto falatório, vai e morre sozinho. E ainda falava de promessas? Amigos? Confiança?
+6582:Que tolo! Você nem cumpriu sua promessa!
+6583:Esqueceu? Eu disse que você seria meu servo para sempre. Seu... traidor!
+6584:Como ousa dizer isso do Herói Falso, que arriscou a vida por você!
+6585:Isso, como ousa descontar nos mortos!
+6586:Esperem, meninas...
+6587:Tem razão, Mao... Esse herói foi um grande idiota.
+6588:Deixou para trás um amigo precioso...
+6589:Almaz...! Você é mesmo um grande tolo!
+6590:Err... Maldito! Você me deixou um sentimento indesejado! Não preciso de uma emoção dessas!
+6591:Se era para acontecer isto, seria melhor eu nunca ter conhecido...
+6592:Como vai se responsabilizar!? Você é meu servo, não é!? Não lhe dei permissão para morrer!
+6593:É uma ordem, Almaz! Volte à vida imediatamente!
+6594:...Hã? Acho que morri. Aqui é... o céu? Ou o inferno?
+6595:Mao? Bom, já que você não é nenhum anjo, acho que não fui para o céu...
+6596:Aqui não é o céu, mas também não é o inferno.
+6597:Tá... Então por que você está aqui?
+6598:Almaz, graças a você, achei coragem para confiar nos outros e acreditar em mim.
+6599:...Hã? Impossível. Por que o Mao diria isso? Espera, então isto é um sonho?
+6600:Deixe-me devolver a coragem que você me emprestou. Dê-me sua mão...
+6601:Hã? Isto é... meu título de herói? Por que está aqui?
+6602:...Obrigado, Herói Almaz. Meu... amigo...
+6603:Mao!
+6604:Hã? Onde-
+6605:Almaz!?
+6606:Hãããã...
+6607:...Almaz?
+6608:Sim, acho que sou eu...
+6609:Você é mesmo o Almaz?
+6610:Posso conferir minha cueca, se quiser.
+6611:Que alegria! Almaz, você reviveu...
+6612:Ah. Então você consegue chorar, princesa?
+6613:...Hã? Estou chorando!? São lágrimas... Eu estou chorando agora...
+6614:Está, princesa.
+6615:Haha... Eu estava tão triste e não chorava, e agora choro de alegria. Que coisa estranha.
+6616:*funga* *hic* Haha. Não para...
+6617:Você está bem?
+6618:Estou... porque você voltou! *funga* *hic*
+6619:Por favor, não chore, princesa. Quem está feliz deve sorrir.
+6620:Almaz, você está... um pouco diferente. Deixe-me ver seu rosto com mais atenção.
+6621:Hrmm. Os olhos, a boca...
+6622:Princesa... Não está perto demais?
+6623:Hã? Será que...? Você voltou a ser humano?
+6624:Almaz recuperou o título de [Herói]!
+6625:Oh, Almaz. Recuperou seu título de herói?
+6626:Bom, parece que sim.
+6627:Ou seja, aconteceu?
+6628:Hm. Aconteceu.
+6629:...Hã!? Por que estão olhando para mim?
+6630:Hehehe, Sir Mao, parece que você enfim abriu o coração.
+6631:Hehehe, então você chegou antes de mim. Não achei que perderia essa para um aluno exemplar.
+6632:Mas hoje eu deixo passar.
+6633:Agora, vamos celebrar com um ensopado escuro! Não há tempero melhor que um coração aberto! Comam, boom!
+6634:Não entendam errado! Eu não abri meu coração!
+6635:Hahaha...
+6636:Não tem graça! Por sua causa, ninguém me entende!
+6637:Herói... Eu sabia que você conseguiria. Agora ninguém mais pode te chamar de Herói Falso.
+6638:Tenho orgulho de ser sua amiga. Mas, sério, depois me dá um autógrafo.
+6639:De fato. Agora você é oficialmente um herói. Parabéns. Esplêndido, Herói Almaz.
+6640:Sim, minha senhora! Obrigado, princesa!
+6641:Escutem! Vou dizer mais uma vez! Eu não abri meu coração!
+6642:Muhahahaha! Cuspi o título sem abrir o coração, e agora me aguarda a luta contra o odioso Super Hero!
+6643:Com o poder da amizade, Mao, guerreiro do amor e da coragem, parte para o confronto final!
+6644:Está tudo errado! Que história é essa de amor e amizade!?
+6645:É teimoso e nada sincero, mas totalmente devotado aos amigos! Nosso líder, Mao, entra em cena!
+6646:Pare de mentir! Cientista maluco? Talvez. Amigo? Jamais!
+6647:Já dissemos que ele é tímido￥
+6648:Isso é... uma completa blasfêmia!
+6649:No próximo "Disgaea3"! Episódio final: ~Superbatalha!~ É hora do tudo ou nada!
+6650:Apesar das suas mentiras, vou derrotar o Super Hero!
+6651:Enfim! Só falta derrotar o Super Hero! Vamos!
+6652:Seu plano parece perfeito... Mas você sabe onde ele está?
+6653:Claro, meu coração me diz. Só há um lugar que ele escolheria como palco da batalha final!
+6654:E qual é...?
+6655:O marco zero... Minha casa, a Sala do Diretor, ou seja, o Castelo do Overlord!
+6656:Faz sentido. Perfeito para a fase final. Hehehe, está começando a esquentar.
+6657:Claro, ele não tem direito de escolher. "Demônios devem usar toda vantagem." Ele é que me seguirá.
+6658:Pode dizer logo que quer nossa companhia. Hehe, continua tão teimoso.
+6659:Mesmo de coração aberto, parece que essa personalidade torta não tem cura.
+6660:Já disse que meu coração não está aberto! Quantas vezes preciso repetir?
+6661:Tá, a gente entendeu, a gente entendeu. Todos vamos obedecê-lo, Lorde Mao.
+6662:Não acha que está falando comigo com intimidade demais, ex-Herói Falso?
+6663:Por mais longe que eu vá, nunca vou me livrar do "Falso", né?
+6664:Por sorte, isso não me incomoda tanto. Mas não podemos deixar o Super Hero assim.
+6665:De fato. Então vamos... meus servos.
+6666:Servos, não. Amigos, certo?
+6667:Cale-se! Andem, vamos.
+6668:Hyahyahyahya, depois da chuva o solo fica firme. Só resta o prato principal. Comam com atenção.
+6669:Hmmmm? Esta é... minha casa?
+6670:Que mudança drástica no pouco tempo que estive fora. Que limpeza ofuscante é esta?
+6671:Oh, até nos cantinhos... *passa o dedo* Vejam, nem um grão de poeira!
+6672:Nunca vi um piso tão bem polido! Até brilha!
+6673:Isto é incrível. Kyoko, Asuka, tirem fotos.
+6674:É o que se espera do Super Hero, eu acho. Pelo menos esta limpeza merece ser imitada.
+6675:Mas devia mesmo admirar alguém que invadiu a casa dos outros...?
+6676:...Parece que o Mao acertou em cheio. Eis nossa recepção.
+6677:Super Hero! Seu...!
+6678:...Por que você está aqui?
+6679:Era para ter ido ao mundo humano.
+6680:Então o plano era tentar o Mao a destruir o mundo humano...
+6681:O único alvo na minha mira é você, Super Hero!
+6682:Hmm... Parece que também não despertou. O plano falhou. Achei que seria o toque final...
+6683:Super Hero Aurum, senhor! Por que fez isto?
+6684:Hm? ...Achei que você tivesse morrido.
+6685:Como sabia disso? A não ser que... Claro! Foi você.
+6686:Aquela maldição devia ser perfeita... Não me diga que recuperou o título de herói?
+6687:Mao! Que tolo você é! Abriu seu coração!?
+6688:Não seja idiota! Por que todos me acusam disso!? É impossível abrir meu coração!!
+6689:Mas o herói falso está vivo, e isso prova tudo! Um demônio abriu o coração!? Cedeu à amizade!?
+6690:Demônios devem apreciar a solidão. Só ela gera o poder do mal! Por que não faz nada direito!?
+6691:Super Hero... senhor?
+6692:Você arruinou meus cálculos, e Raspberyl e Sapphire também. Eu devia ter matado todos vocês.
+6693:Ei! O que está resmungando!? Eu esperava resolver isto hoje...
+6694:Quem abriu o coração não tem direito de governar. Você está longe do meu Overlord ideal.
+6695:Por que não se torna cruel, frio e poderosamente mau? Um Overlord como seu pai!
+6696:...Hã! Meu pai!? O que sabe sobre ele?
+6697:...Parece que o criei errado. Devia ter criado os Diez Gentlemen. Seriam bem melhores.
+6698:200 anos... Que perda de tempo. Achei ter visto seu potencial... Mas é um fracasso completo.
+6699:...Fracasso!?
+6700:Por mais forte que fique, um demônio que despertou para a amizade não pode ser Overlord.
+6701:Pare de me ofender! Não despertei para amizade nenhuma! Estes são só meus servos!
+6702:*suspiro* Você nem merece morrer pelas minhas mãos. É uma completa decepção.
+6703:Como ousa me dizer isso!?
+6704:O que houve com aquela centelha? Aquela vez em que quase liberou um poder maravilhoso...
+6705:Aquela vez? Poder maravilhoso?
+6706:Maldito! Vai fugir de novo!?
+6707:Seu mal não é digno da minha atenção.
+6708:Meus servos demônios estúpidos levarão o lixo com prazer. E o lixo é você. Hahaha. Queime!
+6709:Espere, por favor! O senhor é mesmo o Super Hero? ...Sir Aurum?
+6710:Diga, impostor, sabe do que um herói mais precisa para continuar sendo herói?
+6711:Fala do básico? Coragem, claro! E um coração cheio de amor e justiça!
+6712:Hmpf, que tolice...
+6713:Tolice!? Mas isso é-
+6714:Se não sabe a resposta da pergunta mais simples sobre heróis, como espera ser um?
+6715:Bom, então qual é?
+6716:Fica como lição de casa. Mas terá de sobreviver o bastante para terminá-la.
+6717:Espere! Desta vez não vai escapar de mim!
+6718:Mao! Temos inimigos! Parece que estamos cercados!
+6719:Para lutar contra o Super Hero, teremos de aniquilar estes primeiro. Vamos?
+6720:Já devia saber a resposta! Só tenho um objetivo! Acabar com aquele desgraçado!
+6721:Hmpf! Achou que me deteria com estes assassinos? Maldito Super Hero.
+6722:Não podemos permitir bagunça na nossa sala! Temos de detê-lo!
+6723:Hmpf! O Trio dos Perdedores...
+6724:Se eu for morrer, você vem junto! Permita-me explodi-lo com esta Bomba Prinny!
+6725:É pela paz da academia! E pelo nosso querido Super Hero!
+6726:Essa não! Eles vão explodir todos nós!
+6727:A lavagem cerebral foi tão fundo assim!? Como vamos detê-los agora!?
+6728:Heh, todos arriscamos a vida, mas morrer assim não tem graça! O que fazemos, Mao?
+6729:Podemos derrubá-los, mas aí não sobra tempo para desarmar a bomba...
+6730:Morraaa! Pelo Super Hero!
+6731:Grhh...!!
+6732:Mao! Você levou a bomba toda sozinho...?
+6733:Que imprudência. Um passo em falso e você teria virado pedacinhos.
+6734:Hmpf, exatamente como calculei. Nada é impossível, agora que tenho meus poderes latentes.
+6735:Hehe, então eles são mesmo seus preciosos servos. Que ótimo chefe.
+6736:Hum, Chefe...
+6737:Poxa, você chegou antes. Apontar as coisas de delinquente que ele faz é meu trabalho.
+6738:Não entendam errado. O que é dos meus servos é meu. O que é meu também é meu.
+6739:Só os salvei porque a vida deles me pertence. ...Não é para isso que serve um chefe?
+6740:Che...fe...?
+6741:Eu não diria melhor. Calouros, não voltem a esse cérebro lavado! Fortaleçam o coração!
+6742:Comam! Hoje é o Dia Especial do Coração do Mao! Uma refeição de encher o peito!
+6743:Quem não entende o tempero não merece comer! Pode passar fome o resto da vida, boom!
+6744:Este é o sabor do coração do Chefe!
+6745:Tá quente! O fundo do meu coração tá ardendo, maluco! Uma mordida e o calor explode!
+6746:A gente conhecia alguém de coração tão grande e tava fazendo o quê!?
+6747:Chefe! Desculpa a gente! Nem pensamos no que cê sentia por nós, véi...
+6748:Hmpf, enfim sujaram o cérebro de volta. É bom valerem todo este trabalho.
+6749:Chefe...
+6750:São os veteranos! Para um grupo lendário, eles são muitos.
+6751:Onde estavam escondidos até agora? É o mais estranho neles.
+6752:Vai ser difícil passar por isso.
+6753:Chefe, deixa com a gente. Vai atrás do outro cara, maluco!
+6754:São veteranos. Vocês nem conseguirão ganhar tempo para nós.
+6755:Não menospreza a gente, Chefe. Nossa família já passou por muito perrengue.
+6756:Hmm, parecem confiantes. Quem vão trazer para lutar por vocês desta vez?
+6757:Cê se enganou, véi! A gente vai mostrar nosso verdadeiro poder!
+6758:Alguém aí chamou uns Vatos?
+6759:Deixa essa parte com a gente, Chefe. Yiihaa!
+6760:Ei, espere aí. Não me digam que são todos seus irmãos.
+6761:Isso mesmo! São meus tios, tias, sobrinhos e primos, bacana. Cê tá vendo todos os 200 mil Vatos.
+6762:200 mil...? Heh heh, se não acha boa ajuda, traga mais ajuda...
+6763:De fato, número é poder. Uma maré humana desse tamanho só pode ser chamada de incrível.
+6764:Vai, Chefe! Some daqui, véi.
+6765:Certo, deixo com vocês! ...Agora os vejo com outros olhos.
+6766:Saca só, o Chefe disse "Aí, deixo esses manés com cês, véi". E tava falando com a gente!
+6767:Não, não, foi tipo "Vou deixar esses manés com cês, maluco". Tô um milhão de vezes mais valente!
+6768:Tá, tanto faz! Esses veteranos não são nada! Bora mostrar o orgulho dos Vato! Sí se puede!
+6769:Além de limpar minha casa, de onde ele tirou a audácia de redecorar também!?
+6770:Isto não é obra de meros delinquentes. Não é mesmo, Diez Gentleman?
+6771:Quê!? Os Diez Gentlemen?
+6772:...Hmhmhm. Estou pasmo que tenha sentido minha presença supertímida.
+6773:Você é obviamente suspeito. Devo me dar ao trabalho de perguntar seu nome?
+6774:Entre os Diez Gentlemen, sou conhecido como o Detetive Espacial, Prinny Mask.
+6775:Detetive espacial!? Então deve ser um herói de verdade!
+6776:Infelizmente não sou. Mas desejo e rezo todo dia para virar um detetive espacial.
+6777:E, veja bem, eu mesmo fiz minha fantasia, baseada no que imagino ser um detetive espacial de verdade.
+6778:Que confissão honesta. Isso quer dizer que é um delinquente?
+6779:Então foi você quem fez isto com minha casa?
+6780:Muito astuto. Sim, fui eu que morei na estátua de Prinny e reformei a escola à noite.
+6781:Um Prinny me viu uma vez e, sei lá por quê, me chamou de Prinny Mask. Adotei o nome a contragosto.
+6782:Na verdade, sou só um homem poderoso demais e antissocial!
+6783:Você disse que reformou a escola? Foram ordens do Super Hero?
+6784:Sim. Aquele grande homem deu a mim, um recluso social, a tarefa de reformar o campus.
+6785:Assim, me deu uma razão para viver. Mesmo que não seja o Super Hero, eu daria a vida por ele.
+6786:Este homem não sofreu lavagem cerebral.
+6787:Mas, como é dos Diez Gentlemen, teremos de esfregar essa cara convencida no chão.
+6788:Ele é bem confiante para um falso detetive espacial. Por via das dúvidas, vamos todos juntos nele!
+6789:Princesa... Assim parece que os vilões somos nós.
+6790:Errado. Na história, só quem perdeu é vilão. Quem vence é que estava certo.
+6791:Vamos, Prinny Mask! Quando eu acabar com você, só lhe faltará resolver a parte do detetive.
+6792:Hahahaha! Tema-me, Diez Gentleman! Poder é justiça! E justiça aqui é à vontade!
+6793:Acho que não dá para interpretar isso sem você parecer o vilão.
+6794:Argh, não esperava ser superado tão rápido. Será por isso que fiquei tão antissocial?
+6795:Ora, ora, o Prinny Mask perdeu? Parece que é a minha vez.
+6796:Há outra Diez Gentleman!?
+6797:Hmhmhm. Agora que estou aqui, sua sequência de vitórias acabou.
+6798:Às vezes, fui sua enfermeira sedutora.
+6799:Às vezes, trabalhei meio período na loja de armas.
+6800:E outras vezes fui até sua sensual professora Machiko...
+6801:Mas sou Suredeath Hellman, Beyond X, dos Diez Gentlemen! Em nome da noite, vou lutar!
+6802:Como tantas damas podem ser cavalheiros?
+6803:C... Chefe...
+6804:Chewie? É você? O que aconteceu!?
+6805:Cuidado, Chefe...! Ela não tá... sozinha!
+6806:Aah, eu ia fazer surpresa! Por que estragou minha diversão?
+6807:Espere aí! Achei que todos os Diez Gentlemen estivessem em excursões ou algo assim...
+6808:Hehe, é uma festa dos Diez Gentlemen. Que divertido! Encaro todos vocês!
+6809:Na azarada sexta-feira, 13 de abril... Na calada da noite... Você roubou meu dinheiro do lanche!?
+6810:Enfim achei você, meu inimigo mortal! Que tal devolver meu dinheiro do lanche agora?
+6811:Dinheiro do lanche? Quem é você?
+6812:Shyrone, o Transferido, dos Diez Gentlemen! Atrás do meu dinheiro, mudo de escola e culpo qualquer um!
+6813:É bem injusto, mas ao menos você sabe que acusa pessoas ao acaso.
+6814:Nin! Controle-se e até o fogo é fresco! Eis Gorillian, Ninja do Esforço, dos Diez Gentlemen!
+6815:Gorillian...? Por que todos vocês dos Diez Gentlemen têm nomes tão esquisitos?
+6816:...Hum, não que eu ligue, mas você está pegando fogo.
+6817:Jutsu é esforço! Jutsu é garra! No fogo ou na água! Nada é impossível!
+6818:Que jutsu forçado... O Mestre com certeza aprovaria.
+6819:De fato. Penso igual. Nada neste mundo é impossível. Se o fogo está fraco, fogo alto!
+6820:Então são 3 Diez Gentlemen no total, é? Pode ser meio difícil.
+6821:Muhahaha! Com medo, Beryl?
+6822:Hah! Nem pensar! Só estou curtindo a emoção. É impressão minha ou você está tremendo?
+6823:Hahaha, é só empolgação! Aposto que os corpos deles aguentam todo tipo de experimento!
+6824:Seus bobinhos. Acham mesmo que conseguem lutar contra todos nós ao mesmo tempo e vencer?
+6825:...Vocês, crianças, vão morrer.
+6826:Com licença, mocinha. Seria muito inconveniente para mim deixá-los morrer.
+6827:Era uma emergência. Perdoem uma chegada tão deselegante, sem convite.
+6828:Master Big Star!
+6829:Você...!
+6830:Nossas visões podem diferir, mas o inimigo é o mesmo. Que tal uma trégua, filho do Overlord?
+6831:...Hmpf, não vou impedi-lo.
+6832:Haha, parece que você mudou. Vejo que enfim tomou consciência do seu dever de líder.
+6833:Dá para ver no brilho dos seus olhos, como o de uma joia rara. Você ganhou bons amigos.
+6834:Salvatore, a Magnífica! Com ela são 4 Diez Gentlemen!
+6835:Tenho uma declaração! A partir deste momento, eu me desligo dos Diez Gentlemen!
+6836:O que disse!? Não pode estar falando sério!
+6837:Falo com toda a seriedade! Loucos são vocês! Que demônio obedece a ordens de um herói!?
+6838:Esqueceram!? Demônio é quem vive livre, como o coração manda! Onde foi parar seu orgulho!?
+6839:Hyahya... Bem dito.
+6840:Não esperava que um simples cozinheiro me trouxesse à razão. Por isso, eu lhe agradeço.
+6841:E agora!? Você se encantou com a força dele e jurou lealdade só a ele!
+6842:Foi um erro! Um verdadeiro demônio desafia tais forças! Eu... vou derrotar o Super Hero!
+6843:Não esperava que uma Diez Gentleman viesse para o nosso lado! Está ficando interessante!
+6844:Ah, é? Em que parte? Droga, essa gente brota do nada! Quando vamos lutar!?
+6845:Não quer ver todas as apresentações primeiro?
+6846:Quer que eu reforme você? Vou fazê-la lançar mísseis pelos peitos!
+6847:Que bom que ganhamos mais aliados! O Líder do Segundo Ano e uma Diez Gentleman, nada mau!
+6848:Chefe! A gente ainda pode lutar também, véi!
+6849:Nós também estamos aqui!
+6850:...Quem diabos é você?
+6851:Sou a presidente do School Board! E trouxe a PTA comigo!
+6852:Por que vocês estão se metendo nisso?
+6853:É trabalho de um educador guiar seus delinquentes! Nada mais normal!
+6854:Não esqueçam de Gold Knuckle, do Kenpo da Decapitação, manés!
+6855:Sabe... é o último episódio e tal, mas não dá para ir aparecendo quando bem entende.
+6856:Gold Knuckle refletiu muito depois da luta e viu que o que dá dinheiro é mudar de lado.
+6857:Não é que é verdade? Que zen...
+6858:Isso não é nada zen!
+6859:Certo, aqui está ficando lotado demais! Preciso relatar isto ao Sir Super Hero!
+6860:Os Diez Gentlemen... fugiram?
+6861:...Certo, seguindo em frente. É bem provável que a próxima luta seja a batalha final.
+6862:Master Big Star entrou no grupo!
+6863:Salvatore entrou no grupo!
+6864:Vocês são muitos!!!
+6865:Pai... Se estivesse vivo, era aqui que ele estaria. O lugar do soberano do Submundo...
+6866:...É possível que meu pai deseje a minha derrota...
+6867:Mao. Eu estive pensando, mas...
+6868:Oh hoh, chegaram bem longe.
+6869:Mas não tenho o que tratar com um demônio que perdeu o coração mau. Nem posso deixá-lo existir.
+6870:Mao, você é só uma criança fraca que não conseguiu ser o Overlord mais forte.
+6871:Que ladainha é essa de o mais forte? Por que liga tanto para esse Overlord mais forte?
+6872:Hahaha, você esqueceu?
+6873:Então este... é o fim. O Overlord mais forte se foi... E minhas aventuras e batalhas também...
+6874:Não resta nenhum Overlord forte em lugar nenhum? Sem um Overlord, eu... eu...
+6875:...Não, devo parar de buscar sonhos impossíveis. Devo acabar com tudo aqui...
+6876:Ack! Que poder foi esse!? Capaz de me lançar longe, a mim, o Super Hero?
+6877:...Heheheh ...Hahahaha! Entendi! Então é isso! Minhas aventuras não vão acabar ainda!
+6878:Eu sou um herói! E o Overlord mais forte... é VOCÊ!
+6879:Já se lembrou, Mao? Daquela vez...
+6880:Quando percebi e cheguei lá, só vi o fantasma do nosso Overlord e você, inconsciente...
+6881:O que aconteceu de verdade? Senti raiva no fundo do estômago... E então um raio de luz furioso...
+6882:Isso mesmo... Aquele assustador poder latente que você me mostrou... Ele me encantou.
+6883:Naquele rosto jovem, vi a imagem do Overlord mais forte que jamais existiria.
+6884:E por isso virou o Sr. Geoffrey e tramou tanta coisa para extrair os poderes latentes do Mao...
+6885:De fato. 200 anos... Tão longos, mas nada perto de enfrentar o Overlord mais forte...
+6886:Mas, agora que meu sonho se desfez, foi a maior perda de tempo de todas!
+6887:Então se deu ao trabalho de criar um Overlord com as próprias mãos só para derrotar ele?
+6888:Que cara de pau é essa? Passa de qualquer aluno exemplar.
+6889:Só queria manter o orgulho vencendo o Mao, o maior Overlord. Sem-vergonha... Que herói desprezível.
+6890:É. Tenho vergonha de admitir que já achei ele um bom modelo de durão...
+6891:Não tenha vergonha. Orgulhe-se. Sou o maior herói, que venceu muitos Overlords e deuses maus.
+6892:E alguém com a mente bem perturbada, devo acrescentar.
+6893:Muitos ainda o louvam no mundo humano. O que pensariam se soubessem a verdade?
+6894:Hahaha... Mas não havia jeito. Não restava ninguém para enfrentar.
+6895:Almaz. Pergunto de novo... Do que um herói precisa?
+6896:...Coragem. E um coração cheio de amor e justiça.
+6897:Não, está errado! Um herói precisa do mal! De um vilão!
+6898:Em tempos de paz, o herói é só uma pessoa comum! Logo é esquecido pelo povo!
+6899:Só quando o mal ameaça a humanidade é que o povo olha para o herói e agradece!
+6900:Quanto mais forte o inimigo e pior o demônio, mais grato é o povo! Eis a verdade!
+6901:Entende? Um herói só existe se houver um mal a combater! Sem vilão, ele não brilha!
+6902:Mas isso é... ...É errado pensar assim!
+6903:Nunca vi um desgraçado tão doido, véi! E pensar que esse aí lavou nosso cérebro...
+6904:Quando os humanos salvos por essas mãos sujas souberem a verdade, ainda correrão para beijá-las?
+6905:O povo jamais iria querer um herói assim. E o mundo humano já tem um novo. O Herói Almaz, certo?
+6906:Princesa... Sim.
+6907:...Sabe, posso parecer calma, mas estou muito furiosa agora.
+6908:Pagará por levar o Almaz à beira da morte e por tentar destruir o mundo humano.
+6909:Hahahaha. Oh, não venham todos me maltratar. Tudo foi necessário. Tudo.
+6910:...Hmpf, fico quieto ouvindo e você não para de tagarelar. Só você queria tudo isto.
+6911:Um herói é uma existência tão pequena que não brilha sem um inimigo?
+6912:Era tão patético que vivia preocupado com o que o povo pensava, com medo de ser esquecido?
+6913:É papel do herói criar um inimigo só para parecer maior? Queria elogios pelo esforço?
+6914:Seu...! Ousa insultar a mim, o Super Hero!?
+6915:Cale-se, tolo! Não é herói nem humano! É só um mal miserável agarrado a uma justiça distorcida.
+6916:Era o mundo humano que devia proteger! Quando parou, perdeu o direito de ser herói!
+6917:Hã! Isso é...!
+6918:Por quem precisa proteger, pelo que lhe é precioso, um herói junta cada gota de coragem...
+6919:Sim... Alguém como o Almaz é o verdadeiro herói, não acha!?
+6920:Quê!? Eu?
+6921:Ninguém supera minha pesquisa sobre heróis. E cheguei a esta conclusão. Alguma objeção?
+6922:Ah, não. Hehe, fico honrado.
+6923:Heh heh heh... Juramento de herói, é? Eram só palavras que inventei para vender meus gibis.
+6924:...Parece que o herói que eu admirava e queria ser não existe mais.
+6925:É. Nem vale a pena derrotar alguém assim. Mas, como demônio, preciso me vingar de tudo.
+6926:Heh heh heh, no fim, neste mundo quem manda é o poder. Quem vence fica com a justiça.
+6927:Se querem provar que estou errado, terão de me matar! A mim, o Super Hero!
+6928:Conseguimos!?
+6929:Nós o derrotamos? O Super Hero...
+6930:Kiiiiaaaahhhh! Suas mentes são sem graça como massa sem molho. Sentir-se forte é sua maior fraqueza.
+6931:Heh heh heh heh... Vê-los felizes, achando que venceram. São mesmo uns fracassos.
+6932:Hmpf! Ainda esconde um tempero secreto?
+6933:Correto. Não é padrão o último chefe de um jogo assim virar sua forma final?
+6934:Tsk! Maldito, usando uma mecânica de jogo tão conveniente! Não sabe lutar limpo!?
+6935:Ora, ora. Como você late. Já se sente um cão derrotado?
+6936:Morrer protegendo um filho fracassado como você... Que tolo seu pai deve ter sido...
+6937:O quê!? Protegendo... a mim? ...O pai?
+6938:O Assassino do Século... O Overlord não usou o ataque final quando lutou comigo.
+6939:Bem, para ser sincero, ele não podia usá-lo.
+6940:...Por que não?
+6941:Até um Overlord mau foi tolo a ponto de temer ferir o filho, que estava por perto, com o golpe final.
+6942:...Mesmo com o ponto fraco atingido, meu pai jamais perderia. Eu acreditava nisso, por isso contei...
+6943:Mas não esperava que tivesse uma fraqueza justo aí... A verdade pode ser irônica...
+6944:Incompreensível. O Overlord com amor de pai? Um Overlord perfeito jamais teria hesitado...
+6945:Hahahaha! Herói sem noção... Overlord cruel é uma mentira mais vermelha que tomate maduro!
+6946:Mentira? Todas as maldades contadas no mundo humano e no Submundo são falsas!?
+6947:Isso mesmo. Era tudo desinformação. Uma lenda urbana para nos proteger de heróis estúpidos!
+6948:O senhor parece saber muito, Mestre.
+6949:Sou como o caldo, a força silenciosa dos bastidores! Um professor infiltrado a mando do Overlord!
+6950:Se algo acontecesse, ele me deixou cuidando do resto. Por isso investiguei as mudanças no campus!
+6951:Que resumo rápido...
+6952:O Overlord queria um Submundo em paz, onde os demônios vivessem livres e despreocupados.
+6953:Era mesmo o Overlord mais forte. E, ao mesmo tempo, o maior dos Reis Demônios.
+6954:Que grande tolice! Um Overlord deve ser sempre cruel e mau! Paz!?
+6955:Se não quer destruição, não devia ser Overlord!
+6956:Q-q-que vida pacífica é essa? Há limite para a tolice! E ele passou muito dele!
+6957:É. Que tolice...
+6958:Meu pai, distraído pelo filho, perdeu só porque pegou leve... E o filho deixou acontecer...
+6959:Que estupidez sem tamanho!
+6960:Droga! Outro despertar!?
+6961:Mao! Mantenha a calma! Se fizer isso, você perde!
+6962:Hã, devo apunhalá-lo? Fazê-lo desmaiar?
+6963:Rwwwrrraaaahhhh!!
+6964:"Ooh? É a minha vez? É, sim! É, sim! Hehehehehehe."
+6965:Droga! Está mais forte que antes...! Acho que não vamos dar conta!
+6966:Pessoal! Emprestem seu poder!
+6967:Sim, Milady! Esperávamos por este momento!
+6968:Enfim vamos mostrar nosso poder da amizade!
+6969:Ora, ora. Que pirralho problemático.
+6970:Por que bater diamante com diamante? Ambos se partem. Aprenda com os juncos!
+6971:A força que você me mostrou não era esta! Seu coração confia nos amigos! Não é esse seu poder!?
+6972:Eu ordeno! Mostre-me sua verdadeira força!
+6973:Er, rrrhhhh...!!
+6974:Sim! Os sabores únicos de todos se misturam e transbordam! Só mais um empurrão, boom!
+6975:A gente também consegue!
+6976:Bora arriscar a vida pra parar o Chefe, maluco!
+6977:Nosso coração, nossa garra... É hora de mostrar pro Chefe!
+6978:Preparem-se para o golpe mais eletrizante do Kenpo da Decapitação!
+6979:Certo, como educadora... Juntem-se a mim, membros da PTA!
+6980:Er, rhh, rhhh!
+6981:Vocês estão perto demais! Está abafado aqui!
+6982:Que bom que você voltou ao normal!
+6983:Ora, espremido nessa multidão abafada, qualquer um volta a si.
+6984:Hehehe, então é bom lembrar que esse abafado era a amizade.
+6985:Hehe. Se bem que cheirava um pouco a suor.
+6986:Khkhkh... Hahahaha! Mao! Você é um fracasso sem salvação!
+6987:Jogou fora sua última chance de me vencer por essa pieguice ridícula!
+6988:O único caminho para a vitória é libertar o mal puro dentro de você!!
+6989:Não preciso de um poder desses! Não cairei mais nas suas tramas estúpidas!
+6990:Urrahhhhhh!
+6991:O quê!? Que poder é este!? Não é o mesmo de antes! Não é o poder do mal!
+6992:Não sabe!? Um novo poder flui do meu coração! É o poder que você esqueceu!
+6993:Você vai ver! Haaaaaahhhh!
+6994:O que é isto!? Não conheço esse poder!
+6995:Não! Não é verdade! É um poder que você já teve... O poder do amor e da amizade!
+6996:Não é, não! Pare de me envergonhar! Não é o que ele acabou de dizer!
+6997:É a energia do cosmo desconhecido que dormia em mim! Nada a ver com amor NEM amizade!
+6998:Haha, um poder que esqueci? Que disparate...
+6999:Muito bem. Então morra com seus sonhos ridículos.
+7000:...Mas, antes, vou deixar que Salve. Vamos resolver isto na próxima área.
+7001:(Hã? Se continuássemos a luta agora, ele levaria vantagem. Por que...?)
+7002:(Não entendo.)

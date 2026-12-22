@@ -1,0 +1,631 @@
+640:O Rep. conjura Borgonha Psicótico!
+641:Mas para, porque
+642:o Rep. Lesma não está!
+643:Mas para, porque
+644:o Rep. Demônio de Fogo não está!
+645:Fã da Arqueira
+646:está presente!
+647:Rep. Inferior
+648:Rep. Médio
+649:Rep. Superior
+650:Rep. Máximo
+651:%d HL dos Reps.!
+652:Você extorquiu
+653:A [Barra de Ouro]
+654:não foi dada!
+655:foi dada!
+656:O [Suco de Slime]
+657:A [Gungnir]
+658:foi reprovado!
+659:foi aprovado!
+660:O que vai fazer?
+661:Desistir
+662:Convencer à força
+663:Painel Base: Envia/Recolhe unidades.
+664:Painel Base Inimigo: Surgem reforços inimigos.
+665:Portal Dimensional: Conclui o Mundo das Classes.
+666:Portal Dimensional: Avança para a próxima fase.
+667:Portal Hiperdimensional: Avança para o próximo chefe.
+668:Portal Misterioso: Avança para a sala misteriosa.
+669:Portal Misterioso: Avança para uma classe misteriosa.
+670:%s avançou
+671:para a próxima fase!
+672: Esfera(s) de Nível obtida(s)!
+673:Bônus somado ao aumento de nível do item!
+674:para o próximo chefe!
+675:para a Sala Misteriosa!
+676:para a Classe Misteriosa!
+677:Escolha um alvo.
+678: (%d passo)
+679:Unidade amiga!
+680:Chance de Ataque em Equipe
+681:Fora de alcance.
+682:Escolha o destino do teleporte.
+683:Não dá para teleportar aí.
+684:Escolha onde criar a Caixa de Madeira.
+685:Não dá para criar a Caixa aí.
+686:Escolha onde criar o Barril.
+687:Não dá para criar o Barril aí.
+688:Zona de ataque obstruída.
+689:Altura do alvo inadequada.
+690:Sem alvo.
+691:Altura inadequada na área de efeito.
+692:Altura inadequada na zona de ataque.
+693:Alvo fora de alcance.
+694:Não pode usar ataque com movimento neste alvo.
+695:Unidade amiga no alcance.
+696:Posição própria:
+697:Limite Superior:
+698:+ %ddm
+699:Limite Inferior:
+700:- %ddm
+701:Blocos conectados
+702:não podem ser erguidos!
+703:Um Efeito Geo impede
+704:você de erguer!
+705:Distância:
+706:Altura:
+707:Este personagem não pode arremessar!
+708:Ele(a) já agiu.
+709:Escolha quem arremessar com б ou χ.(○: Confirmar)
+710:Distância do arremesso:
+711:Altura do arremesso:
+712:Receber:
+713:Escolha distância e direção com ψ.
+714:Não dá para arremessar aí.
+715:Não pode arremessar esta unidade no painel base.
+716:Não pode arremessar neste painel.
+717:Não alcança essa altura.
+718:Há um painel de Entrada Proibida no caminho.
+719:Não pode arremessar unidades em ação.
+720:Não pode arremessar esta unidade no portal.
+721:Não pode empilhar mais de 10 personagens.
+722:Há um painel de Área Absoluta no caminho.
+723:Escolha o parceiro do Magichange. ○: Confirmar/□: Sair
+724:Escolha o parceiro do Magichange.
+725:○ Confirmar Alvo
+726:□ Info do Magichange
+727:Os atributos
+728:subiram!
+729:HP
+730:SP
+731:ATK
+732:DEF
+733:INT
+734:SPD
+735:HIT
+736:RES
+737:EXP
+738:HL
+739: foi roubado!
+740:Roubar de %s: %s!
+741:%s: %s + %s
+742:EXP + 
+743:HL + %s
+744:(nada) para roubar!
+745:Roubar de %s: %s(%s).
+746:Anunciar no alto-falante?
+747:Ajudante
+748: chegou para ajudar!
+749:foi entregue, mas não cabe na bolsa!
+750:foi entregue!
+751:Nada aconteceu!
+752:Voltar ao QG?
+753:Bônus que podem ser ganhos neste mapa.
+754:Super
+755: Esfera(s) de Nível ganha(s)!
+756:Pegou uma Esfera de Nível!
+757:Bônus somado ao aumento de nível do item!
+758: item(ns) não couberam na bolsa.
+759:O limite de nível do item
+760:subiu um pouco!
+761:Avançando para a Cidade Inocente!
+762:Quer pular
+763:a história?
+764:A RQ guardará o(s) item(ns),
+765:mas não por muito tempo!
+766:Para o próximo nível.
+767:Item Subiu de Nível
+768:Fases concluídas:
+769:Fases puladas:
+770:Bônus de Esfera:
+771:Níveis ganhos:
+772:Residentes vistos:
+773:Residentes mortos:
+774:Porcentagem de mortes:
+775:Situação dos chefes
+776:Subiu de Nível!
+777:Atributos Aumentados
+778:Blocos Geo Limpos:
+779:Bônus Chefe/Repetente:
+780:Aptidão Sobe:
+781:Repetentes mortos: %d
+782:Repetente derrotado!
+783:Secretário derrotado!
+784:Tesoureiro derrotado!
+785:Presidente derrotado!
+786:Mapa de Treino
+787:Cópia
+788:Cópia %s
+789:Impostor
+790:Navio Pirata [
+791:obtido!!
+792:Todos os Blocos Geo sumiram.
+793:O Portal Misterioso apareceu!
+794:A Mana exigida para melhorar diminuiu!
+795:Um Baú do Tesouro
+796:O Portal Misterioso
+797:Um Inocente
+798:Uma Esfera de Nível
+799:apareceu!
+800:Turno %2d
+801:Fim do Turno
+802:Personagem
+803:Sair
+804:Não dá para executar deste ângulo.(○: Ajustar)
+805:Executa todas as ações escolhidas.
+806:Nenhuma ação foi escolhida.
+807:Nenhum aliado no mapa.
+808:Não dá para encerrar deste ângulo.(○: Ajustar)
+809:Encerra o seu turno.
+810:Mostra a lista de personagens no mapa.
+811:Mostra os bônus disponíveis no mapa.
+812:Mostra técnicas úteis de batalha.
+813:Volta ao título. (O que não foi salvo será perdido)
+814:Ajusta as opções do jogo.
+815:%d para enviar
+816:Muda a ordem da lista de personagens.
+817:Escolha a unidade para enviar.
+818:É um inimigo!
+819:Configurar Base
+820:τ Equip.⇔Status
+821:△ Ordenar
+822:□ Status Completo
+823:Escolha para onde o personagem vai.
+824:Atacar
+825:Escolha o alvo do ataque.
+826:Usa uma habilidade especial.
+827:Ainda não pode usar este comando.
+828:Arremessar
+829:Arremesso Duplo
+830:Arremessa quem está sendo erguido.
+831:Erguer
+832:Escolha o alvo para erguer.
+833:Magichange
+834:Magichange
+835:Vira a arma do personagem escolhido.
+836:Defender
+837:O personagem assume postura defensiva.
+838:O personagem usa um item.
+839:Muda o equipamento do personagem.
+840:Mostra o status do personagem.
+841:∞ Turnos restantes
+842:%d Turnos restantes
+843:Magichange em uso.
+844:Cima
+845:Baixo
+846:(Sobre)
+847:Escolha o tipo de alcance.
+848:O depósito está cheio.
+849:será enviado ao depósito.
+850:○ Enviar
+851:× Cancelar
+852:□ Para ㌔/△ Ordenar
+853:Item: Sai do Mundo dos Itens. (Dá para voltar ao mesmo nível)
+854:Item: Sai do Mundo das Classes.
+855:Hiper Contra-ataque!
+856:Contra-ataque!
+857:-contra
+858:Painel Base
+859:destruído!
+860:Capturou um
+861:inimigo!
+862:O inimigo está quebrando tudo lá dentro!
+863:Lista de Bônus
+864:Item Pego
+865:Inocente Pego
+866:Nulo %s
+867:%s para %s
+868:Com o item em mãos, ele sobe de nível ao concluir a fase.
+869:Com o item erguido, ele sobe de nível ao concluir ou pular a fase.
+870:Painel
+871:Bloco
+872:Painel Base: Escolha a unidade com ○.
+873:Mundo %s
+874:Fase B%d
+875:Fase Nível %d
+876:Capacidade: %d
+877:Faltam %d turnos para zarpar.
+878:Surgem reforços
+879:do Painel Base inimigo!
+880: Cap
+881:?
+882: Trip
+883:Escolha o alvo
+884:Mundo %s
+885: agora
+886:pode ser criado!
+887:: tema
+888:já pode ser proposto!
+889:Prin, a Andarilha,
+890:está visitando o QG!
+891:Prin, a Andarilha,
+892:foi embora do QG!
+893:Lista de Áreas
+894:Cap.1 Exemplar do Submundo
+895:Cap.2 O Coração de Mao
+896:Cap.3 O Líder dos Calouros!
+897:Cap.4 Almaz, o Herói
+898:Cap.5 Grande Guerra
+899:Cap.6 O Acerto de Contas
+900:Cap.7 Olho por Olho
+901:Final: Super Batalha
+902:Reforço: Blocos Geo
+903:Recuperação: Mapas Extras
+904:Treino: Casa das Provações
+905:Para Gravação Promocional
+906:??? Cavalheiros Diez
+907:× Sair
+908:Escolha de Área
+909:Escolha a área para onde quer ir.
+910:Não há personagens
+911:para enviar!
+912:○ Iniciar
+913:△ Pular Cena
+914:Escolha o mapa para onde quer ir.
+915:Ir ao Mundo dos Itens
+916:Ver Ajuda
+917:Ser Pirata Reverso
+918:Transferir Residentes
+919:Unir Residentes
+920:Vai para o Mundo dos Itens.
+921:Vira pirata reverso.
+922:Transfere um residente para outro Mundo dos Itens.
+923:Une residentes da mesma profissão.
+924:Mostra a ajuda do Mundo dos Itens.
+925:Mundo %s, Fase %d: Residentes Nv %d+
+926:Todas as fases foram concluídas.
+927:○ Sim
+928:× Não
+929:Este item não tem
+930:residentes transferíveis.
+931:Residentes fixos do item
+932:não podem ser transferidos.
+933: transferido.
+934:Não pode transferir.
+935:Falta espaço para população.
+936:O item de destino
+937:não foi escolhido.
+938:Especialistas não dominados
+939:não podem ser transferidos.
+940:Escolha o item de onde tirar o residente.
+941:Escolha o item para onde levar o residente.
+942:Escolha o residente para transferir.
+943:Não dá para unir sem
+944:residentes da mesma profissão.
+945:Residentes da mesma profissão unidos.
+946:Escolha o item para unir os residentes.
+947:Unindo residentes da
+948:mesma profissão.
+949:Navio Pirata
+950:Este item já foi todo saqueado.
+951:Escolha o item para a Pirataria Reversa.
+952:Fase %d
+953:Fase %d(Saqueada)
+954:Pirataria no Mundo %s, Fase %d: Residentes Nv %d+
+955:Escolha o navio para a Pirataria Reversa.
+956:Zarpando como Piratas Reversos.
+957:Ir ao Mundo das Classes
+958:Vai para o Mundo das Classes.
+959:Mostra a ajuda do Mundo das Classes.
+960:Lista de Anfitriões
+961:Ir ao Mundo das Classes de [%s]. Residentes Nv %d+
+962:[%s] já foi anfitrião o máximo de vezes.
+963:□ Status
+964:Info do Personagem
+965:Anfitrião: %d/%d
+966:Matérias de Reforço
+967:Movimento
+968:Força de Pulo
+969:Contra-ataques
+970:Alcance de Arremesso
+971:Taxa Crítica
+972:Herança de Habilidade
+973:Herança de Evility
+974:Escolha a matéria para reforçar.
+975:Info do Reforço
+976:Reforçado
+977:Mana Nec.:
+978:Reforço máximo atingido
+979:Info do Clube
+980:Sem Membros
+981:Não herda Habilidade
+982:Não herda Evility
+983:Herdar de um membro.
+984:Tudo bem assim?
+985:Viajante Errante
+986:Secretária da Assembleia
+987:Guia Dimensional
+988:Enfermeira
+989:Cap.1 Exemplar do Submundo
+990:Cap.2 O Coração de Mao
+991:Cap.3 O Líder dos Calouros!
+992:Cap.4 Almaz, o Herói
+993:Cap.5 Grande Guerra
+994:Cap.6 O Acerto de Contas
+995:Cap.7 Olho por Olho
+996:Final: Super Batalha
+997:Epílogo: A Vinda do Super Overlord
+998:Final %s. Nv %04d. Ciclo %d.
+999:Final %s. Nv %04d.
+1000:%s. Nv %04d. Ciclo %d.
+1001:%s. Nv %04d.
+1002:Disgaea3
+1003:Tempo de jogo %02d:%02d:%02d
+1004:Trocar Lugares
+1005:Assembleia
+1006:Definir Clube
+1007:Item
+1008:Status
+1009:Ajuda da Classe
+1010:Opções
+1011:Sair
+1012:Matar Aula
+1013:Nomear Professor
+1014:Troca os lugares na classe.
+1015:Debate um tema na Assembleia.
+1016:Nomeia um professor da classe.
+1017:Define clubes e cargos.
+1018:Organiza os itens.
+1019:Mostra o status dos personagens.
+1020:Explica como cuidar da classe.
+1021:Ajusta as opções do jogo.
+1022:Volta ao título. (O que não foi salvo será perdido)
+1023:Mata aula e volta à Cidade Inocente.
+1024:Mata aula e volta ao QG.
+1025:Professor da Classe
+1026:Foco do Ensino
+1027:Info de Clube/Cargo
+1028:□ Mudar Nome
+1029:Escolha o clube ou cargo deste membro.
+1030:Info do Professor
+1031:Escolha o professor que cuidará desta classe.
+1032: achado dentro da carteira!
+1033: foi enviado ao depósito!
+1034: achado na carteira, mas não cabe mais nada!
+1035:Pestinha
+1036:□ Status Completo
+1037:Escolha quem vai trocar de lugar.
+1038:Escolha o lugar de destino.
+1039:Escolha quem entra no clube/cargo.
+1040:○ Remover membro
+1041:○ Registrar membro
+1042:△ Nomear Líder
+1043:ю Mudar Clube/Cargo
+1044:Nível dos Produtos
+1045:Nível de Cliente
+1046:Rosen Queen, Filial Vila do Coração
+1047:Rosen Queen, Loja da Academia do Mal
+1048:Rosen Queen, Filial Carnificina
+1049:Contadora de Histórias
+1050:Rosen Queen, Filial do Mundo %s
+1051:Hospital do Mundo dos Itens
+1052:Hospital da Vila do Coração
+1053:Enfermaria da Academia do Mal
+1054:Hospital da Terra da Carnificina
+1055:Herança de Habilidades
+1056:Herança de Evilities
+1057:Dojo de Combate Antigo
+1058:Mestre das Evilities
+1059:Vila do Coração, Estudioso de Evilities
+1060:Terra da Carnificina, Estudioso de Evilities
+1061:Academia do Mal, Laboratório de Evilities
+1062:Centro de Treino Supere os Limites
+1063:Centro de Troca de Esferas
+1064:Ateliê do Estilista
+1065:Centro de Carisma
+1066:Vila do Coração, Mundo dos Itens
+1067:Academia do Mal, Mundo dos Itens
+1068:Terra da Carnificina, Mundo dos Itens
+1069:Vila do Coração, Mundo das Classes
+1070:Academia do Mal, Mundo das Classes
+1071:Terra da Carnificina, Mundo das Classes
+1072:Nível de Cliente subiu!
+1073:Comprar
+1074:Vender
+1075:Compra itens.
+1076:Vende itens da Bolsa ou do Depósito.
+1077:Mostra a ajuda sobre compras.
+1078:Não cabe mais nada!
+1079:HL insuficiente!
+1080:○ Comprar
+1081:△ Provar
+1082:será comprado.
+1083:○ Pronto/× Cancelar
+1084:será comprado e equipado.
+1085:Não pode vender este item.
+1086:será vendido.
+1087:○ Vender
+1088:Curar HP
+1089:Recuperar SP
+1090:Curar e Reviver
+1091:Ser atendido
+1092:Pegar prêmio
+1093:Recupera HP e SP perdidos.
+1094:Os prêmios são retirados no hospital.
+1095:□ Curar Todos
+1096:Reviver %s.
+1097:Curar %s.
+1098:%s não precisa de cuidados.
+1099:○ Pegar prêmio
+1100:Lista de Prêmios
+1101:Esfera Comum:
+1102:Esfera Pirata:
+1103:Esferas Juntadas:
+1104:Receba prêmios pelas Esferas que juntou.
+1105:Nenhum personagem pode
+1106:aprender esta habilidade!
+1107:Nenhum personagem pode
+1108:reforçar esta habilidade!
+1109:Nenhum personagem pode
+1110:aprender esta Evility!
+1111:Heranças restantes: 0.
+1112:Não é possível herdar.
+1113:Nenhum personagem pode
+1114:herdar esta habilidade!
+1115:Nenhum personagem pode
+1116:herdar esta Evility!
+1117:Aprender Habilidade
+1118:Reforçar Habilidade
+1119:Aprender Evility
+1120:Herdar Habilidade
+1121:Herdar Evility
+1122:Restam: %d vezes
+1123:Aprende uma habilidade.
+1124:Reforça uma habilidade.
+1125:Aprende uma Evility.
+1126:Herda uma habilidade.
+1127:Herda uma Evility.
+1128:Mostra a ajuda.
+1129:Quem vai aprender a Evility?
+1130:Quem vai aprender a Habilidade?
+1131:Quem vai herdar a Habilidade?
+1132:Quem vai herdar a Evility?
+1133:Reforçar a Habilidade de quem?
+1134:Não há Evilities para aprender.
+1135:Escolha quem vai aprender a Evility.
+1136:Escolha quem vai aprender a Habilidade.
+1137:Escolha quem vai reforçar a Habilidade.
+1138:Escolha quem vai herdar a Habilidade.
+1139:Escolha quem vai herdar a Evility.
+1140:será aprendida.
+1141:será reforçada.
+1142:Qual Evility vai aprender?
+1143:Qual Habilidade vai aprender?
+1144:Qual Habilidade vai herdar?
+1145:Qual Evility vai herdar?
+1146:Qual Habilidade vai reforçar?
+1147:□ Evilities Aprendidas
+1148:□ Habilidades Aprendidas
+1149:Reforços restantes: 0.
+1150:Não é possível reforçar!
+1151:o reforço de Movimento!
+1152:Ninguém pode receber
+1153:o reforço de Pulo!
+1154:Ninguém pode receber
+1155:o reforço de Arremesso!
+1156:Ninguém pode receber
+1157:o reforço de Contra-ataque!
+1158:Ninguém pode receber
+1159:o reforço de Crítico!
+1160:Ninguém pode receber
+1161:Reforço de Movimento
+1162:Reforço de Pulo
+1163:Reforço de Arremesso
+1164:Reforço de Contra-atq.
+1165:Reforço de Crítico
+1166:Reforça o movimento.
+1167:Reforça o pulo.
+1168:Reforça o arremesso.
+1169:Reforça os contra-ataques.
+1170:Reforça os golpes críticos.
+1171:Quem recebe o reforço de Movimento?
+1172:Quem recebe o reforço de Pulo?
+1173:Quem recebe o reforço de Arremesso?
+1174:Quem recebe o reforço de Contra-ataque?
+1175:Quem recebe o reforço de Crítico?
+1176:Nada pode ser reforçado.
+1177:Escolha quem recebe o reforço de Movimento.
+1178:Escolha quem recebe o reforço de Pulo.
+1179:Escolha quem recebe o reforço de Arremesso.
+1180:Escolha quem recebe o reforço de Contra-ataque.
+1181:Escolha quem recebe o reforço de Crítico.
+1182:: 
+1183:recebeu reforço de Movimento!
+1184:recebeu reforço de Pulo!
+1185:recebeu reforço de Arremesso!
+1186:recebeu reforço de Contra-ataque!
+1187:recebeu reforço de Crítico!
+1188:será reforçado.
+1189:○ Pronto/× Cancelar
+1190:Mover
+1191:Pulo
+1192:Arremesso
+1193:Contra
+1194:Crítico
+1195:[Mover]
+1196:[Situação]
+1197:Mover: %d painéis
+1198:Reforçado %d vezes
+1199:[Mana Nec.]
+1200:[Mana Atual]
+1201:%d Mana
+1202:[Pulo]
+1203:Pulo: %2d dm
+1204:[Arremesso]
+1205:Arremesso: %d painéis
+1206:[Contra-ataques]
+1207:Contra: %d vezes
+1208:[Taxa Crítica]
+1209:Taxa Crítica: %2d%
+1210:Mudar Cor do Personagem
+1211:Muda a cor de um personagem.
+1212:De quem é a cor que vai mudar?
+1213:Ninguém pode mudar de cor.
+1214:Escolha quem vai mudar de cor.
+1215:Escolha a nova cor.
+1216:: cor.
+1217:Mudar para esta cor?
+1218:○ Pronto/× Cancelar
+1219:Mudar para qual cor?
+1220:: cor
+1221:Não pode reforçar o clube.
+1222:Não é membro do clube.
+1223:O clube já tem
+1224:a capacidade máxima.
+1225:Nenhum clube pode
+1226:ganhar mais vagas.
+1227:Aumentar Vagas
+1228:Aumenta o número de membros do clube.
+1229:Qual clube vai crescer?
+1230:Nada pode ser reforçado.
+1231:será ampliado.
+1232:[Membros]
+1233:Capacidade: %d
+1234:Loja de Música
+1235:Ouvir Música
+1236:Comprar Música
+1237:○ Próximo
+1238:Ouça músicas compradas ou escolha a do Mundo dos Itens.
+1239:Você pode comprar as músicas que já ouviu.
+1240:Comprar qual música?
+1241:ESGOTADO
+1242:△ Prévia
+1243:○ Comprar
+1244:será comprada.
+1245:× Parar
+1246:Ouvir qual música?
+1247:Música Atual
+1248:Música Mundo Itens
+1249:Música Mundo Classes
+1250:○ Tocar
+1251:△ Usar no Mundo dos Itens
+1252:□ Usar no Mundo das Classes
+1253:Início
+1254:Continuar
+1255:Teste
+1256:Teste2
+1257:ATK: %d%
+1258:DEF: %d%
+1259:RES: %d%
+1260:INT: %d%
+1261:SPD: %d%
+1262:HIT: %d%
+1263:Fogo: %d%
+1264:Vento: %d%
+1265:Gelo: %d%
+1266:Inglês
+1267:Francês
+1268: EXP
+1269:obtido!
+1270:!

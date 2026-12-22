@@ -1,0 +1,459 @@
+1976:E aí? Delinquente é tão raro assim? Ei, quer limpar e arrumar a sala comigo?
+1977:Finalmente quer fazer um voluntariado comigo?
+1978:Heh... Aprenda!? Fiz toda a lição ontem à noite! Nenhum delinquente meia-boca consegue isso, né!
+1979:Você devia preencher este cartão também. Registrar-se como doador é diversão de delinquente.
+1980:Latas vazias são recicláveis. É bom jogar isso na lixeira de reciclagem.
+1981:Deseja trilhar comigo o caminho do bom sabor?
+1982:Cozinhar é cavalheirismo com alma, boom!
+1983:Não se preocupe com calorias. O equilíbrio nutricional importa mais. Jejuar é uma péssima ideia.
+1984:O que é delicioso de verdade é o sabor da comida caseira.
+1985:As dificuldades são um tempero forte. Quanto mais, melhor o sabor.
+1986:Ele olhou para o lado...! ...Ah. Ops! Quase mandei outra alma inocente para as trevas.
+1987:A Academia do Mal é mais interessante do que pensei. Minha curiosidade intelectual está atiçada.
+1988:Hmm, nem os alunos nem os professores levam a sério. É assim a educação dos demônios?
+1989:Vejo que alguns demônios se parecem muito com humanos. É uma grande descoberta!
+1990:Derrotarei o Overlord com minhas próprias mãos. Só por isso vim ao Submundo.
+1991:O desejo de todos é minha força! ...Eu lutava com essa técnica há muito tempo.
+1992:Não tema! Não desanime! Não desista! Isso é um herói. ...Se bem que é tão infantil.
+1993:Esta sala está... cheia de auras imensamente malignas.
+1994:Um herói deve ser sempre exemplo. É o lema dos meus ancestrais. ...Agora não me serve de nada.
+1995:Às vezes um herói é solitário. No Submundo não se faz nenhum amigo.
+1996:Hahaha... Então enfim vou me juntar aos demônios.
+1997:São as maldades que fazem um demônio! Nesse sentido, já sou um belo demônio.
+1998:Um herói está preso ao destino. Enquanto houver um Overlord, os elogios vêm sozinhos.
+1999:Só amor e justiça não constroem uma boa reputação, sabia?
+2000:Sentar numa sala de aula... Há quantas centenas de anos eu não fazia isso?
+2001:De vez em quando não é ruim brincar com os calouros.
+2002:De quem é a vez na limpeza? Esqueceram de apagar o quadro.
+2003:Tenha o máximo de amigos que puder. Eles serão tesouros insubstituíveis.
+2004:Realizar esperanças é o que prova um bom líder. Também ajudarei na limpeza depois da aula.
+2005:Não se esqueça de que Master é meu primeiro nome.
+2006:É uma ordem! Faça rir quem estiver bebendo leite! Faça uma careta para ele!
+2007:É uma ordem! Solte fogo pela boca! Menos de 4000℃ não conta.
+2008:Todos são lixo. Se não consegue seguir ordens, não vale a pena manter vivo.
+2009:Ei, você! Isso são lágrimas! Mandei soltar laser pelos olhos, não água!
+2010:Não importa quem! Mostrem uma transformação! E não esqueçam de ficar gigantes!
+2011:Nossa próxima aula é de inglês. Lembre-se de conferir o material antes do sinal.
+2012:Não posso contar a ninguém que guardo em segredo uma foto da minha Milady.
+2013:Ah... Doei sangue demais e estou ficando tonta...
+2014:Estou tricotando uma capa de cauda para a Milady no recreio. Tomara que ela goste.
+2015:Agora vamos revisar o que aprendemos. Preciso me tornar uma delinquente muito melhor.
+2016:Por que está falando comigo? Também quer virar delinquente?
+2017:A delinquência da Milady é a maioooor do Submundo!!
+2018:Uma vez me distraí na aula e não anotei tudo. Foi quando a Milady me mostrou o caderno dela...
+2019:Eu sei que minha frequência é perfeita. Chego antes de todos. Delinquentes trabalham duro, sabia?
+2020:A Milady é um modelo de delinquente. Se acha 1 HL, leva à polícia. É de arrepiar.
+2021:Em batalha de número, nenhum demônio ganha dos irmãos Vato, véi.
+2022:Bora ter uma luta justa! ...Nunca fiz isso, véi.
+2023:Ai ai ai... Minha barriga dói, vou sair mais cedo. E nem é mentira, véi.
+2024:Vou explodir! Cadê o banheiro, véi!?
+2025:Sou a favor de colar, véi. Mas a turma toda cola, então ninguém sabe a resposta certa.
+2026:Os irmãos Vato nunca perderam uma batalha, maluco! ...Sempre termina empatado.
+2027:Hoje eu pichei uma carteira, maluco! ...Peraí, é a minha.
+2028:As camas da enfermaria são só dos irmãos Vato. Nem pensa em usar, maluco.
+2029:Eu, Cholo, juro roubar todos os pudins do almoço, maluco!
+2030:Bati de novo meu recorde de atrasos seguidos, maluco. Ninguém inventa desculpa melhor que eu.
+2031:Nunca aprendi nada a sério na aula, então nem aprendi a ler, bacana.
+2032:Adiantei o relógio da sala em 10 minutos, bacana! Hoje a aula acaba mais cedo.
+2033:Educação Física é de shorts! Usar calça de moletom não dá, bacana!
+2034:Hoje é dia de pagamento dos professores, bacana. Então eu trouxe uma cobra pra aula.
+2035:Tem muito aluno transferido nesta escola. Tomara que a próxima seja uma gatinha, bacana.
+2036:Todo delinquente sofrerá lavagem cerebral e virará exemplar! É pela ordem da academia.
+2037:Sempre deixe um pouco no prato no almoço, para provar que não gosta de toda a comida.
+2038:Enquanto eu tiver o apoio da PTA, nem os professores podem me dizer nada.
+2039:Pare de enrolar e pague a taxa da cantina!
+2040:A cada ano a qualidade dos demônios cai. Alguns nem roubam direito. Que geração triste.
+2041:Ei, calouro! Compre um cheeseburger para o Knuck antes que ele desça o kenpo em você!
+2042:Ultimamente o Knuck anda perdendo mais cabelo do que gostaria...
+2043:Gold Knuckle está criando um treino com o Kenpo da Decapitação. Vai chover HL!
+2044:Quem fez isto!? Quem jogou pão de alho mofado na carteira do Decapitador!?
+2045:Faxina é para os bananas! O Demônio Mais Eletrizante não limpa a sujeira de ninguém, nem a dele!
+2046:Enfie isto nessa cabeça dura! O protagonista sou eu!
+2047:Esta série me trata cada vez pior a cada jogo. Exijo uma explicação válida.
+2048:Por que diabos estou na escola? Tá, vou repetir de ano várias vezes e virar superexemplar!
+2049:Uma escola dessas forma mesmo demônios talentosos?
+2050:Ninguém combina mais com o fundo da sala do que eu, não acha?
+2051:Andem, andem, Prinnies malditos! Me deem logo todo o dinheiro que acharam!
+2052:Acho que esta escola não tem uniforme. Se bem que duvido que alguém usasse se tivesse.
+2053:Aliás, quando vão fundar meu fã-clube?
+2054:Que campus inutilmente enorme. Ninguém notaria se eu pegasse uma sala para mim, né?
+2055:Quando é a hora dos meus doces?
+2056:Meu nome é Flonne. Hoje sou demônio, mas já fui um anjo. Então devo ser um anjo caído.
+2057:Err, não entendo estas aulas. Sei ensinar sobre amor, justiça e detetives espaciais...
+2058:Brinquedo é proibido na escola. Mas bonecos do Super Hero eu permito! E robôs dos Prism Rangers também!
+2059:Sempre quis correr para a aula dizendo "Estou atrasada, estou atrasada!" Vou tentar na próxima!
+2060:Estão me chamando de delinquente. Só lavei as mãos depois do banheiro. Isso não é normal?
+2061:O quê? Se quer meu autógrafo, faça fila direitinho.
+2062:Nunca se sabe quando há paparazzi por perto. É culpa minha por chamar atenção? Destino de pop star...?
+2063:Ouça minha nova música irada! A superbatida vai atingir seu coração, ou talvez não!
+2064:Minha hora está chegando de novo! Os dias de glória reluzente vão voltar!
+2065:Está me oferecendo trabalho!? Eu cobro caro, sabia, heh heh.
+2066:Por que estou nesta situação...?
+2067:Não me lembro de muita coisa. Só que perseguia um amigo que foi procurar meu irmão mais velho.
+2068:Fico bem mais calma perto de demônios. Talvez eu já tenha convivido com gente assim.
+2069:Dizem que esta escola tem muitos comitês e clubes. Em qual devo entrar...?
+2070:Ash... Mesmo sem memória, de algum modo conheço bem esse nome...
+2071:Não consigo sair do Submundo por causa de uma maldição boba e esquisita. *buá*
+2072:Pelo menos no próximo jogo, tomara que eu seja protagonista... Já não mereço?
+2073:Boas festas de verão. ...Quantas pessoas será que entendem essa piada?
+2074:Na verdade, acho que sou quem mais aparece nestes jogos... Mais que qualquer outro.
+2075:Se tem pena de mim, me dê o papel de protagonista! Cansei de ser sempre personagem secreta!
+2076:Ah! Estou vendo bullying! Espere aí! Vou chamar a polícia!
+2077:Muito bem! A partir de hoje, você também é um Prism Ranger!
+2078:Não há ninguém aqui dentro! Isto não é fantasia! Eu me transformei!
+2079:Vamos juntar as carteiras e almoçar juntos! Vamos todos ser amigos!
+2080:Ah-ha! Emergência! Picharam meu livro! Quem fez isto!?
+2081:Você também é meu fã? Se tiver problemas, tento ajudar. Heh...
+2082:Leve sempre os Prism Rangers no coração. Sua paixão vira a força da justiça.
+2083:Quem decidiu que o Red era o líder? Já é hora do Blue, sim, do Blue.
+2084:Eu me perdi pelo menos 3 vezes vindo à aula. Cheguei atrasado, mas ninguém liga. Aqui é normal.
+2085:Diga oi ao bonito e estiloso Blue.
+2086:O almoço de hoje é... cheeseburger! É, com hambúrguer de 100 gramas!
+2087:O almoço de hoje é... legume refogado!? Buu...
+2088:O almoço de hoje é... pão com salsicha! Nem sei o que dizer!
+2089:Dá para repetir o almoço!? Não dá para repetir!?
+2090:Estou com fome... Não tenho energia nenhuma.
+2091:Estudar, revisar, estudar, revisar! Se não estudo, fico tão inseguro...
+2092:O quê? Não fale comigo de repente! Vou esquecer meus macetes de História do Submundo!
+2093:Não me maltrate! Vou contar para o Red!
+2094:Por favor. Não me sente ao lado de um demônio assustador. Vou fazer xixi nas calças.
+2095:Os 7 juntos surramos um só demônio! A justiça pode tudo pela vitória e pela audiência!
+2096:Nossa! Quem fez isso com o seu cabelo? Já matou a pessoa?
+2097:Ei! Olha a educação! É feio perguntar a idade de uma garota!
+2098:A vida escolar aqui não é emocionante? Sinto que algo bom vai acontecer￥
+2099:Ai, ai... Vermelho, preto e branco é tããão século passado!
+2100:Ei! Você acabou de me olhar com malícia, né!? ...Na verdade, eu nem ligo, sabia￥
+2101:Oiii! Eu vir aqui aprender cultura do Submundo! Amigos, eu ter tantos!
+2102:Toc toc, quem é, quem? Oh! Perdão, perdão! Você não entender piada estrangeira?
+2103:Le geladêr, geladeiri... Oh! Geladeira! Frio, frio, sim!
+2104:Essa cara... Oh! Você ser demônio! Medo, medo, sim, não? Eu poder tirar foto?
+2105:Ultimamente eu ser estrela de comercial da madrugada! Faço muita careta exagerada!
+2106:Sou um trabalhador comum, das 9 às 5. Por que estou no Submundo? Se for sonho, me acordem...
+2107:Por isso eu nunca quis ser um Prism Ranger! Mas ele me obrigou... Maldito Red idiota!
+2108:Se soubesse que seria assim, teria tratado melhor meus pais... Será que um dia volto para casa...?
+2109:Não, não curto muito essas coisas...
+2110:Esta roupa faz suar demais. Será que posso tirar?
+2111:Eu sou o mais maligno, gii!
+2112:Seja destruído! Ya, gii!
+2113:Se não tem almoço, eu como você, gii!
+2114:Eu sou o verdadeiro soberano do Submundo, gii!
+2115:...... (Baal espera para ver como você vai reagir.)
+2116:Agora, pessoal! É hora de me erguer no ar! Celebrem-me!
+2117:Hoje tem prova surpresa. Mas não fiz gabarito! Então todos tiram zero!
+2118:O almoço de hoje será laranja podre congelada!
+2119:Se tiver um segredo, venha falar comigo. Eu revelo nos alto-falantes do campus.
+2120:Ei, idiota! A esta altura já devia saber ignorar minhas orientações!
+2121:Minha identidade foi revelada, mas continuo aqui pelos meus alunos fofos￥
+2122:Oh, o que foi? Mesmo eu sendo atraente, machucar não pode￥
+2123:Por que me encara com olhos tão apaixonados? Tem algo no meu rosto?
+2124:Ah, não￥ Tem que me obedecer, ou vou castigar você￥
+2125:Quer que eu chute você? Que criança problemática. Mas até que eu gosto￥
+2126:Se for levado, fica depois da aula para uma orientação. Só nós dois, em particular￥
+2127:Não sei dar aula... Posso ensinar a tirar cópias...
+2128:Numa escola do Submundo, posso tratar os colegas como quiser! Mas... não tenho coragem...
+2129:Estudem sozinhos, por favor. Não tenho nada a ensinar mesmo...
+2130:Tomara que a aula acabe logo... O fim do expediente é minha única alegria.
+2131:O quê? Um aluno sofrendo bullying? Não posso fazer nada.
+2132:Não digam que eu fedo! Nem que sou nojento! E nem pensem em me ignorar!
+2133:Como Prism Ranger, você deve ser meu amigo, para trazer paz ao universo!
+2134:Não admito que durmam na minha aula! Vou acordá-los com o hálito da justiça! ...Heh￥
+2135:Há insetos voando à minha volta? Hahaha... São meus amigos. ...Hã? Você está chorando?
+2136:Hoje é mais um dia de visitar a casa dos alunos! Vou recrutar os pais como heróis da justiça!
+2137:Hwah ataahhh! Atah atahtah atatatatahh! Isto exige concentração total!
+2138:Juventude é nunchaku!
+2139:Hwoh atatatahhh! Fracos! Os demônios de hoje são tão fracos! ...Então nem preciso enfrentá-los!
+2140:Ei, você! Não chame mais atenção do que eu!
+2141:Violência na escola? Venham! 100, 1000 de vez, enfrento todos juntos! Daqui a 10 mil anos!
+2142:Como professor, vivo pelos alunos. Mesmo sem salário, basta que eles sorriam.
+2143:Se algum aluno fugiu de casa, me avise. Deixo ficar na minha.
+2144:O valor de um demônio não está em como morre, mas em como vive. Não morra numa luta inútil.
+2145:Adoro esta turma! Se quiser conversar sobre algo, venha falar comigo.
+2146:Estarei sempre aqui para ajudar. Chame a qualquer hora na batalha.
+2147:Dar aula? Você é um demônio. Por que diria isso?
+2148:Por que tenho de ensinar demônios, os inimigos dos heróis...? É uma das Provações do Herói?
+2149:É raro ver uma heroína? Não precisa se conter. Venha, se quiser me vencer.
+2150:Façam bagunça à vontade. Não tenho nada com isso.
+2151:Demônios em harmonia, brincando de escola... De que isso serve a um herói? Não entendo.
+2152:Oh, acho que você me pegou￥ É meu lanchinho. Uma necessidade para as garotas.
+2153:Ver tantos alunos jovens também me deixa um pouco animada.
+2154:Xi, uma espinha? Parece que alguém está crescendo￥
+2155:Gosto de alunos extrovertidos e positivos como você.
+2156:Hm? Tem alguma pergunta?
+2157:Não aceito perguntas. Nem sou obrigado a responder. Enfim, respeite a mim, o vice-diretor.
+2158:Se me subornar, faço algo pela turma. É o dinheiro que faz o mundo girar.
+2159:É meio cedo, mas a aula de hoje acabou. Amanhã também não venham.
+2160:Que valor tem um aluno que nem paga a mensalidade? Se bem que o que pagam vai para o meu bolso...
+2161:Se quer notas melhores, basta obedecer às minhas ordens. Que alunos estúpidos.
+2162:Trabalho pelo que me pagam! Se tiver hora extra, melhor ainda!
+2163:É estranho um herói ensinar demônios? Otimismo não paga conta! Minha vida depende do salário!
+2164:Parece que levo mais jeito para trabalho braçal do que para usar o cérebro!
+2165:Como professor temporário, não tenho almoço! Só ganho um sanduíche de maionese!
+2166:Claro que não tenho formação de professor! Nem licença! Mas qual é o problema?
+2167:Só porque sou adorável não quer dizer que pode me desprezar! Sou faixa preta, sabia, miau!
+2168:É ótimo mandar nos outros à vontade, miau! Vou continuar fazendo os alunos me servirem!
+2169:Vou revistar as mochilas, miau! Se tiver erva-de-gato, será confiscada, miau!
+2170:Quando fico entediada nas provas, brinco com minhas patinhas macias, miau. É tão gostoso, miau.
+2171:Peguei uma barata no canto da sala, miau! Vou me gabar para todo mundo, miau!
+2172:As palavras que mais odeio, dood! Trabalhar de graça! Turnos de 20 horas! Só de pensar, me arrepio...
+2173:O Sr. Prinny2, que veio comigo, foi usado como bola na Educação Física e explodiu, dood... RIP.
+2174:Não entendeu minha pergunta? Peraí, dood! Eu digo a resposta! Sem maus-tratos, sem violência, dood!
+2175:Quando vou poder reencarnar como humano? Acho que já trabalhei bastante, dood...
+2176:...Será que eu posso mesmo ser professor? Alguém que passava me arrastou pra cá, dood.
+2177:Eu não sei escrever! Então não dou aula!
+2178:Não me entendam mal! Não tenho um pingo de talento para arte!
+2179:Quando é a hora do almoço? Talvez eu coma este bolinho de arroz agora!
+2180:Nunca fiquei doente. Será que é porque sou burro?
+2181:Não entendo muito de ser professor. Só queria comer bem!
+2182:O segredo dos poderes psíquicos é o poder das mãos! Está aqui! Sim, sim! ...Mas não tem nada aqui.
+2183:Minha casa? Ah, fica no deserto.
+2184:A aula de hoje é mover objetos sem encostar neles. Para isso, precisa de pulmões grandes.
+2185:Ser professor é bem cansativo. Entendo por que querem matar aula.
+2186:Assim não vão aprender telepatia antes de se formar? Calma, calma! Vão repetir mesmo.
+2187:Aula de hoje ser exercício! Emagrecer ou não, você decidir!
+2188:Não tomar café da manhã. Só continuar dormindo!
+2189:Oh! Já ser hora! Eu chegar tarde no encontro!
+2190:Você entrar nos Prism Rangers também!? A gente brincar de justiça todo dia!
+2191:Um Prinny, um Prinny e um Prinny entrar num bar! ...Piada ruim! Se eu contar mais, dar problema!
+2192:Quer um autógrafo no meu livro? Muito bem, até ensino dicas do arremesso de ombro com um braço!
+2193:O judô existe para surrar os fracos até não sobrar nada! Então, mil quedas, já!
+2194:Meu almoço é um pão doce de morango! Continuem treinando luta!
+2195:Com 200 mil filhos, dá para fazer um evento enorme!
+2196:Hm? Que olhos brilhantes! Aposto que quer aprender os segredos do arremesso de ombro!
+2197:Esse foi um tiro de aviso. Da próxima vez que me enfrentar, será para matar.
+2198:Devo ser o único que escreve letras com balas, sem usar giz.
+2199:Cuidado ao andar sozinho à noite. Pode levar um tiro de rifle com visão noturna.
+2200:Não fique atrás de mim.
+2201:Tem um serviço para mim...?
+2202:Ultimamente há um impostor que também se diz Detetive Espacial. O verdadeiro sou eu, cuidado.
+2203:Só porque sou do Brasil não quer dizer que vivo dançando.
+2204:Conhece a "lucha"?
+2205:O universo está em paz... Que sem graça! Você, demônio! Vá ao espaço causar confusão!
+2206:Mesmo que a aula esteja errada ou minha aparência seja estranha, ninguém me derruba!
+2207:Có! (O almoço é frango frito! Nham!)
+2208:Có! (Você aí, dormindo! Já amanheceu!)
+2209:Có! (Não boto ovos. Sou um galo.)
+2210:Có! (Não encoste na minha crista!)
+2211:Có! (Do frango, prefiro a coxa!)
+2212:Que almoço é este!? Chamem a presidente do School Board!
+2213:O almoço de hoje é... Mas o quê!? Macarrão frio!?
+2214:O almoço de hoje tem gosto de... nrr... Droga! Ousa testar o grande Kaibeara!?
+2215:Hmm, este suco de zumbi... foi feito em Nether York por gente que não sabe o gosto que deve ter!
+2216:Mestre! Se me fizer comer algo ruim, saiba que não estará a salvo!
+2217:Confio na minha habilidade com a espada! O resto depende do treino.
+2218:Mato aula para treinar com a espada! Difícil dizer se sou aplicado ou não, né?
+2219:Você não fica nervoso quando uma garota senta ao seu lado?
+2220:Minhas notas ficam por um triz de reprovar. É essa emoção que torna divertido.
+2221:Só uma vez, eu queria sair quebrando todas as janelas da sala. Os professores ficariam felizes.
+2222:Pareço moleca, mas no fundo sou uma garotinha aflita. Lembre-se disso, tá?
+2223:Com uma espada na mão, você assusta, mesmo que seu hobby seja fazer bonecas. O meu? Não conto.
+2224:Ao contrário dos guerreiros, nós somos melhores com o arco.
+2225:Você gosta de mim ou algo assim? Brincadeira, hahaha!
+2226:Será que os garotos não gostam de garotas competitivas?
+2227:Olá! Antes os Magicians sempre saíam de chapéu. Mas os costumes mudaram, e agora a gente tira.
+2228:Magia é tão prática. Se por engano eu tiro nota boa, queimo todas as provas.
+2229:A próxima aula é Educação Física. Não gosto muito de correr.
+2230:Quem senta ao meu lado às vezes me olha ofegando. Acho que vão me devorar...
+2231:Sou um Magician, então prefiro equipar um cajado.
+2232:Bonk! Sou a linda maga que não é lá muito popular entre as garotas!
+2233:Não sou garota mágica, então não me transformo. Desculpe não atender às expectativas.
+2234:Na verdade, adoro ler a sorte. Mas só acredito nas previsões ruins.
+2235:Uso Sleep nos delinquentes na aula e me divirto com eles. É bom ser aluna exemplar, né?
+2236:A aula de todo dia é tão chata. Talvez eu queime esta sala com magia.
+2237:...Olá. ...Adeus.
+2238:...Quero curar você, então se machuque, por favor.
+2239:...Não consigo gostar muito da enfermaria.
+2240:...Estou na equipe de limpeza? Claro que vou faltar.
+2241:...Ser exemplar é repetir de ano, ou seja, pagar mensalidade para sempre...
+2242:Curar é meu trabalho. Contra a minha vontade, vou à batalha por isso.
+2243:Eu não sou do tipo que cura. Eu sou a cura.
+2244:Quase não abro os olhos. Mas não se preocupe, se nossos olhares se cruzarem, você não vira pedra. Hehehe.
+2245:A cara dos rapazes aguentando a dor quando passo desinfetante na ferida. Eu adoro...
+2246:Será que devo ser um pouco violenta com o professor? Eu o curo depois, então tudo bem, né?
+2247:Mente controlada não sente dor! Calor e frio só duram uma estação! Wutahhh!
+2248:Meus punhos ardem! Tragam essas carteiras! Parto todas ao meio!
+2249:A meta da minha família é ser um só com o universo pelas artes marciais.
+2250:Hm? Meus olhos estão brancos? É porque não quero olhar para você!
+2251:Claro que luto de mãos vazias, mas lembre que também sou bom com a lança!
+2252:Quer se comunicar comigo com os punhos!?
+2253:Quero lutar com alguém mais forte. Vamos sair logo!
+2254:Tenho que voltar às 6 da tarde, mas nunca chego na hora. Meus pais têm tanto orgulho.
+2255:Ganhei um baita roxo no bumbum no treino desta manhã. Quer ver?
+2256:Bullying é tão sem graça. Lutar com os fortes é que é divertido, né?
+2269:Homem fala com as costas. Não pode ser tagarela. Cê se entrega.
+2270:Toda vez que reformam o campus, desejo uma só coisa. Que façam um saloon.
+2271:Ficar parado não é meu estilo. Bora logo matar o Overlord.
+2272:Opa! Como é que cê tá?
+2273:Ufa, que sede. Ei, moço, compra um suco pra mim? Com o seu dinheiro, claro.
+2274:Vendi umas cadeiras do campus no bazar. Eram de graça, então o lucro foi bom. O que vendo agora?
+2275:Tiro ao alvo, um tiro por 100 HL. O prêmio é um pintinho colorido!
+2276:Cê tá atrapalhando meu negócio. Vai ali assaltar alguém.
+2277:Nin nin. Olá. Ninjas não devem chamar atenção, então evite falar comigo, zam.
+2278:Sou um assassino do Submundo. Espero a chance de apunhalar meus colegas, zam.
+2279:Corro como o vento, mas sou péssimo de direção. Sempre chego atrasado à aula, zam.
+2280:Este almoço! Vou testar se tem veneno! Nham nham! Croc croc! Glup! ...Comi tudo, zam!
+2281:Um ninja deve aguentar com paciência... Suporto os maus-tratos de qualquer professor, zam.
+2282:Nin nin, olá. Hoje em dia dizer "nin nin" é tão bobo. E "zam", tipo, nem pensar.
+2283:Sou garota, então quero usar roupas mais fofas. Admiro principalmente babados e rendas.
+2284:Colei na prova com uma técnica de ocultação e o professor brigou. Disse para não esconder.
+2285:Conhece a delinquente Kyoko Needleworker? Dizem que é uma ninja aplicada. Que vergonha para a família.
+2286:Procuro um rapaz bonito que aceite ser alvo no meu treino de shuriken￥
+2287:Há um monstro maligno no campus... Meus poderes serão úteis.
+2288:Minha espada serve ao meu mestre. A lâmina da lealdade corta tudo.
+2289:Sou meio desajeitado, então tenho dificuldade para falar com garotas.
+2290:Nrr... Não consigo entender esta aula de língua estrangeira...
+2291:Roubaram o pudim do meu almoço... Serão a ferrugem da minha espada!
+2292:Lutar e ser ferida pelos colegas não é tão ruim quando se acostuma. Está tudo na mente.
+2293:Entrar em pânico por um alfinete na cadeira envergonharia minha família. Então, sim, eu me sentei.
+2294:Esta é a semana de revistar mochilas. Que tipo de arma devo trazer...?
+2295:A faixa do meu peito está apertada... Preciso amarrar de novo, então não olhe!
+2296:Somos demônios com poder para destruir o mal. É uma contradição, mas é a nossa história. Não pense muito.
+2297:Esta armadura prende meu poder! Se eu tirar, libero um superpoder! ...Brincadeira.
+2298:Acordo bem cedo, mas me atraso mesmo saindo na hora. Esta armadura é pesada demais...
+2299:Todos dizem que eu devia ser, tipo, o Don ou El Jefe. É egoísmo querer ser um aluno normal?
+2300:Encarei o aluno ao lado e ele me deu dinheiro. É, hoje fiz uma coisa boa.
+2301:O hino da Academia do Mal é bem bom. Talvez eu funde um coral para cantá-lo.
+2302:Oi, oi! Quanto mais importante para os outros, mais vale roubar. Adoro ver caras aflitas.
+2303:Zzz... Zzz... É hora da minha soneca, então não me acorde...
+2304:Se quer saber o que cai na prova, deixe comigo. Eu roubo o gabarito antes.
+2305:Não baixe a guarda perto de mim. Se quisesse, eu roubaria sua cueca num piscar de olhos.
+2306:Hum, ei... Posso roubar seu coração?
+2307:Hoh hoh hoh. Estudar com mocinhas é ótimo. Lembra meus dias de juventude.
+2308:Ai ai ai ai... Meu nervo ciático e a dor nas costas atacaram ao mesmo tempo!
+2309:Com meu saber, eu poderia me formar amanhã... Mas repetir de ano é que é demoníaco.
+2310:As escadas da escola são tão longas. É duro para um velho. Mas tudo bem, eu flutuo.
+2311:O-onde fica a casinha!? Preciso ir! Não seguro tanto assim desde a última grande guerra!
+2312:Uhuul! O coelho da escola sumiu? Será que alguém comeu?
+2313:Vou castigar os delinquentes até se disciplinarem! Tomara que não cause uma transformação esquisita...
+2314:Esta sala é o paraíso. Tantos demônios para disciplinar!
+2315:No fim, um professor ainda é um demônio. Se eu disciplinar, vira meu escravo fiel.
+2316:Sempre que vejo um monstro correndo no corredor, tenho vontade de ir atrás e amarrá-lo.
+2317:Olá... hehehe. Quer morrer? Eu te mato! Hehe!
+2318:Nham! Gostoso! Este tônico é uma delícia! Hehe!
+2319:Hehehe. Demônios não têm amigos. Somos todos inimigos! Hehehe.
+2320:Este chiclete mascado por alguém é tão gostoso! Hehehe!
+2321:Hehehehe! Vou quebrar todas as janelas! E, de quebra, acerto o professor contente!
+2322:Você, sinais de morte, eu ver! Incrível! Fique feliz!
+2323:Carne, gostoso! Posso... morder sua perna?
+2324:Amaldiçoar você? É bem gostoso.
+2325:Eu lancei maldição em você! Só sai quando chegar ao nível 9999!
+2326:Tem osso!? Coma! Faz bem!
+2327:Não ligo para paz nem futuro brilhante. Só preciso sobreviver de algum jeito...
+2328:Chuto o ponto fraco por trás e acerto a nuca! ...Isso! Um ataque perfeito!
+2329:Quer me reformar!? Vou ficar bem, né? ...Talvez só um pouquinho.
+2330:Faço shows de herói para ganhar um extra. Mas é segredo nosso.
+2331:Como eu era antes de me transformar...? Não pergunte, vai estragar a graça.
+2332:Meus ombros doem muito ultimamente. Pode me fazer uma massagem?
+2333:A vida no campus é até divertida. Mas seria melhor com uniforme. Eu queria usar um.
+2334:O almoço daqui não é equilibrado. Já é estranho servir carne com arroz e mais uma tigela de arroz!
+2335:Já foi chamado pelos alto-falantes? Costumam chamar os delinquentes, mas que vergonha.
+2336:Depois de dominar espada e magia, o que faço? ...Acho que só me resta a comédia.
+2337:Já veio me bajular? Muito bem. Elogie-me à vontade!
+2338:Por exemplo, passo um trote e não desligo. De tão incrível que eu sou!
+2339:Gosto desses olhos terríveis. Vou ficar de olho em você.
+2340:Por exemplo, leio livros picantes com o olho da mente. Sou incrível! ...Ficou com um pouco de inveja, né?
+2341:Por exemplo, jogo a sério por 4 milhões de horas. Sou incrível! ...Você acha que sou louco, né?
+2342:Pessoal... O-K! Vou torcer do lado enquanto vocês se machucam na batalha!
+2343:Estou ensinando a coreografia da torcida. Olha: um, dois, três, quatro!
+2344:Nippon, vai, vai, vai! Aliás, o que é Nippon?
+2345:Se vir uma briga, não importa o lado, torça. E lembre-se de bajular quem vencer♪
+2346:Será que fundo um clube de torcida? Você assistiria ao nosso treino?
+2347:Oi, sou o Slime. Meu nome é famoso. Mas nunca tenho muita força.
+2348:Deixe sempre as torneiras pingando. Prometa...
+2349:Professor, não consigo ver nada!
+2350:Ao contrário de outro Slime famoso, não me junto e viro rei, então não espere...
+2351:Não me chame de lixo! Este jogo ainda tem os Prinnies!
+2352:Yo! Sou um cara mau, mano. Fugi de casa e tô morando com a vovó!
+2353:Escrevi minha própria detenção e fui sozinho! Sou superexemplar, hein?
+2354:Fui até a garota de quem gosto, peguei o lápis dela e lambi! E devolvi com orgulho!
+2355:Quem não lava a mão no banheiro ainda tem muito a aprender. Eu nem limpo a bunda! Quer ver?
+2356:Acabou o almoço, vou pra casa dormir. E volto pro próximo almoço. É toda a minha vida escolar!
+2357:Adoro lâmpadas fluorescentes. À noite fico sozinho no campus, só curtindo.
+2358:Dizem que quem inala o pó das minhas asas fica tonto. E acha que está caindo para cima.
+2359:O barulho das minhas asas acorda quem dorme na aula. O professor brigou comigo por isso.
+2360:Pode comprar um suco para mim? O de mel com limão, tá? Mel com limão!
+2361:Atchim! *funga* Tenho tanta alergia a pólen que não paro de espirrar.
+2362:Eryngiiii! Me cozinhe, me asse, faça o que quiser, gii.
+2363:Uns chefs gourmet pegaram meu amigo, gii. A esta hora deve estar num ensopado, gii.
+2364:Perto do meio-dia começam a me olhar com olhos injetados, gii. Então saio antes do almoço.
+2365:Se tivéssemos nascido venenosos, a vida dele não teria acabado em vão, gii.
+2366:Ai! Não me morda, gii! Ao menos me coma como se eu fosse gostoso!
+2367:Não vá dizer que tem medo de fantasma na sua idade, né?
+2368:A verdadeira identidade de um fantasma é uma flor seca... Então acho que sou uma flor.
+2369:Perseguir meu colega à noite, depois da aula, é meu hobby.
+2370:Nem posso almoçar, mas tenho que pagar a taxa. Olha que palhaça-
+2371:Nossa turma devia fazer uma casa assombrada no festival! Um café de fantasmas de avental também serve!
+2372:Quer brincar comigo, miau? (Que tal? Ninguém recusa meu convite fofo e adorável... Hehehe)
+2373:Eu corria no corredor e a Srta. Machiko me abraçou, miau. (Até professores se ajoelham para mim.)
+2374:Estou com fome, miau. (Podia ao menos oferecer algo.)
+2375:Terminar as frases com "miau" dizem que é coisa de puxa-saco. (...E daí?)
+2376:Quero comer peixe, miau. (Claro, só pretendo comer atum da melhor qualidade.)
+2377:Entrego jornal e trabalho na loja. Mas falta muito pra reencarnar. Quero ser humano logo, dood.
+2378:Trouxe Suco de Prinny antes de cê pedir, dood! Agora tem que beber, dood!
+2379:Arremessar a gente só porque tá frustrado não é legal, dood!
+2380:Uma sala sem demônios é o verdadeiro paraíso, dood.
+2381:Dizem que há um lugar onde os Prinnies da Carnage se reúnem, dood. Deve ser lenda urbana.
+2382:Nunca mais tomei banho desde que comecei a apodrecer. É meu único orgulho.
+2383:É difícil quando servem suco de zumbi. Parece que bebo de volta o que vomitei...
+2384:Ter uma amiga de infância fofa como colega é emoção todo dia! Que inveja de você, droga!
+2385:Professor! Tenho queimadura de terceiro grau, posso ir para casa? Olha, está tudo caindo!
+2386:Quanto mais fede, menos você consegue parar depois que começa a lamber.
+2387:Até que não é ruim receber ordens. Acho que eu quero é ser controlado.
+2388:Sempre faço a limpeza. Gosto de juntar todo o lixo e despejar na sala ao lado.
+2389:Que tédio. Quer propor um tema impossível na Assembleia só para convencer à força?
+2390:Não vejo mais o truque do apagador em cima da porta. As coisas boas e antigas se perdem...
+2391:Ontem passei a noite toda desenhando animação nas folhas do livro.
+2392:Oh? Que ousadia falar comigo. ...E então? O que vai me dar?
+2393:O professor que mais odeio? Todos, claro, mas, se for para escolher um... é a Machiko!
+2394:Preciso tomar sol de vez em quando, senão fico meio branca.
+2395:Quase toda a aula é hora da maquiagem. Ignoro o professor! É meu orgulho de aluna exemplar.
+2396:Vou ler sua sorte nas pétalas. ...Hmm, seu futuro é péssimo￥
+2397:Claro que esqueço a lição. Mas o professor esquece que passou, então ele é melhor nisso.
+2398:Não responder à chamada de propósito é prova de que você é um aluno exemplar.
+2399:Vamos repetir este ano mesmo. Então por que não ir com calma?
+2400:Ninguém mais se assusta quando toco o alarme de mentira. Que chato.
+2401:Estou com sono, vou tirar um cochilo. Me acorde na hora do almoço.
+2402:Có! Có có có! (Por que eu lembraria da aula de agora há pouco? Sou um cabeça de galinha!)
+2403:Có có có! (Não posso contar que fiz xixi quando um cara assustador me provocou!)
+2404:Có! Có! (Nham! Este frango frito está bom!)
+2405:Có có có! (Quem voa se acha grande coisa!? Hã!? Hã!?)
+2406:Có! Có! (Não consigo acordar de manhã sem despertador!)
+2407:O que foi...? Quer morrer...?
+2408:Hahaha... Troquei em segredo o sorvete de chá verde do almoço por wasabi...
+2409:Um demônio também morre um dia... Se é para levar uma vida vazia, chegou sua hora...
+2410:Juntei cinco almas hoje... É fácil quando estou com você...
+2411:Demônios vivem demais... Como a Morte, acho isso errado...
+2412:O almoço de hoje estava bom. Avise o chef. Ele pode ser um criador de primeira.
+2413:Dizem que cão fraco late mais. Bem dito, au au!
+2414:O quê? Quer que eu corra atrás do meu rabo? Como não pensei nisso antes!?
+2415:Hã? O que foi? Quer jogar bola comigo?
+2416:Estou preocupado com o filho que deixei para trás...
+2417:Manhãs com violência escolar são ótimas! Que tal? Quer vir conosco amanhã?
+2418:Verificar o troco esquecido nas máquinas do campus é minha rotina diária.
+2419:Me ocorreu uma coisa. O que faz um demônio formado? ...Trabalha? Mas onde?
+2420:Demônios vivem correndo nos corredores, então estamos todos em forma.
+2421:Minha meta é surrar todos os professores antes de me formar.
+2422:Hehe... Quer fazer umas maldades comigo?
+2423:Esta sala não está meio quente? Talvez eu deva pôr meu biquíni...
+2424:Minha barriga está doendo. Me leva à enfermaria?
+2425:O que foi? Seu rosto está todo vermelho. Hehe￥
+2426:Por que os rapazes sempre se inclinam para a frente quando falam comigo?
+2427:Livro, caderno, engolir inteiro. Nham, nham.
+2428:Quadro, professor, uma mordida. Nham, nham.
+2429:Por mais que eu coma, continuo com fome. Posso comer você?
+2430:Falta niacina! Mais! Mais!
+2431:Quebre um osso e ganhe cansaço. É meu lema!
+2432:O que é seu é meu, e o que é meu também é meu. É o espírito de compartilhar.
+2433:Todos os almoços são meus, menos cenoura e pimentão.
+2434:Se fico parado, crio raízes e não me mexo mais, então preciso ter cuidado.
+2435:Eu queimo muito bem!
+2436:Só ficar parado já atrapalha! É só para isso que eu sirvo!
+2437:Os professores devem estar bem irritados com tantos demônios na aula.
+2438:Vejo TV até tarde e chego à escola ao meio-dia. Sinto que virei alguém especial.
+2439:Não uso violência. Mas, em troca, me dê todo o seu dinheiro.
+2440:Dizem que vai ter prova, mas todo mundo vai reprovar, então não faz muito sentido, né?
+2441:Meu sonho é ser professor! Mas todos riem. Professor só vira professor à força.
+2442:Hoje torrei mais um colega. Mas o professor me elogiou por isso...
+2443:Compro bebida gelada na máquina, mas sempre acaba quente. Por que será?
+2444:Desculpe o calor... Mas no inverno vai estar quentinho.
+2445:Às vezes ajudo o professor de culinária. Parece que cozinhar depende do fogo.
+2446:Aonde quer que eu vá, o alarme de incêndio dispara. É bem chato.

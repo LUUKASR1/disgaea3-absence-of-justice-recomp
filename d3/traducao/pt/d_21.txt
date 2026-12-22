@@ -1,0 +1,563 @@
+1125:Seu amigo está estranho? Então não devia estar aqui!
+1126:Vá logo matá-lo e cavar uma cova para ele! Isso é que é amizade de demônio!
+1127:Então isso é amizade de demônio. Pois bem, vamos começar a cavar?
+1128:Ba babu.
+1129:Os calouros viraram delinquentes... Como o corte de cuia voltou à moda!?
+1130:Escutem bem! Rapazes, moicano! Garotas, black power! O contrário também vale!
+1131:Qualquer outro penteado e eu não aprovo!
+1132:Mas parece que ninguém está fazendo isso.
+1133:...Os veteranos lendários existem e estavam por trás de tudo. Hmm, então não tem jeito...
+1134:Eu também vou lá fazer lavagem cerebral!
+1135:Quêêê!? E os alunos!?
+1136:Salvar os alunos não me rende nada, nem um único HL! Adoro me render ao poder!
+1137:...Viu os supremamente lendários Diez Gentlemen? Eles nem existem! Inventei esse boato há 300 anos!
+1138:Mas um deles era de verdade...
+1139:Sei, sei, você está mentindo muito melhor! A Academia do Mal se orgulha de exemplares como você!
+1140:Deixar os veteranos fazerem essa tirania!? O que o segundo ano estava fazendo!?
+1141:E o que o senhor estava fazendo!?
+1142:Eu... fui ameaçado por um delinquente para fazer esta apostila de demônio.
+1143:...Hm? Causar pesadelos, observar formigas-de-fogo, erguer mansões de lixo, rabiscar...
+1144:Se não fosse lição de casa, o conteúdo não seria ruim. Bom trabalho.
+1145:Vai atacar o mundo humano!? Seu tolo! Mesmo sendo um aluno exemplar, eu não permito!
+1146:Uma coisa tremenda dessas só pode sair pela culatra! E eu odeio que saia pela culatra!
+1147:O senhor é, tipo, só um demônio que por acaso se chama Sensei?
+1148:Uma coisa tremenda dessas só pode sair pela culatra! E eu odeio que saia pela culatra!
+1149:Ótimo! Que bom que voltou! Guerra total não é brincadeira! Lutar é só desperdício de energia!
+1150:Quem foi mesmo que tentou impedir o Mao de ir à aula?
+1151:Aquilo era aquilo! Isto é isto!
+1152:Todos de olhos fechados! Quem roubou? Seja honesto e eu perdoo!
+1153:...Eu.
+1154:Então o culpado é você... Devolva "aquilo" agora.
+1155:Duvida de mim, seu professor!? O que eu roubei foi dinheiro do lanche! Só me interesso por dinheiro!
+1156:Está seguindo a regra [Chegar 5 Minutos Atrasado e Agir 10 Minutos Depois]?
+1157:Chego 30 minutos atrasado e ajo mais ou menos uma hora depois.
+1158:Muito bem, escutem! Só ir a um mapa não leva ao inimigo que vocês procuram!
+1159:Há pistas nas conversas de todos, então ouçam com atenção!
+1160:Que informação rara e útil.
+1161:Trabalhei hoje e estou meio cansado. Então vou para casa dormir!
+1162:Que vida boa...
+1163:Muito bem, lição de casa! Há algo estranho no Banco do Coração! Vão lá e resolvam!
+1164:Lição de casa, uma ova. Você só está com medo.
+1165:Hmmm, então a voz era sua? Não era fantasma... Senti medo à toa!
+1166:Como um demônio pode ter medo de fantasma?
+1167:...Haha, um fantasma. Eu sou meio que um, né?
+1168:A batalha só acaba quando você chega em casa! Nunca baixe a guarda antes!
+1169:De fato. Aprenda a conviver com a vitória.
+1170:Acho que você também devia aprender a relaxar um pouco, princesa.
+1171:Pessoal! Vi o Overlord lendário! Era um demônio pequeno, como dizia o boato! Sem dúvida!
+1172:Um demônio pequeno... Em que parte do campus?
+1173:O Tyrant Overlord Baal!? Ah, não, ah, não, ah, não...
+1174:Escutem, vou me mudar agora mesmo! Deixo o resto com vocês!
+1175:...Pelo visto não dá para esperar nada do senhor.
+1176:Derrotou o Tyrant Overlord Baal...!? Você é o orgulho e o desespero da Academia do Mal!
+1177:Graças a você, não preciso pagar a mudança. Que grande ajuda!
+1178:Há um túmulo. [Aqui jaz Zommie V]
+1179:Há um túmulo. [Aqui jaz o Super Hero Aurum]
+1180:Liberte-me desta escola! Não aguento mais viver com esta humilhação...!
+1181:Que tipo de experimentos ele está sofrendo? Talvez eu devesse me importar um pouco...
+1182:Ainda bem que não está concentrado nos experimentos... Continue procurando "aquilo" para sempre.
+1184:...Ah, Salvatore, a Magnífica.
+1185:Foi por pouco tempo, mas servi a este homem... ...Não consigo me perdoar!
+1186:Há um túmulo. [Aqui jaz Tirnanog (coração)]
+1187:A gente é, tipo, morador do coração do Mao. É a gente que, tipo, decide o que ele faz.
+1188:Ou seja, quando cê tá em dúvida, a gente tá aqui dentro, tipo, brigando feio...
+1189:Arrgh, pare de falar assim! Se faz parte do meu coração, seja mais decidido!
+1190:O coração de um demônio... é incrível. Tem tantas personalidades.
+1191:Bom, aqui é seguro, mas, tipo, um passo lá fora e alguém pode te atacar. Se cuida, tá?
+1192:Seria bom se tivesse nos dito isso no começo...
+1193:Cozinhar é, tipo, com o coração! Boom!
+1194:Essa frase está na moda?
+1195:É tipo um "boom" dentro do coração. Isso se chama, tipo, ecoar no coração.
+1196:Quando rola algo chocante, às vezes, tipo, fica preso no coração como trauma.
+1197:E trauma não some fácil, tipo, de jeito nenhum. A culpa é parecida. Ela, tipo, mancha.
+1198:Tolo. Demônios não sentem culpa. E causar trauma nos outros é que é ser aluno exemplar.
+1199:Babuuu!
+1201:Ahhh, me desculpe.
+1202:Não precisa se desculpar. Tô, tipo, adorando isso.
+1203:Master Big Star e a Salvatore são, tipo, irados demais. O Sr. Champloo ainda é um mistério.
+1204:Mas a mais estranha é a Princesa. Não sei se é, tipo, enxerida ou violenta. Qual dos dois?
+1205:Sou uma máquina de matar intocável￥
+1206:Há um túmulo. [Aqui jaz Reaper (coração)]
+1207:Odeio humanos. Odeio heróis ainda mais. Mentem e não têm noção. O Herói Falso também mentiu.
+1208:Quando recuperar o título de herói, aposto que vai apunhalar o Mao pelas costas, acertei?
+1209:Eu não faria isso!
+1210:Aposto que vai levar tudo o que o Mao tem e trocar por dinheiro. Credo, que medo.
+1211:Heróis trapaceiam juntando amigos para vencer o Overlord com a amizade. Demônios lutam sozinhos.
+1212:O Mao vai fazer tudo sozinho, então nem pense que é amigo dele.
+1213:(Hmpf, está bem. Eu nem pretendia mesmo.)
+1214:Se um herói humano vira demônio, deve melhorar um pouco, né? Ao menos fica melhor que o Super Hero...
+1215:Mesmo assim, não consigo gostar de você. Simplesmente não gosto de heróis.
+1216:Não precisa se forçar a gostar de mim...
+1217:Ele foi mesmo, ele foi à aula...
+1218:O que há de tão bom em abrir o coração? Só vai acabar usado por humanos e heróis.
+1219:Que negativo. ...Mas a variedade de moradores impressiona. Corações de demônios são complicados.
+1220:Você é mesmo um herói humano. Se for vantajoso, você faz. Isso é tão errado. Você é péssimo.
+1221:...Desculpa.
+1222:Eu odeio heróis.
+1223:Mas acho que alguns são diferentes do que eu pensava. Aquelas palavras no cofre ainda ecoam em mim.
+1224:No cofre?
+1225:Ah, não é nada, não ligue. ...Agora eles gostam de mim?
+1226:Há um túmulo. [Aqui jaz Trickosir (coração)]
+1227:Anda tão seco que o coração não cresce. Precisamos de uma boa chuva logo.
+1228:Ei, que tal tentar fazer amigos? Aí talvez chova.
+1229:Não diga absurdos. Se eu fizesse isso, ia nevar... Não, iam cair meteoros!
+1230:Abrir o coração é uma imprudência. Que pavor, eu jamais faria isso.
+1231:Para abri-lo, o coração precisa ser maior. Você não cuida dele, por isso ele não cresce.
+1232:Está dizendo que meu coração é pequeno!?
+1233:Viu, você se irrita tão fácil. É isso que o torna pequeno.
+1234:Cozinhar é coração!
+1235:Mas o coração do Mao não cresce nada. Acho que não vai dar colheita. Não vai ser um coração saboroso.
+1236:Garantir uma boa colheita é seu trabalho. Agora vá trabalhar.
+1237:...Você não entende mesmo, né? Cresça logo.
+1238:Que bom que não lavaram o cérebro da Beryl. Fiquei aliviado ao vê-la na aula, delinquente como sempre.
+1239:Ninguém ficou aliviado, maldito. Só fiquei pasmo por ela ainda querer ser delinquente.
+1240:Como você é falso...
+1241:Princesinha, você é incrível. Me dá um autógrafo?
+1242:Não posso dar autógrafo a qualquer um. Estava no testamento do meu avô.
+1243:Me diz, Almazinho. Todo humano é enxerido e esquisito como você e a Princesinha?
+1244:Haha. Vocês, demônios, também têm personalidades bem únicas.
+1245:Há um túmulo. [Aqui jaz Ness (coração)]
+1246:Ele fica ali o dia todo, se achando por ser igual ao Mao. Talvez esteja tramando tomar o lugar dele.
+1247:Igual a mim?
+1248:Alguns moradores são idênticos a você. Eles nos influenciam, e mentes pequenas como eu nem discutem.
+1249:É a primeira vez que você entra no seu próprio coração, Mao... E a primeira dos outros também.
+1250:Talvez seja por causa do título de herói. Espero que aproveite para olhar melhor o seu coração.
+1251:Para quê? Que sentido há em olhar meu próprio coração?
+1252:O Sr. Champloo era tão engraçado. Sua ajudante Beryl também era legal, até a reconsideraria.
+1253:O que você estava olhando? Eles só estavam se metendo.
+1254:Você continua tão teimoso. Por que não é um pouco mais sincero, ao menos consigo mesmo?
+1255:A princesa é bem engraçada. É um desperdício ela ser humana. Tomara que a gente vire amigo.
+1256:Vocês também são muito engraçados. E Sir Mao e eu já somos amigos.
+1257:Eu não tenho amigos!
+1258:Tanta gente entrando e saindo... Os irmãos Vato, a Beryl... Vi o Chewie por aqui mais cedo.
+1259:Demônios são tão despreocupados... Aposto que o Sr. Geoffrey também vem aqui.
+1260:Agora que falou, nunca vi o Geoffrey vir aqui.
+1261:O Geoffrey passou aqui. Deu um suborno a cada morador e pediu que cuidássemos do Jovem Mestre.
+1262:Hahaha... Vaso ruim não quebra.
+1263:É, ficamos aliviados por o Geoffrey não ter morrido.
+1264:Há um túmulo. [Aqui jaz Phee (coração)]
+1265:Nosso trabalho é desenterrar traços de todo tipo, mas todo mundo está com preguiça.
+1266:E, sim, eu também estou em pausa infinita. Hehehehe.
+1267:...Se não vai trabalhar, quer que eu dê um motivo?
+1268:Hehehe, se não gosta de mim, é só me apagar.
+1269:Mas logo nasceriam outros iguais a mim. Nem você consegue controlar seu próprio coração.
+1270:Tentou arrombar o cofre? Que idiota. Claro que não abre. Seu verdadeiro coração não quer.
+1271:Estou totalmente disposto a abrir meu coração.
+1272:Que pena. Não dá para enganar o próprio coração. O verdadeiro é um morador especial.
+1273:Grrhh...
+1274:Depois de comer aquele ovo frito, me deu certa vontade de desenterrar uns traços latentes.
+1275:Então o coração está mesmo aberto...?
+1276:Bom, disso não tenho certeza. Se o coração do Mao amadurecesse um pouco, talvez abrisse, mas...
+1277:Você vai ajudar?
+1278:Hã? É, bem, eu, hum...
+1279:Aliás, Herói Falso... Aquelas palavras estão surtindo efeito. Acho que vou achar algo bom.
+1280:...Eu disse alguma coisa?
+1281:E não se esqueça da sua promessa.
+1282:Achei que desenterraria algo bom, mas isto estragou tudo.
+1283:Bom, tudo bem. Posso voltar a ter preguiça.
+1284:Nunca senti tanto desejo de ficar mais forte. Até me fez desenterrar uns traços.
+1285:Certo, é assim que deve ser.
+1286:Ah, aliás, o trauma que costuma ficar ali sumiu. Aonde será que ele foi?
+1287:Há mais coisas como aquele pai do Sir Mao?
+1288:Há um túmulo. [Aqui jaz Samson (coração)]
+1289:Sabia? Às vezes, memórias ficam no coração. Você vai reconhecer ao ver, porque elas têm forma.
+1290:Que mistério, não é? Não dá uma empolgação? Hehehe...
+1291:Hm, até que é interessante estar dentro do meu próprio coração...
+1292:Hã? Você nunca tinha entrado?
+1293:Por que diabos eu iria querer olhar meu próprio coração?
+1294:É bom "acreditar"? Às vezes os demônios cometem esse ato delinquente.
+1295:Não consigo entender. É óbvio que você será traído e vai se machucar. Por que acreditar cegamente?
+1296:Mas... nem sempre a gente é traído.
+1297:Não. As pessoas fazem você acreditar e depois, com certeza, o traem.
+1298:Ovo é com molho de pimenta. Sal e pimenta-do-reino? Que obsceno. Sério, é praticamente assédio.
+1299:Assédio... O que você faz com os seus ovos!?
+1300:Tenho muitos do meu lado neste coração. Nossa vontade unida é forte. Hmhmhmhmhmhm...
+1301:Cozinhar é coração! Ovo frito tem que ter...
+1302:*suspiro* Não há mais Maos Amantes de Pimenta, e tenho de viver na vergonha. *buá* *buá* *buá*
+1303:Tolo é quem põe molho de pimenta no ovo.
+1304:De fato. Ovo frito combina com missô.
+1305:Oh, Herói Falso, está com remorso? ...Bom, não adianta chorar. E é melhor deixar assim.
+1306:O pessoal vai se empolgar com esse "babu"... Hehehe. Pena que não posso sair para assistir.
+1307:Minha nossa, Sir Mao. Está babando. Que menino trabalhoso.
+1308:Vai derrotar seus subconscientes? Seria rápido se achasse a aldeia oculta deles, mas parece difícil.
+1309:Ao menos você se sente mais confiante com a ajuda da sua rival.
+1310:Isso não é mais confiança!
+1311:Hehehe, seu coração é sincero, Mao.
+1312:Há um túmulo. [Aqui jaz Zommie V (coração)]
+1313:Há um túmulo. [Aqui jaz Dark Mao]
+1314:Heh heh, vi o título no chão e chutei o mais longe que pude. Onde será que foi parar, haha.
+1315:Grrhh, o que você fez...!?
+1316:Heh heh heh, como é bom fazer os outros sofrerem!
+1317:Em matéria de maldade, este morador é tipo um Lorde Mao de nível mais alto.
+1318:Heh heh heh, e agora? Colo um "Me Chute" nas costas do professor? Ou ponho o apagador na porta?
+1319:Heh heh heh. Você e eu nos daríamos bem.
+1320:Você é mole demais. Quero fazer mais maldades. Então troca comigo, agora.
+1321:Recuso. Minhas maldades faço eu mesmo. Se trocasse, não teria sentido.
+1322:Heh heh, então tá. Tem gente esperando que eu aja. Fica só olhando.
+1323:Heh heh heh, enquanto você se arrasta por aqui, eu fico mais forte. Vou te puxar cada vez mais pro mal.
+1324:Já sou mau sem você tentar me influenciar.
+1325:Tá, tanto faz. Vem mais vezes ao seu coração. Vou esperar você me trazer um presente.
+1326:O que pensa que está fazendo!? Por mais forte que eu fique, assim não dá pra fazer maldade!
+1327:Demônio! Diabo! Bruto!
+1328:É, levar bronca de você não me faz sentir tão mal.
+1329:Heh heh heh... Vou ficar quietinho, tá. Aquele velho me deu uma coisa boa. Então não vou atrapalhar.
+1330:Uma coisa boa? Geleia de lagarta? Biscoito de teia? Maldito Geoffrey, cadê meu suborno?
+1331:Então são esses os seus favoritos? Que gourmet.
+1332:Mas parecem tão nojentos...
+1333:Manter as próprias ideias e princípios é o modo de vida dos Prinnies Rufiões... dood.
+1334:Você vê tigres e lobos treinando o corpo... dood? Conosco, os Prinnies, é igual...
+1335:Está me provocando... dood? Então bem-vindo ao show da dor... dood.
+1336:...Você é só um Prinny. Por que fala com esse atrevimento?
+1337:Hmm? Não estou ouvindo... dood?
+1338:Hã? Como um Prinny ousa me provocar...?
+1339:Será que não são Prinnies normais?
+1340:Prinnies não precisam de motivo para ser fortes... dood. São fortes porque são Prinnies... dood.
+1341:Hã, não, Prinnies são fracos.
+1342:Eu te adoro, dood! Te admiro do fundo do estômago... dood!
+1343:Pare! Eu não jogo nesse time!
+1344:Hehehehe, desgraçado. Você cheira a guerreiro... dood.
+1345:Um Prinny me chamou de desgraçado...
+1346:Os caras desta terra são durões. É perfeito para lapidar a sua virilidade.
+1347:Agora você parece um homem maduro.
+1348:Muito bem. Eu, Kurtis, Defensor da Terra, vou me juntar ao seu grupo.
+1349:Mas só na Land of Carnage. Entendeu?
+1350:[Kurtis, Defensor da Terra] entrou no grupo, mas só na Land of Carnage!
+1351:Pergunte o que quiser sobre armas.
+1352:・Sobre armas
+1353:Eu disse o que quiser, mas só posso falar de certos temas. Ainda assim, devem ajudar.
+1354:・Armas de Humanos
+1355:・Armas de Monstros
+1356:・O que é Maestria?
+1357:Armas de humanos só podem ser usadas por personagens humanos. Sobre qual arma quer aprender?
+1358:・Punhos (Fist)
+1359:・Espadas (Sword)
+1360:・Lanças (Spear)
+1361:・Machados (Axe)
+1362:・Arcos (Bow)
+1363:・Pistolas (Gun)
+1364:・Cajados (Staff)
+1365:[Tutorial: Punhos]
+1366:Os punhos são ideais para quem é bom em combate corpo a corpo.
+1367:No ataque normal, há mais chance de ataque em equipe e um número maior de contra-ataques.
+1368:O dano dos punhos depende do ataque (ATK) e da velocidade (SPD).
+1369:Assim, até os fracos compensam a falta de ataque com velocidade. É um ponto forte importante.
+1370:Mesmo com ATK alto, se a SPD for baixa, o dano não sobe tanto. Cuidado com isso.
+1371:Além disso, muitas técnicas de punho mudam o oponente de posição. Lembre-se disso.
+1372:[Tutorial: Espadas]
+1373:Dizem que a espada é a arma mais comum.
+1374:Se você é iniciante e o personagem tem aptidão para espadas, recomendo muito equipar uma.
+1375:As técnicas de espada são práticas. Têm distâncias e alcances variados, úteis em muitas situações.
+1376:Se o personagem é bom com espadas, não hesite em equipar uma.
+1377:[Tutorial: Lanças]
+1378:A lança é a arma mais fácil de usar depois da espada.
+1379:A maior vantagem da lança é atacar um oponente a dois painéis de distância.
+1380:Como ataca de longe, é boa para fazer ataques em equipe e combos ao mesmo tempo.
+1381:Outra vantagem é que a lança aumenta a defesa (DEF).
+1382:Saiba que muitas técnicas de lança mudam a posição de quem as usa.
+1383:A lança traz uma enorme variedade de táticas de batalha. Experimente.
+1384:[Tutorial: Machados]
+1385:O machado se orgulha de ter o maior poder de todas as armas.
+1386:A velocidade (SPD) pode cair, mas, quando acerta, o dano é enorme.
+1387:Outro atrativo é a taxa de crítico, maior que a das outras armas.
+1388:As técnicas de machado têm alcance simples, então é mais fácil planejar combos e outras táticas.
+1389:Há também técnicas que reduzem a defesa (DEF) do alvo, um fator importante na estratégia.
+1390:Combine ataques em equipe e combos para causar muito dano.
+1391:[Tutorial: Arcos]
+1392:O arco é uma arma de longo alcance que atinge inimigos distantes.
+1393:O ataque normal depende do ataque (ATK) e da precisão (HIT) e alcança tudo em até 4 painéis.
+1394:Só aumentar o ATK não basta, então aumente também o HIT. (Dica: equipe óculos, Glasses)
+1395:O arco tem grande alcance. Ele aumenta o HIT, então é bom contra inimigos rápidos.
+1396:As técnicas de arco têm longo alcance e área à sua escolha, úteis em mapas complicados.
+1397:Como no ataque normal, o dano das técnicas de arco depende de ATK e HIT.
+1398:O arco é perfeito para atacar de longe quem tem defesa baixa, atrair inimigos e aumentar combos.
+1399:[Tutorial: Pistolas]
+1400:A pistola é a arma de maior alcance.
+1401:O dano do ataque normal da pistola depende da precisão (HIT) e da velocidade (SPD).
+1402:Atenção: aumentar o ATK não tem efeito nenhum no dano da pistola.
+1403:Tem o maior alcance de todas as armas: até 5 painéis em linha reta.
+1404:As técnicas de pistola também são de longa distância, como o ataque normal.
+1405:E, como no ataque normal, o dano das técnicas depende de HIT e SPD.
+1406:Pode ser boa ideia equipar óculos (Glasses) ou sapatos (Shoes) junto com a pistola.
+1407:Além disso, algumas técnicas de pistola reduzem a SPD do oponente.
+1408:Bem usada, essa tática para os movimentos de um inimigo rápido.
+1409:[Tutorial: Cajados]
+1410:O cajado é uma arma usada para fortalecer a magia.
+1411:O cajado não serve muito como arma e também não tem técnicas próprias.
+1412:Basicamente, é para personagens que lutam sobretudo com magia.
+1413:O dano do ataque normal depende do ataque (ATK).
+1414:O cajado aumenta a inteligência (INT) e amplia o alcance da magia em 1 painel.
+1415:Para reforçar a magia em si, use o Centro de Pesquisa de Evility.
+1416:[Tutorial: Armas de Monstros]
+1417:Há dois tipos de personagens que podem ser seus aliados: humanos e monstros.
+1418:Humanos podem equipar 7 tipos de arma: punho, espada, lança, machado, arco, pistola e cajado.
+1419:Monstros só podem equipar armas de monstros.
+1420:Elas não têm preferência nem aptidão, mas os atributos mudam conforme o tipo.
+1421:Um tipo é para combate corpo a corpo e aumenta o ataque (ATK) e a precisão (HIT).
+1422:O outro é para magia: aumenta ATK e inteligência (INT) e dá 1 painel a mais de alcance mágico.
+1423:Veja os traços do monstro e equipe a arma que combina mais com ele.
+1424:[Tutorial: Maestria de Armas]
+1425:Há 7 tipos de armas humanas: punho, espada, lança, machado, arco, pistola e cajado.
+1426:Cada personagem tem suas armas preferidas. Veja no Status dele.
+1427:Equipe a arma preferida e aprenda as técnicas dela no Centro de Pesquisa de Evility.
+1428:Olhe também a Aptidão, que muda os efeitos de itens como armas e armaduras.
+1429:Veja a Aptidão no Status. Ela mostra se o personagem sabe aproveitar o item.
+1430:Dá para saber quanto dos atributos do item equipado o personagem consegue usar.
+1431:Se a Aptidão de ATK é 120%, um item que aumenta ATK rende mais 20% de ATK.
+1432:A Aptidão de cada um é fixa, mas dizem que há modos excepcionais de aumentá-la.
+1433:Nós, profissionais, chamamos esse saber de Maestria de Armas.
+1434:Sobre o que cê quer perguntar, dood?
+1435:・Conhecimentos Básicos
+1436:・Ataques em Equipe
+1437:・Combos
+1438:・Fim
+1439:・Erguer e Arremessar
+1440:・Efeitos Geo
+1441:・Magichange
+1442:・A X-Dimension
+1443:[Tutorial: Conhecimentos Básicos] O que cê quer saber, dood?
+1444:・Mover e Agir
+1445:・Direção e Altura
+1446:・Contra-ataques
+1447:・Ler os Atributos
+1448:・Estados Negativos
+1449:・Aptidão de Equipamento
+1450:・Voltar
+1451:[Tutorial: Mover e Agir]
+1452:Lembra da ordem de mover e agir, dood?
+1453:Primeiro, põe o cursor no Painel Base e aperta ○ pra escolher quem vai entrar em campo, dood.
+1454:Usa [Mover] pra mover o personagem e [Atacar] ou [Especial] pra atacar o inimigo, dood.
+1455:Depois do comando, abre o menu com △ e escolhe [Executar] ou [Fim do Turno].
+1456:[Dar o comando → botão △ → Executar]. Lembra dessa sequência simples, dood.
+1457:No turno, cada um pode mover uma vez e fazer uma ação: atacar ou usar um Especial, dood.
+1458:[Equipar] e [Status] podem ser usados à vontade, mas, depois do comando, o equipamento não muda.
+1459:Quando acabar as ações, [Fim do Turno], dood. Aí é a vez de o inimigo agir.
+1460:A batalha é assim: um turno seu, um turno do inimigo, e se repete, dood.
+1461:Derrotou todos os inimigos, venceu a fase. Se todos os seus (máx. 10) caírem, é Game Over.
+1462:[Tutorial: Direção e Altura]
+1463:A direção em que cê ataca é um fator importante na batalha, dood.
+1464:Atacar de lado causa mais dano que de frente, e por trás, mais que de lado, dood.
+1465:Vale também quando o inimigo te ataca: de lado ou por trás, cê leva mais dano, dood.
+1466:A precisão também muda: de lado é maior que de frente, e por trás, maior que de lado.
+1467:Então, ao acabar o turno, vê sua posição e vira pro lado certo. (Botão □ + botão ψ pra virar)
+1468:Além disso, atacar de um lugar mais alto causa mais dano.
+1469:Na defesa também: se cê tá mais alto que o inimigo, é provável que leve menos dano.
+1470:No alto, cê ganha ataque, defesa, precisão e esquiva, dood.
+1471:Vai pro alto pra atacar, dood. Vai pro alto pra defender, dood. Põe os aliados em vantagem.
+1472:Presta atenção na direção e na altura ao atacar e vai causar mais dano, dood.
+1473:[Tutorial: Contra-ataques]
+1474:Ao receber um ataque, cê também pode contra-atacar, dood.
+1475:Se o К no Status é 1, o personagem contra-ataca uma vez; se é 2, até duas vezes.
+1476:O comando [Defender] aumenta a defesa, mas reduz em 2 o número de contra-ataques.
+1477:Qualquer comando além de Atacar, Especial e Defender não reduz os contra-ataques, dood.
+1478:Claro que o inimigo também contra-ataca, então olha o status dele antes de agir.
+1479:[Tutorial: Ler os Atributos]
+1480:Certo, dood. Vou explicar os atributos que aparecem no Status do personagem.
+1481:[LV] é o nível. Derrotar inimigos dá EXP, e cada nível a mais aumenta os atributos.
+1482:O ícone [Ж] é o movimento: quantos painéis cê anda. Aumenta com sapatos (Shoes), dood.
+1483:O ícone [З] é o salto, a capacidade de subir em lugares altos. Sapatos também ajudam aqui.
+1484:[И] é o alcance do ataque normal. 1 só atinge quem tá do lado; 2 chega a um painel depois, dood.
+1485:[Й] é o alcance do arremesso e da rebatida: até quantos painéis cê arremessa, dood.
+1486:[К] é quantas vezes cê contra-ataca ao levar um ataque normal. 0 é não contra-atacar.
+1487:[Л] é a taxa de crítico. Quanto maior, mais chance de um dano enorme. Um baita golpe, dood.
+1488:[HP] é a sua vida. Com 0, cê desmaia e não luta mais naquela batalha, dood.
+1489:Dá pra recuperar HP com magia, itens e na enfermaria, dood. Sempre se cure antes da batalha.
+1490:[SP] é o poder mágico, gasto com magias e Especiais. Mesmo com 0, ainda dá pra lutar.
+1491:Mas quem luta com magia fica inútil sem ele. Recupera com itens ou na enfermaria.
+1492:[ATK] é o ataque. Afeta os golpes físicos. Quanto maior, mais dano cê causa, dood.
+1493:[INT] é a inteligência. Afeta os ataques mágicos. Quanto maior, mais dano cê causa, dood.
+1494:[DEF] é a defesa. Afeta o dano dos golpes físicos. Quanto maior, menos dano cê leva.
+1495:[SPD] é a velocidade. Afeta a esquiva de golpes físicos e o dano de punhos e pistolas.
+1496:Às vezes, ao atacar quem tem SPD alta, aparece [Nick!]. É que o golpe só raspou, dood.
+1497:[HIT] é a precisão. Afeta o acerto dos golpes físicos e o dano de arcos e pistolas.
+1498:[RES] é a resistência mágica. Afeta o dano das magias. Quanto maior, menos dano cê leva.
+1499:RES também afeta quanto se cura com magias como [Heal], dood.
+1500:[EXP] mostra sua experiência atual. Quanto mais inimigos cê derrotar, mais EXP ganha.
+1501:[NEXT] mostra quanta EXP falta pro próximo nível, dood.
+1502:[Mana] é a energia usada no Centro de Pesquisa de Evility e na Assembleia, dood.
+1503:Cê ganha derrotando inimigos ou usando Mana Potions, à venda na Loja Geral.
+1504:Ufaaaa, foi longo, dood. Obrigado por escutar!
+1505:[Tutorial: Estados Negativos]
+1506:O efeito de um Especial pode deixar o personagem num Estado Negativo, dood.
+1507:Dá pra curar com o item [Fairy Dust] ou a magia [Espoire]. Algumas técnicas também curam.
+1508:Há 5 tipos: [Veneno ω], [Sono ξ], [Paralisia 〃], [Amnésia Д] e [Depravação ж].
+1509:Veneno ω faz seu HP cair todo turno até ser curado, dood.
+1510:Com Veneno ω, cê pode perder até 20% do HP máximo no fim do turno. Que cruel, dood!
+1511:Sono ξ te deixa sem poder fazer nada por um tempo. (Uma hora passa)
+1512:Se levar dano com Sono ξ, é o dobro do normal. Dói pra valer, dood!
+1513:Com Paralisia 〃 cê não se move até ser curado. A SPD vira 1, e não dá pra esquivar de nada.
+1514:Amnésia Д te impede de usar Especiais até ser curada.
+1515:E, por fim, Depravação ж impede de ganhar EXP e reduz todos os atributos em 20%. Que droga, dood.
+1516:RES alta dificulta pegar esses estados. Quanto mais, melhor. Viva a RES, dood!
+1517:Fora isso, dá pra aumentar a resistência com itens. (Pharmacists, Coffee Makers etc.)
+1518:Quem subestima os Estados Negativos sofre. Sugiro muito cuidado, dood.
+1519:[Tutorial: Aptidão de Equipamento]
+1520:Armas e armaduras nem sempre rendem 100% do efeito, dood.
+1521:Olha a tabela chamada [Aptidão] no Status, dood.
+1522:A Aptidão mostra, em porcentagem, quão bem cê usa o equipamento.
+1523:Por exemplo, uma arma que dá 10 de ATK. Se a Aptidão de ATK é 100%, cê ganha 10 de ATK.
+1524:Mas, se a Aptidão de ATK é só 70%, o item só aumenta 7 de ATK. Que pena, dood.
+1525:Já se a Aptidão de ATK é 120%, cê ganha 12 de ATK ao equipar o item. Que sorte, dood.
+1526:É meio detalhado, mas, se vai equipar, melhor usar itens que combinam com cê, né, dood?
+1527:A Aptidão é definida pela profissão e "normalmente" não muda. Espero que cê fuja do normal, dood.
+1528:Cê é um demônio, então seja agressivo na hora de roubar os outros, dood.
+1529:Pra roubar um item equipado no inimigo, precisa de um item do tipo [Hand], à venda na loja.
+1530:Esses itens só servem pra roubar. Quanto mais caro, maior a chance e o alcance.
+1531:No menu da batalha, escolhe [Item] e usa um item Hand. Dá pra escolher de quem e o que roubar.
+1532:O roubo depende do nível dos personagens e da precisão (HIT) do item Hand.
+1533:Se o seu nível for maior que o do inimigo, a chance de roubar é maior, dood.
+1534:Se o item Hand tiver HIT alto, a chance de roubar também aumenta.
+1535:Mesmo se falhar, o item Hand não é gasto, então fica tranquilo e tenta de novo.
+1536:O melhor é deixar o roubo com um personagem Thief. Afinal, elas são profissionais, dood.
+1537:Aquelas garotas são peritas em roubar, e às vezes não só itens. Então cuidado, dood￥
+1538:[Tutorial: Ataques em Equipe]
+1539:O Ataque em Equipe é a tática mais usada na batalha, dood.
+1540:Ao atacar um inimigo com aliados bem ao seu lado, há chance de um Ataque em Equipe.
+1541:Há condições pra ele acontecer, dood. São estas 3:
+1542:・Usar o ataque normal (Atacar)|・Estar bem ao lado do inimigo|・Estar bem ao lado do seu aliado
+1543:Se estiver bem ao lado, até quem já terminou suas ações pode participar do Ataque em Equipe.
+1544:Dá pra mover um aliado até seu lado e, depois do ataque, cancelar o movimento e agir de novo...
+1545:...Bom, é uma das coisas que dá pra fazer com essa tática de mover e cancelar.
+1546:Especiais ou ataques a mais de 1 painel (lança, arco, pistola) não ativam a equipe, dood.
+1547:A chance de equipe também muda com a intimidade. Quem não se gosta não faz equipe.
+1548:Pra aumentar, põe os dois sentados lado a lado na sala ou no mesmo clube.
+1549:Equipar punhos também aumenta a chance de equipe, dood. (Mas sem Aptidão não adianta)
+1550:Claro que os inimigos também fazem Ataque em Equipe contra cê, dood.
+1551:Posicionar os aliados pra dificultar o Ataque em Equipe inimigo é uma tática bem importante, dood.
+1552:[Tutorial: Combos]
+1553:Atacar o mesmo inimigo várias vezes seguidas se chama Combo, dood.
+1554:Se continuar atacando o mesmo inimigo, o número aparece embaixo como [COMBO *].
+1555:Quanto mais acertos no Combo, maior vai ficando o dano de cada ataque, dood.
+1556:Juntando Ataque em Equipe e Combo, dá pra vencer até um inimigo bem forte em 1 turno.
+1557:Pra fazer Combo, ataque sempre o mesmo inimigo com Atacar ou Especial.
+1558:Se atacar outro ou curar alguém no meio, o Combo para. Então cuidado, dood.
+1559:Combos enchem a barra de Bônus no canto superior direito mais rápido que ataques isolados.
+1560:A barra define o bônus (item e/ou dinheiro) que cê ganha ao vencer o mapa. É o prêmio, dood.
+1561:Dá pra ver os prêmios na Tabela de Bônus, no menu da batalha, dood.
+1562:Combo! Combo! Combo! Mira nos bônus de nível alto! Aluno exemplar de verdade é isso, dood!
+1563:[Especial] no menu de comandos mostra a lista de habilidades do personagem, dood.
+1564:Especiais são magias e técnicas usadas gastando SP (poder mágico).
+1565:Há 3 tipos de Especiais: técnicas de arma, técnicas de personagem e magias, dood.
+1566:Usar Especiais que não sejam magia num Combo pode ativar uma Skill Merge, dood.
+1567:A Skill Merge sai com certas combinações. Testa e descobre as condições por conta própria, dood.
+1568:Sobre qual Especial cê quer perguntar?
+1569:・Técnicas de Arma
+1570:・Técnicas de Personagem
+1571:・Magias
+1572:・Voltar
+1573:[Tutorial: Técnicas de Arma]
+1574:Técnicas de arma são habilidades especiais que os humanos podem usar, dood.
+1575:Há 7 tipos de arma e, tirando o cajado, cada uma tem técnicas próprias, dood.
+1576:Primeiro, é bom saber com que tipo de arma cada personagem é bom.
+1577:Usar uma arma em que cê é ruim é puro desperdício, dood.
+1578:Pra ver a arma preferida, olha o Status dele no menu △, dood.
+1579:Por exemplo, se a preferida é a espada, aprende técnicas de espada no Centro de Pesquisa.
+1580:Com Mana, dá pra aprender técnicas de arma. Não tem exigência de nível. A Mana manda no mundo, dood.
+1581:Se tirar a arma ou trocar o tipo, as técnicas somem. (Equipa de novo pra usar, dood)
+1582:Cada arma tem técnicas com traços diferentes. Pergunta os detalhes pro Zommie V, dood.
+1583:[Tutorial: Técnicas de Personagem]
+1584:Cada personagem tem um supergolpe só seu. É a técnica de personagem.
+1585:Elas são aprendidas quando o personagem chega a certo nível, dood.
+1586:Se reencarnar em outra coisa, elas não podem mais ser usadas. Afinal, são únicas.
+1587:[Tutorial: Magias]
+1588:Magia é uma habilidade especial em que Magicians e Healers são bons.
+1589:Como as técnicas, magias se compram no Centro de Pesquisa. Até quem não é mago aprende, dood.
+1590:Mas, quando quem não é mago usa magia, não dá pra esperar muito, dood.
+1591:Sugiro deixar a magia com os inteligentes, dood. (Ou seja, quem tem INT alta)
+1592:Dá pra reforçar o efeito e o alcance da magia no Centro de Pesquisa de Evility, dood.
+1593:Equipar um cajado aumenta a distância. E te deixa mais inteligente, perfeito pra um mago.
+1594:Há 4 tipos de magia: Fogo α, Vento β, Gelo γ e Estrela δ.
+1595:Por exemplo, usar magia de Vento em quem tem atributo Ventoβ-50% causa mais dano.
+1596:Já usar magia de Vento em quem tem Ventoβ+50% causa bem menos dano que o normal, dood.
+1597:Dá pra aumentar esses atributos com traços de itens, dood. (Firefighter, Aeronaut, Cryophile)
+1598:Vale pros ataques inimigos também. É bom ver os atributos e as magias deles antes, dood.
+1599:Só a magia Estrela não depende de atributo nem resistência. O dano é sempre o mesmo.
+1600:E lembra que algumas técnicas (de arma e de personagem) também têm elemento.
+1601:Numa técnica com elemento, o atributo do atacante não conta, mas o do defensor conta.
+1602:Usa esse sistema pra causar mais dano. Eu mesmo não entendo direito, dood!
+1603:[Tutorial: Erguer e Arremessar]
+1604:[Erguer] e [Arremessar] são táticas muito importantes na batalha.
+1605:Só personagens humanos podem erguer e arremessar, dood.
+1606:Usa [Erguer] em alguém e depois [Arremessar]. Escolhe distância e direção com o botão ψ e joga longe.
+1607:Vou apresentar alguns jeitos de usar esse comando.
+1608:Se o inimigo tá longe, arremessar um aliado encurta a distância na hora.
+1609:Se erguer vários em sequência e depois arremessar, dá pra ir ainda mais longe, dood.
+1610:É essencial pra tirar obstáculos distantes. (*É muito, muito, muito importante, dood!)
+1611:Erguer um inimigo também o impede de agir. (Mas cê leva dano no fim do turno)
+1612:E erguer um aliado o livra do ataque inimigo, dood. (Aliados não te machucam!)
+1613:Tem também o Ataque em Torre: atacar o inimigo enquanto ergue aliados.
+1614:Dá pra fazer mais, só depende das suas ideias, dood. Mas há alguns cuidados.
+1615:Se arremessar a gente, os Prinnies, a gente explode. Manuseie com cuidado... Tipo, não arremessa, dood.
+1616:Cada personagem tem um alcance diferente, e não dá pra arremessar em certos lugares altos.
+1617:E lembra que, depois de arremessar, não dá pra fazer ações como atacar e erguer.
+1618:Monstros não podem erguer, mas têm uma habilidade secreta chamada Throw-Serve, dood.
+1619:Se arremessar alguém num monstro aliado, ele rebate e manda mais longe. Engraçado, né, dood?
+1620:O Throw-Serve não conta como ação, então pode usar quantas vezes quiser num turno.
+1621:Com os monstros no lugar certo, um só arremesso leva alguém de uma ponta à outra do mapa.
+1622:A distância aparece no Status em Й. Й5 quer dizer que arremessa até 5 painéis.
+1623:Erguer e Arremessar é a estratégia mais importante, sem mentira. Domina isso já, dood!!
+1624:[Tutorial: Efeitos Geo]
+1625:Os painéis coloridos do mapa se chamam Painéis Geo, dood.
+1626:E os blocos do mapa se chamam Blocos Geo, dood.
+1627:Por exemplo, imagina um Bloco Geo com efeito [ATK + 50%] num Painel Geo vermelho.
+1628:Então quem pisar num painel vermelho ganha ATK + 50%. Vale pra inimigos, aliados, todo mundo.
+1629:Há Blocos Geo com efeitos ruins e outros úteis, dood.
+1630:Iniciantes podem destruir os ruins ou evitar pisar nos painéis com efeito ruim.
+1631:E há Blocos Geo com efeitos como [Mudar Cor] e [Nulo], dood.
+1632:Destruir um [Bloco Geo: Mudar Azul] deixa azuis todos os painéis da cor em que ele está.
+1633:O Bloco que muda pra azul é azul, e o que muda pra vermelho é vermelho. Dá pra ver na hora.
+1634:A mudança de cor causa dano em quem estiver em cima, mas, se já era azul, nada acontece.
+1635:Já o [Bloco Geo: Nulo] apaga, ao ser destruído, todos os painéis da cor em que ele está, dood.
+1636:Se mudar as cores do jeito certo e apagar todos os Painéis Geo, cê ganha um Bônus de Remoção, dood.
+1637:Aliás, dá pra ligar ou desligar a exibição dos Painéis Geo com o analógico direito τ, dood.
+1638:Quer ver a [Aula de Remoção], dood?
+1639:・Sim
+1640:・Não
+1641:[Aula de Remoção]
+1642:O importante é apagar todos os Painéis Geo, sem sobrar nenhum.
+1643:<Passo 1> Primeiro, veja todos os Blocos Geo do mapa, dood.
+1644:Aqui, imagine que há [Mudar Vermelho], [Mudar Azul], [Mudar Verde] e um bloco [Nulo], pra explicar.
+1645:<Passo 2> Veja a lista de Painéis Geo com o botão △. Olhe no canto superior esquerdo.
+1646:Finja que há quatro cores: [Vermelho], [Azul], [Verde] e [Amarelo]. (Aqui vem o importante, dood!)
+1647:<Passo 3> Agora compare com atenção os Blocos Geo e os Painéis Geo.
+1648:Há 4 cores (vermelho, azul, verde, amarelo), mas não há um Bloco Geo [Mudar Amarelo]...
+1649:Procure a cor que falta (aqui, o amarelo) e trabalhe em cima dela. (Achar a cor que falta é a chave!)
+1650:<Passo 4> Ponha o Bloco Mudar Vermelho num painel amarelo e destrua, dood.
+1651:Viu os amarelos ficarem vermelhos? Cê eliminou o amarelo. (Elimine uma cor por vez, dood!)
+1652:<Passo 5> Agora ponha o Bloco Mudar Azul num painel vermelho e destrua, dood.
+1653:Os vermelhos ficaram azuis, e só restam azul e verde. (Só mais um empurrão, dood!)
+1654:<Passo 6> Ponha o Bloco Mudar Verde num painel azul e destrua.
+1655:Agora todos os Painéis Geo ficaram verdes, dood. (Chegou até aqui, já tá garantido!)
+1656:<Passo 7> Por fim, ponha o Bloco Nulo no painel verde e destrua.
+1657:Todos os Painéis Geo sumiram, e cê ganha um Bônus de Remoção, dood.
+1658:Com a prática, dá pra fazer tudo numa jogada só, em cadeia, dood.
+1659:A dica: ache a cor que falta, dood! Lembre disso e vire um mestre!
+1660:[Tutorial: Magichange]
+1661:Magichange é a arma secreta da gente, os monstros, dood!
+1662:Um monstro se transforma em arma, e um aliado humano equipa a gente pra lutar junto.
+1663:Magichange é muito poderoso, e há supergolpes que só podem ser usados com ele.
+1664:Pra usar Magichange, só precisa preparar uma coisa antes da batalha, dood.
+1665:Ir à sala de aula e pôr um humano e um monstro no mesmo clube, dood.
+1666:Aí é só escolher [Magichange] nos comandos do monstro pra fazer essa transformação incrível.
+1667:Só quem é do mesmo clube pode usar Magichange junto, então planeje bem, dood.
+1668:A espécie do monstro define em que arma ele se transforma. Confira no Status.
+1669:O melhor é pôr no mesmo clube um monstro que vire a arma em que o humano é bom.
+1670:Pra usar técnicas próprias do Magichange, suba o monstro de nível pra ele aprender as dele.
+1671:As vantagens do Magichange são estas:
+1672:・Uso temporário da Evility do monstro|・Libera técnicas de Magichange|・Os dois ganham EXP
+1673:Os atributos da arma dependem do monstro: quanto mais forte ele for, mais forte a arma, dood.
+1674:As desvantagens: só dura 2 turnos, e duas unidades contam como uma.
+1675:Acabado o tempo, quem virou arma não volta mais naquela batalha.
+1676:Ele ainda conta como unidade em campo, então cê luta o resto da batalha com menos gente.
+1677:E, se for derrotado durante o Magichange, os dois caem. Cuidado.
+1678:Mesmo com as desvantagens, o poder e o charme do Magichange valem a pena, dood.
+1679:Não tô recomendando só porque quero aparecer mais, dood!
+1680:[Tutorial: A X-Dimension]
+1681:A X-Dimension é um mapa de dificuldade altíssima. Sem brincadeira, é difícil, dood.
+1682:Se curte batalhas insanas no limite ou ama dinheiro mais que a vida, vai fundo, dood.
+1683:Como se chega lá... Isso cê vai ter que descobrir sozinho.
+1684:A dica pra X-Dimension... É não morrer, eu acho, dood.
+1685:...É isso, dood. Dá valor à sua vida.
+1686:Eu atravessei o tempo e o espaço.
+1687:Deseja voltar no tempo?
+1690:...Vá embora!
+1691:Você foi atingido por um [ABC Gum]!

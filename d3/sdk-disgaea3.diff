@@ -148,20 +148,22 @@ index c2c760e8..c371b2cf 100644
          int is_branch = (w2 & FP_BRANCH) != 0;
          int has_k = !is_branch &&
 diff --git a/runtime/ppu/ppu_fs.cpp b/runtime/ppu/ppu_fs.cpp
-index b917995f..be2f5337 100644
+index b917995f..70a61535 100644
 --- a/runtime/ppu/ppu_fs.cpp
 +++ b/runtime/ppu/ppu_fs.cpp
-@@ -277,6 +277,9 @@ static DIR* fd_dir(int fd)
+@@ -277,6 +277,11 @@ static DIR* fd_dir(int fd)
      return fd >= 0 && fd < FS_MAX ? __atomic_load_n(&g_dirs[fd], __ATOMIC_ACQUIRE) : nullptr;
  }
  
 +extern "C" int (*g_ps3_fs_open_hidden)(const char* guest_path) = nullptr;
 +/* The port may open another host file in place of this one (e.g. a translated copy): rewrites host_path in place. */
 +extern "C" int (*g_ps3_fs_open_redirect)(const char* guest_path, char* host_path, size_t cap) = nullptr;
++/* The port may change what was just read (e.g. translated pictures): guest path, position in the file, bytes, count. */
++extern "C" void (*g_ps3_fs_after_read)(const char* guest_path, uint64_t pos, uint8_t* data, size_t n) = nullptr;
  /* ---- handlers ---- */
  static void cellFsOpen(ppu_context* ctx)
  {
-@@ -322,6 +325,10 @@ static void cellFsOpen(ppu_context* ctx)
+@@ -322,6 +327,10 @@ static void cellFsOpen(ppu_context* ctx)
      }
      if ((flags & CELL_FS_O_CREAT) && strncmp(gpath, "/dev_hdd1/", 10) == 0)
          ps3_vfs_ensure_parent_dirs(hpath);
@@ -172,7 +174,15 @@ index b917995f..be2f5337 100644
      int hfd = open(hpath, oflags | O_BINARY, 0666);
      if (hfd < 0) {
          fprintf(stderr, "[fs] open FAIL '%s' -> '%s' flags=0x%X: %s\n",
-@@ -1068,6 +1075,9 @@ public:
+@@ -518,6 +527,7 @@ static void cellFsRead(ppu_context* ctx)
+     fs_prefault(buf, nbytes);
+     fs_set_dir(fd, f, 1);
+     size_t n = fread(vm_base + buf, 1, (size_t)nbytes, f);   /* raw bytes, no swap */
++    if (g_ps3_fs_after_read && n && fpos_before >= 0) g_ps3_fs_after_read(g_fd_path[fd], (uint64_t)fpos_before, vm_base + buf, n);
+     if (getenv("PS3_NPDRM_TRACE") && strstr(g_fd_path[fd], ".edat"))
+         fprintf(stderr, "[NPDRM] read path='%s' offset=%ld bytes=%zu\n", g_fd_path[fd], fpos_before, n);
+     /* PS3_FSLOG_EOF=<fd>,<bytes>: report end-of-file past <bytes> on one descriptor.
+@@ -1068,6 +1078,9 @@ public:
      }
  };
  
@@ -182,7 +192,15 @@ index b917995f..be2f5337 100644
  static void cellFsAioTransfer(ppu_context* ctx, bool write)
  {
      uint32_t aio = (uint32_t)ctx->gpr[3], id_ptr = (uint32_t)ctx->gpr[4];
-@@ -1104,7 +1114,7 @@ static void cellFsAioTransfer(ppu_context* ctx, bool write)
+@@ -1093,6 +1106,7 @@ static void cellFsAioTransfer(ppu_context* ctx, bool write)
+         if (offset <= INT64_MAX && HOST_FSEEK64(f, offset) == 0) {
+             n = write ? fwrite(vm_base + buf, 1, (size_t)size, f)
+                       : fread(vm_base + buf, 1, (size_t)size, f);
++            if (!write && g_ps3_fs_after_read && n) g_ps3_fs_after_read(g_fd_path[fd], offset, vm_base + buf, n);
+             err = ferror(f) ? (errno == EBADF ? (int32_t)0x8001002a : CELL_FS_EIO) : CELL_OK;
+             if (write && fflush(f)) err = CELL_FS_EIO;
+         } else err = CELL_FS_EIO;
+@@ -1104,7 +1118,7 @@ static void cellFsAioTransfer(ppu_context* ctx, bool write)
                  write ? "write" : "read", id, fd, (unsigned long long)offset,
                  (unsigned long long)size, n, (uint32_t)err);
      ctx->gpr[3] = CELL_OK;

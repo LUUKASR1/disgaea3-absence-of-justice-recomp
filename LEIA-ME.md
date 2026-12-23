@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.12
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.13
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -10,6 +10,10 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Mudancas
+0.13
+- Traduzidos os textos que eram imagens: narracao entre os capitulos (~200 linhas), quadrinhos da abertura, titulos dos 8 capitulos e votos da Assembleia ("Sim", "Nao", "Aprovado", "Veto!").
+- Ficam em `traducao\ptbr_imagens.d3i`, so com as diferencas. Entram na hora da leitura; os arquivos do disco nao mudam. Sem esse arquivo, ou com outro idioma, aparecem em ingles.
+
 0.12
 - Interface em HD: 29 folhas (molduras, letras, numeros, icones, status) refeitas por IA, em `texturas\hud.d3p`.
 - 83 bustos grandes dos dialogos em HD, em `texturas\bustos.d3p`.
@@ -81,6 +85,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+0.13: abertura inteira com narracao e quadrinhos em portugues.
 0.12: base, menu, Status, dialogos com busto, mapa das areas, inicio de batalha e abertura do jogo, com as imagens HD ligadas em Pixel perfeito.
 0.11: recuperacao de save em quatro casos (save pendente, arquivo preso por outro programa, dois pendentes, so a copia antiga).
 0.10: base igual a 0.9 pixel a pixel; cenas, carregamento e batalha; musica; quadros extras sem piscadas. Processador por quadro na base: jogo de 21 para 13 ms, comandos graficos de 27 para 21 ms (maquina de teste, bem mais lenta que um PC).
@@ -96,7 +101,7 @@ Quadros extras durante golpes especiais.
 HP infinito levando um golpe, velocidade x2/x3 e a tecla de acelerar, troca de teclas no launcher novo, controle e troca de pasta no launcher. fps em placa de video real, som em caixas reais, video de abertura, ultrawide em monitor real.
 
 ## Ainda em ingles
-Narracao da abertura e baloes das cenas em quadrinhos: sao imagens dentro das animacoes, nao texto.
+Nomes de magias, armas, itens, classes e clubes, de proposito.
 
 ## Codigo
 `fonte-disgaea3.tgz`: projeto `d3`, correcoes do codigo gerado (`tools/corrigir_lift.py`) e do SDK (`sdk-disgaea3.diff`).

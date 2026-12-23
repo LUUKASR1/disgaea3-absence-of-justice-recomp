@@ -175,8 +175,55 @@ static bool portugues(const fs::path& dir)
     while (std::getline(f, l)) if (l.rfind("lang=", 0) == 0) return l[5] == '0';
     return true;
 }
+/* Textos que sao imagens (narracao, quadrinhos, titulos dos capitulos). ptbr_imagens.d3i: "D3IM", u32 trechos, bruto, comprimido, tamanho de
+ * ANM_en.dat e de BG_en.dat no disco, zlib de {u8 arquivo, u32 desloc, u32 tam, bytes}. Os trechos entram por cima do que o jogo acabou de ler. */
+#define STB_IMAGE_STATIC
+#define STB_IMAGE_IMPLEMENTATION
+#define STBI_ONLY_PNG
+#define STBI_NO_STDIO
+#include "../../ps3recomp/libs/codec/stb_image.h"
+struct Trecho { uint32_t off, tam; const uint8_t* b; };
+static Bytes g_img; static std::vector<Trecho> g_img_t[2]; static bool g_img_vale[2];
+static const char* const kImg[2] = {"/Data/ANM_en.dat", "/Data/BG_en.dat"};
+static void imagens_abrir(int k, const char* host)
+{
+    static bool lido; static uint32_t disco[2];
+    g_img_vale[k] = false;
+    const char* s = getenv("D2_SETTINGS_DIR"); if (!s || !*s) return;
+    const fs::path dir(s); if (!portugues(dir)) return;
+    if (!lido) {
+        lido = true; const Bytes d = ler(dir.parent_path() / "traducao" / "ptbr_imagens.d3i");
+        auto le32 = [](const uint8_t* p) { return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24; };
+        if (d.size() < 24 || memcmp(d.data(), "D3IM", 4) || le32(&d[12]) != d.size() - 24 || le32(&d[8]) > (64u << 20)) return;
+        const uint32_t bruto = le32(&d[8]); int n = 0;
+        char* q = stbi_zlib_decode_malloc_guesssize((const char*)&d[24], (int)le32(&d[12]), (int)bruto + 16, &n);
+        if (!q) return;
+        g_img.assign(q, q + n); free(q); if (g_img.size() != bruto) return;
+        for (size_t p = 0; p + 9 <= g_img.size();) {
+            const unsigned a = g_img[p]; const Trecho t{le32(&g_img[p + 1]), le32(&g_img[p + 5]), &g_img[p + 9]}; p += 9;
+            if (a > 1 || t.tam > g_img.size() - p) { g_img_t[0].clear(); g_img_t[1].clear(); return; }
+            p += t.tam; g_img_t[a].push_back(t);
+        }
+        disco[0] = le32(&d[16]); disco[1] = le32(&d[20]);
+    }
+    std::error_code ec;
+    g_img_vale[k] = !g_img_t[k].empty() && fs::file_size(host, ec) == disco[k] && !ec;     /* outro disco: fica como esta */
+    printf("[d3] imagens em portugues (%s): %s\n", kImg[k] + 6, g_img_vale[k] ? "sim" : "nao");
+}
+extern "C" void d3_traducao_imagens(const char* guest, uint64_t pos, uint8_t* data, size_t n)
+{
+    const int k = g_img_vale[0] && strstr(guest, kImg[0]) ? 0 : g_img_vale[1] && strstr(guest, kImg[1]) ? 1 : -1;
+    if (k < 0) return;
+    const std::vector<Trecho>& L = g_img_t[k];               /* em ordem, sem sobreposicao */
+    auto it = std::upper_bound(L.begin(), L.end(), pos, [](uint64_t v, const Trecho& t) { return v < (uint64_t)t.off + t.tam; });
+    for (; it != L.end() && it->off < pos + n; ++it) {
+        const uint64_t a = std::max<uint64_t>(pos, it->off), b = std::min<uint64_t>(pos + n, (uint64_t)it->off + it->tam);
+        memcpy(data + (a - pos), it->b + (a - it->off), (size_t)(b - a));
+    }
+}
 extern "C" int d3_traducao_abrir(const char* guest, char* host, size_t cap)
 {
+    for (int k = 0; k < 2; k++) if (strstr(guest, kImg[k])) { imagens_abrir(k, host); return 0; }
     if (!strstr(guest, "/Data/START_en.dat")) return 0;
     const char* s = getenv("D2_SETTINGS_DIR");
     if (!s || !*s) return 0;

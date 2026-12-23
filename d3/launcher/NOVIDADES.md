@@ -1,4 +1,6 @@
 # Português
+## Novidades da 0.13
+- Português: a narração entre os capítulos, os quadrinhos da abertura, os títulos dos capítulos e os votos da Assembleia, que eram imagens em inglês.
 ## Novidades da 0.12
 - Interface em HD: molduras, letras, números e ícones redesenhados por IA.
 - 83 bustos grandes dos personagens, os dos diálogos, também em HD.
@@ -20,6 +22,8 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 0.13
+- Portuguese only: chapter narration, the opening comic, chapter titles and Assembly votes, which were English pictures, are now translated.
 ## What's new in 0.12
 - HD interface: frames, lettering, numbers and icons redrawn by AI.
 - 83 large character portraits, the ones in dialogues, are now HD too.
@@ -41,6 +45,8 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 0.13の新機能
+- ポルトガル語のみ：章のナレーション、冒頭の漫画、章タイトル、議会の投票など、英語の画像だった文字を翻訳しました。
 ## 0.12の新機能
 - インターフェースのHD化：枠、文字、数字、アイコンをAIで描き直しました。
 - 会話で表示される大きな立ち絵83枚もHDになりました。
@@ -62,6 +68,8 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 0.13
+- Solo en portugués: la narración de los capítulos, el cómic inicial, los títulos y los votos de la Asamblea, que eran imágenes en inglés, ya están traducidos.
 ## Novedades de la 0.12
 - Interfaz en HD: marcos, letras, números e iconos redibujados por IA.
 - 83 retratos grandes de los personajes, los de los diálogos, también en HD.

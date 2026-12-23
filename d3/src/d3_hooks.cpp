@@ -26,6 +26,8 @@ extern "C" int avc_decoder_available(void);
 extern "C" int (*g_ps3_fs_open_hidden)(const char*);
 extern "C" int (*g_ps3_fs_open_redirect)(const char*, char*, size_t);
 extern "C" int d3_traducao_abrir(const char*, char*, size_t);
+extern "C" void (*g_ps3_fs_after_read)(const char*, uint64_t, uint8_t*, size_t);
+extern "C" void d3_traducao_imagens(const char*, uint64_t, uint8_t*, size_t);
 /* Video de abertura: sem decodificador H.264 (ou com D3_MOVIE_SKIP=1) o jogo ve o arquivo como ausente e segue
  * direto para o titulo, pelo caminho de erro dele mesmo. D3_MOVIE_SKIP=0 obriga a tentar. */
 static int hidden_file(const char* path)
@@ -46,6 +48,7 @@ extern "C" void ps3_load_prx_modules(void) {
     g_ps3_aio_read_async = 1;
     g_ps3_fs_open_hidden = hidden_file;
     g_ps3_fs_open_redirect = d3_traducao_abrir;
+    g_ps3_fs_after_read = d3_traducao_imagens;
     ps3_hle_register_ctx(0x377E0CD9u, "cellAudioSetNotifyEventQueue", notify_queue);
     ps3_hle_register_ctx(0x78200559u, "cellPadInfoSensorMode", ok);
     ps3_hle_register_ctx(0xBE5BE3BAu, "cellPadSetSensorMode", ok);

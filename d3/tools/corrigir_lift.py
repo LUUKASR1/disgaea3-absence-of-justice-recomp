@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Correcoes do Disgaea 3 (BLES00452 1.00) sobre o codigo gerado. Cada trecho precisa existir exatamente uma vez."""
+"""Correcoes do Disgaea 3 (BLES00452 1.00 e 3.00) sobre o codigo gerado. Cada trecho precisa existir exatamente uma vez.
+Uso: corrigir_lift.py <gen/recomp> [100|300]"""
 import re
 import sys
 from pathlib import Path
+
+# rotulos e funcoes que mudam de lugar em cada executavel; os textos abaixo usam os da 1.00
+LUGARES = {"100": {}, "300": {"001EBD94": "0022F210", "001EBE08": "0022F284", "001EBA98": "0022EF14", "000796F0": "00086CF4"}}
 
 CORRECOES = [
     # func_001EB7AC (envio direto) e func_001EBC20 (fila de tarefas da SPU): o jogo marca status=1 ANTES de copiar os parametros e conta com a
@@ -39,12 +43,17 @@ def cabecalho(pasta):
         p.write_text(t, encoding="utf-8")
     print("ok: acesso a memoria embutido")
 
-def main(pasta):
+def main(pasta, versao="100"):
     cabecalho(pasta)
+    def lugar(t):
+        for a, b in LUGARES[versao].items():
+            t = t.replace(a, b)
+        return t
     arquivos = {p: p.read_text(encoding="utf-8") for p in sorted(Path(pasta).glob("ppu_recomp_*.cpp"))}
     mudou = set()
     for nome, trocas in CORRECOES:
         for antes, depois in trocas:
+            antes, depois = lugar(antes), lugar(depois)
             if sum(t.count(depois) for t in arquivos.values()) == 1:
                 continue  # ja aplicada
             donos = [p for p, t in arquivos.items() if antes in t]
@@ -57,4 +66,4 @@ def main(pasta):
         p.write_text(arquivos[p], encoding="utf-8")
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

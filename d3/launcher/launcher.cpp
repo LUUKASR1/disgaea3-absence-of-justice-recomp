@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.2.0"
+#define D3_PORT_VERSION "1.3.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -192,13 +192,17 @@ static const char* const kDefaultIni[] = {
     "env.D2_PALETTE_POINT=1", "env.D2_DEPTH_STENCIL_FIX=1", "env.D2_FP_CONST_CACHE=1", "env.D2_CONSTANT_PAIR=1", "env.D2_CB_ENV_FAST=1", "env.SCREEN_AS_TEX=0"};
 
 /* Disgaea3.ini: only the paths change, everything else the player wrote stays. */
+/* pronto.txt: "<source ID>" for a game built from the disc (1.00), "<source ID> 300" when built with the player's update. */
+static bool built_300() { const auto l = read_lines(home / L"preparo" / L"pronto.txt"); return !l.empty() && l[0].size() > 4 && !l[0].compare(l[0].size() - 4, 4, " 300"); }
+/* 3.00 saves do not load in 1.00, so each version keeps its own. */
+static const wchar_t* hdd() { return built_300() ? L"hdd0-300" : L"hdd0"; }
 static bool write_paths()
 {
     const fs::path ini = home / L"Disgaea3.ini";
     std::vector<std::string> lines = read_lines(ini);
     if (lines.empty()) for (auto l : kDefaultIni) lines.push_back(l);
     const std::pair<const char*, fs::path> want[] = {
-        {"eboot", eboot}, {"cwd", data_dir}, {"env.PS3_HDD0_ROOT", data_dir / L"hdd0"}, {"env.PS3_HDD1_ROOT", data_dir / L"hdd1"},
+        {"eboot", eboot}, {"cwd", data_dir}, {"env.PS3_HDD0_ROOT", data_dir / hdd()}, {"env.PS3_HDD1_ROOT", data_dir / L"hdd1"},
         {"env.D2_SETTINGS_DIR", data_dir}, {"env.D2_SHADER_CACHE_DIR", data_dir / L"shaders"}};
     bool changed = !fs::exists(ini);
     for (auto& w : want) {
@@ -207,7 +211,7 @@ static bool write_paths()
         if (!found) { lines.push_back(line); changed = true; }
     }
     std::error_code ec;
-    for (auto d : {L"hdd0", L"hdd1", L"shaders", L"logs"}) fs::create_directories(data_dir / d, ec);
+    for (auto d : {hdd(), L"hdd1", L"shaders", L"logs"}) fs::create_directories(data_dir / d, ec);
     return !changed || write_lines(ini, lines);
 }
 static bool find_game(const fs::path& base)
@@ -227,7 +231,7 @@ static void load_paths()
 }
 
 /* ---- saves ------------------------------------------------------------------------------------------------------ */
-static fs::path saves_dir() { return data_dir / L"hdd0" / L"home" / L"00000001" / L"savedata"; }
+static fs::path saves_dir() { return data_dir / hdd() / L"home" / L"00000001" / L"savedata"; }
 static std::vector<fs::path> backups()
 {
     std::vector<fs::path> v; std::error_code ec;
@@ -279,6 +283,13 @@ static bool restore_saves(const fs::path& from, std::wstring& text)
 struct SaveInfo { bool ok = false; std::wstring chapter, playtime, leader, when; uint64_t hl = 0; int level = 0, people = 0; std::unique_ptr<Bitmap> icon; };
 static std::string file_bytes(const fs::path& p) { std::ifstream f(p, std::ios::binary); return std::string(std::istreambuf_iterator<char>(f), {}); }
 static uint64_t big(const std::string& d, size_t at, int n) { uint64_t v = 0; for (int i = 0; i < n && at + i < d.size(); i++) v = v << 8 | (uint8_t)d[at + i]; return v; }
+/* The game writes these texts in UTF-8, or in Shift-JIS with wide letters when the translation is on. */
+static std::wstring save_text(const std::string& v)
+{
+    wchar_t w[1024] = L""; if (!MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, v.c_str(), -1, w, 1024)) MultiByteToWideChar(932, 0, v.c_str(), -1, w, 1024);
+    w[1023] = 0; for (wchar_t* c = w; *c; c++) if (*c >= 0xFF01 && *c <= 0xFF5E) *c = (wchar_t)(*c - 0xFEE0); else if (*c == 0x3000) *c = L' ';
+    return w;
+}
 static std::wstring sfo_text(const std::string& d, const char* key)
 {
     auto le = [&](size_t a, int n) { uint32_t v = 0; for (int i = 0; i < n && a + i < d.size(); i++) v |= (uint32_t)(uint8_t)d[a + i] << (8 * i); return v; };
@@ -286,7 +297,7 @@ static std::wstring sfo_text(const std::string& d, const char* key)
     const uint32_t keys = le(8, 4), data = le(12, 4), n = le(16, 4);
     for (uint32_t i = 0; i < n && i < 64; i++) {
         const size_t e = 20 + i * 16, k = keys + le(e, 2), at = data + le(e + 12, 4), len = le(e + 4, 4);
-        if (k < d.size() && !strcmp(d.c_str() + k, key) && at < d.size()) { std::string v = d.substr(at, len); v.resize(strlen(v.c_str())); return widen(v); }
+        if (k < d.size() && !strcmp(d.c_str() + k, key) && at < d.size()) { std::string v = d.substr(at, len); v.resize(strlen(v.c_str())); return save_text(v); }
     }
     return {};
 }
@@ -300,11 +311,13 @@ static SaveInfo read_save(const fs::path& folder)
     if (d.size() < 0xCC8 + 0x24D8) return s;
     s.ok = true; s.hl = big(d, 0x3A0, 8); s.level = (int)big(d, 0xCC8 + 0xAAC, 2);
     { const std::string n(d.c_str() + 0xCC8 + 0x568); wchar_t w[64] = L""; if (n.size() < 40) MultiByteToWideChar(932, 0, n.c_str(), -1, w, 64); s.leader = w; for (auto& c : s.leader) if (c >= 0xFF01 && c <= 0xFF5E) c -= 0xFEE0; else if (c == 0x3000) c = L' '; }
-    for (int i = 0; i < 49; i++) { const size_t u = 0xCC8 + (size_t)i * 0x24D8; if (u + 0x24D8 <= d.size() && d[u + 0x24CA] == 1) s.people++; }
+    for (int i = 0; i < 49; i++) { const size_t u = 0xCC8 + (size_t)i * 0x24D8; if (u + 0x24D8 <= d.size() && d[u + 0x24CA]) s.people++; }
     std::wstring sub = sfo_text(sfo, "SUB_TITLE"), det = sfo_text(sfo, "DETAIL");
-    if (sub.rfind(L"Playtime", 0) != 0 && det.rfind(L"Playtime", 0) == 0) std::swap(sub, det);
-    if (sub.size() > 9) s.playtime = sub.substr(9);
-    s.chapter = det; { const size_t lv = s.chapter.find(L" LV "); if (lv != std::wstring::npos) s.chapter.resize(lv); }
+    auto clock = [](const std::wstring& t) { return t.size() > 8 && t[t.size() - 3] == L':' && t[t.size() - 6] == L':'; };     /* "... 00:09:24" */
+    if (!clock(sub) && clock(det)) std::swap(sub, det);
+    if (clock(sub)) s.playtime = sub.substr(sub.find_last_of(L' ') + 1);
+    s.chapter = det; for (const wchar_t* t : {L" LV ", L" Lv ", L" Nv "}) { const size_t lv = s.chapter.find(t); if (lv != std::wstring::npos) s.chapter.resize(lv); }
+    while (!s.chapter.empty() && wcschr(L". 。．", s.chapter.back())) s.chapter.pop_back();
     WIN32_FILE_ATTRIBUTE_DATA a{}; SYSTEMTIME t{}; FILETIME l{};
     if (GetFileAttributesExW((best / L"SAVEDATA.DAT").c_str(), GetFileExInfoStandard, &a) && FileTimeToLocalFileTime(&a.ftLastWriteTime, &l) && FileTimeToSystemTime(&l, &t)) {
         wchar_t b[32]; swprintf(b, 32, L"%02d/%02d/%04d  %02d:%02d", t.wDay, t.wMonth, t.wYear, t.wHour, t.wMinute); s.when = b; }
@@ -505,7 +518,7 @@ static void save_card(Graphics& g, const SaveInfo& s, float x, float y, float w,
         g.DrawImage(s.icon.get(), RectF(x, y + 26, iw, ih), 0, 0, (REAL)s.icon->GetWidth(), (REAL)s.icon->GetHeight(), UnitPixel); g.SetClip(&k); d2glass::edge(g, RectF(x, y + 26, iw, ih), 8, Color(150, 255, 255, 255), Color(60, 255, 255, 255), 1); tx += iw + 16; }
     const float r = w - (tx - x);
     text(g, s.chapter, RectF(tx, y + 24, r, 24), 17, ink());
-    text(g, s.leader + L"  Lv " + std::to_wstring(s.level) + L"   •   " + std::to_wstring(s.people) + L" " + tParty.get(), RectF(tx, y + 48, r, 21), 14, ink2(), StringAlignmentNear, FontStyleRegular);
+    text(g, s.leader + L"  Lv " + std::to_wstring(s.level) + (s.people ? L"   •   " + std::to_wstring(s.people) + L" " + tParty.get() : std::wstring()), RectF(tx, y + 48, r, 21), 14, ink2(), StringAlignmentNear, FontStyleRegular);
     text(g, grouped(s.hl) + L" HL   •   " + s.playtime + L"   •   " + s.when, RectF(tx, y + 69, r, 21), 14, ink2(), StringAlignmentNear, FontStyleRegular);
 }
 static std::wstring stamp_text(const std::wstring& n)              /* saves-YYYYMMDD-HHMMSS */
@@ -543,7 +556,7 @@ static void paint(Graphics& g)
 
     const bool note = GetTickCount64() < status_until;
     if (page == 0) {
-        if (game_outdated() && !prep.on) pill(g, B_PREP, RectF(W - 16 - 380, H - 176 - 54, 380, 42), tPrepUpdate.get() + widen(D3_PORT_VERSION), 15, true, !running);
+        if (game_outdated() && !prep.on) pill(g, B_PREP, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_label(), 15, true, !running);
         else if (update_ready() || news_unseen()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_ready() ? tNewer.get() + release.tag : tSeeNews.get() + widen(D3_PORT_VERSION), 15, true);
         pane(g, RectF(CX, H - 176, CW, 160), 22);
         const bool building = paint_prepare(g); if (need_prepare() && !prep.on) paint_hd_choice(g);

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Monta a pasta que vai para o GitHub: launcher, codigo-fonte e Python portatil. Sem nada do jogo.
-Uso: montar_lancamento.py <Disgaea3.exe> <ptbr.d3t> <LEIA-ME.md> <python-embed-amd64.zip> <saida>"""
+Uso: montar_lancamento.py <Disgaea3.exe> <pasta com ptbr.d3t e ptbr300.d3t> <LEIA-ME.md> <python-embed-amd64.zip> <saida>"""
 import hashlib
 import shutil
 import sys
@@ -28,7 +28,17 @@ with zipfile.ZipFile(py) as z:
 next((saida / "preparo/python").glob("python*._pth")).unlink()                     # sem ele, os scripts enxergam os modulos vizinhos
 (saida / "traducao").mkdir()
 shutil.copyfile(exe, saida / "Disgaea3.exe")
-shutil.copyfile(d3t, saida / "traducao/ptbr.d3t")
+for n in ("ptbr.d3t", "ptbr300.d3t"):
+    shutil.copyfile(d3t / n, saida / "traducao" / n)
+(saida / "atualizacao").mkdir()
+(saida / "atualizacao/LEIA - READ.txt").write_text("""Opcional: a sua atualizacao europeia 3.00 (BLES00452), com os arquivos ja abertos. Ponha a pasta dela inteira aqui
+e use o botao do launcher. Sem ela, o jogo roda na versao 1.00. Precisa de: EBOOT.elf, START_en, ANM_en, BG_en, BU
+(comecam com NISPACK; se comecarem com NPD, ainda estao protegidos) e SndPak_3 a SndPak_10. Nada disso acompanha o projeto.
+
+Optional: your own European 3.00 update (BLES00452), with the files already opened. Put its whole folder here and use
+the button in the launcher. Without it the game runs as 1.00. It needs EBOOT.elf, START_en, ANM_en, BG_en, BU (they
+start with NISPACK; if they start with NPD they are still protected) and SndPak_3 to SndPak_10. None of it is included.
+""", encoding="utf-8")
 for n in (leia.name, "LICENSE", "THIRD_PARTY_NOTICES.md"):                             # os tres ficam juntos na raiz do repositorio
     shutil.copyfile(leia.parent / n, saida / n)
 print("ok", (fonte / "ID").read_text())

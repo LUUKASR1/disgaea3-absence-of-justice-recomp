@@ -31,6 +31,7 @@
 /* The lifter's generated header, which declares ppu_context and the function
  * table. It comes first: everything below is written against that struct. */
 #include "ppu_recomp.h"
+#include "d3_versao.h"
 
 /* The Win32 names -- Sleep, GetTickCount64, CreateThread, InterlockedIncrement,
  * VirtualAlloc, the scalar typedefs -- from one place. On Windows this is a
@@ -984,15 +985,24 @@ int main(int argc, char** argv)
     }
 #endif
 
-    uint32_t entry = ppu_load_elf(argv[1]);
+    std::string game_elf = argv[1];
+#if D3_VERSAO == 300
+    bool d3_atualizacao(std::string&);
+    if (!d3_atualizacao(game_elf)) return 3;          /* the update's EBOOT runs; argv[1] still says where the disc is */
+#endif
+    uint32_t entry = ppu_load_elf(game_elf.c_str());
     if (!entry) {
-        fprintf(stderr, "ERROR: could not load %s\n", argv[1]);
+        fprintf(stderr, "ERROR: could not load %s\n", game_elf.c_str());
         return 1;
     }
 
-    /* Disgaea 3 (BLES00452 1.00) */
+    /* Disgaea 3 (BLES00452): the build and the EBOOT.elf must be the same version */
+#if D3_VERSAO == 300
+    if (entry != 0x2A0528u) {
+#else
     if (entry != 0x250410u || vm_read32(entry + 4) != 0x25EF68u) {
-        fprintf(stderr, "ERROR: this build requires the EBOOT.elf of BLES00452 1.00\n");
+#endif
+        fprintf(stderr, "ERROR: this build requires the EBOOT.elf of BLES00452 %d.%02d\n", D3_VERSAO / 100, D3_VERSAO % 100);
         return 1;
     }
 

@@ -1,4 +1,8 @@
 # Português
+## Novidades da 1.3.0
+- Atualização europeia 3.00, opcional: ponha a sua, com os arquivos já abertos, na pasta "atualizacao" e clique em "Instalar a sua atualização 3.00". Traz troféus, correções e mapas novos. Dá para voltar para a 1.00 quando quiser.
+- Cada versão tem os próprios saves. Na primeira vez, a 3.00 começa com uma cópia dos seus.
+- Launcher: o cartão do save mostrava letras estranhas em saves feitos em português. Corrigido.
 ## Novidades da 1.2.0
 - Retratos, bustos e interface em HD, para quem quiser: marque a opção antes de PREPARAR ou use Extras > Retratos e interface em HD. São criados no seu PC, a partir do seu disco. Baixa 45 MB e precisa de placa com Vulkan.
 - Corrigido: atualizar o jogo depois de mudar a pasta PORT de lugar dava erro.
@@ -33,6 +37,10 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.3.0
+- European 3.00 update, optional: put yours, with the files already opened, in the "atualizacao" folder and click "Install your 3.00 update". It brings trophies, fixes and new maps. You can go back to 1.00 at any time.
+- Each version has its own saves. The first time, 3.00 starts with a copy of yours.
+- Launcher: the save card showed odd letters for saves made in Portuguese. Fixed.
 ## What's new in 1.2.0
 - HD portraits, busts and interface, if you want them: tick the option before PREPARE or use Extras > HD portraits and interface. They are made on your PC, from your disc. It downloads 45 MB and needs a Vulkan graphics card.
 - Fixed: updating the game after moving the PORT folder failed.
@@ -67,6 +75,10 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.3.0の新機能
+- 欧州版の更新3.00に対応（任意）：開いた状態のファイルを「atualizacao」フォルダーに置き、「お持ちの更新3.00を適用」を押してください。トロフィー、修正、新しいマップが追加されます。いつでも1.00に戻せます。
+- セーブデータはバージョンごとに別々です。3.00の初回起動時に、今のセーブをコピーします。
+- ポルトガル語で作成したセーブの表示が文字化けする問題を修正しました。
 ## 1.2.0の新機能
 - 顔グラフィック、立ち絵、UIのHD化（任意）：「準備する」の前にオプションを選ぶか、「その他」から作成できます。お手持ちのディスクからこのPC上で作成します。45MBのダウンロードとVulkan対応GPUが必要です。
 - PORTフォルダーを移動した後にゲームを更新すると失敗する問題を修正しました。
@@ -101,6 +113,10 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.3.0
+- Actualización europea 3.00, opcional: pon la tuya, con los archivos ya abiertos, en la carpeta "atualizacao" y pulsa "Instalar tu actualización 3.00". Trae trofeos, correcciones y mapas nuevos. Puedes volver a la 1.00 cuando quieras.
+- Cada versión tiene sus propias partidas. La primera vez, la 3.00 empieza con una copia de las tuyas.
+- Launcher: la tarjeta de la partida mostraba letras raras en partidas hechas en portugués. Corregido.
 ## Novedades de la 1.2.0
 - Retratos, bustos e interfaz en HD, si los quieres: marca la opción antes de PREPARAR o usa Extras > Retratos e interfaz en HD. Se crean en tu PC, desde tu disco. Descarga 45 MB y requiere una tarjeta con Vulkan.
 - Corregido: actualizar el juego después de mover la carpeta PORT fallaba.

@@ -19,7 +19,7 @@ add_custom_command(OUTPUT "${HLE_NID_TABLE}"
     COMMAND "${Python3_EXECUTABLE}" "${PS3RECOMP_DIR}/tools/gen_hle_nids.py" --out "${HLE_NID_TABLE}" --all
     DEPENDS "${PS3RECOMP_DIR}/tools/gen_hle_nids.py" ${HLE_MODULE_SOURCES})
 set(SPU_SOURCES ${SPU_LIFTED} "${PS3RECOMP_DIR}/runtime/spu/spu_dispatch_mt.c" "${GEN_DIR}/spu/spu_workloads.c")
-add_executable(${PROJECT_NAME} main.cpp src/d3_hooks.cpp src/d3_traducao.cpp src/d3_cheats.cpp src/d3_som.c src/d2_shader_trace.cpp src/d2_draw_trace.cpp
+add_executable(${PROJECT_NAME} main.cpp src/d3_hooks.cpp src/d3_traducao.cpp src/d3_atualizacao.cpp src/d3_cheats.cpp src/d3_som.c src/d2_shader_trace.cpp src/d2_draw_trace.cpp
     "${PS3RECOMP_DIR}/runtime/ppu/ppu_loader.cpp" "${PS3RECOMP_DIR}/runtime/ppu/ppu_hle.cpp"
     "${PS3RECOMP_DIR}/runtime/ppu/ppu_fs.cpp" "${PS3RECOMP_DIR}/runtime/ppu/ppu_sysprx.cpp"
     "${HLE_NID_TABLE}" ${RECOMP_SOURCES} ${SPU_SOURCES})
@@ -33,7 +33,12 @@ set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
 target_compile_options(${PROJECT_NAME} PRIVATE -fno-strict-aliasing)
 set_source_files_properties(${RECOMP_SOURCES} PROPERTIES COMPILE_OPTIONS "-w;-ffp-contract=off;-O2")
 # Funcoes gigantes: com os acessos a memoria embutidos o compilador leva mais de 40 minutos nestes dois arquivos.
-foreach(arquivo ppu_recomp_001 ppu_recomp_008)
+if(EXISTS "${GEN_DIR}/recomp/pesados.txt")                # gerar_codigo.py lista os arquivos com funcoes gigantes
+    file(STRINGS "${GEN_DIR}/recomp/pesados.txt" PESADOS)
+else()
+    set(PESADOS ppu_recomp_001 ppu_recomp_008)
+endif()
+foreach(arquivo ${PESADOS})
     set_source_files_properties("${GEN_DIR}/recomp/${arquivo}.cpp" PROPERTIES COMPILE_OPTIONS "-w;-ffp-contract=off;-O1;-Dalways_inline=unused")
 endforeach()
 set_source_files_properties(${SPU_SOURCES} PROPERTIES INCLUDE_DIRECTORIES "${PS3RECOMP_DIR}/runtime/spu"

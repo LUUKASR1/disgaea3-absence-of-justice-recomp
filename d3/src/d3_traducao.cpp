@@ -2,6 +2,7 @@
  * muda) uma copia traduzida e montada em <dados>/traducao/START_pt.dat e o jogo passa a abrir essa copia.
  * traducao.d3t: "D3TR" + registros {u8 tipo, u8 n, nome[n], u16 indice, u16 desloc, u16 limite, u16 tam, bytes}:
  *   T campo fixo de tabela; P texto do programa (InProgramTxtDB); D fala (indice = roteiro, desloc = grupo). */
+#include "d3_versao.h"
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -57,10 +58,14 @@ static size_t linha(const uint8_t* t, size_t n, size_t p)
 
 static Bytes falas(const Bytes& d, const std::map<std::pair<unsigned, unsigned>, const Reg*>& M)
 {
-    const uint32_t n = be32(d.data()), base = 8 + n * 32;
-    if (base > d.size()) return d;
-    std::vector<uint32_t> off(n);
-    for (uint32_t i = 0; i < n; i++) off[i] = be32(&d[8 + i * 32]);
+    const uint32_t n = be32(d.data());
+    uint32_t passo = 0, base = 0; std::vector<uint32_t> off(n);
+    for (uint32_t z : {32u, 56u}) {                        /* registro da 1.00 e da 3.00: vale o que da deslocamentos em ordem */
+        base = 8 + n * z; if (base > d.size()) break;
+        for (uint32_t i = 0; i < n; i++) off[i] = be32(&d[8 + i * z]);
+        if (std::is_sorted(off.begin(), off.end()) && (!n || off[n - 1] <= d.size() - base)) { passo = z; break; }
+    }
+    if (!passo) return d;
     std::vector<uint32_t> ord(off); std::sort(ord.begin(), ord.end()); ord.erase(std::unique(ord.begin(), ord.end()), ord.end());
     std::map<uint32_t, uint32_t> novo;
     Bytes out(d.begin(), d.begin() + base), txt;
@@ -92,7 +97,7 @@ static Bytes falas(const Bytes& d, const std::map<std::pair<unsigned, unsigned>,
             p = q;
         }
     }
-    for (uint32_t i = 0; i < n; i++) put32(&out[8 + i * 32], novo[off[i]]);
+    for (uint32_t i = 0; i < n; i++) put32(&out[8 + i * passo], novo[off[i]]);
     out.insert(out.end(), txt.begin(), txt.end());
     return out;
 }
@@ -184,7 +189,15 @@ static bool portugues(const fs::path& dir)
 #include "../../ps3recomp/libs/codec/stb_image.h"
 struct Trecho { uint32_t off, tam; const uint8_t* b; };
 static Bytes g_img; static std::vector<Trecho> g_img_t[2]; static bool g_img_vale[2];
-static const char* const kImg[2] = {"/Data/ANM_en.dat", "/Data/BG_en.dat"};
+/* A 3.00 le os dados da atualizacao (.edat); a traducao dela tem outras posicoes e fica em arquivos proprios. */
+#if D3_VERSAO == 300
+#define D3_EXT ".edat"
+#define D3_PTBR "ptbr300"
+#else
+#define D3_EXT ".dat"
+#define D3_PTBR "ptbr"
+#endif
+static const char* const kImg[2] = {"/Data/ANM_en" D3_EXT, "/Data/BG_en" D3_EXT};
 static void imagens_abrir(int k, const char* host)
 {
     static bool lido; static uint32_t disco[2];
@@ -192,7 +205,7 @@ static void imagens_abrir(int k, const char* host)
     const char* s = getenv("D2_SETTINGS_DIR"); if (!s || !*s) return;
     const fs::path dir(s); if (!portugues(dir)) return;
     if (!lido) {
-        lido = true; const Bytes d = ler(dir.parent_path() / "traducao" / "ptbr_imagens.d3i");
+        lido = true; const Bytes d = ler(dir.parent_path() / "traducao" / D3_PTBR "_imagens.d3i");
         auto le32 = [](const uint8_t* p) { return (uint32_t)p[0] | (uint32_t)p[1] << 8 | (uint32_t)p[2] << 16 | (uint32_t)p[3] << 24; };
         if (d.size() < 24 || memcmp(d.data(), "D3IM", 4) || le32(&d[12]) != d.size() - 24 || le32(&d[8]) > (64u << 20)) return;
         const uint32_t bruto = le32(&d[8]); int n = 0;
@@ -224,10 +237,10 @@ extern "C" void d3_traducao_imagens(const char* guest, uint64_t pos, uint8_t* da
 extern "C" int d3_traducao_abrir(const char* guest, char* host, size_t cap)
 {
     for (int k = 0; k < 2; k++) if (strstr(guest, kImg[k])) { imagens_abrir(k, host); return 0; }
-    if (!strstr(guest, "/Data/START_en.dat")) return 0;
+    if (!strstr(guest, "/Data/START_en" D3_EXT)) return 0;
     const char* s = getenv("D2_SETTINGS_DIR");
     if (!s || !*s) return 0;
-    const fs::path dir(s), tr = dir.parent_path() / "traducao" / "ptbr.d3t", dst = dir / "traducao" / "START_pt.dat", sel = dir / "traducao" / "origem.txt";
+    const fs::path dir(s), tr = dir.parent_path() / "traducao" / D3_PTBR ".d3t", dst = dir / "traducao" / (D3_VERSAO == 300 ? "START_pt300.dat" : "START_pt.dat"), sel = dir / "traducao" / (D3_VERSAO == 300 ? "origem300.txt" : "origem.txt");
     std::error_code ec;
     if (!portugues(dir) || !fs::exists(tr, ec)) { printf("[d3] textos originais\n"); return 0; }
     const std::string marca = std::to_string(fs::file_size(tr, ec)) + " " + std::to_string((long long)fs::last_write_time(tr, ec).time_since_epoch().count())

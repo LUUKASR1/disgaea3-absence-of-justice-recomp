@@ -4,6 +4,7 @@
  * PARTY e as unidades do mapa (inimigos, caixas, convidados) em FIELD. A tela F1 le e escreve com o jogo parado; as travas
  * e o que precisa de codigo do jogo rodam em tick(), na thread principal, uma vez por quadro (cellSysutilCheckCallback). */
 #include "ppu_recomp.h"
+#include "d3_versao.h"
 extern "C" void d3_sound_install(void);   /* d3_som.c */
 #include "d2_cheats.h"
 #include <windows.h>
@@ -20,11 +21,16 @@ extern "C" int32_t cellSysutilCheckCallback(void);
 int d3_menu_english();   /* d2_d3d12_options.inc */
 
 namespace {
-constexpr uint32_t ROOT = 0xDE27B0, HL = ROOT + 0x3A0, PARTY = ROOT + 0xCC8, FIELD = 0xC58A38, UNIT = 0x24D8;
+#if D3_VERSAO == 300
+constexpr uint32_t ROOT = 0xEABB28, FIELD = 0xD21DB0;           /* tudo andou 0xC9378 em relacao a 1.00 */
+#else
+constexpr uint32_t ROOT = 0xDE27B0, FIELD = 0xC58A38;
+#endif
+constexpr uint32_t HL = ROOT + 0x3A0, PARTY = ROOT + 0xCC8, UNIT = 0x24D8;
 constexpr unsigned kParty = 49, kField = 128;                    /* 49.. em diante sao modelos dos convidados */
 constexpr uint32_t EXP = 0, NAME = 0x568, HP = 0x9C0, SP = 0x9C8, TOTAL = 0x9D0, BASE = 0xA10, MANA = 0xA70, LEVEL = 0xAAC, CLASS = 0xAB4,
                    SIDE = 0xAE0, ACTIVE = 0x24CA;                /* TOTAL/BASE: HP SP ATK DEF INT RES HIT SPD, 64 bits cada */
-constexpr uint32_t FN_NEED = 0x9A214, FN_LEVEL = 0x796F0;        /* EXP total para um nivel; sobe de nivel com a EXP atual */
+constexpr uint32_t FN_NEED = D3_VERSAO == 300 ? 0xAC3B0 : 0x9A214, FN_LEVEL = D3_VERSAO == 300 ? 0x86CF4 : 0x796F0;        /* EXP total para um nivel; sobe de nivel com a EXP atual */
 constexpr uint64_t kMaxStat = 99999999ull, kMaxMana = 9999999ull, kMaxHL = 9999999999999999ull;
 
 std::atomic<int> hp_lock{0}, sp_lock{0}, one_hit{0}, hl_lock{0};

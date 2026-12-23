@@ -26,6 +26,8 @@ python3 d3/tools/gerar_codigo.py "/caminho/para/PS3_GAME/USRDIR"
 
 A pasta `gen/` contém código convertido do jogo. Não a publique.
 
+Para a atualização 3.00, passe a pasta que tem o `EBOOT.elf` dela e outra saída: `python3 d3/tools/gerar_codigo.py "/caminho/para/a/atualizacao/USRDIR" gen300`. Depois compile com `-DGEN_DIR=$PWD/gen300` e outra pasta de build. Os textos ficam em `ptbr300.d3t`, e as imagens saem de `d3/traducao/ferramentas/imagens300.py`.
+
 ## 3. Compilar
 
 ```bash
@@ -49,7 +51,7 @@ Crie uma pasta `PORT` ao lado de `PS3_GAME`, copie `Disgaea3.exe` e `Disgaea3Rec
 
 Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
 
-**Montar o pacote do GitHub** (sem nada do jogo): `python3 d3/tools/montar_lancamento.py Disgaea3.exe ptbr.d3t LEIA-ME.md python-3.13.17-embed-amd64.zip PORT`. As versões e os SHA-256 de tudo o que o launcher baixa estão em [`ferramentas.json`](../d3/tools/ferramentas.json).
+**Montar o pacote do GitHub** (sem nada do jogo): `python3 d3/tools/montar_lancamento.py Disgaea3.exe <pasta com ptbr.d3t e ptbr300.d3t> LEIA-ME.md python-3.13.17-embed-amd64.zip PORT`. As versões e os SHA-256 de tudo o que o launcher baixa estão em [`ferramentas.json`](../d3/tools/ferramentas.json).
 
 ---
 

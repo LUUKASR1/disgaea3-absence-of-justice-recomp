@@ -18,6 +18,8 @@ static const T4
     tPrepElf{{L"Essa pasta tem o EBOOT.BIN do disco, mas falta o EBOOT.elf decifrado da sua cópia.", L"That folder has the disc's EBOOT.BIN, but the decrypted EBOOT.elf of your copy is missing.",
               L"EBOOT.BINはありますが、復号済みのEBOOT.elfがありません。", L"Esa carpeta tiene el EBOOT.BIN del disco, pero falta el EBOOT.elf descifrado de tu copia."}};
 static const T4
+    tVer300{{L"Instalar a sua atualização 3.00", L"Install your 3.00 update", L"お持ちの更新3.00を適用", L"Instalar tu actualización 3.00"}},
+    tVer100{{L"Voltar para a versão 1.00", L"Go back to version 1.00", L"バージョン1.00に戻す", L"Volver a la versión 1.00"}},
     tHd{{L"Retratos e interface em HD", L"HD portraits and interface", L"HDの顔グラフィックとUI", L"Retratos e interfaz en HD"}},
     tHdAdd{{L"Opcional: criar neste PC, a partir do disco", L"Optional: made on this PC, from your disc", L"任意：ディスクからこのPCで作成", L"Opcional: se crean en este PC, desde tu disco"}},
     tHdDone{{L"Prontos. Troque em F1 > Vídeo", L"Ready. Switch in F1 > Video", L"準備済み（F1 > ビデオで切替）", L"Listos. Cambia en F1 > Vídeo"}},
@@ -52,6 +54,8 @@ static const PrepName kPrepFail[] = {
     {"disco", {{L"Falta na pasta USRDIR do jogo: ", L"Missing from the game's USRDIR folder: ", L"USRDIRに見つかりません：", L"Falta en la carpeta USRDIR del juego: "}}},
     {"versao", {{L"Este EBOOT.elf não é o da versão BLES00452 1.00, a única que funciona hoje.", L"This EBOOT.elf is not from BLES00452 1.00, the only version that works today.", L"このEBOOT.elfはBLES00452 1.00のものではありません。現在はこの版のみ対応です。", L"Este EBOOT.elf no es de BLES00452 1.00, la única versión que funciona hoy."}}},
     {"iso", {{L"Não consegui ler essa ISO. Ela está incompleta ou não é um disco de PS3.", L"Could not read that ISO. It is incomplete or not a PS3 disc.", L"このISOを読み込めません。不完全か、PS3のディスクではありません。", L"No se pudo leer esa ISO. Está incompleta o no es un disco de PS3."}}},
+    {"atualizacao", {{L"Na pasta atualizacao faltam, ou ainda estão protegidos: ", L"In the atualizacao folder, missing or still protected: ", L"atualizacaoフォルダーにないか、保護されたままです：", L"En la carpeta atualizacao faltan, o siguen protegidos: "}}},
+    {"versao300", {{L"O EBOOT.elf da pasta atualizacao não é o da atualização europeia 3.00.", L"The EBOOT.elf in the atualizacao folder is not from the European 3.00 update.", L"atualizacaoのEBOOT.elfは欧州版更新3.00のものではありません。", L"El EBOOT.elf de la carpeta atualizacao no es de la actualización europea 3.00."}}},
     {"isocifrada", {{L"Essa ISO ainda está cifrada. O launcher precisa de uma cópia já decifrada do seu disco.", L"That ISO is still encrypted. The launcher needs an already decrypted copy of your disc.", L"このISOは暗号化されたままです。復号済みのコピーが必要です。", L"Esa ISO aún está cifrada. El launcher necesita una copia ya descifrada de tu disco."}}},
     {"isoversao", {{L"Essa ISO não é da versão BLES00452, a única que funciona hoje.", L"That ISO is not BLES00452, the only version that works today.", L"このISOはBLES00452ではありません。現在はこの版のみ対応です。", L"Esa ISO no es BLES00452, la única versión que funciona hoy."}}},
     {"elf", {{L"ISO extraída. Agora ponha em PS3_GAME\\USRDIR os arquivos já decifrados da sua cópia e clique em PREPARAR: ", L"ISO extracted. Now put the already decrypted files of your copy in PS3_GAME\\USRDIR and click PREPARE: ", L"ISOを展開しました。復号済みのファイルをPS3_GAME\\USRDIRに置き、「準備する」を押してください：", L"ISO extraída. Ahora pon en PS3_GAME\\USRDIR los archivos ya descifrados de tu copia y pulsa PREPARAR: "}}},
@@ -65,12 +69,32 @@ static struct { bool on = false, stopped = false; float pct = 0; std::string ste
 static std::string first_line(const fs::path& p) { auto l = read_lines(p); return l.empty() ? std::string() : l[0]; }
 static bool can_prepare() { std::error_code ec; return fs::exists(home / L"preparo" / L"fonte" / L"ID", ec) && fs::exists(home / L"preparo" / L"python" / L"python.exe", ec); }
 static bool game_built() { std::error_code ec; return fs::exists(home / L"Disgaea3Recomp.exe", ec); }
+/* The player's own 3.00 update, in "atualizacao" next to the launcher: its decrypted EBOOT.elf tells. Looked up again at most every 3 seconds. */
+static bool has_update()
+{
+    static ULONGLONG when = 0; static bool found = false;
+    if (when && GetTickCount64() - when < 3000) return found;
+    when = GetTickCount64(); found = false; std::error_code ec;
+    for (auto it = fs::recursive_directory_iterator(home / L"atualizacao", fs::directory_options::skip_permission_denied, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
+        if (_wcsnicmp(it->path().filename().c_str(), L"EBOOT", 5) || !it->is_regular_file(ec)) continue;
+        char b[32] = {}; std::ifstream f(it->path(), std::ios::binary); f.read(b, sizeof b);
+        if (f && !memcmp(b, "\x7f" "ELF", 4) && !memcmp(b + 28, "\0\x2A\x05\x28", 4)) return found = true;
+    }
+    return found;
+}
+static std::string wanted_build() { return first_line(home / L"preparo" / L"fonte" / L"ID") + (has_update() ? " 300" : ""); }
 /* A game built here by an older version. One that came ready made has no pronto.txt and is left alone. */
 static bool game_outdated()
 {
     if (!game_built() || !can_prepare()) return false;
     const std::string made = first_line(home / L"preparo" / L"pronto.txt");
-    return !made.empty() && made != first_line(home / L"preparo" / L"fonte" / L"ID");
+    return !made.empty() && made != wanted_build();
+}
+static std::wstring update_label()
+{
+    if (has_update() && !built_300()) return tVer300.get();
+    if (!has_update() && built_300()) return tVer100.get();
+    return tPrepUpdate.get() + widen(D3_PORT_VERSION);
 }
 static bool have_hd() { std::error_code ec; for (auto n : {L"retratos.d3p", L"hud.d3p", L"bustos.d3p"}) if (!fs::exists(home / L"texturas" / n, ec)) return false; return true; }
 static bool need_prepare() { return !game_built() && can_prepare(); }
@@ -158,6 +182,12 @@ static void make_hd()
 static void stop_prepare() { if (prep.on) { prep.stopped = true; TerminateJobObject(prep.job, 1); } }
 static std::wstring prep_text(const PrepName* t, size_t n, const std::string& id)
 { for (size_t i = 0; i < n; i++) if (id == t[i].id || i + 1 == n) return t[i].t.get(); return {}; }
+static std::wstring fail_text()
+{
+    std::wstring m = prep_text(kPrepFail, std::size(kPrepFail), prep.fail);
+    if (prep.fail == "espaco" || prep.fail == "disco" || prep.fail == "elf" || prep.fail == "atualizacao" || prep.fail == "aberto") m += widen(prep.detail);
+    return m;
+}
 static void prep_event(const PrepLine& l)
 {
     if (l.end) {
@@ -165,9 +195,10 @@ static void prep_event(const PrepLine& l)
         prep.on = false; CloseHandle(prep.job); prep.job = nullptr; SetThreadExecutionState(ES_CONTINUOUS); FLASHWINFO f{sizeof f, wnd, FLASHW_ALL | FLASHW_TIMERNOFG, 0, 0}; FlashWindowEx(&f);
         if (prep.stopped) { prep.fail.clear(); say(tPrepStopped.get()); }
         else if (prep.fail == "hd") { prep.fail.clear(); refresh_saves(); say(tHdFail.get()); status_until += 20000; }
-        else if (l.code == 0 && game_built()) { prep.fail.clear(); refresh_saves(); say(tPrepDone.get()); }
+        else if (l.code == 0 && game_built()) { write_paths(); prep.fail.clear(); refresh_saves(); say(tPrepDone.get()); }
         else if (prep.fail.empty()) prep.fail = "interno";
         if (prep.fail.rfind("iso", 0) == 0) { iso_bad = iso; iso.clear(); }
+        if (!prep.fail.empty() && game_built()) { const std::wstring m = fail_text(); prep.fail.clear(); say(m); status_until += 24000; }      /* the game that was there still plays */
         repaint(); return;
     }
     std::istringstream in(l.text); std::string tag, a, b, rest; in >> tag;
@@ -199,7 +230,7 @@ static bool paint_prepare(Graphics& g)
     }
     if (!need_prepare() && prep.fail.empty()) return false;
     text(g, L"Disgaea 3", RectF(x, y, w, 20), 13, accent());
-    std::wstring m = (eboot.empty() && !iso.empty() ? tPrepIso : tPrepWhat).get(); if (!prep.fail.empty()) { m = prep_text(kPrepFail, std::size(kPrepFail), prep.fail); if (prep.fail == "espaco" || prep.fail == "disco" || prep.fail == "elf" || prep.fail == "aberto") m += widen(prep.detail); }
+    std::wstring m = (eboot.empty() && !iso.empty() ? tPrepIso : tPrepWhat).get(); if (!prep.fail.empty()) m = fail_text();
     { FontFamily fam(lang == JA ? L"Yu Gothic UI" : L"Segoe UI"); Font f(fam.IsAvailable() ? &fam : FontFamily::GenericSansSerif(), 16, FontStyleRegular, UnitPixel); SolidBrush c(ink()); g.DrawString(m.c_str(), -1, &f, RectF(x, y + 26, w, 84), nullptr, &c); }
     pill(g, B_PREP, go, tPrep.get(), 24, true, !running); return true;
 }

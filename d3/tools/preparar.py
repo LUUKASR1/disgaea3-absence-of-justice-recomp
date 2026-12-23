@@ -315,6 +315,30 @@ def da_iso(arquivo, usrdir):
         raise Falha("elf", ", ".join(falta))
     inicio = 20.0
 
+ENTRADA_300 = 0x2A0528
+PEDIDOS_300 = {"START_en": b"NISPACK\0", "ANM_en": b"NISPACK\0", "BG_en": b"NISPACK\0", "BU": b"NISPACK\0", **{f"SndPak_{n}": b"" for n in range(3, 11)}}
+
+def atualizacao(port):
+    """pasta "atualizacao" ao lado do launcher -> {nome: arquivo} da versao 3.00, ou None. Aceita qualquer nome que comece igual, como o jogo"""
+    arqs = [p for p in (port / "atualizacao").rglob("*") if p.is_file()]
+    def comeca(p, n=32):
+        with open(p, "rb") as f:
+            return f.read(n)
+    elf = next((p for p in arqs if p.name.lower().startswith("eboot") and comeca(p)[:4] == b"\x7fELF" and int.from_bytes(comeca(p)[24:32], "big") == ENTRADA_300), None)
+    if not elf:
+        return None
+    achados = {"EBOOT": elf}
+    for nome, magia in PEDIDOS_300.items():
+        bons = [p for p in arqs if re.match(re.escape(nome) + r"[._ (]", p.name, re.I) and comeca(p).startswith(magia) and comeca(p)[:4] != b"NPD\0"]
+        if bons:
+            achados[nome] = bons[0]
+    falta = [n for n in PEDIDOS_300 if n not in achados]
+    if falta:
+        raise Falha("atualizacao", ", ".join(falta))
+    if codigo_do_elf(elf) != PINOS["jogo"]["carregado300"]:
+        raise Falha("versao300")
+    return achados
+
 def criar_hd(port, usrdir, base, ferr, env):
     def linha(l):
         m = re.match(r"HD ([\d.]+)", l)
@@ -338,6 +362,8 @@ def principal(port, elf, iso, hd, so_hd):
             raise Falha("disco", f.name)
     if codigo_do_elf(elf) != PINOS["jogo"]["carregado"]:
         raise Falha("versao")
+    novo = None if so_hd else atualizacao(port)
+    v = "300" if novo else ""
     if hd:
         fim = 15.0 if so_hd else 75.0
     avanco(0, "conferir")
@@ -346,7 +372,7 @@ def principal(port, elf, iso, hd, so_hd):
     ferr, dl = base / "ferramentas", base / "downloads"
     ferr.mkdir(exist_ok=True)
     dl.mkdir(exist_ok=True)
-    falta = 5 if not (base / "build").exists() and not so_hd else 1
+    falta = 5 if not (base / ("build" + v)).exists() and not so_hd else 1
     if shutil.disk_usage(base).free < falta << 30:
         raise Falha("espaco", f"{falta} GB")
 
@@ -396,7 +422,7 @@ def principal(port, elf, iso, hd, so_hd):
 
     # 2. codigo do jogo
     espelhar(FONTE / "d3", base / "d3")
-    marca, gen = base / "gen.ok", base / "gen"
+    marca, gen = base / f"gen{v}.ok", base / f"gen{v}"
     quero = hashlib.sha256(b"".join((base / "d3/tools" / f).read_bytes() for f in ("gerar_codigo.py", "corrigir_lift.py")) + (base / "ps3recomp.ok").read_bytes()).hexdigest()
     if not (gen.exists() and marca.exists() and marca.read_text() == quero):
         avanco(24, "gerar")
@@ -406,20 +432,20 @@ def principal(port, elf, iso, hd, so_hd):
             m = re.search(r"\((\d+)%\)", l)
             if m:
                 avanco(24 + 6 * int(m[1]) / 100, "gerar")
-        if rodar([sys.executable, base / "d3/tools/gerar_codigo.py", usrdir], base, env, linha):
+        if rodar([sys.executable, base / "d3/tools/gerar_codigo.py", novo["EBOOT"].parent if novo else usrdir, gen], base, env, linha):
             raise Falha("gerar")
         marca.write_text(quero)
 
     # 3. compilar
     avanco(31, "configurar")
-    build = base / "build"
+    build = base / ("build" + v)
     barra = lambda p: str(p).replace("\\", "/")
     cache = build / "CMakeCache.txt"
     if cache.exists() and ("CMAKE_HOME_DIRECTORY:INTERNAL=" + barra(base / "d3")).lower() not in cache.read_text(errors="replace").lower():
         anotar("a pasta mudou de lugar: compila do zero")
         shutil.rmtree(build)
     flags = "-D_WIN32_WINNT=0x0A00 -fms-extensions"
-    if rodar([cmake, "-S", barra(base / "d3"), "-B", barra(build), "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_SYSTEM_NAME=Windows",
+    if rodar([cmake, "-S", barra(base / "d3"), "-B", barra(build), "-DGEN_DIR=" + barra(gen), "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_SYSTEM_NAME=Windows",
               "-DCMAKE_MAKE_PROGRAM=" + barra(ninja), "-DPython3_EXECUTABLE=" + barra(sys.executable),
               "-DCMAKE_C_COMPILER=" + barra(bin_ / "x86_64-w64-mingw32-clang.exe"), "-DCMAKE_CXX_COMPILER=" + barra(bin_ / "x86_64-w64-mingw32-clang++.exe"),
               "-DCMAKE_RC_COMPILER=" + barra(bin_ / "x86_64-w64-mingw32-windres.exe"), "-DCMAKE_C_FLAGS=" + flags, "-DCMAKE_CXX_FLAGS=" + flags,
@@ -446,7 +472,7 @@ def principal(port, elf, iso, hd, so_hd):
     avanco(94, "instalar")
     trocar(pronto, port / "Disgaea3Recomp.exe")
     (port / "preparo").mkdir(exist_ok=True)
-    (port / "preparo/pronto.txt").write_text((FONTE / "ID").read_text().strip())
+    (port / "preparo/pronto.txt").write_text((FONTE / "ID").read_text().strip() + (" " + v if v else ""))
 
     # 4. narracao, quadrinhos e titulos em portugues: um extra, nunca impede o jogo
     alvo = port / "traducao/ptbr_imagens.d3i"
@@ -461,6 +487,12 @@ def principal(port, elf, iso, hd, so_hd):
             marca.write_text(quero)
         else:
             anotar("imagens em portugues: nao foi possivel; o jogo segue com as originais")
+    if novo and alvo.exists():                          # a 3.00 tem os mesmos desenhos em outras posicoes
+        levado = base / "ptbr300_imagens.d3i"
+        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens300.py", usrdir / "Data", novo["ANM_en"], novo["BG_en"], alvo, levado], base, env, limite=600) == 0:
+            trocar(levado, port / "traducao/ptbr300_imagens.d3i")
+        else:
+            anotar("imagens em portugues na 3.00: nao foi possivel")
     if hd:
         inicio, fim = fim, 100.0
         criar_hd(port, usrdir, base, ferr, com_extras)

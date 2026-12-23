@@ -8,7 +8,7 @@
 <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/LUUKASR1/disgaea3-absence-of-justice-recomp?style=for-the-badge&color=e0314f&label=vers%C3%A3o&display_name=tag"></a>
 <img alt="Windows" src="https://img.shields.io/badge/Windows-x64%20%C2%B7%20DirectX%2012-0078D4?style=for-the-badge&logo=windows">
 <br>
-<img alt="Europa" src="https://img.shields.io/badge/Europa-BLES00452%201.00-2554C7?style=flat-square">
+<img alt="Europa" src="https://img.shields.io/badge/Europa-BLES00452%201.00%20%2F%203.00-2554C7?style=flat-square">
 <img alt="Launcher" src="https://img.shields.io/badge/launcher-EN%20%C2%B7%20PT%20%C2%B7%20JA%20%C2%B7%20ES-6a3fd6?style=flat-square">
 <img alt="Jogo" src="https://img.shields.io/badge/jogo-EN%20%C2%B7%20PT--BR-6a3fd6?style=flat-square">
 <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues"><img alt="Ajuda bem-vinda" src="https://img.shields.io/badge/ajuda-bem--vinda-ff5e73?style=flat-square"></a>
@@ -49,6 +49,7 @@
 - ✨ **Retratos, bustos e interface em HD, opcionais:** o launcher cria no seu PC, a partir do seu disco. Baixa 45 MB e usa a placa de vídeo (Vulkan).
 - 🇧🇷 **Tradução PT-BR:** história, menus, guias, narração, quadrinhos e títulos dos capítulos. Magias, armas, itens, classes e clubes ficam em inglês.
 - 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas: prepara e atualiza o jogo, com troca de teclas, backup automático dos saves e aviso de versão nova.
+- 🏆 **Atualização 3.00, opcional:** troféus e mapas novos, com saves separados. O launcher monta a partir da sua atualização.
 - 🧪 **Menu F1:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
 
 ### 🎮 Compatibilidade
@@ -56,8 +57,9 @@
 | Versão do jogo | Estado |
 |---|:---:|
 | **Europa** · BLES00452 1.00 | ✅ Funciona |
-| Outras regiões e atualizações | ⚪ Não testadas |
-| DLC | ❌ Não funciona nesta versão do jogo |
+| **Europa** · atualização 3.00 | ✅ Funciona, com os seus arquivos já abertos |
+| Outras regiões | ⚪ Não testadas |
+| DLC | ❌ Ainda não suportada |
 
 Testado no Windows com uma RTX 5070 e monitor de 180 Hz. O que já foi testado e o que ainda falta está no [manual](LEIA-ME.md).
 
@@ -137,9 +139,10 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 - ✨ **Optional HD portraits, busts and interface:** the launcher makes them on your PC, from your disc. It downloads 45 MB and uses your graphics card (Vulkan).
 - 🇧🇷 **Brazilian Portuguese translation** of the story, menus, guides, narration, comic pages and chapter titles.
 - 🚀 **Glass launcher**, light or dark, in four languages: it prepares and updates the game, with key binding, automatic save backups and a new version notice.
+- 🏆 **Optional 3.00 update:** trophies and new maps, with separate saves. The launcher builds it from your own update.
 - 🧪 **F1 menu:** video, filters, keys, game speed, cheats and a character editor.
 
-**Compatibility.** Europe BLES00452 1.00 works. Other regions and updates are untested. DLC does not work with this version of the game. Tested on Windows with an RTX 5070 and a 180 Hz monitor.
+**Compatibility.** Europe BLES00452 1.00 works, and so does the 3.00 update if you provide your own already opened files. Other regions are untested. DLC is not supported yet. Tested on Windows with an RTX 5070 and a 180 Hz monitor.
 
 **First run.** A new installation starts in English, full screen at 1920×1080, V-Sync off, extra frames at the monitor's rate, pixel perfect sprites, light sharpening and scanlines, and an FPS counter. Change anything in the launcher or with **F1** (**Start + Select** on a controller).
 

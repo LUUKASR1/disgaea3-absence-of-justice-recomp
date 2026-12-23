@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.2.0 (estavel)
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.3.0 (estavel)
 
 ## Primeira vez (pacote do GitHub)
 1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo (BLES00452 1.00):
@@ -18,6 +18,15 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Registros de cada partida: `dados\logs`. Saves e opcoes: `dados`.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
+## Atualizacao europeia 3.00 (opcional)
+O jogo roda na versao 1.00 do disco. Se voce tem a atualizacao 3.00 (BLES00452), o launcher monta essa versao:
+1. Ponha a pasta da sua atualizacao em `PORT\atualizacao`. Precisa ter, ja abertos: `EBOOT.elf`, `START_en`, `ANM_en`, `BG_en` e `BU` (comecam com `NISPACK`; se comecarem com `NPD`, ainda estao protegidos), mais `SndPak_3` a `SndPak_10`. O launcher nao abre arquivos protegidos.
+2. Clique em "Instalar a sua atualizacao 3.00". Compila de novo, entao demora como na primeira vez.
+- Saves: os da 3.00 ficam em `dados\hdd0-300` e nao abrem na 1.00. Os da 1.00 continuam em `dados\hdd0`; a 3.00 comeca com uma copia deles.
+- Para voltar: tire a pasta de `atualizacao` e clique em "Voltar para a versao 1.00".
+- Em portugues, as falas que so existem na 3.00 (cerca de 4.700, a maior parte de conteudo extra) ainda aparecem no idioma original.
+- DLC ainda nao e suportada.
+
 ## Imagens em HD (opcional)
 Retratos, bustos e interface ampliados por IA. Nao vem no pacote, porque derivam da arte do jogo: sao criados no seu PC, a partir do seu disco.
 - Marque "Incluir imagens em HD" antes de PREPARAR, ou clique depois em Extras > Retratos e interface em HD.
@@ -26,6 +35,11 @@ Retratos, bustos e interface ampliados por IA. Nao vem no pacote, porque derivam
 - Se ja tem esses arquivos de outra instalacao, copie a pasta `texturas`: o que existe nao e refeito.
 
 ## Mudancas
+1.3.0
+- Versao 3.00 (atualizacao europeia) pelo launcher, com cheats, editor, traducao e imagens HD. As duas versoes tem saves separados.
+- O gerador de codigo reconhece as duas versoes pelo executavel; os arquivos com funcoes gigantes sao escolhidos pelo conteudo.
+- Launcher: textos dos saves em Shift-JIS, e personagens contados certo.
+
 1.2.0
 - Imagens em HD como opcao, criadas no PC de cada pessoa.
 - Corrigido: atualizar o jogo depois de mudar a pasta PORT de lugar falhava ao configurar. Agora recompila do zero sozinho.

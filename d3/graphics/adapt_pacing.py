@@ -51,6 +51,21 @@ int cellGcm_take_flip_pending(void)''')
     text=replace(text,'    return now >= epoch ? now - epoch : 0;\n','    return d2_game_clock(now >= epoch ? now - epoch : 0);\n')
     text=replace(text,'    return (unsigned)((gcm_vblank_remaining_ns() + 999999) / 1000000);','    return (unsigned)(((u64)((double)gcm_vblank_remaining_ns() / d2_game_speed()) + 999999) / 1000000);')
     text=replace(text,'static u64 gcm_vblank_elapsed_ns(void)\n','unsigned long long d2_game_clock(unsigned long long elapsed_ns);\ndouble d2_game_speed(void);\nstatic u64 gcm_vblank_elapsed_ns(void)\n')
+    # Disgaea 3: every frame the game copies the whole display buffer into a texture. Nothing draws into guest memory here, so the source is
+    # empty; it went through a fresh 3.7 MB block each time.
+    text=replace(text,'    u8* copy = (u8*)malloc((size_t)total);\n    if (!copy) return;\n',"""    if (in_stride == 1 && out_stride == 1 && s_nv0039.count == 1) {
+        const u8* from = vm_base + nv0039_address(s_nv0039.src_dma, s_nv0039.src_offset, in_bytes);
+        u8* to = vm_base + nv0039_address(s_nv0039.dst_dma, s_nv0039.dst_offset, out_bytes);
+        if (total > (1u << 20) && s_nv0039.src_dma == 0xFEED0000u && cellGcmOffsetIsDisplay(s_nv0039.src_offset)) {
+            u64 any = 0, w; for (u64 i = 0; i + 8 <= total; i += 504) { memcpy(&w, from + i, 8); any |= w; memcpy(&w, to + i, 8); any |= w; }
+            if (!any) return;
+        }
+        memmove(to, from, (size_t)total); return;
+    }
+    u8* copy = (u8*)malloc((size_t)total);
+    if (!copy) return;
+""")
+    text=replace(text,'static void nv0039_copy(void)\n{','int cellGcmOffsetIsDisplay(u32 offset);\nstatic void nv0039_copy(void)\n{')
     def include(match):
         path=source.parent/match[1]
         return '#include "'+path.resolve().as_posix()+'"' if path.is_file() else match[0]

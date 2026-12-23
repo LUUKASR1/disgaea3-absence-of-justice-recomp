@@ -1,4 +1,6 @@
 # Português
+## Novidades da 0.10
+- Mapas 3D mais leves para o processador: a base cai menos de 60 fps.
 ## Novidades da 0.9
 - F1 > Vídeo: resolução, resolução interna, upscaler, formato da tela, HDR e V-Sync mudam ao fechar o menu. Não é mais preciso sair do jogo.
 - V-Sync desligado agora funciona. Antes a opção não tinha efeito.
@@ -11,6 +13,8 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 0.10
+- 3D maps take less processor time: the base drops below 60 fps less often.
 ## What's new in 0.9
 - F1 > Video: resolution, internal resolution, upscaler, screen shape, HDR and V-Sync change when the menu closes. No need to leave the game.
 - Turning V-Sync off now works. The option had no effect before.
@@ -23,6 +27,8 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 0.10の新機能
+- 3DマップのCPU負荷を軽減。拠点で60 fpsを下回りにくくなりました。
 ## 0.9の新機能
 - F1 > 映像：解像度、内部解像度、アップスケーラー、画面比率、HDR、垂直同期が、メニューを閉じると反映されます。ゲームの終了は不要です。
 - 垂直同期のオフが正しく効くようになりました。
@@ -35,6 +41,8 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 0.10
+- Los mapas 3D exigen menos al procesador: la base baja menos de 60 fps.
 ## Novedades de la 0.9
 - F1 > Vídeo: la resolución, la resolución interna, el escalador, el formato de pantalla, el HDR y el V-Sync cambian al cerrar el menú. Ya no hace falta salir del juego.
 - Desactivar el V-Sync ahora funciona. Antes la opción no tenía efecto.

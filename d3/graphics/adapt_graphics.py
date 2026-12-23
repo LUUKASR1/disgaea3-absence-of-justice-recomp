@@ -263,12 +263,12 @@ def generate(source, output):
     text = replace(text, '#define MAX_DRAWS         2048 ', '#define MAX_DRAWS         8192 ')
     # Disgaea 3: extra frames between the game's (interp_adapter.inc). Four buffers, so a burst of frames never waits for the screen.
     text = replace(text, '#define FRAME_COUNT         2 ', '#define FRAME_COUNT         4 ')
-    text = replace(text, '        D3D12_ROOT_PARAMETER rp[3] = {0};\n', '        D3D12_ROOT_PARAMETER rp[4] = {0};\n        rp[3].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;   /* b2 = position correction */\n        rp[3].Constants.ShaderRegister = 2; rp[3].Constants.Num32BitValues = 16;\n        rp[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;\n')
+    text = replace(text, '        D3D12_ROOT_PARAMETER rp[3] = {0};\n', '        D3D12_ROOT_PARAMETER rp[4] = {0};\n        rp[3].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;   /* b2 = position correction */\n        rp[3].Constants.ShaderRegister = 2; rp[3].Constants.Num32BitValues = 32;\n        rp[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;\n')
     text = replace(text, '        rd.NumParameters = 3; rd.pParameters = rp;', '        rd.NumParameters = 4; rd.pParameters = rp;')
     text = replace(text, '    HRESULT hr = d2_cached_compile(hlsl, strlen(hlsl), "guest_vp2", "vs_5_0", (void**)&vb, (void**)&e);', '    d3_interp_shader(hlsl, sizeof hlsl);\n    HRESULT hr = d2_cached_compile(hlsl, strlen(hlsl), "guest_vp2", "vs_5_0", (void**)&vb, (void**)&e);')
     text = replace(text, 'static double perf_now(void)\n{', 'static void d3_interp_shader(char* hlsl, size_t cap);\nstatic double perf_now(void)\n{')
     text = replace(text, '            s_d3d.cmd_list->lpVtbl->SetGraphicsRootSignature(s_d3d.cmd_list, s_d3d.vp_root_sig);\n', '            s_d3d.cmd_list->lpVtbl->SetGraphicsRootSignature(s_d3d.cmd_list, s_d3d.vp_root_sig);\n            d3_interp_reset();\n')
-    text = replace(text, '                /* Per-draw constants: this draw\'s vp_cb + FP texscale slots. */\n', '                d3_interp_draw(d);\n                /* Per-draw constants: this draw\'s vp_cb + FP texscale slots. */\n')
+    text = replace(text, '                /* Per-draw constants: this draw\'s vp_cb + FP texscale slots. */\n', '                d3_interp_draw(d); d3_matrix_draw(d);\n                /* Per-draw constants: this draw\'s vp_cb + FP texscale slots. */\n')
     text = replace(text, '    /* Transition render target to RENDER_TARGET state */\n', '''    const u32 d3_passes = d3_interp_begin();
     for (u32 d3_pass = 0; d3_pass < d3_passes; d3_pass++) {
     if (d3_pass) {
@@ -296,12 +296,21 @@ def generate(source, output):
     text = replace(text, '        if(d2_display_present(s_d3d.swap_chain,', '        d3_interp_pace(d3_pass, d2_interval);\n        if(d2_display_present(s_d3d.swap_chain,')
     text = replace(text, '    move_to_next_frame();\n\n', '    move_to_next_frame();\n    }\n    d3_ip_ms += (perf_now() - s_ip_start) * 1000.0;\n    d3_live_apply();\n\n')
     text = replace(text, '\nstatic void render_frame(void)\n{', '\n#include "live_adapter.inc"\nstatic void render_frame(void)\n{')
+    text = replace(text, '    s_d3d.cmd_queue->lpVtbl->ExecuteCommandLists(s_d3d.cmd_queue, 1, cmd_lists);', '    { static int off = -1; if (off < 0) off = getenv("D3_SEM_GPU") != NULL;   /* tests only: what the processor alone costs */\n      if (!off) s_d3d.cmd_queue->lpVtbl->ExecuteCommandLists(s_d3d.cmd_queue, 1, cmd_lists); }')
+    # Disgaea 3: less work per draw (fast_adapter.inc).
+    text = replace(text, '            d2_upload_constant_pair_parts(slot,st->vertex_constants,\n                RSX_MAX_VERTEX_CONSTANTS*16u,d2_tail,sizeof d2_tail,d2_fp,sizeof d2_fp);', '            d2_tail[0] *= d3_x;\n            if (!d3_slow()) d3_upload_constants(slot, vs_idx, st, d2_tail, d2_fp);\n            else d2_upload_constant_pair_parts(slot,st->vertex_constants,\n                RSX_MAX_VERTEX_CONSTANTS*16u,d2_tail,sizeof d2_tail,d2_fp,sizeof d2_fp);')
+    text = replace(text, '    s_d3d.vp_parity ^= 1;  /* next frame\'s records go to the other half */', '    s_d3d.vp_parity ^= 1;  /* next frame\'s records go to the other half */\n    s_d3_frame++;')
+    if text.count('    d2_vertex_context_prepare(state);\n') != 6: raise RuntimeError('Vertex uploads changed')
+    text = text.replace('    d2_vertex_context_prepare(state);\n', '    d2_vertex_context_prepare(state); d3_vertex_prepare(state);\n')
+    text = replace(text, '    double start=d2_sample_begin(5);\n    read_vp_vertex_d2_sample_impl(state,vi,out16);', '    if (d3_vertex_read(state, vi, out16)) return;\n    double start=d2_sample_begin(5);\n    read_vp_vertex_d2_sample_impl(state,vi,out16);')
+    text = replace(text, '    if(d2_vp_direct_enabled()) {\n', '    if(d2_vp_direct_enabled() || !d3_slow()) {\n')
+    if text.count('memcpy(&out[o*16], c[idx[t]], sizeof(c[0]));') != 2: raise RuntimeError('Quad uploads changed')
+    text = text.replace('memcpy(&out[o*16], c[idx[t]], sizeof(c[0]));', 'd3_copy_vertex(&out[o*16], c[idx[t]]);')
     # Disgaea 3: screens wider than 16:9 (wide_adapter.inc).
-    text = replace(text, '    int uses_c03;\n} VPVSEntry;', '    int uses_c03;\n    int d3_screen;          /* vertices already in screen space: no world matrix */\n} VPVSEntry;')
-    text = replace(text, '    s_d3d.vp_vs[slot].uses_c03 =', '    s_d3d.vp_vs[slot].d3_screen = strstr(hlsl, "vp_c[256]") == NULL;\n    s_d3d.vp_vs[slot].uses_c03 =')
+    text = replace(text, '    int uses_c03;\n} VPVSEntry;', '    int uses_c03;\n    int d3_screen;          /* vertices already in screen space: no world matrix */\n    int d3_own;             /* its matrix comes as root constants (fast_adapter.inc) */\n} VPVSEntry;')
+    text = replace(text, '    s_d3d.vp_vs[slot].uses_c03 =', '    s_d3d.vp_vs[slot].d3_own = strstr(hlsl, "d3_mat[0]") != NULL;\n    s_d3d.vp_vs[slot].d3_screen = strstr(hlsl, "vp_c[256]") == NULL && !s_d3d.vp_vs[slot].d3_own;\n    s_d3d.vp_vs[slot].uses_c03 =')
     text = replace(text, '    u32 d2_diag_valid;', '    u8 d3_wide, d3_side;    /* D3_CENTER / D3_WORLD / D3_STRETCH; sides an illustration blacks out */\n    u32 d2_diag_valid;')
-    text = replace(text, 'static void vp_record_cb_d2_impl(u32 slot, int vs_idx, const D3D12DrawRecord* dr)\n{', 'static int s_present_this_frame;\n#include "wide_adapter.inc"\n#include "interp_adapter.inc"\nstatic void vp_record_cb_d2_impl(u32 slot, int vs_idx, const D3D12DrawRecord* dr)\n{')
-    text = replace(text, '            d2_upload_constant_pair_parts(slot,st->vertex_constants,', '            d2_tail[0] *= d3_x;\n            d2_upload_constant_pair_parts(slot,st->vertex_constants,')
+    text = replace(text, 'static void vp_record_cb_d2_impl(u32 slot, int vs_idx, const D3D12DrawRecord* dr)\n{', 'static int s_present_this_frame;\n#include "fast_adapter.inc"\n#include "wide_adapter.inc"\n#include "interp_adapter.inc"\nstatic void vp_record_cb_d2_impl(u32 slot, int vs_idx, const D3D12DrawRecord* dr)\n{')
     text = replace(text, '    else                { vpx[2] = 1.0f;   vpx[6] = 0.0f;   }\n', '    else                { vpx[2] = 1.0f;   vpx[6] = 0.0f;   }\n    vpx[0] *= d3_x;\n')
     text = replace(text, '    s_d3d.draws[slot].d2_zs = d2_zs_key(st);', '    const float d3_x = d3_wide_record(slot, vs_idx, dr);\n    d3_interp_record(slot, vs_idx, st, dr);\n    s_d3d.draws[slot].d2_zs = d2_zs_key(st);')
     text = replace(text, '                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,', '                    if (cur_rt < 0) { d3_wide_viewport(dr, &dvp); d3_wide_sides(dr, rtv_handle); }\n                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,')

@@ -230,7 +230,8 @@ static void d3_interp_pace(u32 pass, int vsync)
 static void d3_interp_shader(char* hlsl, size_t cap)
 {
     if (!strstr(hlsl, "    Out.pos = float4(_p.xyz * vp_posscale.xyz")) return;
-    hlsl_replace_all(hlsl, cap, "cbuffer VPConst : register(b0) {\n", "cbuffer D3Fix : register(b2) { row_major float4x4 d3_fix; };\ncbuffer VPConst : register(b0) {\n");
+    hlsl_replace_all(hlsl, cap, "cbuffer VPConst : register(b0) {\n", "cbuffer D3Fix : register(b2) { row_major float4x4 d3_fix; float4 d3_mat[4]; };\ncbuffer VPConst : register(b0) {\n");
+    if (d3_own_matrix(hlsl)) for (int i = 0; i < 4; i++) { char a[16], b[16]; snprintf(a, sizeof a, "vp_c[%d]", 256 + i); snprintf(b, sizeof b, "d3_mat[%d]", i); hlsl_replace_all(hlsl, cap, a, b); }
     hlsl_replace_all(hlsl, cap, "    Out.pos = float4(_p.xyz * vp_posscale.xyz", /* depth and w stay the game's: surfaces that touch keep their order */
         "    { float4 d3_q = mul(d3_fix, _p); _p.xy = d3_q.xy * (_p.w / d3_q.w); }\n    Out.pos = float4(_p.xyz * vp_posscale.xyz");
 }

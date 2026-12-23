@@ -268,6 +268,14 @@ extern "C" unsigned ppu_boot_frames_presented(void)
     return (unsigned)g_frames_presented;
 }
 
+/* Where the frame's time goes, for the [FPS] line of the log. */
+extern "C" { double d3_time_wait, d3_time_fifo; }
+static double d3_clock(void)
+{
+    static double f; LARGE_INTEGER t; if (f == 0) { QueryPerformanceFrequency(&t); f = 1.0 / (double)t.QuadPart; }
+    QueryPerformanceCounter(&t); return (double)t.QuadPart * f;
+}
+
 static int present_guest_frame(void)
 {
 #ifdef __APPLE__
@@ -441,7 +449,9 @@ static DWORD WINAPI frame_clock(LPVOID)
         bool d2_loop_presented=false;
         d2_loop_step(5);
 #endif
+        const double d3_t0 = d3_clock();
         cellGcm_fifo_kick_wait(d2_requested_wait);
+        d3_time_wait += d3_clock() - d3_t0;
 #ifdef _WIN32
         d2_loop_step(0,d2_requested_wait);
 #endif
@@ -469,8 +479,12 @@ static DWORD WINAPI frame_clock(LPVOID)
 #ifdef _WIN32
             if(d2_timing) d2_flips++;
 #endif
+            /* The picture is drawn from copies made while the commands were read, so the game can start its next frame right away
+             * instead of waiting for the drawing. */
+            static const bool d3_late = getenv("D3_FLIP_TARDE") != nullptr;
+            if (!d3_late) cellGcmTickFlip();
             if (present_guest_frame()) {
-                cellGcmTickFlip();
+                if (d3_late) cellGcmTickFlip();
 #ifdef _WIN32
                 d2_loop_presented=true;
 #endif
@@ -492,14 +506,15 @@ static DWORD WINAPI frame_clock(LPVOID)
 #endif
         previous_vblank = vblank;
         if (rsx_ok) {
-            cellGcm_rsx_process_fifo();
+            { const double t = d3_clock(); cellGcm_rsx_process_fifo(); d3_time_fifo += d3_clock() - t; }
 #ifdef _WIN32
             if(d2_timing) { double t=d2_runtime_now(); d2_fifo+=t-d2_t; d2_t=t; }
 #endif
 #ifdef _WIN32
             d2_loop_step(3);
 #endif
-            if (s_backend_pump() != 0) ps3_host_request_stop();
+            /* Window messages: every 2 ms is plenty, and this loop runs far more often. */
+            { static double at; const double t = d3_clock(); if (t - at >= 0.002) { at = t; if (s_backend_pump() != 0) ps3_host_request_stop(); } }
 #ifdef _WIN32
             d2_loop_step(4);
 #endif

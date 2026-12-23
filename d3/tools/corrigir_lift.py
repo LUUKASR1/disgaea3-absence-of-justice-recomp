@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Correcoes do Disgaea 3 (BLES00452 1.00) sobre o codigo gerado. Cada trecho precisa existir exatamente uma vez."""
+import re
 import sys
 from pathlib import Path
 
@@ -23,7 +24,23 @@ CORRECOES = [
     ]),
 ]
 
+def cabecalho(pasta):
+    """ppu_recomp.h: leituras e escritas embutidas de verdade. A area de controle e os rotulos do GCM ficam no caminho completo, que acorda
+    o leitor de comandos."""
+    p = Path(pasta) / "ppu_recomp.h"
+    t = p.read_text(encoding="utf-8")
+    if "d3_embutido" not in t:
+        antes = "    const unsigned char* bits = g_spu_coh_bits;\n"
+        if t.count(antes) != 1:
+            sys.exit("ppu_recomp.h mudou")
+        t = t.replace(antes, "    if (__builtin_expect((uint32_t)(ea - (m->put - 0x2000u)) < 0x2008u, 0)) return 0;   /* d3_embutido: GCM labels and control */\n" + antes)
+        for nome in ("vm_mm_in", "vm_mm_ok", "vm_mm_st_ok", "ppu_mm_take", "vm_(?:read|write)(?:8|16|32|64)_(?:mm|inl)"):
+            t = re.sub(r"static inline (\w+) +(" + nome + r") ?\(", r"static inline __attribute__((always_inline)) \1 \2(", t)
+        p.write_text(t, encoding="utf-8")
+    print("ok: acesso a memoria embutido")
+
 def main(pasta):
+    cabecalho(pasta)
     arquivos = {p: p.read_text(encoding="utf-8") for p in sorted(Path(pasta).glob("ppu_recomp_*.cpp"))}
     mudou = set()
     for nome, trocas in CORRECOES:

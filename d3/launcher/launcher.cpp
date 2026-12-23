@@ -22,7 +22,7 @@
 #include <vector>
 #include "../d3_vidro.inc"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "0.9"
+#define D3_PORT_VERSION "0.10"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;

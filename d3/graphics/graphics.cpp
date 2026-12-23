@@ -247,6 +247,7 @@ void hdr_pass(UINT frame,ID3D12Resource* source,D3D12_RESOURCE_STATES source_sta
 
 namespace {
 struct DisplayState { wchar_t name[CCHDEVICENAME]{}; DEVMODEW original{},applied{};bool changed=false; } display_state;
+bool d3_no_gpu(){static const bool v=std::getenv("D3_SEM_GPU")!=nullptr;return v;}   // tests only: what the processor alone costs
 bool flag(const char* name){const char* s=std::getenv(name);return s && std::strcmp(s,"1")==0;}
 void restore_display(){
     if(!display_state.changed)return;
@@ -823,7 +824,7 @@ extern "C" int d2_graphics_present(UINT frame,void* scene){
                 transition(output,D3D12_RESOURCE_STATE_COPY_SOURCE,D3D12_RESOURCE_STATE_PRESENT);
             }catch(const std::exception& e){std::fprintf(stderr,"[D2SHOT] %s\n",e.what());if(readback.p){readback.p->Release();readback.p=nullptr;}transition(output,out_state,D3D12_RESOURCE_STATE_PRESENT);}
         }else transition(output,out_state,D3D12_RESOURCE_STATE_PRESENT);
-        checked(gpu->commands->Close(),"Graphics close");ID3D12CommandList* lists[]={gpu->commands.p};gpu->queue->ExecuteCommandLists(1,lists);
+        checked(gpu->commands->Close(),"Graphics close");ID3D12CommandList* lists[]={gpu->commands.p};if(!d3_no_gpu())gpu->queue->ExecuteCommandLists(1,lists);
         if(readback.p){
             try{
                 if(!shot_fence.p)checked(gpu->device->CreateFence(0,D3D12_FENCE_FLAG_NONE,IID_ID3D12Fence,reinterpret_cast<void**>(shot_fence.put())),"Screenshot fence");

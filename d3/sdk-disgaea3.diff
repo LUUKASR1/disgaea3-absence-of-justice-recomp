@@ -42,6 +42,49 @@ index b917995f..be2f5337 100644
          static FsAioWriteCompletions completions;
          completions.submit(cb_opd, aio, err, id, n);
      } else if (cb_opd) {
+diff --git a/runtime/ppu/ppu_loader.cpp b/runtime/ppu/ppu_loader.cpp
+index 7be60c20..409d5290 100644
+--- a/runtime/ppu/ppu_loader.cpp
++++ b/runtime/ppu/ppu_loader.cpp
+@@ -1623,7 +1623,7 @@ extern "C" int* ps3_ppu_vcall_sp_slot(void) { return &g_vcall_sp; }
+  * requires an unchanged value, and keeps detection active with tracing off.
+  * All widths share one sequence: return-address stack loads in otherwise
+  * active code are not spin waits. Any intervening store resets the sequence. */
+-struct PpuPoll { uint32_t ea, size, repeats; uint64_t value; };
++struct PpuPoll { uint32_t ea, size, repeats; uint64_t value, since; };
+ static PPU_THREAD_LOCAL PpuPoll s_poll_state = {};
+ /* Keep scheduling state together: one TLS lookup on a read, and no separate
+  * store epoch. A store invalidates the sequence even if the next value/address
+@@ -1664,9 +1664,12 @@ static inline void ppu_poll_read(uint32_t ea, void* value, uint32_t size)
+     memcpy(&v, value, size);
+     if (p.ea != ea || p.size != size || p.value != v) {
+         p.ea = ea; p.size = size; p.value = v;
+-        p.repeats = 0; return;
++        p.repeats = 0; p.since = __builtin_ia32_rdtsc(); return;
+     }
+     if (p.repeats < 264) p.repeats++;
++    /* Inline loads and stores do not pass here, so other work may lie between two equal reads: a spin is only a spin when the
++     * first 256 of them came within about 3 ms. */
++    if (p.repeats == 256 && __builtin_ia32_rdtsc() - p.since > 10000000ull) { p.repeats = 0; p.since = __builtin_ia32_rdtsc(); return; }
+     if (p.repeats >= 256 && ps3_poll_enabled) {
+         ps3_poll_backoff(p.repeats - 224, ea, value, size);
+         memcpy(value, vm_base + ea, size);
+@@ -1813,13 +1816,13 @@ static struct VmInlineInit {
+             "PPU_RWATCH", "PPU_FORCE_READ_ADDR", "YDKJ_RWATCH", "PPU_RVAL", "PPU_RVAL64",
+             "PPU_HOTMAP", "PPU_HOTREAD", "PPU_SPINBT", 0 };
+         const char* opt = getenv("PPU_VM_INLINE");
+-        int d = !(opt && !strcmp(opt, "1"));
++        int d = opt && !strcmp(opt, "0");   /* Disgaea 3: on by default; ppu_poll_read tells a spin from a slow repeat by time */
+         for (int i = 0; vars[i]; i++) if (getenv(vars[i])) d = 1;
+         vm_inline_ok = !d;
+         /* Inline stores (upstream v0.18) also skip vm_write*'s store notification for the spin-poll detector
+          * (ppu_poll_store), so they need PPU_VM_INLINE_STORES=1 on top of PPU_VM_INLINE=1. */
+         const char* st = getenv("PPU_VM_INLINE_STORES");
+-        vm_inline_st_ok = vm_inline_ok && st && !strcmp(st, "1") && !getenv("PPU_WVAL") && !getenv("PPU_WWATCH") &&
++        vm_inline_st_ok = vm_inline_ok && !(st && !strcmp(st, "0")) && !getenv("PPU_WVAL") && !getenv("PPU_WWATCH") &&
+                           !getenv("PT");
+     }
+ } s_vm_inline_init;
 diff --git a/runtime/spu/spu_channels.c b/runtime/spu/spu_channels.c
 index 463c4af7..7e105b13 100644
 --- a/runtime/spu/spu_channels.c

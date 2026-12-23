@@ -31,7 +31,11 @@ target_include_directories(${PROJECT_NAME} PRIVATE "${GEN_DIR}/recomp" "${PS3REC
 target_link_libraries(${PROJECT_NAME} PRIVATE ps3recomp_runtime)
 set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
 target_compile_options(${PROJECT_NAME} PRIVATE -fno-strict-aliasing)
-set_source_files_properties(${RECOMP_SOURCES} PROPERTIES COMPILE_OPTIONS "-w;-ffp-contract=off;-O1")
+set_source_files_properties(${RECOMP_SOURCES} PROPERTIES COMPILE_OPTIONS "-w;-ffp-contract=off;-O2")
+# Funcoes gigantes: com os acessos a memoria embutidos o compilador leva mais de 40 minutos nestes dois arquivos.
+foreach(arquivo ppu_recomp_001 ppu_recomp_008)
+    set_source_files_properties("${GEN_DIR}/recomp/${arquivo}.cpp" PROPERTIES COMPILE_OPTIONS "-w;-ffp-contract=off;-O1;-Dalways_inline=unused")
+endforeach()
 set_source_files_properties(${SPU_SOURCES} PROPERTIES INCLUDE_DIRECTORIES "${PS3RECOMP_DIR}/runtime/spu"
     COMPILE_DEFINITIONS SPU_USE_DISPATCH_MT COMPILE_OPTIONS "-w;-O2;-msse4.1")
 if(WIN32)

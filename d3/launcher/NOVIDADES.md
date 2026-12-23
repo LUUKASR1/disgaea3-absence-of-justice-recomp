@@ -1,4 +1,6 @@
 # Português
+## Novidades da 0.11
+- Corrigido: salvar por cima de um save podia falhar, e o jogo não abria mais depois. O save novo é recuperado sozinho.
 ## Novidades da 0.10
 - Mapas 3D mais leves para o processador: a base cai menos de 60 fps.
 ## Novidades da 0.9
@@ -13,6 +15,8 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 0.11
+- Fixed: saving over an existing save could fail, and the game would not open afterwards. The new save is recovered by itself.
 ## What's new in 0.10
 - 3D maps take less processor time: the base drops below 60 fps less often.
 ## What's new in 0.9
@@ -27,6 +31,8 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 0.11の新機能
+- 上書きセーブに失敗し、その後ゲームが起動しなくなる問題を修正しました。新しいセーブは自動で復旧します。
 ## 0.10の新機能
 - 3DマップのCPU負荷を軽減。拠点で60 fpsを下回りにくくなりました。
 ## 0.9の新機能
@@ -41,6 +47,8 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 0.11
+- Corregido: guardar sobre una partida podía fallar y el juego ya no abría. La partida nueva se recupera sola.
 ## Novedades de la 0.10
 - Los mapas 3D exigen menos al procesador: la base baja menos de 60 fps.
 ## Novedades de la 0.9

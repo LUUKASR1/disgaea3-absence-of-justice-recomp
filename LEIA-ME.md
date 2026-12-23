@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.10
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.11
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -10,6 +10,10 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Mudancas
+0.11
+- Corrigido: salvar por cima de um save existente podia falhar com o launcher aberto, e o jogo nao abria mais. O launcher nao segura mais a miniatura do save.
+- Um save que ficou pela metade na troca e instalado sozinho na proxima abertura. Se outro programa estiver usando o arquivo, o jogo abre assim mesmo e tenta de novo depois.
+
 0.10
 - Menos trabalho para o processador nos mapas 3D. O codigo do jogo acessa a memoria direto, os blocos do mapa dividem as mesmas constantes, e uma copia inutil da tela a cada quadro saiu.
 - O jogo comeca a calcular o proximo quadro enquanto a placa desenha o atual.
@@ -69,6 +73,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+0.11: recuperacao de save em quatro casos (save pendente, arquivo preso por outro programa, dois pendentes, so a copia antiga).
 0.10: base igual a 0.9 pixel a pixel; cenas, carregamento e batalha; musica; quadros extras sem piscadas. Processador por quadro na base: jogo de 21 para 13 ms, comandos graficos de 27 para 21 ms (maquina de teste, bem mais lenta que um PC).
 0.9: resolucao, formato (janela e tela cheia) e V-Sync trocados com o jogo aberto; reinicio com 8 cliques seguidos; base e batalha sem piscadas nas capturas quadro a quadro; Novidades com versao nova, sem publicacao e sem internet.
 0.8: quadros extras na base com o personagem andando, em dialogo e em batalha com a camera em movimento.
@@ -76,6 +81,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 Antes: titulo, saves, base, dialogos, tela cheia, filtros, batalha, traducao, backup e restauracao.
 
 ## Ainda nao testado
+Salvar por cima de um save no Windows com o launcher aberto.
 Troca ao vivo do FSR e do HDR (o ambiente de teste nao tem suporte).
 Quadros extras durante golpes especiais. Em 180 Hz com RTX 5070 saem 180 quadros, mas na 0.9 o jogo caia de 60 para cerca de 45 na base; falta medir a 0.10.
 HP infinito levando um golpe, velocidade x2/x3 e a tecla de acelerar, troca de teclas no launcher novo, controle e troca de pasta no launcher. fps em placa de video real, som em caixas reais, video de abertura, ultrawide em monitor real.

@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <shlobj.h>
 #include <shellapi.h>
+#include <shlwapi.h>
 #include <tlhelp32.h>
 #include <xinput.h>
 #include <winhttp.h>
@@ -22,7 +23,7 @@
 #include <vector>
 #include "../d3_vidro.inc"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "0.10"
+#define D3_PORT_VERSION "0.11"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -304,7 +305,10 @@ static SaveInfo read_save(const fs::path& folder)
     WIN32_FILE_ATTRIBUTE_DATA a{}; SYSTEMTIME t{}; FILETIME l{};
     if (GetFileAttributesExW((best / L"SAVEDATA.DAT").c_str(), GetFileExInfoStandard, &a) && FileTimeToLocalFileTime(&a.ftLastWriteTime, &l) && FileTimeToSystemTime(&l, &t)) {
         wchar_t b[32]; swprintf(b, 32, L"%02d/%02d/%04d  %02d:%02d", t.wDay, t.wMonth, t.wYear, t.wHour, t.wMinute); s.when = b; }
-    { Bitmap f((best / L"ICON0.PNG").c_str()); if (f.GetLastStatus() == Ok) s.icon.reset(f.Clone(0, 0, (INT)f.GetWidth(), (INT)f.GetHeight(), PixelFormat32bppARGB)); }
+    /* From memory: GDI+ keeps the file of a bitmap open, and a held icon stopped the game from saving over the slot. */
+    { const std::string png = file_bytes(best / L"ICON0.PNG"); IStream* in = png.empty() ? nullptr : SHCreateMemStream((const BYTE*)png.data(), (UINT)png.size());
+      if (in) { { Bitmap f(in); if (f.GetLastStatus() == Ok) { auto copy = std::make_unique<Bitmap>((INT)f.GetWidth(), (INT)f.GetHeight(), PixelFormat32bppARGB);
+              { Graphics g(copy.get()); g.DrawImage(&f, 0, 0, (INT)f.GetWidth(), (INT)f.GetHeight()); } s.icon = std::move(copy); } } in->Release(); } }
     return s;
 }
 static std::wstring grouped(uint64_t v) { std::wstring s = std::to_wstring(v); for (int i = (int)s.size() - 3; i > 0; i -= 3) s.insert((size_t)i, 1, lang == EN || lang == JA ? L',' : L'.'); return s; }

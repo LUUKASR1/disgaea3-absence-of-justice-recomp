@@ -1,3 +1,124 @@
+diff --git a/libs/system/cellSaveData.c b/libs/system/cellSaveData.c
+index a73aa03d..d8205a91 100644
+--- a/libs/system/cellSaveData.c
++++ b/libs/system/cellSaveData.c
+@@ -976,7 +976,13 @@ static s32 sort_save_dirs(CellSaveDataSetList* setList, CellSaveDataDirList* dir
+ static int savedata_move(const char* source, const char* target)
+ {
+ #ifdef _WIN32
+-    if (MoveFileExA(source, target, MOVEFILE_WRITE_THROUGH)) return 0;
++    /* Another program may be reading the folder for a moment (indexer, antivirus, a launcher showing the icon): wait up to 2 s. */
++    for (int tries = 0; ; tries++) {
++        if (MoveFileExA(source, target, MOVEFILE_WRITE_THROUGH)) return 0;
++        const DWORD why = GetLastError();
++        if ((why != ERROR_ACCESS_DENIED && why != ERROR_SHARING_VIOLATION && why != ERROR_LOCK_VIOLATION) || tries >= 20) { SetLastError(why); break; }
++        Sleep(100);
++    }
+     fprintf(stderr, "[D2-SAVE] move '%s' -> '%s' failed: %lu\n",
+             source, target, (unsigned long)GetLastError());
+     return -1;
+@@ -1135,39 +1141,41 @@ static s32 recover_save_transaction(const char* parent)
+     snprintf(staged, sizeof staged, "%s/%s", parent, slot);
+     snprintf(target, sizeof target, "%s/%s", s_save_root, slot);
+     snprintf(backup, sizeof backup, "%s/.previous", parent);
+-    HOST_STAT_T st;
+-    if (!dir_exists(target)) {
+-        /* Existing slot: restore the previous copy. New slot: finish installing
+-         * the durable staged copy. On restore failure retain all evidence. */
+-        const char* source = dir_exists(backup) ? backup : staged;
+-        if (!dir_exists(source) || savedata_move(source, target) != 0) {
+-            printf("[cellSaveData] recovery failed; transaction retained in '%s'\n", parent);
+-            return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
++    /* Disgaea 3: the record is written only after every new file is on the disc, so a staged copy next to it is a complete save: finish
++     * installing it instead of going back to the previous one. What cannot be done now (a file held by another program) is left for the
++     * next time and does not stop the game while the slot itself is there. */
++    HOST_STAT_T st; const int rolled = dir_exists(staged);
++    if (rolled) {
++        if (dir_exists(target) && ((dir_exists(backup) && delete_save_path(backup) != CELL_OK) || savedata_move(target, backup) != 0)) goto later;
++        if (savedata_move(staged, target) != 0) {
++            if (dir_exists(backup) && !dir_exists(target)) savedata_move(backup, target);
++            goto later;
+         }
+-    }
+-    if (HOST_STAT(target, &st) != 0 || !savedata_sync_tree(target) ||
+-        !savedata_sync_path(parent, 1) || !savedata_sync_path(s_save_root, 1))
+-        return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
+-    int completed = (uint64_t)st.st_dev == transaction.device && (uint64_t)st.st_ino == transaction.inode;
+-    /* The visible slot is durable. Now, and only now, discard old/staged copies. */
++    } else if (!dir_exists(target) && (!dir_exists(backup) || savedata_move(backup, target) != 0)) goto later;
++    if (HOST_STAT(target, &st) != 0) goto later;
++    if (!savedata_sync_tree(target) || !savedata_sync_path(parent, 1) || !savedata_sync_path(s_save_root, 1)) goto later;
++    /* The visible slot is durable. Now, and only now, discard the old copy. */
+     if ((dir_exists(backup) && delete_save_path(backup) != CELL_OK) ||
+-        (dir_exists(staged) && delete_save_path(staged) != CELL_OK) ||
+-        !savedata_sync_path(parent, 1) || remove(record) != 0 || !savedata_sync_path(parent, 1))
+-        return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
++        !savedata_sync_path(parent, 1) || remove(record) != 0 || !savedata_sync_path(parent, 1)) goto later;
+ #ifdef _WIN32
+-    if (_rmdir(parent) != 0) return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
++    _rmdir(parent);
+ #else
+-    if (rmdir(parent) != 0) return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
++    rmdir(parent);
+ #endif
+     if (!savedata_sync_path(s_save_root, 1)) return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
+-    printf("[cellSaveData] transaction %s for '%s'\n", completed ? "completed" : "restored", slot);
++    fprintf(stderr, "[cellSaveData] transaction %s for '%s'\n", rolled ? "installed" : "completed", slot);
+     return CELL_OK;
++later:
++    fprintf(stderr, "[cellSaveData] '%s' is busy; the new copy waits in '%s'\n", slot, parent);
++    return dir_exists(target) ? CELL_OK : CELL_SAVEDATA_ERROR_ACCESS_ERROR;
+ }
+ 
+ static s32 recover_save_transactions(void)
+ {
+     resolve_save_root(); ensure_dirs(s_save_root);
+-    s32 rc = CELL_OK;
++    /* Oldest first: with more than one waiting, the newest save has to be the last one installed. */
++    enum { MOST = 64 };
++    static char found[MOST][1100]; static uint64_t when[MOST]; int n = 0;
+ #ifdef _WIN32
+     char search[1100]; snprintf(search, sizeof search, "%s/.savedata-*", s_save_root);
+     WIN32_FIND_DATAA data;
+@@ -1182,17 +1190,24 @@ static s32 recover_save_transactions(void)
+     while ((de = readdir(dp))) {
+         const char* name = de->d_name;
+ #endif
+-        if (strncmp(name, ".savedata-", 10)) continue;
+-        char parent[1100]; snprintf(parent, sizeof parent, "%s/%s", s_save_root, name);
+-        if (dir_exists(parent) && savedata_has_transaction(parent) && recover_save_transaction(parent) != CELL_OK)
+-            rc = CELL_SAVEDATA_ERROR_ACCESS_ERROR;
++        if (strncmp(name, ".savedata-", 10) || n >= MOST) continue;
++        snprintf(found[n], sizeof found[n], "%s/%s", s_save_root, name);
++        if (!dir_exists(found[n]) || !savedata_has_transaction(found[n])) continue;
++        char record[1120]; HOST_STAT_T st; snprintf(record, sizeof record, "%s/.transaction", found[n]);
++        when[n] = HOST_STAT(record, &st) == 0 ? (uint64_t)st.st_mtime : 0; n++;
+ #ifdef _WIN32
+     } while (FindNextFileA(h, &data));
+     FindClose(h);
+ #else
+     }
+-    if (closedir(dp) != 0) rc = CELL_SAVEDATA_ERROR_ACCESS_ERROR;
++    if (closedir(dp) != 0) return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
+ #endif
++    s32 rc = CELL_OK;
++    while (n) {
++        int first = 0; for (int i = 1; i < n; i++) if (when[i] < when[first]) first = i;
++        if (recover_save_transaction(found[first]) != CELL_OK) rc = CELL_SAVEDATA_ERROR_ACCESS_ERROR;
++        n--; if (first != n) { memcpy(found[first], found[n], sizeof found[n]); when[first] = when[n]; }
++    }
+     return rc;
+ }
+ 
+@@ -1238,7 +1253,7 @@ static s32 commit_save(const char* target, const char* staged, const char* paren
+             return CELL_SAVEDATA_ERROR_ACCESS_ERROR;
+         }
+     }
+-    return recover_save_transaction(parent);
++    return recover_save_transaction(parent);          /* the slot is already the new one; leftovers can wait */
+ }
+ 
+ /* Core save/load implementation shared by List/Fixed/Auto variants */
 diff --git a/runtime/ppu/ppu_fs.cpp b/runtime/ppu/ppu_fs.cpp
 index b917995f..be2f5337 100644
 --- a/runtime/ppu/ppu_fs.cpp

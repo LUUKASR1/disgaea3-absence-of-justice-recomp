@@ -1,4 +1,4 @@
-<p align="center"><img alt="Disgaea 3 — PC port" src="docs/images/banner.jpg" width="820"></p>
+<p align="center"><img alt="<img width="1920" height="1080" alt="631dc05e-4817-4f5c-8856-0c2f29435cf5" src="https://github.com/user-attachments/assets/40bec763-cfb2-4e01-9a2d-1742135d58b1" />
 
 <h1 align="center">Disgaea 3: Absence of Justice — PC port</h1>
 <p align="center"><b>Windows · DirectX 12</b> · the PS3 disc, recompiled to run natively.<br>

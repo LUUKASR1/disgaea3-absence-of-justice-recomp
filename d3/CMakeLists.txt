@@ -42,6 +42,8 @@ if(WIN32)
     target_link_libraries(${PROJECT_NAME} PRIVATE dbghelp user32 gdi32 gdiplus winmm ole32 shell32)
     enable_language(RC)
     target_sources(${PROJECT_NAME} PRIVATE launcher/disgaea3.rc)
+    set_source_files_properties(launcher/disgaea3.rc PROPERTIES OBJECT_DEPENDS   # o texto de novidades vai dentro do launcher
+        "${CMAKE_CURRENT_SOURCE_DIR}/launcher/NOVIDADES.md;${CMAKE_CURRENT_SOURCE_DIR}/launcher/disgaea3.ico")
     add_executable(Disgaea3 WIN32 launcher/launcher.cpp launcher/disgaea3.rc)
     target_compile_definitions(Disgaea3 PRIVATE D3_LAUNCHER)
     target_link_options(Disgaea3 PRIVATE -municode -static)

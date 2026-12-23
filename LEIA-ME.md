@@ -14,6 +14,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Corrigido: em monitores acima de 60 Hz, uma engasgada fazia os quadros extras segurarem o proprio jogo. Sem V-Sync ele podia ficar preso em ~42 fps, em camera lenta. O calculo agora usa sempre os 60 do jogo e encurta a espera quando o quadro e pesado.
 - Instalacao nova ja vem configurada (`d3/padroes.h`): jogo e launcher em ingles, tela cheia, saida 1920x1080, V-Sync desligado, quadros extras na taxa do monitor, Pixel perfeito, nitidez e scanlines no nivel 1, contador de FPS, icones PlayStation. Quem ja tem `dados\settings.ini` mantem as proprias opcoes.
 - "Restaurar" no F1 volta para esses mesmos valores.
+- Corrigido: a pagina Novidades do launcher estava parada na 0.9.
 
 0.13
 - Traduzidos os textos que eram imagens: narracao entre os capitulos (~200 linhas), quadrinhos da abertura, titulos dos 8 capitulos e votos da Assembleia ("Sim", "Nao", "Aprovado", "Veto!").

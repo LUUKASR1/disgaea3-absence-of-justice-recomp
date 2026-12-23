@@ -1,0 +1,21 @@
+name: Erro / Bug
+description: Relate um problema do port / Report a problem with the port
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Não envie arquivos do jogo, chaves nem executáveis. / Do not upload game files, keys or executables.
+  - type: input
+    id: versao
+    attributes: { label: Versão do port / Port version, placeholder: 1.0.0 }
+    validations: { required: true }
+  - type: input
+    id: pc
+    attributes: { label: Placa de vídeo e taxa do monitor / Graphics card and monitor rate, placeholder: RTX 5070, 180 Hz }
+  - type: textarea
+    id: passos
+    attributes: { label: O que aconteceu e como repetir / What happened and how to reproduce it }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: Registro / Log, description: 'O arquivo mais novo de dados\logs / The newest file in dados\logs' }

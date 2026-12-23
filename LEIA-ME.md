@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.1.0 (estavel)
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.2.0 (estavel)
 
 ## Primeira vez (pacote do GitHub)
 1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo (BLES00452 1.00):
@@ -18,7 +18,18 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Registros de cada partida: `dados\logs`. Saves e opcoes: `dados`.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
+## Imagens em HD (opcional)
+Retratos, bustos e interface ampliados por IA. Nao vem no pacote, porque derivam da arte do jogo: sao criados no seu PC, a partir do seu disco.
+- Marque "Incluir imagens em HD" antes de PREPARAR, ou clique depois em Extras > Retratos e interface em HD.
+- Baixa o Real-ESRGAN (45 MB) e usa a placa de video, que precisa ter Vulkan. O tempo depende da placa. Pode cancelar: continua de onde parou.
+- O resultado sao tres arquivos em `texturas`. Aparecem em "Pixel perfeito" e "HD" (F1 > Video). Para tirar, escolha "Original" ou apague os arquivos.
+- Se ja tem esses arquivos de outra instalacao, copie a pasta `texturas`: o que existe nao e refeito.
+
 ## Mudancas
+1.2.0
+- Imagens em HD como opcao, criadas no PC de cada pessoa.
+- Corrigido: atualizar o jogo depois de mudar a pasta PORT de lugar falhava ao configurar. Agora recompila do zero sozinho.
+
 1.1.0
 - O launcher prepara o jogo: baixa o llvm-mingw, o CMake e o Ninja (versoes fixas, conferidas por SHA-256), aplica as alteracoes no ps3recomp, converte o codigo do seu disco e compila. Nada do jogo e baixado nem enviado.
 - Aceita a ISO do disco: acha sozinho, escolhe ou arrasta, e extrai a pasta PS3_GAME.

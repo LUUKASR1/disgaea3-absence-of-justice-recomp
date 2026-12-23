@@ -1,4 +1,7 @@
 # Português
+## Novidades da 1.2.0
+- Retratos, bustos e interface em HD, para quem quiser: marque a opção antes de PREPARAR ou use Extras > Retratos e interface em HD. São criados no seu PC, a partir do seu disco. Baixa 45 MB e precisa de placa com Vulkan.
+- Corrigido: atualizar o jogo depois de mudar a pasta PORT de lugar dava erro.
 ## Novidades da 1.1.0
 - O launcher prepara o jogo sozinho: baixa o compilador, converte o código do seu disco e compila neste PC. Pode ser interrompido e continua de onde parou.
 - Aceita a ISO do seu disco: ponha ao lado do launcher, escolha ou arraste para a janela. Ele extrai o jogo sozinho.
@@ -30,6 +33,9 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.2.0
+- HD portraits, busts and interface, if you want them: tick the option before PREPARE or use Extras > HD portraits and interface. They are made on your PC, from your disc. It downloads 45 MB and needs a Vulkan graphics card.
+- Fixed: updating the game after moving the PORT folder failed.
 ## What's new in 1.1.0
 - The launcher prepares the game by itself: it downloads the compiler, converts the code from your disc and compiles it on this PC. You can stop it and it resumes where it left off.
 - It accepts your disc's ISO: put it next to the launcher, choose it or drag it onto the window. The game is extracted for you.
@@ -61,6 +67,9 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.2.0の新機能
+- 顔グラフィック、立ち絵、UIのHD化（任意）：「準備する」の前にオプションを選ぶか、「その他」から作成できます。お手持ちのディスクからこのPC上で作成します。45MBのダウンロードとVulkan対応GPUが必要です。
+- PORTフォルダーを移動した後にゲームを更新すると失敗する問題を修正しました。
 ## 1.1.0の新機能
 - ランチャーがゲームを自動で準備します：コンパイラをダウンロードし、ディスクのコードを変換して、このPC上でコンパイルします。中断しても続きから再開します。
 - ディスクのISOに対応：ランチャーの隣に置く、選択する、またはウィンドウにドラッグすると、自動で展開します。
@@ -92,6 +101,9 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.2.0
+- Retratos, bustos e interfaz en HD, si los quieres: marca la opción antes de PREPARAR o usa Extras > Retratos e interfaz en HD. Se crean en tu PC, desde tu disco. Descarga 45 MB y requiere una tarjeta con Vulkan.
+- Corregido: actualizar el juego después de mover la carpeta PORT fallaba.
 ## Novedades de la 1.1.0
 - El launcher prepara el juego por sí solo: descarga el compilador, convierte el código de tu disco y lo compila en este PC. Puedes detenerlo y continúa donde quedó.
 - Acepta la ISO de tu disco: ponla junto al launcher, elígela o arrástrala a la ventana. El juego se extrae solo.

@@ -2,7 +2,8 @@
 """Prepara o jogo no PC do jogador: baixa o compilador e o SDK, gera o codigo a partir do disco dele e compila. O launcher chama este
 arquivo e le a saida: "@@ porcento etapa detalhe" a cada avanco e "@! codigo detalhe" se algo falhar. O resto vai para o registro.
 Nada do jogo e baixado e nada e enviado. Interrompido, continua de onde parou.
-Uso: preparar.py <pasta PORT> <EBOOT.elf> [copia do disco.iso]   com a ISO, a pasta PS3_GAME e extraida antes"""
+Uso: preparar.py <pasta PORT> <EBOOT.elf> [copia do disco.iso] [--hd | --so-hd]
+Com a ISO, a pasta PS3_GAME e extraida antes. --hd cria tambem as imagens em HD (hd.py); --so-hd cria so elas, num jogo ja pronto"""
 import ctypes
 import hashlib
 import json
@@ -24,10 +25,11 @@ from iso import Iso, IsoInvalida
 FONTE = Path(__file__).resolve().parents[2]            # preparo/fonte, com d3/ e ID
 PINOS = json.loads((Path(__file__).parent / "ferramentas.json").read_text())
 MB = 1 << 20
+PINOS |= json.loads((Path(__file__).parent / "ferramentas_hd.json").read_text())
 EXTRAS = ("numpy", "pillow", "opencv-python-headless")
 WIN = os.name == "nt"
 registro = None
-inicio = 0.0                                             # parte da barra que ja foi gasta com a ISO
+inicio, fim = 0.0, 100.0                                 # trecho da barra que a fase atual ocupa
 
 class Falha(Exception):
     def __init__(self, codigo, detalhe=""):
@@ -39,7 +41,7 @@ def anotar(*t):
     registro.flush()
 
 def avanco(pct, etapa, detalhe=""):
-    print(f"@@ {inicio + pct * (100 - inicio) / 100:.1f} {etapa} {detalhe}", flush=True)
+    print(f"@@ {inicio + pct * (fim - inicio) / 100:.1f} {etapa} {detalhe}", flush=True)
 
 def sha(caminho):
     with open(caminho, "rb") as f:
@@ -313,8 +315,22 @@ def da_iso(arquivo, usrdir):
         raise Falha("elf", ", ".join(falta))
     inicio = 20.0
 
-def principal(port, elf, iso):
+def criar_hd(port, usrdir, base, ferr, env):
+    def linha(l):
+        m = re.match(r"HD ([\d.]+)", l)
+        if m:
+            avanco(float(m[1]), "hd")
+    avanco(0, "hd")
+    if rodar([sys.executable, base / "hd.py", usrdir / "Data", port / "texturas", base / "hd", ferr / "ampliador/realesrgan-ncnn-vulkan.exe"], base, env, linha):
+        anotar("imagens em HD: nao foi possivel; o jogo segue com as originais")
+        print("@! hd", flush=True)
+
+def principal(port, elf, iso, hd, so_hd):
+    global inicio, fim
     usrdir = elf.parent
+    hd = hd and any(not (port / "texturas" / (n + ".d3p")).exists() for n in ("retratos", "hud", "bustos"))
+    if so_hd and not hd:
+        return
     if iso:
         da_iso(iso, usrdir)
     for f in (elf, usrdir / "NisGraphics.spu.elf"):
@@ -322,13 +338,15 @@ def principal(port, elf, iso):
             raise Falha("disco", f.name)
     if codigo_do_elf(elf) != PINOS["jogo"]["carregado"]:
         raise Falha("versao")
+    if hd:
+        fim = 15.0 if so_hd else 75.0
     avanco(0, "conferir")
     base = pasta_de_trabalho(port)
     anotar("pasta de trabalho", base, "|", os.cpu_count(), "nucleos, usando", nucleos())
     ferr, dl = base / "ferramentas", base / "downloads"
     ferr.mkdir(exist_ok=True)
     dl.mkdir(exist_ok=True)
-    falta = 5 if not (base / "build").exists() else 1
+    falta = 5 if not (base / "build").exists() and not so_hd else 1
     if shutil.disk_usage(base).free < falta << 30:
         raise Falha("espaco", f"{falta} GB")
 
@@ -337,11 +355,15 @@ def principal(port, elf, iso):
     fora = lambda nome: not re.match(r"(i686|armv7|arm64ec|aarch64)-|python/|busybox/|bin/(i686|armv7|arm64ec|aarch64)-", nome)
     lista = [("compilador", ferr / "llvm-mingw", fora, True), ("cmake", ferr / "cmake", lambda n: n.startswith("cmake/data/"), False),
              ("ninja", ferr / "ninja", lambda n: n.endswith("ninja.exe"), False)]
-    if imagens:
+    if so_hd:
+        lista = []
+    if hd:
+        lista.append(("ampliador", ferr / "ampliador", lambda n: n in ("realesrgan-ncnn-vulkan.exe", "vcomp140.dll") or n.startswith("models/realesrgan-x4plus-anime."), False))
+    if imagens or hd:
         lista += [(n, ferr / "py" / f"{n}-{PINOS[n]['sha256'][:8]}", lambda n: True, False) for n in EXTRAS]
     (ferr / "py").mkdir(exist_ok=True)
     precisa = [(n, dl / (n + ".zip")) for n, d, _, _ in lista if not d.exists()]
-    if not (base / "ps3recomp.ok").exists() or (base / "ps3recomp.ok").read_text() != sha(FONTE / "d3/sdk-disgaea3.diff"):
+    if not so_hd and (not (base / "ps3recomp.ok").exists() or (base / "ps3recomp.ok").read_text() != sha(FONTE / "d3/sdk-disgaea3.diff")):
         precisa.append(("sdk", dl / "sdk.zip"))
     total = sum(PINOS[n].get("tamanho", 6 * MB) for n, _ in precisa) or 1
     feito = 0
@@ -351,13 +373,22 @@ def principal(port, elf, iso):
     for k, (n, d, usar, raiz) in enumerate(lista):
         avanco(18 + 4 * k / len(lista), "extrair")
         abrir(dl / (n + ".zip"), d, usar, raiz)
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PYTHON")}
+    env["PYTHONUTF8"] = "1"
+    com_extras = dict(env, PYTHONPATH=os.pathsep.join(str(d) for n, d, _, _ in lista if n in EXTRAS))
+    if hd:
+        shutil.copyfile(FONTE / "d3/tools/hd.py", base / "hd.py")
+        shutil.copyfile(FONTE / "d3/traducao/nis.py", base / "nis.py")
+    if so_hd:
+        for z in dl.glob("*.zip"):
+            z.unlink()
+        inicio, fim = fim, 100.0
+        return criar_hd(port, usrdir, base, ferr, com_extras)
     avanco(22, "sdk")
     preparar_sdk(base, dl / "sdk.zip")
     for z in dl.glob("*.zip"):
         z.unlink()
 
-    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PYTHON")}
-    env["PYTHONUTF8"] = "1"
     achar = lambda raiz, nome: next(p for p in raiz.rglob(nome))
     bin_ = ferr / "llvm-mingw/bin"
     cmake, ninja = achar(ferr / "cmake", "cmake.exe"), achar(ferr / "ninja", "ninja.exe")
@@ -383,6 +414,10 @@ def principal(port, elf, iso):
     avanco(31, "configurar")
     build = base / "build"
     barra = lambda p: str(p).replace("\\", "/")
+    cache = build / "CMakeCache.txt"
+    if cache.exists() and ("CMAKE_HOME_DIRECTORY:INTERNAL=" + barra(base / "d3")).lower() not in cache.read_text(errors="replace").lower():
+        anotar("a pasta mudou de lugar: compila do zero")
+        shutil.rmtree(build)
     flags = "-D_WIN32_WINNT=0x0A00 -fms-extensions"
     if rodar([cmake, "-S", barra(base / "d3"), "-B", barra(build), "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_SYSTEM_NAME=Windows",
               "-DCMAKE_MAKE_PROGRAM=" + barra(ninja), "-DPython3_EXECUTABLE=" + barra(sys.executable),
@@ -419,25 +454,28 @@ def principal(port, elf, iso):
     quero = hashlib.sha256((base / "d3/traducao/ferramentas/imagens.py").read_bytes() + (base / "d3/traducao/pt/imagens.txt").read_bytes()).hexdigest()
     if imagens and not (alvo.exists() and (not marca.exists() or marca.read_text() == quero)):
         avanco(95, "imagens")
-        e2 = dict(env, PYTHONPATH=os.pathsep.join(str(d) for n, d, _, _ in lista if n in EXTRAS))
         novo = base / "ptbr_imagens.d3i"
-        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens.py", usrdir / "Data", novo], base, e2, limite=600) == 0:
+        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens.py", usrdir / "Data", novo], base, com_extras, limite=600) == 0:
             alvo.parent.mkdir(exist_ok=True)
             trocar(novo, alvo)
             marca.write_text(quero)
         else:
             anotar("imagens em portugues: nao foi possivel; o jogo segue com as originais")
+    if hd:
+        inicio, fim = fim, 100.0
+        criar_hd(port, usrdir, base, ferr, com_extras)
     avanco(100, "pronto")
 
 if __name__ == "__main__":
-    port, elf = Path(os.path.abspath(sys.argv[1])), Path(os.path.abspath(sys.argv[2]))
+    opcoes = [a for a in sys.argv[1:] if a.startswith("--")]
+    port, elf, *isos = [Path(os.path.abspath(a)) for a in sys.argv[1:] if not a.startswith("--")]
     logs = port / "dados/logs"
     logs.mkdir(parents=True, exist_ok=True)
     if WIN:
         ctypes.windll.kernel32.SetErrorMode(0x8003)      # um programa que quebra termina, sem janela esperando um clique
     registro = open(logs / time.strftime("preparo-%Y%m%d-%H%M%S.log"), "w", encoding="utf-8")
     try:
-        principal(port, elf, Path(os.path.abspath(sys.argv[3])) if len(sys.argv) > 3 else None)
+        principal(port, elf, isos[0] if isos else None, bool(opcoes), "--so-hd" in opcoes)
     except Falha as e:
         anotar("FALHA", e)
         print("@!", e.codigo, e.detalhe, flush=True)

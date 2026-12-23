@@ -20,7 +20,7 @@ shutil.copytree(D3, fonte / "d3", ignore=shutil.ignore_patterns("__pycache__"))
 h = hashlib.sha256()
 for f in sorted((p for p in (fonte / "d3").rglob("*") if p.is_file()), key=lambda p: p.as_posix()):
     r = f.relative_to(fonte / "d3")
-    if r.parts[0] not in NAO_MUDA_O_JOGO and f.name not in ("preparar.py", "iso.py", "montar_lancamento.py", "empacotar_texturas.py"):
+    if r.parts[0] not in NAO_MUDA_O_JOGO and f.name not in ("preparar.py", "iso.py", "hd.py", "ferramentas_hd.json", "montar_lancamento.py", "empacotar_texturas.py"):
         h.update(r.as_posix().encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
 (fonte / "ID").write_text(h.hexdigest()[:16])
 with zipfile.ZipFile(py) as z:

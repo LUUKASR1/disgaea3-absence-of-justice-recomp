@@ -41,7 +41,8 @@
 
 - 🎞️ **60 fps, e a taxa do monitor:** o jogo roda a 60 e o port desenha quadros a mais entre um e outro, para 120, 144, 180 Hz ou mais.
 - 🖥️ **Imagem:** resolução nativa, resolução interna de 50% a 200%, FSR 1.0, HDR, ultrawide 21:9 e 32:9, filtros de nitidez, scanlines e CRT. Quase tudo muda sem reiniciar.
-- 🎨 **Sprites do seu jeito:** pixel perfeito, HD ou original. O port também carrega pacotes de textura.
+- 🎨 **Sprites do seu jeito:** pixel perfeito, HD ou original.
+- ✨ **Retratos, bustos e interface em HD, opcionais:** o launcher cria no seu PC, a partir do seu disco. Baixa 45 MB e usa a placa de vídeo (Vulkan).
 - 🇧🇷 **Tradução PT-BR:** história, menus, guias, narração, quadrinhos e títulos dos capítulos. Magias, armas, itens, classes e clubes ficam em inglês.
 - 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas: prepara e atualiza o jogo, com troca de teclas, backup automático dos saves e aviso de versão nova.
 - 🧪 **Menu F1:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
@@ -82,9 +83,9 @@ Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desl
 <tr><td align="center"><img src="docs/images/launcher-saves.jpg" width="300"><br><sub>Saves e backups</sub></td><td align="center"><img src="docs/images/launcher-novidades.jpg" width="300"><br><sub>Novidades / What's new</sub></td><td align="center"><img src="docs/images/launcher-preparar.jpg" width="300"><br><sub>Preparação / Preparing</sub></td></tr>
 </table>
 
-**Pacote de texturas HD / HD texture pack**
+**Imagens em HD (opcional) / HD pictures (optional)**
 
-<p align="center"><img src="docs/images/hd-antes-depois.jpg" width="820"><br><sub>PS3 × HD. As texturas ampliadas derivam do jogo e não acompanham o projeto. / The upscaled textures derive from the game and are not included.</sub></p>
+<p align="center"><img src="docs/images/hd-antes-depois.jpg" width="820"><br><sub>PS3 × HD. As imagens ampliadas não vêm no pacote: o launcher cria no seu PC. / The enlarged pictures are not included: the launcher makes them on your PC.</sub></p>
 
 ---
 
@@ -126,7 +127,8 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 
 - 🎞️ **60 fps, and your monitor's rate:** the game runs at 60 and the port draws extra frames in between, for 120, 144, 180 Hz or more.
 - 🖥️ **Picture:** native resolution, 50% to 200% internal resolution, FSR 1.0, HDR, 21:9 and 32:9 ultrawide, sharpening, scanlines and CRT filters. Almost everything changes without a restart.
-- 🎨 **Sprites your way:** pixel perfect, HD or original, plus texture pack support.
+- 🎨 **Sprites your way:** pixel perfect, HD or original.
+- ✨ **Optional HD portraits, busts and interface:** the launcher makes them on your PC, from your disc. It downloads 45 MB and uses your graphics card (Vulkan).
 - 🇧🇷 **Brazilian Portuguese translation** of the story, menus, guides, narration, comic pages and chapter titles.
 - 🚀 **Glass launcher**, light or dark, in four languages: it prepares and updates the game, with key binding, automatic save backups and a new version notice.
 - 🧪 **F1 menu:** video, filters, keys, game speed, cheats and a character editor.

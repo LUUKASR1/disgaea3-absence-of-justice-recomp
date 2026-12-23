@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.1.0"
+#define D3_PORT_VERSION "1.2.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -546,7 +546,7 @@ static void paint(Graphics& g)
         if (game_outdated() && !prep.on) pill(g, B_PREP, RectF(W - 16 - 380, H - 176 - 54, 380, 42), tPrepUpdate.get() + widen(D3_PORT_VERSION), 15, true, !running);
         else if (update_ready() || news_unseen()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_ready() ? tNewer.get() + release.tag : tSeeNews.get() + widen(D3_PORT_VERSION), 15, true);
         pane(g, RectF(CX, H - 176, CW, 160), 22);
-        const bool building = paint_prepare(g);
+        const bool building = paint_prepare(g); if (need_prepare() && !prep.on) paint_hd_choice(g);
         if (!building) save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
         if (!building) pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
         text(g, note ? status : eboot.empty() && !need_prepare() ? tPick.get() : eboot.empty() && iso.empty() ? tPrepDrop.get() : tHint.get(), RectF(CX + 22, H - 54, CW - 44, 30), 14, note || eboot.empty() ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
@@ -598,9 +598,9 @@ static void paint(Graphics& g)
     }
     else {
         const struct { int id; const T4 *t, *d; } kTools[8] = {{B_SHORTCUT, &tShortcut, &tShortcutD}, {B_FOLDER, &tFolder, &tFolderD}, {B_SHOTS, &tShots, &tShotsD}, {B_SAVES, &tSaves, &tSavesD},
-            {B_SHADER, &tShader, &tShaderD}, {B_LOGS, &tLogs, &tLogsD}, {B_GUIDE, &tGuide, &tGuideD}, {0, nullptr, nullptr}};
+            {B_SHADER, &tShader, &tShaderD}, {B_LOGS, &tLogs, &tLogsD}, {B_GUIDE, &tGuide, &tGuideD}, {B_HD, &tHd, have_hd() ? &tHdDone : &tHdAdd}};
         const float w = (CW - 24 - 10) / 2;
-        for (int i = 0; i < 7; i++) { RectF r(CX + 12 + (i & 1) * (w + 10), 78 + (i >> 1) * 84.0f, w, 76); const bool h = add(kTools[i].id, r); soft_box(g, r, 14, h);
+        for (int i = 0; i < 8; i++) { RectF r(CX + 12 + (i & 1) * (w + 10), 78 + (i >> 1) * 84.0f, w, 76); const bool h = add(kTools[i].id, r); soft_box(g, r, 14, h);
             text(g, kTools[i].t->get(), RectF(r.X + 18, r.Y + 12, w - 36, 26), 16, h ? accent() : ink()); text(g, kTools[i].d->get(), RectF(r.X + 18, r.Y + 38, w - 36, 24), 13, ink2(), StringAlignmentNear, FontStyleRegular); }
         std::error_code ec; text(g, tCheck.get(), RectF(CX + 22, 424, 300, 28), 17, ink());
         const std::pair<const T4*, bool> state[3] = {{&tDisc, !eboot.empty()}, {&tTr, fs::exists(home / L"traducao" / L"ptbr.d3t", ec)}, {&tFaces, fs::exists(home / L"texturas" / L"retratos.d3p", ec)}};
@@ -700,6 +700,8 @@ static void act(int id, int dir)
     else switch (id) {
     case B_PLAY: play(); break;
     case B_PREP: prepare(); break;
+    case B_HD: make_hd(); break;
+    case B_HDWANT: if (!running) { load_options(); set_num("launcher_hd", !num("launcher_hd", 0)); save_options(); } break;
     case B_PREPCANCEL: stop_prepare(); break;
     case B_CHECK: check_updates(); break;
     case B_GET: if (update_ready()) ShellExecuteW(wnd, L"open", (kReleasePage + release.tag).c_str(), nullptr, nullptr, SW_SHOW); break;

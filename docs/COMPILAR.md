@@ -45,7 +45,7 @@ Crie uma pasta `PORT` ao lado de `PS3_GAME`, copie `Disgaea3.exe` e `Disgaea3Rec
 
 **Opcionais, que não acompanham o projeto**
 - Tradução PT-BR: `ptbr.d3t` vem no pacote pronto. `ptbr_imagens.d3i` sai de `python3 d3/traducao/ferramentas/imagens.py "/caminho/para/PS3_GAME/USRDIR/Data" ptbr_imagens.d3i` (precisa de numpy, Pillow e OpenCV). Os dois ficam em `PORT/traducao`. Sem eles, o jogo fica em inglês.
-- Texturas HD: monte um pacote `.d3p` com `d3/tools/empacotar_texturas.py` e coloque em `PORT/texturas`.
+- Imagens HD: `python3 d3/tools/hd.py "/caminho/para/PS3_GAME/USRDIR/Data" PORT/texturas /tmp/hd /caminho/para/realesrgan-ncnn-vulkan` cria os três pacotes `.d3p`. Para montar um pacote com imagens suas, use `d3/tools/empacotar_texturas.py`.
 
 Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
 

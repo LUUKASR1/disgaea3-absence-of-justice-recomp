@@ -18,6 +18,14 @@ static const T4
     tPrepElf{{L"Essa pasta tem o EBOOT.BIN do disco, mas falta o EBOOT.elf decifrado da sua cópia.", L"That folder has the disc's EBOOT.BIN, but the decrypted EBOOT.elf of your copy is missing.",
               L"EBOOT.BINはありますが、復号済みのEBOOT.elfがありません。", L"Esa carpeta tiene el EBOOT.BIN del disco, pero falta el EBOOT.elf descifrado de tu copia."}};
 static const T4
+    tHd{{L"Retratos e interface em HD", L"HD portraits and interface", L"HDの顔グラフィックとUI", L"Retratos e interfaz en HD"}},
+    tHdAdd{{L"Opcional: criar neste PC, a partir do disco", L"Optional: made on this PC, from your disc", L"任意：ディスクからこのPCで作成", L"Opcional: se crean en este PC, desde tu disco"}},
+    tHdDone{{L"Prontos. Troque em F1 > Vídeo", L"Ready. Switch in F1 > Video", L"準備済み（F1 > ビデオで切替）", L"Listos. Cambia en F1 > Vídeo"}},
+    tHdWant{{L"Incluir imagens em HD (opcional)", L"Include HD pictures (optional)", L"HD画像も作成する（任意）", L"Incluir imágenes en HD (opcional)"}},
+    tHdCost{{L"Mais 45 MB e alguns minutos. Pede placa com Vulkan", L"45 MB more and a few minutes. Needs a Vulkan GPU", L"追加45MBと数分。Vulkan対応GPUが必要", L"45 MB más y unos minutos. Requiere GPU con Vulkan"}},
+    tHdFail{{L"Não deu para criar as imagens em HD (a placa precisa de Vulkan). O jogo funciona com as originais.", L"The HD pictures could not be made (the GPU needs Vulkan). The game works with the original ones.",
+             L"HD画像を作成できませんでした（Vulkan対応GPUが必要）。元の画像で遊べます。", L"No se pudieron crear las imágenes en HD (la GPU necesita Vulkan). El juego funciona con las originales."}},
+    tHdPack{{L"Para criar as imagens, use a pasta PORT do pacote do GitHub.", L"To make the pictures, use the PORT folder of the GitHub package.", L"画像の作成にはGitHubパッケージのPORTフォルダーが必要です。", L"Para crear las imágenes, usa la carpeta PORT del paquete de GitHub."}},
     tPrepFile{{L"Escolha a ISO do seu disco ou o EBOOT.elf", L"Choose your disc's ISO or EBOOT.elf", L"ディスクのISOまたはEBOOT.elfを選択", L"Elige la ISO de tu disco o el EBOOT.elf"}},
     tPrepIso{{L"Encontrei a ISO do jogo. Ela é extraída aqui (cerca de 3 GB) e o jogo é montado neste PC. Baixa cerca de 300 MB.",
               L"Found the game's ISO. It is extracted here (about 3 GB) and the game is built on this PC. It downloads about 300 MB.",
@@ -29,13 +37,14 @@ struct PrepName { const char* id; T4 t; };
 static const PrepName kPrepStep[] = {
     {"conferir", {{L"Conferindo o jogo", L"Checking the game", L"ゲームを確認中", L"Comprobando el juego"}}},
     {"iso", {{L"Extraindo o jogo da ISO", L"Extracting the game from the ISO", L"ISOからゲームを展開中", L"Extrayendo el juego de la ISO"}}},
-    {"baixar", {{L"Baixando o compilador", L"Downloading the compiler", L"コンパイラをダウンロード中", L"Descargando el compilador"}}},
+    {"baixar", {{L"Baixando as ferramentas", L"Downloading the tools", L"ツールをダウンロード中", L"Descargando las herramientas"}}},
     {"extrair", {{L"Extraindo as ferramentas", L"Extracting the tools", L"ツールを展開中", L"Extrayendo las herramientas"}}},
     {"sdk", {{L"Montando o SDK", L"Setting up the SDK", L"SDKを準備中", L"Montando el SDK"}}},
     {"gerar", {{L"Convertendo o código do seu disco", L"Converting the code from your disc", L"ディスクのコードを変換中", L"Convirtiendo el código de tu disco"}}},
     {"configurar", {{L"Configurando", L"Configuring", L"設定中", L"Configurando"}}},
     {"compilar", {{L"Compilando. É a parte mais demorada", L"Compiling. This is the longest part", L"コンパイル中（最も時間がかかります）", L"Compilando. Es la parte más larga"}}},
     {"imagens", {{L"Desenhando os textos em português", L"Drawing the Portuguese texts", L"ポルトガル語の画像を作成中", L"Dibujando los textos en portugués"}}},
+    {"hd", {{L"Ampliando as imagens em HD com a sua placa", L"Enlarging the HD pictures with your GPU", L"GPUでHD画像を作成中", L"Ampliando las imágenes en HD con tu GPU"}}},
     {"instalar", {{L"Finalizando", L"Finishing", L"仕上げ中", L"Finalizando"}}}};
 static const PrepName kPrepFail[] = {
     {"internet", {{L"O download falhou. Confira a internet e tente de novo.", L"The download failed. Check the internet and try again.", L"ダウンロードに失敗しました。接続を確認して再試行してください。", L"La descarga falló. Comprueba internet e inténtalo de nuevo."}}},
@@ -49,7 +58,7 @@ static const PrepName kPrepFail[] = {
     {"aberto", {{L"Feche o jogo e tente de novo: ", L"Close the game and try again: ", L"ゲームを終了して再試行してください：", L"Cierra el juego e inténtalo de nuevo: "}}},
     {"pasta", {{L"Não consegui criar a pasta de trabalho.", L"Could not create the working folder.", L"作業フォルダーを作成できませんでした。", L"No se pudo crear la carpeta de trabajo."}}},
     {"", {{L"A preparação falhou. O motivo está em Extras > Relatórios.", L"The preparation failed. The reason is in Extras > Logs.", L"準備に失敗しました。原因は「その他」>「ログ」にあります。", L"La preparación falló. El motivo está en Extras > Registros."}}}};
-enum { B_PREP = 54, B_PREPCANCEL };
+enum { B_PREP = 54, B_PREPCANCEL, B_HD, B_HDWANT };
 
 static struct { bool on = false, stopped = false; float pct = 0; std::string step, detail, fail; HANDLE job = nullptr; ULONGLONG since = 0; } prep;
 
@@ -63,6 +72,7 @@ static bool game_outdated()
     const std::string made = first_line(home / L"preparo" / L"pronto.txt");
     return !made.empty() && made != first_line(home / L"preparo" / L"fonte" / L"ID");
 }
+static bool have_hd() { std::error_code ec; for (auto n : {L"retratos.d3p", L"hud.d3p", L"bustos.d3p"}) if (!fs::exists(home / L"texturas" / n, ec)) return false; return true; }
 static bool need_prepare() { return !game_built() && can_prepare(); }
 
 /* The player's disc image. Sector 1 of a PS3 disc names the game, so one lying next to the launcher is found by itself. */
@@ -114,7 +124,7 @@ static DWORD WINAPI prep_reader(LPVOID arg)
     CloseHandle(h[0]); CloseHandle(h[1]); delete[] h;
     PostMessageW(wnd, WM_APP + 2, 0, (LPARAM)new PrepLine{true, code, {}}); return 0;
 }
-static void prepare()
+static void prepare(bool only_hd = false)
 {
     if (prep.on || running) return;
     std::error_code ec;
@@ -128,7 +138,7 @@ static void prepare()
     for (auto v : {L"PYTHONHOME", L"PYTHONPATH", L"PYTHONSTARTUP"}) SetEnvironmentVariableW(v, nullptr);
     STARTUPINFOW si{}; si.cb = sizeof si; si.dwFlags = STARTF_USESTDHANDLES; si.hStdInput = nul; si.hStdOutput = si.hStdError = w; PROCESS_INFORMATION pi{};
     const fs::path py = home / L"preparo" / L"python" / L"python.exe", script = home / L"preparo" / L"fonte" / L"d3" / L"tools" / L"preparar.py";
-    std::wstring cmd = L"\"" + py.wstring() + L"\" -X utf8 \"" + script.wstring() + L"\" . \"" + elf.wstring() + L"\"" + (from_iso ? L" \"" + iso.wstring() + L"\"" : L"");
+    std::wstring cmd = L"\"" + py.wstring() + L"\" -X utf8 \"" + script.wstring() + L"\" . \"" + elf.wstring() + L"\"" + (from_iso ? L" \"" + iso.wstring() + L"\"" : L"") + (only_hd ? L" --so-hd" : num("launcher_hd", 0) ? L" --hd" : L"");
     HANDLE job = CreateJobObjectW(nullptr, nullptr); JOBOBJECT_EXTENDED_LIMIT_INFORMATION li{}; li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
     SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof li);
     const BOOL ok = CreateProcessW(py.c_str(), &cmd[0], nullptr, nullptr, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED | BELOW_NORMAL_PRIORITY_CLASS, nullptr, home.c_str(), &si, &pi);
@@ -140,6 +150,11 @@ static void prepare()
     CloseHandle(CreateThread(nullptr, 0, prep_reader, new HANDLE[2]{r, pi.hProcess}, 0, nullptr));
     page = 0; hot = -1; repaint();
 }
+static void make_hd()
+{
+    if (prep.on || running) return;
+    if (have_hd()) say(tHdDone.get()); else if (!can_prepare() || eboot.empty() || !game_built()) say(!can_prepare() ? tHdPack.get() : tPick.get()); else prepare(true);
+}
 static void stop_prepare() { if (prep.on) { prep.stopped = true; TerminateJobObject(prep.job, 1); } }
 static std::wstring prep_text(const PrepName* t, size_t n, const std::string& id)
 { for (size_t i = 0; i < n; i++) if (id == t[i].id || i + 1 == n) return t[i].t.get(); return {}; }
@@ -149,6 +164,7 @@ static void prep_event(const PrepLine& l)
         if (eboot.empty() && find_game(home)) { write_paths(); load_art(); }
         prep.on = false; CloseHandle(prep.job); prep.job = nullptr; SetThreadExecutionState(ES_CONTINUOUS); FLASHWINFO f{sizeof f, wnd, FLASHW_ALL | FLASHW_TIMERNOFG, 0, 0}; FlashWindowEx(&f);
         if (prep.stopped) { prep.fail.clear(); say(tPrepStopped.get()); }
+        else if (prep.fail == "hd") { prep.fail.clear(); refresh_saves(); say(tHdFail.get()); status_until += 20000; }
         else if (l.code == 0 && game_built()) { prep.fail.clear(); refresh_saves(); say(tPrepDone.get()); }
         else if (prep.fail.empty()) prep.fail = "interno";
         if (prep.fail.rfind("iso", 0) == 0) { iso_bad = iso; iso.clear(); }
@@ -158,6 +174,15 @@ static void prep_event(const PrepLine& l)
     if (tag == "@@") { in >> a >> b; std::getline(in >> std::ws, rest); prep.pct = std::clamp((float)atof(a.c_str()), 0.f, 100.f); prep.step = b; prep.detail = rest; }
     else if (tag == "@!") { in >> a; std::getline(in >> std::ws, rest); prep.fail = a; prep.detail = rest; }
     repaint();
+}
+/* Above the card, before the first preparation: whether to make the HD pictures too. */
+static void paint_hd_choice(Graphics& g)
+{
+    if (have_hd()) return;
+    const RectF r(CX, H - 176 - 58, 394, 50); const bool on = num("launcher_hd", 0) != 0, h = add(B_HDWANT, r); soft_box(g, r, 14, h);
+    const RectF b(r.X + 14, r.Y + 14, 22, 22); if (on) d2glass::round(g, b, 6, Color(255, 255, 104, 176), Color(255, 158, 66, 236)); d2glass::edge(g, b, 6, Color(200, 255, 255, 255), Color(110, 255, 255, 255), 1.4f);
+    if (on) { Pen p(Color(255, 255, 255, 255), 2.6f); p.SetStartCap(LineCapRound); p.SetEndCap(LineCapRound); PointF q[] = {{b.X + 5, b.Y + 11}, {b.X + 9.5f, b.Y + 15.5f}, {b.X + 17, b.Y + 7}}; g.DrawLines(&p, q, 3); }
+    text(g, tHdWant.get(), RectF(r.X + 48, r.Y + 5, r.Width - 56, 22), 14, ink()); text(g, tHdCost.get(), RectF(r.X + 48, r.Y + 25, r.Width - 56, 20), 12, ink2(), StringAlignmentNear, FontStyleRegular);
 }
 /* The card at the bottom of Home while the game is not built yet. True: it was drawn. */
 static bool paint_prepare(Graphics& g)

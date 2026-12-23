@@ -18,7 +18,8 @@ The launcher downloads these from their official sources, at fixed versions chec
 |---|---|---|
 | [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) | Compiler | Apache-2.0 with LLVM exceptions, and others inside the package |
 | [CMake](https://cmake.org), [Ninja](https://ninja-build.org) | Build | BSD-3-Clause, Apache-2.0 |
-| [NumPy](https://numpy.org), [Pillow](https://python-pillow.org), [OpenCV](https://opencv.org) | Drawing the translated pictures | BSD-3-Clause, MIT-CMU, Apache-2.0 |
+| [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) and its [ncnn Vulkan build](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) | Optional HD pictures | BSD-3-Clause, MIT |
+| [NumPy](https://numpy.org), [Pillow](https://python-pillow.org), [OpenCV](https://opencv.org) | Drawing the translated and HD pictures | BSD-3-Clause, MIT-CMU, Apache-2.0 |
 
 Disgaea 3 and its characters belong to Nippon Ichi Software. The screenshots and the icon only illustrate the project. No game files are included.
 

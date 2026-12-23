@@ -6,7 +6,6 @@
 
 <p align="center">
 <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/LUUKASR1/disgaea3-absence-of-justice-recomp?style=for-the-badge&color=e0314f&label=vers%C3%A3o&display_name=tag"></a>
-<a href="https://buymeacoffee.com/LUUKASR"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-apoiar%20%2F%20support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
 <img alt="Windows" src="https://img.shields.io/badge/Windows-x64%20%C2%B7%20DirectX%2012-0078D4?style=for-the-badge&logo=windows">
 <br>
 <img alt="Europa" src="https://img.shields.io/badge/Europa-BLES00452%201.00-2554C7?style=flat-square">
@@ -21,6 +20,10 @@
 <a href="#%EF%B8%8F-galeria--gallery">🖼️ Galeria</a> ·
 <a href="LEIA-ME.md">📖 Manual</a> ·
 <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues">🐞 Reportar erro</a>
+</p>
+
+<p align="center">
+<a href="https://buymeacoffee.com/LUUKASR"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-apoiar%20%2F%20support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
 </p>
 
 ---

@@ -1,4 +1,9 @@
 # Português
+## Novidades da 0.12
+- Interface em HD: molduras, letras, números e ícones redesenhados por IA.
+- 83 bustos grandes dos personagens, os dos diálogos, também em HD.
+- As imagens em HD agora aparecem também em "Pixel perfeito". Antes, só na opção HD.
+- Mapas pesados mais leves para o processador.
 ## Novidades da 0.11
 - Corrigido: salvar por cima de um save podia falhar, e o jogo não abria mais depois. O save novo é recuperado sozinho.
 ## Novidades da 0.10
@@ -15,6 +20,11 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 0.12
+- HD interface: frames, lettering, numbers and icons redrawn by AI.
+- 83 large character portraits, the ones in dialogues, are now HD too.
+- HD images now also show in "Pixel perfect". Before, only in the HD option.
+- Heavy maps are lighter on the processor.
 ## What's new in 0.11
 - Fixed: saving over an existing save could fail, and the game would not open afterwards. The new save is recovered by itself.
 ## What's new in 0.10
@@ -31,6 +41,11 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 0.12の新機能
+- インターフェースのHD化：枠、文字、数字、アイコンをAIで描き直しました。
+- 会話で表示される大きな立ち絵83枚もHDになりました。
+- HD画像がドット表示のモードでも使われます。以前はHD設定のみでした。
+- 重いマップでのCPU負荷を減らしました。
 ## 0.11の新機能
 - 上書きセーブに失敗し、その後ゲームが起動しなくなる問題を修正しました。新しいセーブは自動で復旧します。
 ## 0.10の新機能
@@ -47,6 +62,11 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 0.12
+- Interfaz en HD: marcos, letras, números e iconos redibujados por IA.
+- 83 retratos grandes de los personajes, los de los diálogos, también en HD.
+- Las imágenes en HD ahora aparecen también en "Píxel perfecto". Antes, solo en la opción HD.
+- Los mapas pesados exigen menos al procesador.
 ## Novedades de la 0.11
 - Corregido: guardar sobre una partida podía fallar y el juego ya no abría. La partida nueva se recupera sola.
 ## Novedades de la 0.10

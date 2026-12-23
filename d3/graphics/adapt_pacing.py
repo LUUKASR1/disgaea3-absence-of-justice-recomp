@@ -51,6 +51,34 @@ int cellGcm_take_flip_pending(void)''')
     text=replace(text,'    return now >= epoch ? now - epoch : 0;\n','    return d2_game_clock(now >= epoch ? now - epoch : 0);\n')
     text=replace(text,'    return (unsigned)((gcm_vblank_remaining_ns() + 999999) / 1000000);','    return (unsigned)(((u64)((double)gcm_vblank_remaining_ns() / d2_game_speed()) + 999999) / 1000000);')
     text=replace(text,'static u64 gcm_vblank_elapsed_ns(void)\n','unsigned long long d2_game_clock(unsigned long long elapsed_ns);\ndouble d2_game_speed(void);\nstatic u64 gcm_vblank_elapsed_ns(void)\n')
+    # Disgaea 3: ~100 thousand command words per frame. Each one went through a dozen switches for diagnostics; an ordinary packet for the
+    # 3D object skips them. The few methods the walker itself acts on (0x50, 0x1A8, 0x1800) keep the long way.
+    text=replace(text,'''            for (u32 i = 0; i < count; i++) {
+                u32 dea = s_host_enabled ? ea : gcm_io2ea(s_fifo_getoff + 4 + i * 4);
+                if (!dea) break;
+                const u32 data = gcm_command_read''','''            if (s_host_enabled && subch == 0 && !engine_only && d3_plain_packet(&s_state, method, count, type)) {} else
+            for (u32 i = 0; i < count; i++) {
+                u32 dea = s_host_enabled ? ea : gcm_io2ea(s_fifo_getoff + 4 + i * 4);
+                if (!dea) break;
+                const u32 data = gcm_command_read''')
+    text=replace(text,'static void gcm_rsx_process_fifo_unlocked_d2_time_impl(void)\n{','''static int d3_plain_packet(rsx_state* state, u32 method, u32 count, u32 type)
+{
+    static int plain = -1;
+    if (plain < 0) {
+        static const char* const off[] = {"D3_LENTO", "GCM_SUBCH7", "GCM_OBJDBG", "GCM_SUBCH_GATE", "GCM_VAL_WATCH", "RSX_LIVE_FEED_DBG"};
+        plain = !rsx_live_draw_enabled() && !rsx_draw_engine_enabled();
+        for (int i = 0; i < 6; i++) if (getenv(off[i])) plain = 0;
+    }
+    if (!plain || s_host_packet->size < 4u + count * 4u) return 0;
+    const u32 step = type == 0 ? 4u : 0u, last = method + step * (count ? count - 1u : 0u);
+    if ((method <= 0x50u && last >= 0x50u) || (method <= 0x1A8u && last >= 0x1A8u) || (method <= 0x1800u && last >= 0x1800u)) return 0;
+    const u8* p = (const u8*)(s_host_packet + 1) + 4;
+    for (u32 i = 0; i < count; i++, method += step, p += 4) { u32 raw; memcpy(&raw, p, 4); rsx_process_method(state, method, ps3_bswap32(raw)); }
+    return 1;
+}
+
+static void gcm_rsx_process_fifo_unlocked_d2_time_impl(void)
+{''')
     # Disgaea 3: every frame the game copies the whole display buffer into a texture. Nothing draws into guest memory here, so the source is
     # empty; it went through a fresh 3.7 MB block each time.
     text=replace(text,'    u8* copy = (u8*)malloc((size_t)total);\n    if (!copy) return;\n',"""    if (in_stride == 1 && out_stride == 1 && s_nv0039.count == 1) {

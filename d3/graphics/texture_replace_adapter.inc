@@ -95,7 +95,7 @@ static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips
     if (basef == 0x81 || basef == 0x8B || (!rgba && !bc)) return slot;   /* palette index / 2-channel: left alone */
     u32 rw = 0, rh = 0;
     uint8_t* px = d2_texture_replacement(vm_base + t->off, tl.face_bytes, w, h, fmt & 0xFFu, &rw, &rh);
-    if (!px) return slot;
+    if (!px) { if (rw == 1) t->d2_valid = 0; return slot; }      /* being opened: ask again next time */
     int ok = d2_rep_make(t, px, rw, rh);
     d2_texture_free(px);
     if (!ok) return slot;

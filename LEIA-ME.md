@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.11
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.12
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -10,6 +10,14 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Mudancas
+0.12
+- Interface em HD: 29 folhas (molduras, letras, numeros, icones, status) refeitas por IA, em `texturas\hud.d3p`.
+- 83 bustos grandes dos dialogos em HD, em `texturas\bustos.d3p`.
+- As imagens HD agora valem tambem em "Pixel perfeito". Antes so apareciam na opcao HD. "Original" continua sem nenhuma troca.
+- As imagens HD sao lidas do disco em segundo plano, sem segurar o jogo.
+- Leitura dos comandos de desenho ~20% mais rapida (de ~22 para ~17,5 ms na maquina de teste, 2286 desenhos por quadro).
+- Ficam como no original: o balao dos dialogos e os bonecos em pixel (usam paleta), e a folha de botoes quando os icones sao de Xbox.
+
 0.11
 - Corrigido: salvar por cima de um save existente podia falhar com o launcher aberto, e o jogo nao abria mais. O launcher nao segura mais a miniatura do save.
 - Um save que ficou pela metade na troca e instalado sozinho na proxima abertura. Se outro programa estiver usando o arquivo, o jogo abre assim mesmo e tenta de novo depois.
@@ -40,7 +48,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Launcher novo em vidro, claro ou escuro: Inicio com o ultimo save, Video com predefinicoes, Controles com troca de teclas, Saves com backups e Extras.
 - Icone novo no jogo e no launcher.
 - F1 em vidro, com cheats: HP e SP infinitos, derrotar com 1 golpe, HL, multiplicador de EXP. Por personagem: nivel, mana e atributos.
-- Retratos dos personagens refeitos por IA (367), em `texturas\retratos.d3p`. Aparecem com "Personagens e texturas" em HD. Para voltar aos originais, tire o arquivo da pasta.
+- Retratos dos personagens refeitos por IA (367), em `texturas\retratos.d3p`. Aparecem com "Personagens e texturas" em HD ou Pixel perfeito. Para voltar aos originais, tire o arquivo da pasta.
 - Ultrawide: o mapa ocupa a tela toda; menus, textos e ilustracoes ficam no centro. F1 > Video > "Formato da tela".
 - Velocidade do jogo x1, x1.5, x2 e x3 em F1 > Sistema. Botoes Xbox ou PlayStation na tela, automatico pelo controle.
 
@@ -73,6 +81,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+0.12: base, menu, Status, dialogos com busto, mapa das areas, inicio de batalha e abertura do jogo, com as imagens HD ligadas em Pixel perfeito.
 0.11: recuperacao de save em quatro casos (save pendente, arquivo preso por outro programa, dois pendentes, so a copia antiga).
 0.10: base igual a 0.9 pixel a pixel; cenas, carregamento e batalha; musica; quadros extras sem piscadas. Processador por quadro na base: jogo de 21 para 13 ms, comandos graficos de 27 para 21 ms (maquina de teste, bem mais lenta que um PC).
 0.9: resolucao, formato (janela e tela cheia) e V-Sync trocados com o jogo aberto; reinicio com 8 cliques seguidos; base e batalha sem piscadas nas capturas quadro a quadro; Novidades com versao nova, sem publicacao e sem internet.
@@ -81,10 +90,13 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 Antes: titulo, saves, base, dialogos, tela cheia, filtros, batalha, traducao, backup e restauracao.
 
 ## Ainda nao testado
-Salvar por cima de um save no Windows com o launcher aberto.
-Troca ao vivo do FSR e do HDR (o ambiente de teste nao tem suporte).
-Quadros extras durante golpes especiais. Em 180 Hz com RTX 5070 saem 180 quadros, mas na 0.9 o jogo caia de 60 para cerca de 45 na base; falta medir a 0.10.
+Ganho de fps da 0.12 em placa de video real.
+Troca ao vivo do HDR (o ambiente de teste nao tem suporte).
+Quadros extras durante golpes especiais.
 HP infinito levando um golpe, velocidade x2/x3 e a tecla de acelerar, troca de teclas no launcher novo, controle e troca de pasta no launcher. fps em placa de video real, som em caixas reais, video de abertura, ultrawide em monitor real.
+
+## Ainda em ingles
+Narracao da abertura e baloes das cenas em quadrinhos: sao imagens dentro das animacoes, nao texto.
 
 ## Codigo
 `fonte-disgaea3.tgz`: projeto `d3`, correcoes do codigo gerado (`tools/corrigir_lift.py`) e do SDK (`sdk-disgaea3.diff`).

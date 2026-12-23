@@ -119,6 +119,34 @@ index a73aa03d..d8205a91 100644
  }
  
  /* Core save/load implementation shared by List/Fixed/Auto variants */
+diff --git a/libs/video/rsx_commands.c b/libs/video/rsx_commands.c
+index 93c53a41..33bae98f 100644
+--- a/libs/video/rsx_commands.c
++++ b/libs/video/rsx_commands.c
+@@ -1080,7 +1080,7 @@ static int rsx_process_method_d2_impl(rsx_state* state, u32 method, u32 data)
+ int rsx_process_method(rsx_state* state, u32 method, u32 data)
+ {
+ #ifdef _WIN32
+-    static _Thread_local int active=-1;
++    static int active=-1;                         /* one process-wide switch: a thread-local read for every command word is not free */
+     static _Thread_local unsigned count[6], samples[6], check;
+     static _Thread_local double seconds[6];
+     static _Thread_local ULONGLONG previous;
+diff --git a/libs/video/rsx_fp_decompiler.c b/libs/video/rsx_fp_decompiler.c
+index c2c760e8..c371b2cf 100644
+--- a/libs/video/rsx_fp_decompiler.c
++++ b/libs/video/rsx_fp_decompiler.c
+@@ -1760,7 +1760,9 @@ u32 rsx_fp_code_hash(const u8* ucode, u32 max_bytes)
+         u32 w1 = rsx_fp_read_word(ucode + off + 4);
+         u32 w2 = rsx_fp_read_word(ucode + off + 8);
+         u32 w3 = rsx_fp_read_word(ucode + off + 12);
+-        for (u32 i = 0; i < 16; i++) { h ^= ucode[off + i]; h *= 16777619u; }
++        /* Only ever compared in memory: word by word is enough, and it runs for every draw. */
++        h = (h ^ w0) * 16777619u; h ^= h >> 15; h = (h ^ w1) * 0x85EBCA6Bu; h ^= h >> 13;
++        h = (h ^ w2) * 0xC2B2AE35u; h ^= h >> 16; h = (h ^ w3) * 0x9E3779B1u; h ^= h >> 15;
+         off += 16;
+         int is_branch = (w2 & FP_BRANCH) != 0;
+         int has_k = !is_branch &&
 diff --git a/runtime/ppu/ppu_fs.cpp b/runtime/ppu/ppu_fs.cpp
 index b917995f..be2f5337 100644
 --- a/runtime/ppu/ppu_fs.cpp

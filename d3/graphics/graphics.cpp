@@ -883,7 +883,7 @@ extern "C" uint8_t* d2_texture_replacement(const uint8_t* source,uint32_t source
 {
     const uint64_t key=d2tex::hash_bytes(source,source_bytes,w,h,format);
     if(key==0x7b4c0b04fa5e31f4ull)if(auto* paint=button_painter.load())return paint(source,w,h,out_w,out_h);
-    return d2_graphics_hd()==1?d2tex::replacement(key,out_w,out_h):nullptr;
+    return d2_graphics_hd()!=0?d2tex::replacement(key,out_w,out_h):nullptr;     // pixel perfect keeps its sharp sprites; interface and portraits come redrawn in both
 }
 extern "C" void d2_texture_free(void* p) { std::free(p); }
 extern "C" void d2_screenshot_request(void){shot_request.store(1);}

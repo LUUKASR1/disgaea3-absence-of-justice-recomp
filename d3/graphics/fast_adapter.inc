@@ -54,12 +54,19 @@ static void d3_vertex_prepare(const rsx_state* st)
         s_d3_vtx.a[k].type = (a->frequency == 0 || (a->frequency == 1 && !op)) && (a->type == 2 || a->type == 4) ? (int)a->type : 0; }      /* 0: the general reader */
     s_d3_vtx.ok = 1;
 }
-static inline void d3_copy_vertex(void* to, const void* from) { __builtin_memcpy_inline(to, from, 256); }
+/* 256 bytes, spelled out: the compiler turned the built-in copy into "rep movsb", which takes longer to start than to copy this little. */
+static inline __attribute__((always_inline)) void d3_copy_vertex(void* to, const void* from)
+{
+    float* t = (float*)to; const float* f = (const float*)from;
+    for (int i = 0; i < 64; i += 16) {
+        const __m128 a = _mm_loadu_ps(f + i), b = _mm_loadu_ps(f + i + 4), c = _mm_loadu_ps(f + i + 8), d = _mm_loadu_ps(f + i + 12);
+        _mm_storeu_ps(t + i, a); _mm_storeu_ps(t + i + 4, b); _mm_storeu_ps(t + i + 8, c); _mm_storeu_ps(t + i + 12, d); }
+}
 static int d3_vertex_read(const rsx_state* st, u32 vi, void* out)
 {
     extern uint8_t* vm_base; extern u32 cellGcmResolveLocated(int, u32);
     if (!s_d3_vtx.ok || st != s_d3_vtx.st) return 0;
-    union { __m128 v[16]; float f[16][4]; u32 u[16][4]; } c; __builtin_memcpy_inline(&c, s_d3_vtx.base, 256);
+    union { __m128 v[16]; float f[16][4]; u32 u[16][4]; } c; d3_copy_vertex(&c, s_d3_vtx.base);
     for (int k = 0; k < s_d3_vtx.n; k++) {
         const int i = s_d3_vtx.a[k].slot, n = s_d3_vtx.a[k].count;
         if (!s_d3_vtx.a[k].type) { rsx_fetch_attrib(st, i, vi, c.f[i]); continue; }
@@ -71,6 +78,6 @@ static int d3_vertex_read(const rsx_state* st, u32 vi, void* out)
         if (s_d3_vtx.a[k].type == 2) for (int j = 0; j < n; j++) { u32 w; memcpy(&w, p + j * 4, 4); c.u[i][j] = __builtin_bswap32(w); }
         else for (int j = 0; j < n; j++) c.f[i][j] = p[j] / 255.0f;
     }
-    __builtin_memcpy_inline(out, &c, 256);
+    d3_copy_vertex(out, &c);
     return 1;
 }

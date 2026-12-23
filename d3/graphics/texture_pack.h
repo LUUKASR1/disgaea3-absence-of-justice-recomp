@@ -12,12 +12,14 @@
 #pragma once
 #include <windows.h>
 #include <atomic>
+#include <condition_variable>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <mutex>
 #include <string>
+#include <thread>
 #include <unordered_set>
 #include <vector>
 
@@ -264,8 +266,7 @@ inline const std::unordered_map<uint64_t, Entry> &pack_index() {
   return idx;
 }
 
-// RGBA8 replacement for a texture, or null. Free with std::free.
-inline uint8_t *replacement(uint64_t key, uint32_t *ow, uint32_t *oh) {
+inline uint8_t *load_replacement(uint64_t key, uint32_t *ow, uint32_t *oh) {
   const auto &idx = pack_index();
   const auto it = idx.find(key);
   if (it == idx.end()) return nullptr;
@@ -282,6 +283,35 @@ inline uint8_t *replacement(uint64_t key, uint32_t *ow, uint32_t *oh) {
   if (!px || x <= 0 || y <= 0) return nullptr;
   *ow = uint32_t(x);
   *oh = uint32_t(y);
+  return px;
+}
+
+// RGBA8 replacement for a texture, or null. Free with std::free. The files are opened by a background thread, so a new menu never
+// holds the game: until the picture is ready the answer is null with *ow = 1, and the caller asks again on the next frame.
+inline uint8_t *replacement(uint64_t key, uint32_t *ow, uint32_t *oh) {
+  *ow = *oh = 0;
+  if (!pack_index().count(key)) return nullptr;
+  struct Job { int state = 0; uint8_t *px = nullptr; uint32_t w = 0, h = 0; };   // 0 queued, 1 ready, 2 unusable
+  struct Desk { std::mutex m; std::condition_variable cv; std::unordered_map<uint64_t, Job> jobs; std::vector<uint64_t> queue; bool started = false; };
+  static Desk &d = *new Desk;                                                    // never destroyed: the thread outlives main's statics
+  std::unique_lock<std::mutex> g(d.m);
+  if (!d.started) {
+    d.started = true;
+    std::thread([] {
+      for (;;) {
+        uint64_t k;
+        { std::unique_lock<std::mutex> l(d.m); d.cv.wait(l, [] { return !d.queue.empty(); }); k = d.queue.front(); d.queue.erase(d.queue.begin()); }
+        Job j; j.px = load_replacement(k, &j.w, &j.h); j.state = j.px ? 1 : 2;
+        std::lock_guard<std::mutex> l(d.m); d.jobs[k] = j;
+      }
+    }).detach();
+  }
+  auto it = d.jobs.find(key);
+  if (it == d.jobs.end()) { d.jobs[key] = Job{}; d.queue.push_back(key); d.cv.notify_one(); *ow = 1; return nullptr; }
+  if (it->second.state == 0) { *ow = 1; return nullptr; }
+  if (it->second.state == 2) return nullptr;
+  uint8_t *px = it->second.px; *ow = it->second.w; *oh = it->second.h;
+  d.jobs.erase(it);
   return px;
 }
 

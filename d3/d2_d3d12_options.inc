@@ -68,9 +68,9 @@ constexpr int kScalePct[] = {50, 75, 100, 150, 200};
 constexpr int kScaleCount = 5;
 
 struct Config {
-    bool fullscreen = false, vsync = true;
-    unsigned width = 1280, height = 720, lang = 0;
-    bool show_fps = false;
+    bool fullscreen = true, vsync = false;                  /* the same values as padroes.h */
+    unsigned width = 1280, height = 720, lang = 1;
+    bool show_fps = true;
     bool texdump = false; // save every texture the game loads as PNG (texture pack)
     int out_idx = -1, scale_pct = -1, fsr = -1; // -1: not chosen in the game (the launcher's values stay)
     unsigned menu_page = 0; // last tab open in F1
@@ -79,10 +79,10 @@ struct Config {
     unsigned hdr = 0; // 0 off, 1..3 on (highlight expansion); on/off needs a restart (swap chain format)
     unsigned interp = 1; // extra frames: 0 off, 1 the monitor's rate, else frames per second
     unsigned wide = 0; // screen shape: 0 monitor, 1 16:9, 2 21:9, 3 32:9
-    unsigned icons = 0; // button icons: 0 follows the controller, 1 PlayStation, 2 Xbox
-    unsigned hd = 1; // sprites and textures: 0 original, 1 HD, 2 pixel perfect
+    unsigned icons = 1; // button icons: 0 follows the controller, 1 PlayStation, 2 Xbox
+    unsigned hd = 2; // sprites and textures: 0 original, 1 HD, 2 pixel perfect
     unsigned outline = 0; // black outline around the world sprites: 0 off .. 3 thick
-    unsigned sharpen = 0, scanlines = 0, crt_mask = 0, vignette = 0, vivid = 0, aa = 0; // 0 off .. 3 strong (aa: 0/1)
+    unsigned sharpen = 1, scanlines = 1, crt_mask = 0, vignette = 0, vivid = 0, aa = 0; // 0 off .. 3 strong (aa: 0/1)
     int keys[kKeys] = {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, 'Z', 'X', 'A', 'S', 'Q', 'W', '1', '2', VK_RETURN, VK_TAB, VK_F12, VK_SPACE};
 };
 
@@ -128,7 +128,7 @@ static bool is_known_key(const std::string& key)
 
 static void load_config()
 {
-    cfg.lang = (PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_PORTUGUESE) ? 0u : 1u;
+    cfg.lang = 1u;
     const std::wstring path = d2_settings_ini_path();
     if (!path.empty()) {
         std::ifstream in(std::filesystem::path(path), std::ios::binary);
@@ -783,21 +783,21 @@ static void activate(int act, int dir)
         break;
     case A_RESET:
         if (page == 1) {
-            cfg.sharpen = cfg.scanlines = cfg.crt_mask = cfg.vignette = cfg.vivid = cfg.aa = cfg.outline = 0;
-            cfg.hd = 1;
+            cfg.crt_mask = cfg.vignette = cfg.vivid = cfg.aa = cfg.outline = 0;
+            cfg.sharpen = cfg.scanlines = 1;
+            cfg.hd = 2;
             if (cfg.hdr) video_dirty = true;
             cfg.hdr = 0;
             apply_post();
         } else {
-            cfg.vsync = true;
-            cfg.show_fps = false;
+            cfg.vsync = false;
+            cfg.show_fps = true;
             cfg.wide = 0;
-            cfg.out_idx = cfg.scale_pct = cfg.fsr = -1;
+            cfg.out_idx = 2; cfg.scale_pct = 100; cfg.fsr = 0;
             video_dirty = shape_dirty = true;
-            d2_graphics_set_vsync(1);
-            if (fps_wnd) ShowWindow(fps_wnd, SW_HIDE);
-            if (cfg.fullscreen) set_fullscreen(false);
-            apply_window_size(1280, 720);
+            d2_graphics_set_vsync(0);
+            if (!cfg.fullscreen) set_fullscreen(true);
+            ensure_fps_window();
         }
         break;
     case A_KEYS_RESET:

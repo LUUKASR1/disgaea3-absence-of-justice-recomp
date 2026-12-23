@@ -22,7 +22,7 @@ static D3Snap* s_snap[2]; static u32 s_snap_n[2]; static double s_snap_at[2];
 static D3Move* s_move;
 static struct { float cur[16], prev[16]; double inv[16]; float fix[16]; u32 draws, first, order; u8 ok; } s_ip_cam[D3_IP_CAMS];
 static u32 s_ip_cams, s_ip_main, s_ip_world_n;
-static float s_ip_t[D3_IP_PASSES]; static double s_ip_phase, s_ip_T = 1.0 / 60.0, s_ip_start; static float s_ip_now = 1.0f; static int s_ip_active;
+static float s_ip_t[D3_IP_PASSES]; static double s_ip_phase, s_ip_start, s_ip_med = 1.0 / 60.0, s_ip_room = 1.0; static const double s_ip_T = 1.0 / 60.0; static float s_ip_now = 1.0f; static int s_ip_active;
 static double d3_ip_ms;                          /* time spent building and handing over the frames */
 static unsigned long long d3_ip_out;            /* frames shown, for the log and the FPS counter */
 int d2_graphics_interp(void);
@@ -182,9 +182,12 @@ static u32 d3_interp_begin(void)
     const double now = perf_now(); const u32 cur = (u32)(s_d3d.vp_parity & 1), n = s_d3d.draw_count; const double dt = now - s_snap_at[cur ^ 1];
     s_ip_start = now; s_ip_active = 0; s_ip_t[0] = 1.0f; s_snap_n[cur] = n; s_snap_at[cur] = now;
     if (!d2_graphics_interp() || !s_move || !s_present_this_frame || n < 2 || d2_game_speed() > 1.0) { s_ip_phase = 0; return 1; }
-    if (dt > 0.008 && dt < 0.05) s_ip_T += (dt - s_ip_T) * 0.05;
+    /* The game always runs at 60. Measuring its rate here closed a circle: one slow moment asked for a 4th frame, showing it held the game,
+     * and the slower game kept asking for it (42 fps until something broke the circle). The measure now only shortens our own wait. */
+    if (dt > 0.008 && dt < 0.05) s_ip_med += (dt - s_ip_med) * 0.05;
+    s_ip_room = s_ip_med > s_ip_T * 1.006 ? (s_ip_room > 0.27 ? s_ip_room - 0.02 : 0.25) : (s_ip_room < 0.996 ? s_ip_room + 0.004 : 1.0);
     /* a little under the monitor's rate: the queue never fills, so showing frames never holds the game */
-    const double hz = d3_ip_hz() * 0.996, r = 1.0 / (hz * (s_ip_T < 1.0 / 62.0 ? 1.0 / 62.0 : s_ip_T));
+    const double hz = d3_ip_hz() * 0.996, r = 1.0 / (hz * s_ip_T);
     if (hz * s_ip_T < 1.08 || (dt > 0.1 && !test) || s_snap_n[cur ^ 1] < 2) { s_ip_phase = 0; return 1; }
     d3_ip_match(cur, n, s_snap_n[cur ^ 1]);
     u32 m = 0; if (s_ip_phase <= 0 || s_ip_phase > r + 1) s_ip_phase = r;
@@ -224,7 +227,7 @@ static void d3_interp_draw(u32 d)
 static void d3_interp_pace(u32 pass, int vsync)
 {
     if (vsync || !s_ip_active || !pass) return;
-    const double at = s_ip_start + (s_ip_t[pass] - s_ip_t[0]) * s_ip_T;
+    const double at = s_ip_start + (s_ip_t[pass] - s_ip_t[0]) * s_ip_T * s_ip_room;    /* room: what is left after reading the next frame's commands */
     for (;;) { const double left = at - perf_now(); if (left <= 0) return; if (left > 0.002) Sleep(1); else SwitchToThread(); }
 }
 static void d3_interp_shader(char* hlsl, size_t cap)

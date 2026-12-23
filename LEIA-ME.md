@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao de teste 0.13
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.0.0 (estavel)
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -10,6 +10,11 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Mudancas
+1.0.0
+- Corrigido: em monitores acima de 60 Hz, uma engasgada fazia os quadros extras segurarem o proprio jogo. Sem V-Sync ele podia ficar preso em ~42 fps, em camera lenta. O calculo agora usa sempre os 60 do jogo e encurta a espera quando o quadro e pesado.
+- Instalacao nova ja vem configurada (`d3/padroes.h`): jogo e launcher em ingles, tela cheia, saida 1920x1080, V-Sync desligado, quadros extras na taxa do monitor, Pixel perfeito, nitidez e scanlines no nivel 1, contador de FPS, icones PlayStation. Quem ja tem `dados\settings.ini` mantem as proprias opcoes.
+- "Restaurar" no F1 volta para esses mesmos valores.
+
 0.13
 - Traduzidos os textos que eram imagens: narracao entre os capitulos (~200 linhas), quadrinhos da abertura, titulos dos 8 capitulos e votos da Assembleia ("Sim", "Nao", "Aprovado", "Veto!").
 - Ficam em `traducao\ptbr_imagens.d3i`, so com as diferencas. Entram na hora da leitura; os arquivos do disco nao mudam. Sem esse arquivo, ou com outro idioma, aparecem em ingles.
@@ -71,7 +76,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 
 0.4
 - Traducao PT-BR: historia inteira, finais, pos-jogo, conversas da base, menus e guias. Nomes de magias, armas, itens, classes e clubes ficam em ingles.
-- Liga sozinha com o idioma Portugues no F1. Em English, o jogo fica como no disco. A troca vale ao abrir o jogo de novo.
+- Liga com o idioma Portugues no launcher ou no F1. Em English, o jogo fica como no disco. A troca vale ao abrir o jogo de novo.
 - O disco nao e alterado: o jogo monta uma copia traduzida em `dados\traducao` na primeira abertura (57 MB).
 - Se faltar `traducao\ptbr.d3t` ao lado do executavel, o jogo abre em ingles.
 
@@ -85,6 +90,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+1.0.0: instalacao nova (launcher e jogo criam as opcoes padrao, jogo em ingles). A correcao dos ~42 fps foi conferida em simulacao com os tempos do registro de um PC a 180 Hz.
 0.13: abertura inteira com narracao e quadrinhos em portugues.
 0.12: base, menu, Status, dialogos com busto, mapa das areas, inicio de batalha e abertura do jogo, com as imagens HD ligadas em Pixel perfeito.
 0.11: recuperacao de save em quatro casos (save pendente, arquivo preso por outro programa, dois pendentes, so a copia antiga).
@@ -95,7 +101,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 Antes: titulo, saves, base, dialogos, tela cheia, filtros, batalha, traducao, backup e restauracao.
 
 ## Ainda nao testado
-Ganho de fps da 0.12 em placa de video real.
+1.0.0 em monitor de 180 Hz, com e sem V-Sync.
 Troca ao vivo do HDR (o ambiente de teste nao tem suporte).
 Quadros extras durante golpes especiais.
 HP infinito levando um golpe, velocidade x2/x3 e a tecla de acelerar, troca de teclas no launcher novo, controle e troca de pasta no launcher. fps em placa de video real, som em caixas reais, video de abertura, ultrawide em monitor real.

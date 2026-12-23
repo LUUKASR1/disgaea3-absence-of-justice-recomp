@@ -173,7 +173,7 @@ static bool portugues(const fs::path& dir)
     if (const char* e = getenv("D3_IDIOMA")) return !strcmp(e, "pt");
     std::ifstream f(dir / "settings.ini"); std::string l;
     while (std::getline(f, l)) if (l.rfind("lang=", 0) == 0) return l[5] == '0';
-    return true;
+    return false;
 }
 /* Textos que sao imagens (narracao, quadrinhos, titulos dos capitulos). ptbr_imagens.d3i: "D3IM", u32 trechos, bruto, comprimido, tamanho de
  * ANM_en.dat e de BG_en.dat no disco, zlib de {u8 arquivo, u32 desloc, u32 tam, bytes}. Os trechos entram por cima do que o jogo acabou de ler. */

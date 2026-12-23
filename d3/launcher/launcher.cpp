@@ -22,8 +22,9 @@
 #include <thread>
 #include <vector>
 #include "../d3_vidro.inc"
+#include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "0.13"
+#define D3_PORT_VERSION "1.0.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -352,7 +353,7 @@ static int preset_index()
     return 3;
 }
 /* What the game picks by itself while nothing is chosen: the language of Windows. */
-static int game_language() { return PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_PORTUGUESE ? 0 : 1; }
+static int game_language() { return 1; }     /* English until the player picks Portuguese */
 static const int kOrder[kRows] = {0, 1, 2, 3, 10, 4, 5, 6, 7, 12, 8, 9, 11};
 static void row_text(int i, std::wstring& name, std::wstring& value)
 {
@@ -791,7 +792,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
     if (auto f = (BOOL(WINAPI*)(DPI_AWARENESS_CONTEXT))(void*)GetProcAddress(GetModuleHandleW(L"user32"), "SetProcessDpiAwarenessContext")) f(DPI_AWARENESS_CONTEXT_SYSTEM_AWARE);
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED); d2glass::start();
     wchar_t me[MAX_PATH * 2] = L""; GetModuleFileNameW(nullptr, me, MAX_PATH * 2); home = fs::path(me).parent_path();
-    load_paths(); load_options();
+    load_paths(); d3_write_defaults(data_dir / L"settings.ini"); load_options();
     lang = num("launcher_lang", EN); if (lang < 0 || lang > 3) lang = EN;
     light = num("launcher_light", 0) != 0; load_art(); running = game_running(); refresh_saves();
     HDC dc = GetDC(nullptr); S = GetDeviceCaps(dc, LOGPIXELSX) / 96.0; ReleaseDC(nullptr, dc);

@@ -1,6 +1,6 @@
 # Disgaea 3: Absence of Justice (PS3, BLES00452) - port nativo para Windows
 
-Codigo-fonte do port. Repositorio **privado**. Manual, mudancas e estado dos testes: [LEIA-ME.md](LEIA-ME.md).
+**Versao estavel: 1.0.0.** Codigo-fonte do port. Repositorio **privado**. Manual, mudancas e estado dos testes: [LEIA-ME.md](LEIA-ME.md).
 
 ## O que tem aqui
 - `d3/src`, `d3/graphics`, `d3/*.inc`: ligacao com o jogo, cheats, som, traducao, renderizador D3D12 e menu F1.

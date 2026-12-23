@@ -773,6 +773,7 @@ static bool d2_standalone_start(std::string& eboot_ansi)
  * The Vulkan options panel (SYSTEM tab) and F1 in the DirectX 12 window store "api=0|1" (0 DirectX 12, 1 Vulkan)
  * in settings.ini and restart the game. The next start applies it here, before the backend is picked, so it wins
  * over the launcher's D2_GRAPHICS_API. A restarted game waits for the previous process (D2_RESTART_WAIT_PID). */
+#include "padroes.h"
 static std::wstring d2_settings_ini_path()
 {
     std::wstring dir;
@@ -787,6 +788,7 @@ static std::wstring d2_settings_ini_path()
     }
     if (dir.empty()) return std::wstring();
     CreateDirectoryW(dir.c_str(), nullptr);
+    d3_write_defaults(std::filesystem::path(dir) / L"settings.ini");
     return dir + L"\\settings.ini";
 }
 

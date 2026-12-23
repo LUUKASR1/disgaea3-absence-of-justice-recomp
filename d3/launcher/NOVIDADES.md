@@ -1,4 +1,8 @@
 # Português
+## Novidades da 1.0.0
+- Primeira versão estável.
+- Sem V-Sync em monitores de 120 Hz ou mais, o jogo podia cair para cerca de 42 fps e ficar lento. Corrigido.
+- Instalação nova já vem configurada: tela cheia em 1080p, Pixel perfeito, nitidez e scanlines leves, contador de FPS e jogo em inglês. Quem já tem o port mantém as próprias opções.
 ## Novidades da 0.13
 - Português: a narração entre os capítulos, os quadrinhos da abertura, os títulos dos capítulos e os votos da Assembleia, que eram imagens em inglês.
 ## Novidades da 0.12
@@ -22,6 +26,10 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.0.0
+- First stable version.
+- Without V-Sync on monitors of 120 Hz or more, the game could drop to about 42 fps and run slow. Fixed.
+- A new installation comes ready: 1080p full screen, Pixel perfect, light sharpening and scanlines, FPS counter and the game in English. Existing installations keep their own options.
 ## What's new in 0.13
 - Portuguese only: chapter narration, the opening comic, chapter titles and Assembly votes, which were English pictures, are now translated.
 ## What's new in 0.12
@@ -45,6 +53,10 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.0.0の新機能
+- 最初の安定版です。
+- 120Hz以上のモニターで垂直同期を切ると、約42fpsまで落ちてゲームが遅くなることがある問題を修正しました。
+- 新規インストールは設定済みです：1080pフルスクリーン、ドット表示、軽いシャープとスキャンライン、FPS表示、ゲームは英語。すでに使っている場合、設定はそのままです。
 ## 0.13の新機能
 - ポルトガル語のみ：章のナレーション、冒頭の漫画、章タイトル、議会の投票など、英語の画像だった文字を翻訳しました。
 ## 0.12の新機能
@@ -68,6 +80,10 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.0.0
+- Primera versión estable.
+- Sin V-Sync en monitores de 120 Hz o más, el juego podía bajar a unos 42 fps e ir lento. Corregido.
+- Una instalación nueva ya viene configurada: pantalla completa a 1080p, Píxel perfecto, nitidez y scanlines suaves, contador de FPS y el juego en inglés. Quien ya tiene el port conserva sus opciones.
 ## Novedades de la 0.13
 - Solo en portugués: la narración de los capítulos, el cómic inicial, los títulos y los votos de la Asamblea, que eran imágenes en inglés, ya están traducidos.
 ## Novedades de la 0.12

@@ -1,8 +1,11 @@
 # Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.1.0 (estavel)
 
 ## Primeira vez (pacote do GitHub)
-1. Ponha esta pasta ao lado de `PS3_GAME`, da sua copia do jogo (BLES00452 1.00), com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME\USRDIR`. O launcher nao decifra arquivos do disco.
-2. Abra `Disgaea3.exe` e clique em PREPARAR. Precisa de internet (cerca de 300 MB) e 5 GB livres durante o processo; no fim ficam cerca de 1 GB na pasta `preparo`.
+1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo (BLES00452 1.00):
+   - ISO: ponha ao lado do launcher, ou escolha/arraste para a janela. Ele extrai o jogo para `PORT\PS3_GAME` (cerca de 3 GB). Depois a ISO nao e mais usada.
+   - Pasta: ponha esta pasta `PORT` ao lado de `PS3_GAME`.
+   Nos dois casos, os arquivos ja decifrados `EBOOT.elf` e `NisGraphics.spu.elf` precisam estar em `PS3_GAME\USRDIR` (ou ao lado da ISO). Eles nao existem dentro da ISO, e o launcher nao decifra arquivos nem ISOs cifradas.
+2. Abra `Disgaea3.exe` e clique em PREPARAR. Precisa de internet (cerca de 300 MB) e 5 GB livres durante o processo (8 GB com a ISO); no fim ficam cerca de 1 GB na pasta `preparo`.
 3. Quando terminar, o botao vira JOGAR.
 Pode cancelar ou fechar: na proxima vez continua de onde parou. Se falhar, o motivo esta em `dados\logs\preparo-*.log`.
 
@@ -18,6 +21,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 ## Mudancas
 1.1.0
 - O launcher prepara o jogo: baixa o llvm-mingw, o CMake e o Ninja (versoes fixas, conferidas por SHA-256), aplica as alteracoes no ps3recomp, converte o codigo do seu disco e compila. Nada do jogo e baixado nem enviado.
+- Aceita a ISO do disco: acha sozinho, escolhe ou arrasta, e extrai a pasta PS3_GAME.
 - Atualizacao: com um pacote novo por cima, aparece "Atualizar o jogo", que compila so o que mudou.
 - As imagens da traducao (narracao, quadrinhos e titulos) sao desenhadas no seu PC, a partir do seu disco.
 

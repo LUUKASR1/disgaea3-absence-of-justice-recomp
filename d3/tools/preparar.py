@@ -2,7 +2,7 @@
 """Prepara o jogo no PC do jogador: baixa o compilador e o SDK, gera o codigo a partir do disco dele e compila. O launcher chama este
 arquivo e le a saida: "@@ porcento etapa detalhe" a cada avanco e "@! codigo detalhe" se algo falhar. O resto vai para o registro.
 Nada do jogo e baixado e nada e enviado. Interrompido, continua de onde parou.
-Uso: preparar.py <pasta PORT> <EBOOT.elf>"""
+Uso: preparar.py <pasta PORT> <EBOOT.elf> [copia do disco.iso]   com a ISO, a pasta PS3_GAME e extraida antes"""
 import ctypes
 import hashlib
 import json
@@ -19,12 +19,15 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from iso import Iso, IsoInvalida
+
 FONTE = Path(__file__).resolve().parents[2]            # preparo/fonte, com d3/ e ID
 PINOS = json.loads((Path(__file__).parent / "ferramentas.json").read_text())
 MB = 1 << 20
 EXTRAS = ("numpy", "pillow", "opencv-python-headless")
 WIN = os.name == "nt"
 registro = None
+inicio = 0.0                                             # parte da barra que ja foi gasta com a ISO
 
 class Falha(Exception):
     def __init__(self, codigo, detalhe=""):
@@ -36,7 +39,7 @@ def anotar(*t):
     registro.flush()
 
 def avanco(pct, etapa, detalhe=""):
-    print(f"@@ {pct:.1f} {etapa} {detalhe}", flush=True)
+    print(f"@@ {inicio + pct * (100 - inicio) / 100:.1f} {etapa} {detalhe}", flush=True)
 
 def sha(caminho):
     with open(caminho, "rb") as f:
@@ -267,8 +270,53 @@ def trocar(novo, destino):
             time.sleep(0.5)
     raise Falha("aberto", destino.name)
 
-def principal(port, elf):
+def da_iso(arquivo, usrdir):
+    """extrai PS3_GAME ao lado do launcher. Os dois .elf decifrados nao existem no disco: vem da pessoa, em USRDIR ou ao lado da ISO"""
+    global inicio
+    jogo, parte = usrdir.parent, usrdir.parent.with_name("PS3_GAME.parte")
+    if not (usrdir / "Data").is_dir():
+        avanco(0, "iso")
+        try:
+            with Iso(arquivo) as iso:
+                arqs = iso.jogo()
+                sfo = next((iso.comeco(p) for n, p in arqs.items() if n.upper() == "PARAM.SFO"), b"")
+                anotar("ISO", arquivo, iso.tamanho, len(arqs), "arquivos")
+                if iso.cifrada(arqs):
+                    raise Falha("isocifrada")
+                if b"BLES00452" not in sfo:
+                    raise Falha("isoversao")
+                tem = sum(f.stat().st_size for f in parte.rglob("*") if f.is_file()) if parte.exists() else 0
+                gb = max(0, sum(n for p in arqs.values() for _, n in p) - tem) / (1 << 30) + 0.2
+                if shutil.disk_usage(jogo.parent).free < gb * (1 << 30):
+                    raise Falha("espaco", f"{gb:.0f} GB")
+                visto = [0.0]
+                def aviso(feito, total):
+                    if time.monotonic() - visto[0] > 0.3 or feito == total:
+                        visto[0] = time.monotonic()
+                        avanco(20 * feito / total, "iso", f"{feito // MB} / {total // MB} MB")
+                iso.extrair(arqs, parte, aviso)
+        except IsoInvalida as e:
+            anotar("ISO", repr(e))
+            raise Falha("iso")
+        for f in [f for f in parte.rglob("*") if f.is_file()]:      # uma pasta PS3_GAME que ja exista fica com o que tem
+            alvo = jogo / f.relative_to(parte)
+            if not alvo.exists():
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(f, alvo)
+        shutil.rmtree(parte)
+    for nome in ("EBOOT.elf", "NisGraphics.spu.elf"):
+        for perto in (arquivo.parent, jogo.parent):
+            if not (usrdir / nome).exists() and (perto / nome).is_file():
+                shutil.copyfile(perto / nome, usrdir / nome)
+    falta = [n for n in ("EBOOT.elf", "NisGraphics.spu.elf") if not (usrdir / n).is_file()]
+    if falta:
+        raise Falha("elf", ", ".join(falta))
+    inicio = 20.0
+
+def principal(port, elf, iso):
     usrdir = elf.parent
+    if iso:
+        da_iso(iso, usrdir)
     for f in (elf, usrdir / "NisGraphics.spu.elf"):
         if not f.is_file():
             raise Falha("disco", f.name)
@@ -389,7 +437,7 @@ if __name__ == "__main__":
         ctypes.windll.kernel32.SetErrorMode(0x8003)      # um programa que quebra termina, sem janela esperando um clique
     registro = open(logs / time.strftime("preparo-%Y%m%d-%H%M%S.log"), "w", encoding="utf-8")
     try:
-        principal(port, elf)
+        principal(port, elf, Path(os.path.abspath(sys.argv[3])) if len(sys.argv) > 3 else None)
     except Falha as e:
         anotar("FALHA", e)
         print("@!", e.codigo, e.detalhe, flush=True)

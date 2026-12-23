@@ -1,6 +1,7 @@
 # Português
 ## Novidades da 1.1.0
 - O launcher prepara o jogo sozinho: baixa o compilador, converte o código do seu disco e compila neste PC. Pode ser interrompido e continua de onde parou.
+- Aceita a ISO do seu disco: ponha ao lado do launcher, escolha ou arraste para a janela. Ele extrai o jogo sozinho.
 - Quando sair uma versão nova, ele atualiza o jogo do mesmo jeito, só com o que mudou.
 ## Novidades da 1.0.0
 - Primeira versão estável.
@@ -31,6 +32,7 @@
 # English
 ## What's new in 1.1.0
 - The launcher prepares the game by itself: it downloads the compiler, converts the code from your disc and compiles it on this PC. You can stop it and it resumes where it left off.
+- It accepts your disc's ISO: put it next to the launcher, choose it or drag it onto the window. The game is extracted for you.
 - When a new version comes out, it updates the game the same way, only with what changed.
 ## What's new in 1.0.0
 - First stable version.
@@ -61,6 +63,7 @@
 # 日本語
 ## 1.1.0の新機能
 - ランチャーがゲームを自動で準備します：コンパイラをダウンロードし、ディスクのコードを変換して、このPC上でコンパイルします。中断しても続きから再開します。
+- ディスクのISOに対応：ランチャーの隣に置く、選択する、またはウィンドウにドラッグすると、自動で展開します。
 - 新しいバージョンが出たときも、変更分だけを同じ方法で更新します。
 ## 1.0.0の新機能
 - 最初の安定版です。
@@ -91,6 +94,7 @@
 # Español
 ## Novedades de la 1.1.0
 - El launcher prepara el juego por sí solo: descarga el compilador, convierte el código de tu disco y lo compila en este PC. Puedes detenerlo y continúa donde quedó.
+- Acepta la ISO de tu disco: ponla junto al launcher, elígela o arrástrala a la ventana. El juego se extrae solo.
 - Cuando salga una versión nueva, actualiza el juego igual, solo con lo que cambió.
 ## Novedades de la 1.0.0
 - Primera versión estable.

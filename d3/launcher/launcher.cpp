@@ -214,7 +214,7 @@ static bool find_game(const fs::path& base)
 {
     std::error_code ec;
     for (const fs::path& p : {base / L"PS3_GAME" / L"USRDIR" / L"EBOOT.elf", base / L"USRDIR" / L"EBOOT.elf", base / L"EBOOT.elf"})
-        if (fs::exists(p, ec)) { eboot = fs::absolute(p, ec).lexically_normal(); return true; }
+        if (fs::exists(p, ec) && fs::is_directory(p.parent_path() / L"Data", ec)) { eboot = fs::absolute(p, ec).lexically_normal(); return true; }
     return false;
 }
 static void load_paths()
@@ -512,6 +512,7 @@ static std::wstring stamp_text(const std::wstring& n)              /* saves-YYYY
 { return n.size() == 21 ? n.substr(12, 2) + L"/" + n.substr(10, 2) + L"/" + n.substr(6, 4) + L"  " + n.substr(15, 2) + L":" + n.substr(17, 2) : n; }
 
 static void pick_folder();
+static void load_art();
 #include "preparo.inc"
 static void paint(Graphics& g)
 {
@@ -548,7 +549,7 @@ static void paint(Graphics& g)
         const bool building = paint_prepare(g);
         if (!building) save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
         if (!building) pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
-        text(g, note ? status : eboot.empty() ? tPick.get() : tHint.get(), RectF(CX + 22, H - 54, CW - 44, 30), 14, note || eboot.empty() ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
+        text(g, note ? status : eboot.empty() && !need_prepare() ? tPick.get() : eboot.empty() && iso.empty() ? tPrepDrop.get() : tHint.get(), RectF(CX + 22, H - 54, CW - 44, 30), 14, note || eboot.empty() ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
         return;
     }
     text(g, nav[page]->get(), RectF(CX + 6, 18, 500, 40), 28, Color(255, 255, 255, 255).GetR() && light ? ink() : Color(255, 255, 255, 255));
@@ -679,7 +680,7 @@ static void do_shortcut()
 static void play()
 {
     if (running) return;
-    if (eboot.empty()) { pick_folder(); return; }
+    if (eboot.empty()) { if (need_prepare()) prepare(); else pick_folder(); return; }
     const fs::path exe = home / L"Disgaea3Recomp.exe"; std::error_code ec;
     if (prep.on) return;
     if (!fs::exists(exe, ec)) { if (can_prepare()) prepare(); else say(tNoExe.get()); return; }
@@ -792,6 +793,7 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
             if (status_until && GetTickCount64() > status_until) { status_until = 0; repaint(); } }
         else poll_pad();
         return 0;
+    case WM_DROPFILES: { wchar_t f[1024] = L""; DragQueryFileW((HDROP)wp, 0, f, 1024); DragFinish((HDROP)wp); if (need_prepare() && !prep.on && !use_file(f)) say(tNoFile.get()); repaint(); return 0; }
     case WM_CLOSE: if (prep.on && MessageBoxW(w, tPrepQuit.get(), L"Disgaea 3", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return 0; DestroyWindow(w); return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
     }
@@ -804,7 +806,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
     if (auto f = (BOOL(WINAPI*)(DPI_AWARENESS_CONTEXT))(void*)GetProcAddress(GetModuleHandleW(L"user32"), "SetProcessDpiAwarenessContext")) f(DPI_AWARENESS_CONTEXT_SYSTEM_AWARE);
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED); d2glass::start();
     wchar_t me[MAX_PATH * 2] = L""; GetModuleFileNameW(nullptr, me, MAX_PATH * 2); home = fs::path(me).parent_path();
-    load_paths(); d3_write_defaults(data_dir / L"settings.ini"); load_options();
+    load_paths(); if (need_prepare() && eboot.empty()) find_iso(); d3_write_defaults(data_dir / L"settings.ini"); load_options();
     lang = num("launcher_lang", EN); if (lang < 0 || lang > 3) lang = EN;
     light = num("launcher_light", 0) != 0; load_art(); running = game_running(); refresh_saves();
     HDC dc = GetDC(nullptr); S = GetDeviceCaps(dc, LOGPIXELSX) / 96.0; ReleaseDC(nullptr, dc);
@@ -813,6 +815,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
     WNDCLASSW c{}; c.lpfnWndProc = proc; c.hInstance = inst; c.hCursor = LoadCursor(nullptr, IDC_ARROW); c.hIcon = LoadIconW(inst, MAKEINTRESOURCEW(1)); c.lpszClassName = L"Disgaea3Launcher"; RegisterClassW(&c);
     const int w = (int)(W * S), h = (int)(H * S);
     wnd = CreateWindowExW(WS_EX_APPWINDOW, c.lpszClassName, L"Disgaea 3", WS_POPUP | WS_MINIMIZEBOX | WS_SYSMENU, (sw - w) / 2, (sh - h) / 2, w, h, nullptr, nullptr, inst, nullptr);
+    DragAcceptFiles(wnd, TRUE);
     if (HMODULE d = LoadLibraryW(L"dwmapi.dll")) if (auto f = (HRESULT(WINAPI*)(HWND, DWORD, LPCVOID, DWORD))(void*)GetProcAddress(d, "DwmSetWindowAttribute")) { const int round = 2; f(wnd, 33, &round, sizeof round); }
     ShowWindow(wnd, SW_SHOW); SetTimer(wnd, 1, 1000, nullptr); SetTimer(wnd, 2, 50, nullptr);
     if (num("launcher_check", 1)) check_updates();

@@ -31,11 +31,11 @@
 ### ⬇️ Instalação
 
 1. Baixe o pacote em [Releases](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest) e extraia.
-2. Ponha a pasta `PORT` ao lado da pasta `PS3_GAME` da sua cópia.
-3. Abra `Disgaea3.exe`, clique em **PREPARAR** e espere. O launcher baixa o compilador, converte o código do seu disco e compila.
+2. Ponha a ISO da sua cópia dentro da pasta `PORT`, ou arraste para o launcher. Se já tem a pasta `PS3_GAME`, deixe-a ao lado de `PORT`.
+3. Abra `Disgaea3.exe`, clique em **PREPARAR** e espere. O launcher extrai a ISO, baixa o compilador, converte o código do seu disco e compila.
 4. O botão vira **JOGAR**.
 
-**Você precisa de:** sua cópia BLES00452 1.00, com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME\USRDIR` (o projeto não decifra arquivos do disco nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres. A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
+**Você precisa de:** sua cópia BLES00452 1.00, em ISO já decifrada ou pasta, mais os arquivos decifrados `EBOOT.elf` e `NisGraphics.spu.elf` ao lado da ISO ou em `PS3_GAME\USRDIR` (eles não existem dentro da ISO; o projeto não decifra nada nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres (8 GB com a ISO). A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
 
 ### ✨ Destaques
 
@@ -116,11 +116,11 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 **Install**
 
 1. Download the package from [Releases](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest) and extract it.
-2. Put the `PORT` folder next to the `PS3_GAME` folder of your copy.
-3. Open `Disgaea3.exe`, click **PREPARE** and wait. The launcher downloads the compiler, converts the code from your disc and compiles it.
+2. Put the ISO of your copy inside the `PORT` folder, or drag it onto the launcher. If you already have the `PS3_GAME` folder, keep it next to `PORT`.
+3. Open `Disgaea3.exe`, click **PREPARE** and wait. The launcher extracts the ISO, downloads the compiler, converts the code from your disc and compiles it.
 4. The button becomes **PLAY**.
 
-**You need:** your own BLES00452 1.00 copy, with `EBOOT.elf` and `NisGraphics.spu.elf` in `PS3_GAME\USRDIR` (the project does not decrypt disc files and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space. Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
+**You need:** your own BLES00452 1.00 copy, as an already decrypted ISO or a folder, plus the decrypted files `EBOOT.elf` and `NisGraphics.spu.elf` next to the ISO or in `PS3_GAME\USRDIR` (they do not exist inside the ISO; the project decrypts nothing and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space (8 GB with the ISO). Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
 
 **Highlights**
 

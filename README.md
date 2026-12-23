@@ -6,6 +6,7 @@
 
 <p align="center">
 <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/LUUKASR1/disgaea3-absence-of-justice-recomp?style=for-the-badge&color=e0314f&label=vers%C3%A3o&display_name=tag"></a>
+<a href="https://buymeacoffee.com/LUUKASR"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-apoiar%20%2F%20support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
 <img alt="Windows" src="https://img.shields.io/badge/Windows-x64%20%C2%B7%20DirectX%2012-0078D4?style=for-the-badge&logo=windows">
 <br>
 <img alt="Europa" src="https://img.shields.io/badge/Europa-BLES00452%201.00-2554C7?style=flat-square">
@@ -104,6 +105,8 @@ Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desl
 
 Abra uma [issue](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues) com o registro mais recente de `dados\logs` e, se possível, uma captura de tela. Testes em outras placas, monitores e partes da história ajudam muito. Pull requests são bem-vindos.
 
+☕ Se quiser apoiar o trabalho, você pode me pagar um café no [Buy Me a Coffee](https://buymeacoffee.com/LUUKASR). É opcional: o projeto é gratuito e o apoio não libera jogo nem recurso extra.
+
 ### ℹ️ Sobre
 
 Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-windows), feito com ajuda de IA (direção e testes humanos). Parte do projeto de [Sean13128](https://github.com/Sean13128/disgaea-d2-recomp) e do [ps3recomp](https://github.com/sp00nznet/ps3recomp). [Créditos](THIRD_PARTY_NOTICES.md) · [Licença](LICENSE)
@@ -138,5 +141,7 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 **First run.** A new installation starts in English, full screen at 1920×1080, V-Sync off, extra frames at the monitor's rate, pixel perfect sprites, light sharpening and scanlines, and an FPS counter. Change anything in the launcher or with **F1** (**Start + Select** on a controller).
 
 **Help.** Open an [issue](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues) with the newest log from `dados\logs` and a screenshot if possible. Pull requests are welcome.
+
+**Support.** ☕ If you want to support the work, you can [buy me a coffee](https://buymeacoffee.com/LUUKASR). It is optional: the project is free, and support does not unlock any game or extra feature.
 
 **Credits.** Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-windows), made with AI assistance under human direction and testing. Based on [Sean13128's project](https://github.com/Sean13128/disgaea-d2-recomp) and [ps3recomp](https://github.com/sp00nznet/ps3recomp). See [notices](THIRD_PARTY_NOTICES.md) and [license](LICENSE).

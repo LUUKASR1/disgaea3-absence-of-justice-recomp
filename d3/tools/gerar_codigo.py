@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Gera gen/ a partir do EBOOT.elf e do NisGraphics.spu.elf do SEU disco (BLES00452 1.00). Nada disso acompanha o projeto.
 Uso, na pasta que tem d3/ e ps3recomp/:  python3 d3/tools/gerar_codigo.py <PS3_GAME/USRDIR>"""
-import hashlib
 import shutil
 import subprocess
 import sys
@@ -20,8 +19,6 @@ def main(usrdir):
             sys.exit(f"Falta {f}. O projeto nao decifra arquivos do disco.")
     if GEN.exists():
         sys.exit(f"{GEN} ja existe. Mova a pasta para gerar de novo.")
-    if hashlib.sha256(elf.read_bytes()).hexdigest() != "eb35e6164e23dbc049ecf311c1fa0e3e4bef80a2431947ec9178224b729b3f39":
-        print("Aviso: este EBOOT.elf nao e o BLES00452 1.00 testado; as correcoes podem nao encaixar.")
     rodar(SDK / "ppu_loader.py", elf, "-o", GEN / "out")
     rodar(SDK / "ppu_lifter.py", elf, "--functions", GEN / "out/EBOOT.functions.json", "--hle-stubs", GEN / "out/EBOOT.imports.json",
           "--chunk-lines", 50000, "-o", GEN / "recomp")

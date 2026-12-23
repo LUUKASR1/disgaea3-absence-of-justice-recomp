@@ -19,12 +19,14 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <sstream>
+#include <iterator>
 #include <thread>
 #include <vector>
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.0.0"
+#define D3_PORT_VERSION "1.1.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -509,6 +511,8 @@ static void save_card(Graphics& g, const SaveInfo& s, float x, float y, float w,
 static std::wstring stamp_text(const std::wstring& n)              /* saves-YYYYMMDD-HHMMSS */
 { return n.size() == 21 ? n.substr(12, 2) + L"/" + n.substr(10, 2) + L"/" + n.substr(6, 4) + L"  " + n.substr(15, 2) + L":" + n.substr(17, 2) : n; }
 
+static void pick_folder();
+#include "preparo.inc"
 static void paint(Graphics& g)
 {
     items.clear(); if (!back) make_back();
@@ -538,10 +542,12 @@ static void paint(Graphics& g)
 
     const bool note = GetTickCount64() < status_until;
     if (page == 0) {
-        if (update_ready() || news_unseen()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_ready() ? tNewer.get() + release.tag : tSeeNews.get() + widen(D3_PORT_VERSION), 15, true);
+        if (game_outdated() && !prep.on) pill(g, B_PREP, RectF(W - 16 - 380, H - 176 - 54, 380, 42), tPrepUpdate.get() + widen(D3_PORT_VERSION), 15, true, !running);
+        else if (update_ready() || news_unseen()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_ready() ? tNewer.get() + release.tag : tSeeNews.get() + widen(D3_PORT_VERSION), 15, true);
         pane(g, RectF(CX, H - 176, CW, 160), 22);
-        save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
-        pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
+        const bool building = paint_prepare(g);
+        if (!building) save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
+        if (!building) pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
         text(g, note ? status : eboot.empty() ? tPick.get() : tHint.get(), RectF(CX + 22, H - 54, CW - 44, 30), 14, note || eboot.empty() ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
         return;
     }
@@ -627,7 +633,7 @@ static void pick_folder()
         PWSTR p = nullptr;
         if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &p))) {
             const fs::path before = eboot;
-            if (!find_game(p)) say(tNoGame.get());
+            if (!find_game(p)) say(fs::exists(fs::path(p) / L"PS3_GAME" / L"USRDIR" / L"EBOOT.BIN") ? tPrepElf.get() : tNoGame.get());
             else if (!write_paths()) { eboot = before; say(std::wstring(tFail.get()) + L"Disgaea3.ini"); }
             else { load_art(); back.reset(); refresh_saves(); say(tFolderOk.get()); }
             CoTaskMemFree(p);
@@ -675,7 +681,8 @@ static void play()
     if (running) return;
     if (eboot.empty()) { pick_folder(); return; }
     const fs::path exe = home / L"Disgaea3Recomp.exe"; std::error_code ec;
-    if (!fs::exists(exe, ec)) { say(tNoExe.get()); return; }
+    if (prep.on) return;
+    if (!fs::exists(exe, ec)) { if (can_prepare()) prepare(); else say(tNoExe.get()); return; }
     std::wstring t; backup_saves(t);                                    /* a copy before every session, when something changed */
     STARTUPINFOW si{}; si.cb = sizeof si; PROCESS_INFORMATION pi{};
     if (!CreateProcessW(exe.c_str(), nullptr, nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, home.c_str(), &si, &pi)) { say(std::wstring(tFail.get()) + std::to_wstring(GetLastError())); return; }
@@ -691,6 +698,8 @@ static void act(int id, int dir)
     else if (id >= B_LANG && id < B_LANG + 4) { lang = id - B_LANG; if (!running) { load_options(); set_num("launcher_lang", lang); save_options(); } }
     else switch (id) {
     case B_PLAY: play(); break;
+    case B_PREP: prepare(); break;
+    case B_PREPCANCEL: stop_prepare(); break;
     case B_CHECK: check_updates(); break;
     case B_GET: if (update_ready()) ShellExecuteW(wnd, L"open", (kReleasePage + release.tag).c_str(), nullptr, nullptr, SW_SHOW); break;
     case B_ONSTART: if (!running) { load_options(); set_num("launcher_check", !num("launcher_check", 1)); save_options(); } break;
@@ -698,7 +707,7 @@ static void act(int id, int dir)
     case B_BACKUP: if (!running) do_backup(); break;
     case B_SAVES: open_folder(saves_dir()); break;
     case B_SHORTCUT: do_shortcut(); break;
-    case B_FOLDER: if (!running) pick_folder(); break;
+    case B_FOLDER: if (!running && !prep.on) pick_folder(); break;
     case B_SHOTS: open_shots(); break;
     case B_LOGS: open_folder(data_dir / L"logs"); break;
     case B_SHADER: if (!running) clear_shaders(); break;
@@ -706,7 +715,7 @@ static void act(int id, int dir)
     case B_KEYRESET: if (!running) { load_options(); for (int i = 0; i < kKeys; i++) put_key(i, kDefaultKeys[i]); save_options(); } break;
     case B_LIGHT: case B_DARK: light = id == B_LIGHT; if (!running) { load_options(); set_num("launcher_light", light); save_options(); } break;
     case B_MIN: ShowWindow(wnd, SW_MINIMIZE); break;
-    case B_CLOSE: DestroyWindow(wnd); return;
+    case B_CLOSE: SendMessageW(wnd, WM_CLOSE, 0, 0); return;
     }
     repaint();
 }
@@ -763,6 +772,7 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
         EndPaint(w, &ps); return 0; }
     case WM_MOUSEMOVE: { const int h = hit(lp); if (h != hot) { hot = h; repaint(); } TRACKMOUSEEVENT t{sizeof t, TME_LEAVE, w, 0}; TrackMouseEvent(&t); return 0; }
     case WM_MOUSELEAVE: hot = -1; repaint(); return 0;
+    case WM_APP + 2: { std::unique_ptr<PrepLine> l((PrepLine*)lp); prep_event(*l); return 0; }
     case WM_APP + 1: { std::unique_ptr<Release> r((Release*)lp); release = *r; repaint(); return 0; }
     case WM_MOUSEWHEEL: if (page == 5) { news_scroll = std::clamp(news_scroll - (short)HIWORD(wp) * 60.f / WHEEL_DELTA, 0.f, news_max); repaint(); return 0; }
         if (page == 3) { scroll = std::clamp(scroll - (short)HIWORD(wp) / WHEEL_DELTA, 0, std::max(0, (int)list.size() - 5)); repaint(); } return 0;
@@ -775,12 +785,14 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
     case WM_KEYDOWN: if (listening >= 0) { if (!(lp & (1 << 30))) take_key((int)wp); return 0; }
         switch (wp) { case VK_UP: move(0, -1); break; case VK_DOWN: move(0, 1); break; case VK_LEFT: move(-1, 0); break; case VK_RIGHT: move(1, 0); break;
         case VK_TAB: go(next_page(GetKeyState(VK_SHIFT) & 0x8000 ? -1 : 1)); break;
-        case VK_RETURN: case VK_SPACE: act(hot < 0 ? B_PLAY : hot, 1); break; case VK_ESCAPE: if (page) { go(0); } else DestroyWindow(w); break; } return 0;
+        case VK_RETURN: case VK_SPACE: act(hot < 0 ? B_PLAY : hot, 1); break; case VK_ESCAPE: if (page) { go(0); } else SendMessageW(w, WM_CLOSE, 0, 0); break; } return 0;
     case WM_TIMER:
         if (wp == 1) { const bool r = game_running(); if (r != running) { running = r; if (!r) { load_options(); refresh_saves(); ShowWindow(w, SW_RESTORE); SetForegroundWindow(w); } repaint(); }
+            if (prep.on) repaint();
             if (status_until && GetTickCount64() > status_until) { status_until = 0; repaint(); } }
         else poll_pad();
         return 0;
+    case WM_CLOSE: if (prep.on && MessageBoxW(w, tPrepQuit.get(), L"Disgaea 3", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return 0; DestroyWindow(w); return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
     }
     return DefWindowProcW(w, m, wp, lp);

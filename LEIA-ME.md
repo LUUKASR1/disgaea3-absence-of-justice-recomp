@@ -1,4 +1,10 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.0.0 (estavel)
+# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.1.0 (estavel)
+
+## Primeira vez (pacote do GitHub)
+1. Ponha esta pasta ao lado de `PS3_GAME`, da sua copia do jogo (BLES00452 1.00), com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME\USRDIR`. O launcher nao decifra arquivos do disco.
+2. Abra `Disgaea3.exe` e clique em PREPARAR. Precisa de internet (cerca de 300 MB) e 5 GB livres durante o processo; no fim ficam cerca de 1 GB na pasta `preparo`.
+3. Quando terminar, o botao vira JOGAR.
+Pode cancelar ou fechar: na proxima vez continua de onde parou. Se falhar, o motivo esta em `dados\logs\preparo-*.log`.
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -10,6 +16,11 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Mudancas
+1.1.0
+- O launcher prepara o jogo: baixa o llvm-mingw, o CMake e o Ninja (versoes fixas, conferidas por SHA-256), aplica as alteracoes no ps3recomp, converte o codigo do seu disco e compila. Nada do jogo e baixado nem enviado.
+- Atualizacao: com um pacote novo por cima, aparece "Atualizar o jogo", que compila so o que mudou.
+- As imagens da traducao (narracao, quadrinhos e titulos) sao desenhadas no seu PC, a partir do seu disco.
+
 1.0.0
 - Corrigido: em monitores acima de 60 Hz, uma engasgada fazia os quadros extras segurarem o proprio jogo. Sem V-Sync ele podia ficar preso em ~42 fps, em camera lenta. O calculo agora usa sempre os 60 do jogo e encurta a espera quando o quadro e pesado.
 - Instalacao nova ja vem configurada (`d3/padroes.h`): jogo e launcher em ingles, tela cheia, saida 1920x1080, V-Sync desligado, quadros extras na taxa do monitor, Pixel perfeito, nitidez e scanlines no nivel 1, contador de FPS, icones PlayStation. Quem ja tem `dados\settings.ini` mantem as proprias opcoes.

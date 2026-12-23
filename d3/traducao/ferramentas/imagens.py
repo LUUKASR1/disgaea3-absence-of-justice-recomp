@@ -1,13 +1,12 @@
 """Desenha em portugues os textos que no jogo sao imagens e grava ptbr_imagens.d3i, so com as diferencas para o disco.
 Uso: python3 imagens.py <pasta Data do disco> <saida.d3i> [pasta para conferir]
-Precisa de Pillow, numpy, opencv e das fontes livres Marcellus e Gothic A1 (npm: @fontsource/marcellus, @fontsource/gothic-a1, @fontsource/pt-serif)."""
+Precisa de Pillow, numpy e opencv. As fontes livres ficam em ../fontes."""
 import sys, os, struct, zlib, re
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI + '/..')
 from nis import nispack_ler
-FONTES = os.environ.get('FONTES', os.path.expanduser('/home/claude/fontes')) + '/node_modules/@fontsource/'
-def fonte(n, p, t): return ImageFont.truetype(f'{FONTES}{n}/files/{n}-latin-{p}-normal.woff', t)
+def fonte(n, p, t): return ImageFont.truetype(f'{AQUI}/../fontes/{n}-latin-{p}-normal.woff', t)
 DATA, SAIDA = sys.argv[1], sys.argv[2]; VER = sys.argv[3] if len(sys.argv) > 3 else None
 
 T = {}; k = None

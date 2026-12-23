@@ -2,6 +2,8 @@
 
 [English](#english)
 
+> Para jogar, use o [pacote pronto](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest): o launcher faz estes passos sozinho. Este guia é para quem quer mexer no código.
+
 Você precisa da sua cópia do jogo (BLES00452 1.00), com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME/USRDIR`. O projeto não decifra arquivos do disco nem fornece chaves.
 
 **Ferramentas:** Git, Python 3.10 ou mais novo, CMake 3.20 ou mais novo, Ninja e [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases) 20260616 (UCRT, x86_64) no `PATH`. Os comandos abaixo são para um terminal bash, no Linux ou no Git Bash. O executável oficial é compilado no Linux.
@@ -42,14 +44,18 @@ A primeira compilação demora: são cerca de 40 MB de código gerado. Se faltar
 Crie uma pasta `PORT` ao lado de `PS3_GAME`, copie `Disgaea3.exe` e `Disgaea3Recomp.exe` para ela e abra `Disgaea3.exe`.
 
 **Opcionais, que não acompanham o projeto**
-- Tradução PT-BR: gere `ptbr.d3t` e `ptbr_imagens.d3i` com as ferramentas de [`d3/traducao`](../d3/traducao) e coloque em `PORT/traducao`. Sem eles, o jogo fica em inglês.
+- Tradução PT-BR: `ptbr.d3t` vem no pacote pronto. `ptbr_imagens.d3i` sai de `python3 d3/traducao/ferramentas/imagens.py "/caminho/para/PS3_GAME/USRDIR/Data" ptbr_imagens.d3i` (precisa de numpy, Pillow e OpenCV). Os dois ficam em `PORT/traducao`. Sem eles, o jogo fica em inglês.
 - Texturas HD: monte um pacote `.d3p` com `d3/tools/empacotar_texturas.py` e coloque em `PORT/texturas`.
 
-Não distribua o executável: ele contém código convertido do jogo.
+Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
+
+**Montar o pacote do GitHub** (sem nada do jogo): `python3 d3/tools/montar_lancamento.py Disgaea3.exe ptbr.d3t LEIA-ME.md python-3.13.17-embed-amd64.zip PORT`. As versões e os SHA-256 de tudo o que o launcher baixa estão em [`ferramentas.json`](../d3/tools/ferramentas.json).
 
 ---
 
 ## English
+
+> To play, use the [ready package](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest): the launcher runs these steps for you. This guide is for working on the code.
 
 You need your own copy of the game (BLES00452 1.00), with `EBOOT.elf` and `NisGraphics.spu.elf` in `PS3_GAME/USRDIR`. The project does not decrypt disc files and does not provide keys.
 
@@ -60,4 +66,4 @@ You need your own copy of the game (BLES00452 1.00), with `EBOOT.elf` and `NisGr
 3. **Build:** run the commands of [step 3](#3-compilar). The first build is slow, with about 40 MB of generated code. Use `-j2` if you run out of memory.
 4. **Run:** create a `PORT` folder next to `PS3_GAME`, copy `Disgaea3.exe` and `Disgaea3Recomp.exe` into it and open `Disgaea3.exe`.
 
-The Portuguese translation files and HD textures are optional and not included. Do not distribute the executable: it contains converted game code.
+The Portuguese translation files and HD textures are optional and not included. Do not distribute `Disgaea3Recomp.exe`: it contains converted game code.

@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Prepara o jogo no PC do jogador: baixa o compilador e o SDK, gera o codigo a partir do disco dele e compila. O launcher chama este
+arquivo e le a saida: "@@ porcento etapa detalhe" a cada avanco e "@! codigo detalhe" se algo falhar. O resto vai para o registro.
+Nada do jogo e baixado e nada e enviado. Interrompido, continua de onde parou.
+Uso: preparar.py <pasta PORT> <EBOOT.elf>"""
+import ctypes
+import hashlib
+import json
+import os
+import re
+import shutil
+import ssl
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path
+
+FONTE = Path(__file__).resolve().parents[2]            # preparo/fonte, com d3/ e ID
+PINOS = json.loads((Path(__file__).parent / "ferramentas.json").read_text())
+MB = 1 << 20
+EXTRAS = ("numpy", "pillow", "opencv-python-headless")
+WIN = os.name == "nt"
+registro = None
+
+class Falha(Exception):
+    def __init__(self, codigo, detalhe=""):
+        super().__init__(f"{codigo} {detalhe}")
+        self.codigo, self.detalhe = codigo, detalhe
+
+def anotar(*t):
+    registro.write(" ".join(map(str, t)) + "\n")
+    registro.flush()
+
+def avanco(pct, etapa, detalhe=""):
+    print(f"@@ {pct:.1f} {etapa} {detalhe}", flush=True)
+
+def sha(caminho):
+    with open(caminho, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+def codigo_do_elf(caminho):
+    """so o que o PS3 carrega: ferramentas diferentes mudam cabecalhos do mesmo EBOOT.elf"""
+    d = Path(caminho).read_bytes()
+    if d[:4] != b"\x7fELF" or d[4] != 2:
+        return ""
+    be = lambda p, n: int.from_bytes(d[p:p + n], "big")
+    h, ini, tam, n = hashlib.sha256(), be(32, 8), be(54, 2), be(56, 2)
+    for i in range(n):
+        p = ini + i * tam
+        if be(p, 4) == 1:
+            o, v, z = be(p + 8, 8), be(p + 16, 8), be(p + 32, 8)
+            h.update(v.to_bytes(8, "big") + (d[o:o + z] if o else b""))
+    return h.hexdigest()
+
+# ---- downloads -----------------------------------------------------------------------------------------------------
+def baixar(nome, destino, feito, total, faixa):
+    p = PINOS[nome]
+    if destino.exists():
+        if "sha256" not in p or sha(destino) == p["sha256"]:
+            return
+        destino.unlink()
+    parte = destino.with_name(destino.name + ".part")
+    for tentativa in range(5):
+        tem = parte.stat().st_size if parte.exists() else 0
+        if p.get("tamanho") and tem >= p["tamanho"]:
+            tem = 0
+        if not p.get("tamanho"):
+            tem = 0                                     # sem tamanho conhecido nao da para continuar
+        cab = {"User-Agent": "Disgaea3Launcher"}
+        if tem:
+            cab["Range"] = f"bytes={tem}-"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(p["url"], headers=cab), timeout=40) as r:
+                if tem and r.status != 206:
+                    tem = 0
+                with open(parte, "ab" if tem else "wb") as f:
+                    visto = 0
+                    while bloco := r.read(256 * 1024):
+                        f.write(bloco)
+                        tem += len(bloco)
+                        if time.monotonic() - visto > 0.3:
+                            visto = time.monotonic()
+                            avanco(faixa[0] + (faixa[1] - faixa[0]) * min(1, (feito + tem) / total), "baixar", f"{(feito + tem) // MB} / {total // MB} MB")
+            if p.get("tamanho") and tem < p["tamanho"]:
+                raise OSError("download incompleto")
+            if "sha256" in p and sha(parte) != p["sha256"]:
+                parte.unlink()
+                raise OSError("conteudo diferente do esperado")
+            os.replace(parte, destino)
+            anotar("baixado", nome, tem)
+            return
+        except (OSError, urllib.error.URLError, ssl.SSLError, TimeoutError) as e:
+            anotar("download", nome, "tentativa", tentativa + 1, repr(e))
+            if getattr(e, "errno", None) == 28:
+                raise Falha("espaco")
+            time.sleep(2 * tentativa + 1)
+    raise Falha("internet", nome)
+
+def abrir(arquivo, destino, usar, raiz=True):
+    """extrai para uma pasta temporaria e so entao poe no lugar: uma parada no meio nao deixa ferramenta pela metade"""
+    if destino.exists():
+        return
+    tmp = destino.with_name(destino.name + ".tmp")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    with zipfile.ZipFile(arquivo) as z:
+        for i in z.infolist():
+            nome = i.filename.split("/", 1)[1] if raiz else i.filename
+            if not nome or nome.endswith("/") or not usar(nome):
+                continue
+            alvo = (tmp / nome).resolve()
+            if not alvo.is_relative_to(tmp.resolve()):
+                raise Falha("interno", "caminho invalido no pacote")
+            alvo.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(i) as a, open(alvo, "wb") as b:
+                shutil.copyfileobj(a, b, 1 << 20)
+    os.replace(tmp, destino)
+
+# ---- SDK -----------------------------------------------------------------------------------------------------------
+def aplicar(diff, raiz):
+    """git diff de texto, aplicado sem tolerancia: cada linha de contexto precisa bater"""
+    linhas = diff.read_bytes().split(b"\n")
+    i, n = 0, len(linhas)
+    while i < n:
+        if not linhas[i].startswith(b"diff --git "):
+            i += 1
+            continue
+        i += 1
+        novo = False
+        antes = depois = None
+        while i < n and not linhas[i].startswith((b"@@ ", b"diff --git ")):
+            novo |= linhas[i].startswith(b"new file")
+            if linhas[i].startswith(b"--- "):
+                antes = linhas[i][4:].rstrip(b"\t").decode()
+            if linhas[i].startswith(b"+++ "):
+                depois = linhas[i][4:].rstrip(b"\t").decode()
+            i += 1
+        if depois is None:
+            continue
+        alvo = raiz / depois[2:]
+        velho = [] if novo or antes == "/dev/null" else alvo.read_bytes().split(b"\n")
+        saida, pos = [], 0
+        fim_sem_quebra = False
+        while i < n and linhas[i].startswith(b"@@ "):
+            a, b, c, d = re.match(rb"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", linhas[i]).groups()
+            ini, tira, poe = int(a), int(b or 1), int(d or 1)
+            ini = ini - 1 if tira else ini
+            if novo:
+                ini = 0
+            saida += velho[pos:ini]
+            pos = ini
+            i += 1
+            while tira or poe or (i < n and linhas[i].startswith(b"\\")):
+                l = linhas[i]
+                i += 1
+                s, t = l[:1], l[1:]
+                if s == b"\\":
+                    fim_sem_quebra = ultimo in (b"+", b" ")
+                    continue
+                if s in (b" ", b""):
+                    if velho[pos] != t:
+                        raise Falha("interno", f"SDK diferente em {depois}:{pos + 1}")
+                    saida.append(t)
+                    pos, tira, poe = pos + 1, tira - 1, poe - 1
+                elif s == b"-":
+                    if velho[pos] != t:
+                        raise Falha("interno", f"SDK diferente em {depois}:{pos + 1}")
+                    pos, tira = pos + 1, tira - 1
+                else:
+                    saida.append(t)
+                    poe -= 1
+                ultimo = s or b" "
+        saida += velho[pos:]
+        if (novo or pos >= len(velho)) and not fim_sem_quebra:
+            saida.append(b"")
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        alvo.write_bytes(b"\n".join(saida))
+
+def impressao(raiz):
+    h = hashlib.sha256()
+    for f in sorted((p for p in raiz.rglob("*") if p.is_file() and "__pycache__" not in p.parts), key=lambda p: p.relative_to(raiz).as_posix()):
+        h.update(f.relative_to(raiz).as_posix().encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
+    return h.hexdigest()
+
+def preparar_sdk(base, zipe):
+    sdk, marca, diff = base / "ps3recomp", base / "ps3recomp.ok", FONTE / "d3/sdk-disgaea3.diff"
+    quero = sha(diff)
+    if sdk.exists() and marca.exists() and marca.read_text() == quero:
+        return
+    if sdk.exists():
+        shutil.rmtree(sdk)
+    abrir(zipe, sdk, lambda nome: True)
+    aplicar(diff, sdk)
+    if impressao(sdk) != PINOS["sdk"]["resultado"]:
+        shutil.rmtree(sdk)
+        zipe.unlink()
+        raise Falha("sdk")
+    marca.write_text(quero)
+
+# ---- execucao ------------------------------------------------------------------------------------------------------
+def rodar(cmd, cwd, env, linha=None, limite=None):
+    anotar(">", " ".join(map(str, cmd)))
+    p = subprocess.Popen(list(map(str, cmd)), cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         text=True, encoding="utf-8", errors="replace")
+    relogio = threading.Timer(limite, p.kill) if limite else None
+    if relogio:
+        relogio.start()
+    for l in p.stdout:
+        registro.write(l)
+        if linha:
+            linha(l)
+    registro.flush()
+    if relogio:
+        relogio.cancel()
+    return p.wait()
+
+def nucleos():
+    """arquivos de codigo gerado pedem ate ~2 GB cada um para compilar"""
+    n = os.cpu_count() or 2
+    if WIN:
+        class M(ctypes.Structure):
+            _fields_ = [("n", ctypes.c_ulong), ("carga", ctypes.c_ulong)] + [(c, ctypes.c_ulonglong) for c in "abcdefg"]
+        m = M(n=ctypes.sizeof(M))
+        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)):
+            n = min(n, max(1, int(m.a / (1 << 30) / 2)))
+    return max(1, n)
+
+def pasta_de_trabalho(port):
+    """o compilador nao lida bem com acentos nem com caminhos muito longos"""
+    serve = lambda p: str(p).isascii() and len(str(p)) < 110
+    for p in (port / "preparo", Path(os.environ.get("LOCALAPPDATA", "")) / "Disgaea3-preparo", Path(os.environ.get("SystemDrive", "C:") + "\\") / "Disgaea3-preparo"):
+        if serve(p) and p.is_absolute():
+            try:
+                p.mkdir(parents=True, exist_ok=True)
+                return p
+            except OSError:
+                pass
+    raise Falha("pasta")
+
+def espelhar(de, para):
+    """copia so o que mudou: o compilador reaproveita o resto"""
+    tem = set()
+    for f in de.rglob("*"):
+        if f.is_file() and "__pycache__" not in f.parts:
+            r = f.relative_to(de)
+            tem.add(r)
+            alvo = para / r
+            if not alvo.exists() or alvo.read_bytes() != f.read_bytes():
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, alvo)
+    for f in list(para.rglob("*")):
+        if f.is_file() and f.relative_to(para) not in tem:
+            f.unlink()
+
+def trocar(novo, destino):
+    tmp = destino.with_name(destino.name + ".novo")
+    shutil.copyfile(novo, tmp)
+    for _ in range(10):
+        try:
+            os.replace(tmp, destino)
+            return
+        except PermissionError:
+            time.sleep(0.5)
+    raise Falha("aberto", destino.name)
+
+def principal(port, elf):
+    usrdir = elf.parent
+    for f in (elf, usrdir / "NisGraphics.spu.elf"):
+        if not f.is_file():
+            raise Falha("disco", f.name)
+    if codigo_do_elf(elf) != PINOS["jogo"]["carregado"]:
+        raise Falha("versao")
+    avanco(0, "conferir")
+    base = pasta_de_trabalho(port)
+    anotar("pasta de trabalho", base, "|", os.cpu_count(), "nucleos, usando", nucleos())
+    ferr, dl = base / "ferramentas", base / "downloads"
+    ferr.mkdir(exist_ok=True)
+    dl.mkdir(exist_ok=True)
+    falta = 5 if not (base / "build").exists() else 1
+    if shutil.disk_usage(base).free < falta << 30:
+        raise Falha("espaco", f"{falta} GB")
+
+    # 1. ferramentas
+    imagens = all((usrdir / "Data" / a).exists() for a in ("ANM_en.dat", "ANM_fr.dat", "BG_en.dat", "BG_fr.dat"))
+    fora = lambda nome: not re.match(r"(i686|armv7|arm64ec|aarch64)-|python/|busybox/|bin/(i686|armv7|arm64ec|aarch64)-", nome)
+    lista = [("compilador", ferr / "llvm-mingw", fora, True), ("cmake", ferr / "cmake", lambda n: n.startswith("cmake/data/"), False),
+             ("ninja", ferr / "ninja", lambda n: n.endswith("ninja.exe"), False)]
+    if imagens:
+        lista += [(n, ferr / "py" / f"{n}-{PINOS[n]['sha256'][:8]}", lambda n: True, False) for n in EXTRAS]
+    (ferr / "py").mkdir(exist_ok=True)
+    precisa = [(n, dl / (n + ".zip")) for n, d, _, _ in lista if not d.exists()]
+    if not (base / "ps3recomp.ok").exists() or (base / "ps3recomp.ok").read_text() != sha(FONTE / "d3/sdk-disgaea3.diff"):
+        precisa.append(("sdk", dl / "sdk.zip"))
+    total = sum(PINOS[n].get("tamanho", 6 * MB) for n, _ in precisa) or 1
+    feito = 0
+    for n, z in precisa:
+        baixar(n, z, feito, total, (1, 18))
+        feito += PINOS[n].get("tamanho", 6 * MB)
+    for k, (n, d, usar, raiz) in enumerate(lista):
+        avanco(18 + 4 * k / len(lista), "extrair")
+        abrir(dl / (n + ".zip"), d, usar, raiz)
+    avanco(22, "sdk")
+    preparar_sdk(base, dl / "sdk.zip")
+    for z in dl.glob("*.zip"):
+        z.unlink()
+
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("PYTHON")}
+    env["PYTHONUTF8"] = "1"
+    achar = lambda raiz, nome: next(p for p in raiz.rglob(nome))
+    bin_ = ferr / "llvm-mingw/bin"
+    cmake, ninja = achar(ferr / "cmake", "cmake.exe"), achar(ferr / "ninja", "ninja.exe")
+    env["PATH"] = os.pathsep.join([str(bin_), str(ninja.parent), env.get("PATH", "")])
+
+    # 2. codigo do jogo
+    espelhar(FONTE / "d3", base / "d3")
+    marca, gen = base / "gen.ok", base / "gen"
+    quero = hashlib.sha256(b"".join((base / "d3/tools" / f).read_bytes() for f in ("gerar_codigo.py", "corrigir_lift.py")) + (base / "ps3recomp.ok").read_bytes()).hexdigest()
+    if not (gen.exists() and marca.exists() and marca.read_text() == quero):
+        avanco(24, "gerar")
+        if gen.exists():
+            shutil.rmtree(gen)
+        def linha(l):
+            m = re.search(r"\((\d+)%\)", l)
+            if m:
+                avanco(24 + 6 * int(m[1]) / 100, "gerar")
+        if rodar([sys.executable, base / "d3/tools/gerar_codigo.py", usrdir], base, env, linha):
+            raise Falha("gerar")
+        marca.write_text(quero)
+
+    # 3. compilar
+    avanco(31, "configurar")
+    build = base / "build"
+    barra = lambda p: str(p).replace("\\", "/")
+    flags = "-D_WIN32_WINNT=0x0A00 -fms-extensions"
+    if rodar([cmake, "-S", barra(base / "d3"), "-B", barra(build), "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_SYSTEM_NAME=Windows",
+              "-DCMAKE_MAKE_PROGRAM=" + barra(ninja), "-DPython3_EXECUTABLE=" + barra(sys.executable),
+              "-DCMAKE_C_COMPILER=" + barra(bin_ / "x86_64-w64-mingw32-clang.exe"), "-DCMAKE_CXX_COMPILER=" + barra(bin_ / "x86_64-w64-mingw32-clang++.exe"),
+              "-DCMAKE_RC_COMPILER=" + barra(bin_ / "x86_64-w64-mingw32-windres.exe"), "-DCMAKE_C_FLAGS=" + flags, "-DCMAKE_CXX_FLAGS=" + flags,
+              "-DCMAKE_EXE_LINKER_FLAGS=-static -ldxguid -ld3d12 -ldxgi -ld3dcompiler -luuid -lpthread -lxinput9_1_0"], base, env):
+        raise Falha("compilar", "cmake")
+    ultimo = [0.0]
+    def linha(l):
+        m = re.match(r"\[(\d+)/(\d+)\]", l)
+        if m and time.monotonic() - ultimo[0] > 0.2:
+            ultimo[0] = time.monotonic()
+            avanco(32 + 62 * int(m[1]) / int(m[2]), "compilar", f"{m[1]} / {m[2]}")
+    avanco(32, "compilar")
+    j = nucleos()
+    while rodar([cmake, "--build", build, "--target", "Disgaea3Recomp", "--parallel", j], base, env, linha):
+        if j == 1:
+            raise Falha("compilar")
+        j = max(1, j // 3)                              # faltou memoria? tenta com menos arquivos de cada vez
+        anotar("nova tentativa com", j)
+    exe = build / "Disgaea3Recomp.exe"
+    pronto = build / "pronto.exe"
+    if rodar([bin_ / "llvm-strip.exe", "-o", pronto, exe], base, env):
+        raise Falha("compilar", "strip")
+
+    avanco(94, "instalar")
+    trocar(pronto, port / "Disgaea3Recomp.exe")
+    (port / "preparo").mkdir(exist_ok=True)
+    (port / "preparo/pronto.txt").write_text((FONTE / "ID").read_text().strip())
+
+    # 4. narracao, quadrinhos e titulos em portugues: um extra, nunca impede o jogo
+    alvo = port / "traducao/ptbr_imagens.d3i"
+    marca = base / "imagens.ok"
+    quero = hashlib.sha256((base / "d3/traducao/ferramentas/imagens.py").read_bytes() + (base / "d3/traducao/pt/imagens.txt").read_bytes()).hexdigest()
+    if imagens and not (alvo.exists() and (not marca.exists() or marca.read_text() == quero)):
+        avanco(95, "imagens")
+        e2 = dict(env, PYTHONPATH=os.pathsep.join(str(d) for n, d, _, _ in lista if n in EXTRAS))
+        novo = base / "ptbr_imagens.d3i"
+        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens.py", usrdir / "Data", novo], base, e2, limite=600) == 0:
+            alvo.parent.mkdir(exist_ok=True)
+            trocar(novo, alvo)
+            marca.write_text(quero)
+        else:
+            anotar("imagens em portugues: nao foi possivel; o jogo segue com as originais")
+    avanco(100, "pronto")
+
+if __name__ == "__main__":
+    port, elf = Path(os.path.abspath(sys.argv[1])), Path(os.path.abspath(sys.argv[2]))
+    logs = port / "dados/logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    if WIN:
+        ctypes.windll.kernel32.SetErrorMode(0x8003)      # um programa que quebra termina, sem janela esperando um clique
+    registro = open(logs / time.strftime("preparo-%Y%m%d-%H%M%S.log"), "w", encoding="utf-8")
+    try:
+        principal(port, elf)
+    except Falha as e:
+        anotar("FALHA", e)
+        print("@!", e.codigo, e.detalhe, flush=True)
+        sys.exit(1)
+    except Exception as e:
+        import traceback
+        anotar(traceback.format_exc())
+        cheio = isinstance(e, OSError) and e.errno == 28
+        print("@!", "espaco" if cheio else "interno", "" if cheio else f"{type(e).__name__}: {e}".replace("\n", " ")[:160], flush=True)
+        sys.exit(1)

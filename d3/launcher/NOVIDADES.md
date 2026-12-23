@@ -1,4 +1,7 @@
 # Português
+## Novidades da 1.1.0
+- O launcher prepara o jogo sozinho: baixa o compilador, converte o código do seu disco e compila neste PC. Pode ser interrompido e continua de onde parou.
+- Quando sair uma versão nova, ele atualiza o jogo do mesmo jeito, só com o que mudou.
 ## Novidades da 1.0.0
 - Primeira versão estável.
 - Sem V-Sync em monitores de 120 Hz ou mais, o jogo podia cair para cerca de 42 fps e ficar lento. Corrigido.
@@ -26,6 +29,9 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.1.0
+- The launcher prepares the game by itself: it downloads the compiler, converts the code from your disc and compiles it on this PC. You can stop it and it resumes where it left off.
+- When a new version comes out, it updates the game the same way, only with what changed.
 ## What's new in 1.0.0
 - First stable version.
 - Without V-Sync on monitors of 120 Hz or more, the game could drop to about 42 fps and run slow. Fixed.
@@ -53,6 +59,9 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.1.0の新機能
+- ランチャーがゲームを自動で準備します：コンパイラをダウンロードし、ディスクのコードを変換して、このPC上でコンパイルします。中断しても続きから再開します。
+- 新しいバージョンが出たときも、変更分だけを同じ方法で更新します。
 ## 1.0.0の新機能
 - 最初の安定版です。
 - 120Hz以上のモニターで垂直同期を切ると、約42fpsまで落ちてゲームが遅くなることがある問題を修正しました。
@@ -80,6 +89,9 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.1.0
+- El launcher prepara el juego por sí solo: descarga el compilador, convierte el código de tu disco y lo compila en este PC. Puedes detenerlo y continúa donde quedó.
+- Cuando salga una versión nueva, actualiza el juego igual, solo con lo que cambió.
 ## Novedades de la 1.0.0
 - Primera versión estable.
 - Sin V-Sync en monitores de 120 Hz o más, el juego podía bajar a unos 42 fps e ir lento. Corregido.

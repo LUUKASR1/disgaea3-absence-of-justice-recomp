@@ -15,7 +15,8 @@
 </p>
 
 <p align="center">
-<a href="docs/COMPILAR.md"><b>🛠️ Compilar / Build</b></a> ·
+<a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><b>⬇️ Baixar / Download</b></a> ·
+<a href="docs/COMPILAR.md">🛠️ Compilar / Build</a> ·
 <a href="#%EF%B8%8F-galeria--gallery">🖼️ Galeria</a> ·
 <a href="LEIA-ME.md">📖 Manual</a> ·
 <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues">🐞 Reportar erro</a>
@@ -25,7 +26,16 @@
 
 ## 🇧🇷 Português
 
-> **Este repositório tem só o código-fonte.** Nenhum arquivo do jogo, firmware, chave, save ou código compilado do jogo é distribuído. Você precisa do seu próprio disco e compila o port no seu PC: [guia de compilação](docs/COMPILAR.md). Projeto independente, sem vínculo com os detentores dos direitos.
+> **Nada do jogo vem aqui:** nenhum arquivo do disco, firmware, chave, save ou código compilado do jogo. O launcher monta o jogo no seu PC, a partir da sua própria cópia. Projeto independente, sem vínculo com os detentores dos direitos.
+
+### ⬇️ Instalação
+
+1. Baixe o pacote em [Releases](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest) e extraia.
+2. Ponha a pasta `PORT` ao lado da pasta `PS3_GAME` da sua cópia.
+3. Abra `Disgaea3.exe`, clique em **PREPARAR** e espere. O launcher baixa o compilador, converte o código do seu disco e compila.
+4. O botão vira **JOGAR**.
+
+**Você precisa de:** sua cópia BLES00452 1.00, com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME\USRDIR` (o projeto não decifra arquivos do disco nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres. A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
 
 ### ✨ Destaques
 
@@ -33,7 +43,7 @@
 - 🖥️ **Imagem:** resolução nativa, resolução interna de 50% a 200%, FSR 1.0, HDR, ultrawide 21:9 e 32:9, filtros de nitidez, scanlines e CRT. Quase tudo muda sem reiniciar.
 - 🎨 **Sprites do seu jeito:** pixel perfeito, HD ou original. O port também carrega pacotes de textura.
 - 🇧🇷 **Tradução PT-BR:** história, menus, guias, narração, quadrinhos e títulos dos capítulos. Magias, armas, itens, classes e clubes ficam em inglês.
-- 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas, com troca de teclas, backup automático dos saves e aviso de versão nova.
+- 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas: prepara e atualiza o jogo, com troca de teclas, backup automático dos saves e aviso de versão nova.
 - 🧪 **Menu F1:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
 
 ### 🎮 Compatibilidade
@@ -69,7 +79,7 @@ Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desl
 
 <table>
 <tr><td align="center"><img src="docs/images/launcher-inicio.jpg" width="300"><br><sub>Início / Home</sub></td><td align="center"><img src="docs/images/launcher-video.jpg" width="300"><br><sub>Vídeo / Video</sub></td><td align="center"><img src="docs/images/launcher-controles.jpg" width="300"><br><sub>Controles / Controls</sub></td></tr>
-<tr><td align="center"><img src="docs/images/launcher-saves.jpg" width="300"><br><sub>Saves e backups</sub></td><td align="center"><img src="docs/images/launcher-novidades.jpg" width="300"><br><sub>Novidades / What's new</sub></td><td></td></tr>
+<tr><td align="center"><img src="docs/images/launcher-saves.jpg" width="300"><br><sub>Saves e backups</sub></td><td align="center"><img src="docs/images/launcher-novidades.jpg" width="300"><br><sub>Novidades / What's new</sub></td><td align="center"><img src="docs/images/launcher-preparar.jpg" width="300"><br><sub>Preparação / Preparing</sub></td></tr>
 </table>
 
 **Pacote de texturas HD / HD texture pack**
@@ -86,7 +96,7 @@ Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desl
 | [`d3/graphics`](d3/graphics) | Renderizador D3D12, quadros extras, filtros e texturas |
 | [`d3/launcher`](d3/launcher) | Launcher do Windows |
 | [`d3/traducao`](d3/traducao) | Textos PT-BR e ferramentas |
-| [`d3/tools`](d3/tools) | Geração do código a partir do seu disco e pacotes de textura |
+| [`d3/tools`](d3/tools) | Preparação automática, geração do código a partir do seu disco e pacotes de textura |
 | [`d3/sdk-disgaea3.diff`](d3/sdk-disgaea3.diff) | Alterações no SDK ps3recomp |
 
 ### 🤝 Como ajudar
@@ -101,7 +111,16 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 
 ## 🇺🇸 English
 
-> **This repository holds source code only.** No game files, firmware, keys, saves or compiled game code are distributed. You need your own disc and you build the port on your own PC: [build guide](docs/COMPILAR.md#english). Independent project, not affiliated with the rights holders.
+> **Nothing from the game is included:** no disc files, firmware, keys, saves or compiled game code. The launcher builds the game on your PC from your own copy. Independent project, not affiliated with the rights holders.
+
+**Install**
+
+1. Download the package from [Releases](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest) and extract it.
+2. Put the `PORT` folder next to the `PS3_GAME` folder of your copy.
+3. Open `Disgaea3.exe`, click **PREPARE** and wait. The launcher downloads the compiler, converts the code from your disc and compiles it.
+4. The button becomes **PLAY**.
+
+**You need:** your own BLES00452 1.00 copy, with `EBOOT.elf` and `NisGraphics.spu.elf` in `PS3_GAME\USRDIR` (the project does not decrypt disc files and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space. Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
 
 **Highlights**
 
@@ -109,7 +128,7 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 - 🖥️ **Picture:** native resolution, 50% to 200% internal resolution, FSR 1.0, HDR, 21:9 and 32:9 ultrawide, sharpening, scanlines and CRT filters. Almost everything changes without a restart.
 - 🎨 **Sprites your way:** pixel perfect, HD or original, plus texture pack support.
 - 🇧🇷 **Brazilian Portuguese translation** of the story, menus, guides, narration, comic pages and chapter titles.
-- 🚀 **Glass launcher**, light or dark, in four languages, with key binding, automatic save backups and a new version notice.
+- 🚀 **Glass launcher**, light or dark, in four languages: it prepares and updates the game, with key binding, automatic save backups and a new version notice.
 - 🧪 **F1 menu:** video, filters, keys, game speed, cheats and a character editor.
 
 **Compatibility.** Europe BLES00452 1.00 works. Other regions and updates are untested. DLC does not work with this version of the game. Tested on Windows with an RTX 5070 and a 180 Hz monitor.

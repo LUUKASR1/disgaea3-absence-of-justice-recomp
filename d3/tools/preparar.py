@@ -480,10 +480,10 @@ def principal(port, elf, iso, hd, so_hd):
     quero = hashlib.sha256((base / "d3/traducao/ferramentas/imagens.py").read_bytes() + (base / "d3/traducao/pt/imagens.txt").read_bytes()).hexdigest()
     if imagens and not (alvo.exists() and (not marca.exists() or marca.read_text() == quero)):
         avanco(95, "imagens")
-        novo = base / "ptbr_imagens.d3i"
-        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens.py", usrdir / "Data", novo], base, com_extras, limite=600) == 0:
+        feito = base / "ptbr_imagens.d3i"
+        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens.py", usrdir / "Data", feito], base, com_extras, limite=600) == 0:
             alvo.parent.mkdir(exist_ok=True)
-            trocar(novo, alvo)
+            trocar(feito, alvo)
             marca.write_text(quero)
         else:
             anotar("imagens em portugues: nao foi possivel; o jogo segue com as originais")

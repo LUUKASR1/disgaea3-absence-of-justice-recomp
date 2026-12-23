@@ -5,7 +5,7 @@
 <a href="#-português">Português</a> · <a href="#-english">English</a></p>
 
 <p align="center">
-<a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/LUUKASR1/disgaea3-absence-of-justice-recomp?style=for-the-badge&color=e0314f&label=vers%C3%A3o"></a>
+<a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/LUUKASR1/disgaea3-absence-of-justice-recomp?style=for-the-badge&color=e0314f&label=vers%C3%A3o&display_name=tag"></a>
 <img alt="Windows" src="https://img.shields.io/badge/Windows-x64%20%C2%B7%20DirectX%2012-0078D4?style=for-the-badge&logo=windows">
 <br>
 <img alt="Europa" src="https://img.shields.io/badge/Europa-BLES00452%201.00-2554C7?style=flat-square">

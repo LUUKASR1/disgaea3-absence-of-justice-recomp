@@ -28,6 +28,12 @@ static const T4
     tHdFail{{L"Não deu para criar as imagens em HD (a placa precisa de Vulkan). O jogo funciona com as originais.", L"The HD pictures could not be made (the GPU needs Vulkan). The game works with the original ones.",
              L"HD画像を作成できませんでした（Vulkan対応GPUが必要）。元の画像で遊べます。", L"No se pudieron crear las imágenes en HD (la GPU necesita Vulkan). El juego funciona con las originales."}},
     tHdPack{{L"Para criar as imagens, use a pasta PORT do pacote do GitHub.", L"To make the pictures, use the PORT folder of the GitHub package.", L"画像の作成にはGitHubパッケージのPORTフォルダーが必要です。", L"Para crear las imágenes, usa la carpeta PORT del paquete de GitHub."}},
+    tPack{{L"Pack de sprites do Vita3K", L"Vita3K sprite pack", L"Vita3Kのスプライトパック", L"Pack de sprites de Vita3K"}},
+    tPackAdd{{L"Opcional: escolha o .zip ou .rar (PCSB00098)", L"Optional: choose the .zip or .rar (PCSB00098)", L"任意：.zipまたは.rarを選択（PCSB00098）", L"Opcional: elige el .zip o .rar (PCSB00098)"}},
+    tPackDone{{L"Pronto. Ligue ou desligue em F1 > Vídeo", L"Ready. Switch it in F1 > Video", L"準備済み（F1 > ビデオで切替）", L"Listo. Actívalo en F1 > Vídeo"}},
+    tPackPick{{L"Escolha o pack de texturas do Disgaea 3 para o Vita3K", L"Choose the Disgaea 3 texture pack for Vita3K", L"Vita3K用ディスガイア3テクスチャパックを選択", L"Elige el pack de texturas de Disgaea 3 para Vita3K"}},
+    tPackBad{{L"Não consegui abrir esse arquivo. Se for .rar, extraia e compacte a pasta em .zip.", L"That file could not be opened. If it is a .rar, extract it and pack the folder as a .zip.", L"ファイルを開けませんでした。.rarの場合は展開して.zipにしてください。", L"No se pudo abrir ese archivo. Si es un .rar, extráelo y comprime la carpeta en .zip."}},
+    tPackNone{{L"Esse pack não tem sprites do Disgaea 3 para o Vita3K (PCSB00098).", L"That pack has no Disgaea 3 sprites for Vita3K (PCSB00098).", L"このパックにはディスガイア3（PCSB00098）のスプライトがありません。", L"Ese pack no tiene sprites de Disgaea 3 para Vita3K (PCSB00098)."}},
     tPrepFile{{L"Escolha a ISO do seu disco ou o EBOOT.elf", L"Choose your disc's ISO or EBOOT.elf", L"ディスクのISOまたはEBOOT.elfを選択", L"Elige la ISO de tu disco o el EBOOT.elf"}},
     tPrepIso{{L"Encontrei a ISO do jogo. Ela é extraída aqui (cerca de 3 GB) e o jogo é montado neste PC. Baixa cerca de 300 MB.",
               L"Found the game's ISO. It is extracted here (about 3 GB) and the game is built on this PC. It downloads about 300 MB.",
@@ -46,6 +52,7 @@ static const PrepName kPrepStep[] = {
     {"configurar", {{L"Configurando", L"Configuring", L"設定中", L"Configurando"}}},
     {"compilar", {{L"Compilando. É a parte mais demorada", L"Compiling. This is the longest part", L"コンパイル中（最も時間がかかります）", L"Compilando. Es la parte más larga"}}},
     {"imagens", {{L"Desenhando os textos em português", L"Drawing the Portuguese texts", L"ポルトガル語の画像を作成中", L"Dibujando los textos en portugués"}}},
+    {"pack", {{L"Preparando o pack de sprites", L"Preparing the sprite pack", L"スプライトパックを準備中", L"Preparando el pack de sprites"}}},
     {"hd", {{L"Ampliando as imagens em HD com a sua placa", L"Enlarging the HD pictures with your GPU", L"GPUでHD画像を作成中", L"Ampliando las imágenes en HD con tu GPU"}}},
     {"instalar", {{L"Finalizando", L"Finishing", L"仕上げ中", L"Finalizando"}}}};
 static const PrepName kPrepFail[] = {
@@ -62,7 +69,7 @@ static const PrepName kPrepFail[] = {
     {"aberto", {{L"Feche o jogo e tente de novo: ", L"Close the game and try again: ", L"ゲームを終了して再試行してください：", L"Cierra el juego e inténtalo de nuevo: "}}},
     {"pasta", {{L"Não consegui criar a pasta de trabalho.", L"Could not create the working folder.", L"作業フォルダーを作成できませんでした。", L"No se pudo crear la carpeta de trabajo."}}},
     {"", {{L"A preparação falhou. O motivo está em Extras > Relatórios.", L"The preparation failed. The reason is in Extras > Logs.", L"準備に失敗しました。原因は「その他」>「ログ」にあります。", L"La preparación falló. El motivo está en Extras > Registros."}}}};
-enum { B_PREP = 54, B_PREPCANCEL, B_HD, B_HDWANT };
+enum { B_PREP = 54, B_PREPCANCEL, B_HD, B_HDWANT, B_PACK };
 
 static struct { bool on = false, stopped = false; float pct = 0; std::string step, detail, fail; HANDLE job = nullptr; ULONGLONG since = 0; } prep;
 
@@ -158,6 +165,7 @@ static DWORD WINAPI prep_reader(LPVOID arg)
     CloseHandle(h[0]); CloseHandle(h[1]); delete[] h;
     PostMessageW(wnd, WM_APP + 2, 0, (LPARAM)new PrepLine{true, code, {}}); return 0;
 }
+static void run_python(const wchar_t* script, const std::wstring& args, const char* step);
 static void prepare(bool only_hd = false)
 {
     if (prep.on || running) return;
@@ -166,20 +174,24 @@ static void prepare(bool only_hd = false)
     if (eboot.empty() && !find_game(home)) find_game(home.parent_path());
     if (eboot.empty()) { find_iso(); if (iso.empty() && !pick_file()) return; }
     const bool from_iso = eboot.empty(); const fs::path elf = from_iso ? home / L"PS3_GAME" / L"USRDIR" / L"EBOOT.elf" : eboot;
+    run_python(L"preparar.py", L". \"" + elf.wstring() + L"\"" + (from_iso ? L" \"" + iso.wstring() + L"\"" : L"") + (only_hd ? L" --so-hd" : num("launcher_hd", 0) ? L" --hd" : L""), "conferir");
+}
+static void run_python(const wchar_t* tool, const std::wstring& args, const char* step)
+{
     SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE}; HANDLE r = nullptr, w = nullptr, nul = CreateFileW(L"NUL", GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, &sa, OPEN_EXISTING, 0, nullptr);
     if (!CreatePipe(&r, &w, &sa, 0)) { CloseHandle(nul); say(tFail.get()); return; }
     SetHandleInformation(r, HANDLE_FLAG_INHERIT, 0);
     for (auto v : {L"PYTHONHOME", L"PYTHONPATH", L"PYTHONSTARTUP"}) SetEnvironmentVariableW(v, nullptr);
     STARTUPINFOW si{}; si.cb = sizeof si; si.dwFlags = STARTF_USESTDHANDLES; si.hStdInput = nul; si.hStdOutput = si.hStdError = w; PROCESS_INFORMATION pi{};
-    const fs::path py = home / L"preparo" / L"python" / L"python.exe", script = home / L"preparo" / L"fonte" / L"d3" / L"tools" / L"preparar.py";
-    std::wstring cmd = L"\"" + py.wstring() + L"\" -X utf8 \"" + script.wstring() + L"\" . \"" + elf.wstring() + L"\"" + (from_iso ? L" \"" + iso.wstring() + L"\"" : L"") + (only_hd ? L" --so-hd" : num("launcher_hd", 0) ? L" --hd" : L"");
+    const fs::path py = home / L"preparo" / L"python" / L"python.exe", script = home / L"preparo" / L"fonte" / L"d3" / L"tools" / tool;
+    std::wstring cmd = L"\"" + py.wstring() + L"\" -X utf8 \"" + script.wstring() + L"\" " + args;
     HANDLE job = CreateJobObjectW(nullptr, nullptr); JOBOBJECT_EXTENDED_LIMIT_INFORMATION li{}; li.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
     SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof li);
     const BOOL ok = CreateProcessW(py.c_str(), &cmd[0], nullptr, nullptr, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED | BELOW_NORMAL_PRIORITY_CLASS, nullptr, home.c_str(), &si, &pi);
     const DWORD error = GetLastError(); CloseHandle(w); CloseHandle(nul);
     if (!ok) { CloseHandle(r); CloseHandle(job); say(tFail.get() + std::to_wstring(error)); return; }
     AssignProcessToJobObject(job, pi.hProcess); ResumeThread(pi.hThread); CloseHandle(pi.hThread);
-    prep = {}; prep.on = true; prep.step = "conferir"; prep.job = job; prep.since = GetTickCount64(); status_until = 0;
+    prep = {}; prep.on = true; prep.step = step; prep.job = job; prep.since = GetTickCount64(); status_until = 0;
     SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED);                    /* the PC does not go to sleep half way */
     CloseHandle(CreateThread(nullptr, 0, prep_reader, new HANDLE[2]{r, pi.hProcess}, 0, nullptr));
     page = 0; hot = -1; repaint();
@@ -188,6 +200,28 @@ static void make_hd()
 {
     if (prep.on || running) return;
     if (have_hd()) say(tHdDone.get()); else if (!can_prepare() || eboot.empty() || !game_built()) say(!can_prepare() ? tHdPack.get() : tPick.get()); else prepare(true);
+}
+static bool have_pack() { std::error_code ec; return fs::exists(home / L"texturas" / L"vita.d3p", ec); }
+/* A texture pack made for the Vita game: it is not ours and does not come with the port, so the player picks the file. */
+static void make_pack(fs::path p = {})
+{
+    if (prep.on || running) return;
+    if (!can_prepare()) { say(tHdPack.get()); return; }
+    if (p.empty()) {
+        IFileOpenDialog* d = nullptr;
+        if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&d)))) return;
+        const COMDLG_FILTERSPEC types[] = {{L"PCSB00098 (*.zip, *.rar, *.7z)", L"*.zip;*.rar;*.7z"}};
+        DWORD o = 0; d->GetOptions(&o); d->SetOptions(o | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST); d->SetTitle(tPackPick.get()); d->SetFileTypes(1, types);
+        IShellItem* it = nullptr; PWSTR w = nullptr;
+        if (SUCCEEDED(d->Show(wnd)) && SUCCEEDED(d->GetResult(&it))) { if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &w))) { p = w; CoTaskMemFree(w); } it->Release(); }
+        d->Release(); if (p.empty()) return;
+    }
+    run_python(L"pack_vita.py", L"\"" + p.wstring() + L"\" texturas", "pack");
+}
+static bool is_pack(const fs::path& p)
+{
+    std::wstring n = p.filename().wstring(), e = p.extension().wstring(); for (auto& c : n) c = (wchar_t)towupper(c); for (auto& c : e) c = (wchar_t)towlower(c);
+    return (e == L".zip" || e == L".rar" || e == L".7z") && n.find(L"PCS") != std::wstring::npos;
 }
 static void stop_prepare() { if (prep.on) { prep.stopped = true; TerminateJobObject(prep.job, 1); } }
 static std::wstring prep_text(const PrepName* t, size_t n, const std::string& id)
@@ -205,6 +239,7 @@ static void prep_event(const PrepLine& l)
         if (!eboot.empty()) write_paths();                               /* the build may have changed which saves folder is used */
         prep.on = false; CloseHandle(prep.job); prep.job = nullptr; SetThreadExecutionState(ES_CONTINUOUS); FLASHWINFO f{sizeof f, wnd, FLASHW_ALL | FLASHW_TIMERNOFG, 0, 0}; FlashWindowEx(&f);
         if (prep.stopped) { prep.fail.clear(); say(tPrepStopped.get()); }
+        else if (prep.step == "pack") { say(l.code == 0 ? tPackDone.get() : prep.fail == "pacotevazio" ? tPackNone.get() : tPackBad.get()); if (l.code) status_until += 12000; prep.fail.clear(); }
         else if (prep.fail == "hd") { prep.fail.clear(); refresh_saves(); say(tHdFail.get()); status_until += 20000; }
         else if (l.code == 0 && game_built()) { write_paths(); prep.fail.clear(); refresh_saves(); say(tPrepDone.get()); }
         else if (prep.fail.empty()) prep.fail = "interno";

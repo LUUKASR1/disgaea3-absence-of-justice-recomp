@@ -236,11 +236,13 @@ template <class F> inline void each_file(const std::string &dir, const char *mas
   FindClose(h);
 }
 
+inline bool &sprite_pack() { static bool there = false; return there; }   // a pack made by tools/pack_vita.py was found
 inline const std::unordered_map<uint64_t, Entry> &pack_index() {
   static const std::unordered_map<uint64_t, Entry> idx = [] {
     std::unordered_map<uint64_t, Entry> m;
     const std::string packs = program_dir() + "\\texturas", loose = pack_dir();
     each_file(packs, "*.d3p", [&](const std::string &name) {
+      if (name == "vita.d3p") sprite_pack() = true;
       const std::string path = packs + "\\" + name;
       std::FILE *f = std::fopen(path.c_str(), "rb");
       if (!f) return;

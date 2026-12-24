@@ -196,14 +196,22 @@ def preparar_sdk(base, zipe):
     quero = sha(diff)
     if sdk.exists() and marca.exists() and marca.read_text() == quero:
         return
-    if sdk.exists():
-        shutil.rmtree(sdk)
-    abrir(zipe, sdk, lambda nome: True)
-    aplicar(diff, sdk)
-    if impressao(sdk) != PINOS["sdk"]["resultado"]:
-        shutil.rmtree(sdk)
+    novo = base / "ps3recomp.novo"
+    if novo.exists():
+        shutil.rmtree(novo)
+    abrir(zipe, novo, lambda nome: True)
+    aplicar(diff, novo)
+    if impressao(novo) != PINOS["sdk"]["resultado"]:
+        shutil.rmtree(novo)
         zipe.unlink()
         raise Falha("sdk")
+    if sdk.exists():                                         # o que nao mudou guarda a data, para nao recompilar o jogo inteiro
+        for f in novo.rglob("*"):
+            v = sdk / f.relative_to(novo)
+            if f.is_file() and v.is_file() and v.stat().st_size == f.stat().st_size and v.read_bytes() == f.read_bytes():
+                os.utime(f, ns=(v.stat().st_atime_ns, v.stat().st_mtime_ns))
+        shutil.rmtree(sdk)
+    novo.rename(sdk)
     marca.write_text(quero)
 
 # ---- execucao ------------------------------------------------------------------------------------------------------

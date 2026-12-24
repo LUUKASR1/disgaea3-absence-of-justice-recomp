@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.4.0"
+#define D3_PORT_VERSION "1.5.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -83,6 +83,7 @@ static const T4
     tP2{{L"Recomendado", L"Recommended", L"おすすめ", L"Recomendado"}},
     tP3{{L"Máximo", L"Maximum", L"最高", L"Máximo"}},
     tP4{{L"Personalizado", L"Custom", L"カスタム", L"Personalizado"}},
+    tMouse{{L"Mouse no jogo", L"Mouse in the game", L"マウス操作", L"Ratón en el juego"}},
     tIcons{{L"Ícones dos botões", L"Button icons", L"ボタン表示", L"Iconos de botones"}},
     tAutoIcons{{L"Automático", L"Automatic", L"自動", L"Automático"}},
     tKeyHead{{L"Clique em um botão e aperte a tecla nova. No controle, tudo já funciona sem configurar.",
@@ -348,7 +349,7 @@ static int next_page(int step) { for (int i = 0; i < kPages; i++) if (kNav[i] ==
 struct Item { int id; RectF r; };
 static std::vector<Item> items;
 enum { B_PLAY = 1, B_BACKUP, B_SAVES, B_SHORTCUT, B_FOLDER, B_SHOTS, B_LOGS, B_SHADER, B_GUIDE, B_KEYRESET, B_LANG = 20, B_LIGHT = 26, B_DARK, B_MIN = 30, B_CLOSE, B_PAGE = 40, B_KEY = 60, B_ROW = 100, B_USE = 200 };
-constexpr int kRows = 13, kKeys = 16;
+constexpr int kRows = 14, kKeys = 16;
 static const int kResH[5] = {720, 900, 1080, 1440, 2160}, kResW[5] = {1280, 1600, 1920, 2560, 3840}, kPct[5] = {50, 75, 100, 150, 200};
 static const int kDefaultKeys[kKeys] = {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, 'Z', 'X', 'A', 'S', 'Q', 'W', '1', '2', VK_RETURN, VK_TAB, VK_F12, VK_SPACE};
 
@@ -376,7 +377,7 @@ static int preset_index()
 }
 /* What the game picks by itself while nothing is chosen: the language of Windows. */
 static int game_language() { return 1; }     /* English until the player picks Portuguese */
-static const int kOrder[kRows] = {0, 1, 2, 3, 10, 4, 5, 6, 7, 12, 8, 9, 11};
+static const int kOrder[kRows] = {0, 1, 2, 3, 10, 4, 5, 6, 7, 12, 8, 13, 9, 11};
 static void row_text(int i, std::wstring& name, std::wstring& value)
 {
     wchar_t b[64];
@@ -390,6 +391,7 @@ static void row_text(int i, std::wstring& name, std::wstring& value)
     case 6: { name = tSprites.get(); const int h = num("hd", 1); value = h == 1 ? L"HD" : h == 2 ? tPixel.get() : L"Original"; break; }
     case 7: { name = tFilter.get(); const T4* f[5] = {&tNone, &tSoft, &tScan, &tCrt, &tCustom}; value = f[filter_index()]->get(); break; }
     case 8: { name = tIcons.get(); const int k = num("icons", 0); value = k == 1 ? L"PlayStation" : k == 2 ? L"Xbox" : tAutoIcons.get(); break; }
+    case 13: name = tMouse.get(); value = num("mouse", 1) ? tOn.get() : tOff.get(); break;
     case 9: name = tVsync.get(); value = num("vsync", 1) ? tOn.get() : tOff.get(); break;
     case 10: { name = tShape.get(); const int k = num("wide", 0); value = k == 1 ? L"16:9" : k == 2 ? L"21:9" : k == 3 ? L"32:9" : tAuto.get(); break; }
     case 12: { name = tSmooth.get(); const int k = num("interp", 1); if (k == 0) value = tOff.get(); else if (k == 1) value = tAuto.get(); else { swprintf(b, 64, L"%d fps", k); value = b; } break; }
@@ -412,6 +414,7 @@ static void row_change(int i, int d)
     case 7: { const int n = filter_index(), k = n > 3 ? (d > 0 ? 0 : 3) : (n + d + 4) % 4;
               set_num("scanlines", kFilters[k][0]); set_num("crtmask", kFilters[k][1]); set_num("vignette", kFilters[k][2]); break; }
     case 8: set_num("icons", (num("icons", 0) + d + 3) % 3); break;
+    case 13: set_num("mouse", !num("mouse", 1)); break;
     case 9: set_num("vsync", !num("vsync", 1)); break;
     case 10: set_num("wide", (num("wide", 0) + d + 4) % 4); break;
     case 12: { static const int rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int j = 0; j < 6; j++) if (rate[j] == num("interp", 1)) k = j; set_num("interp", rate[(k + d + 6) % 6]); break; }
@@ -577,7 +580,7 @@ static void paint(Graphics& g)
     float bottom = H - 16 - 42; text(g, note ? status : tHint.get(), RectF(CX + 22, bottom, CW - 44, 34), 14, note ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
 
     if (page == 1) for (int i = 0; i < kRows; i++) {
-        RectF r(CX + 12, 76 + i * 40.0f, CW - 24, 38); const bool h = add(B_ROW + i, r); std::wstring n, v; row_text(kOrder[i], n, v);
+        RectF r(CX + 12, 74 + i * 37.4f, CW - 24, 35); const bool h = add(B_ROW + i, r); std::wstring n, v; row_text(kOrder[i], n, v);
         soft_box(g, r, 12, h && !running);
         text(g, n, RectF(r.X + 18, r.Y, 340, r.Height), 16, running ? ink2() : ink());
         text(g, v, RectF(r.X + r.Width - 340, r.Y, 280, r.Height), 16, running ? ink2() : accent(), StringAlignmentCenter);
@@ -617,11 +620,11 @@ static void paint(Graphics& g)
         if (news_max > 0) { const float th = area.Height * area.Height / total; SolidBrush b(Color(light ? 120 : 110, light ? 90 : 255, light ? 60 : 255, light ? 120 : 255)); GraphicsPath p; d2glass::shape(p, RectF(CX + CW - 13, area.Y + (area.Height - th) * news_scroll / news_max, 4, th), 2); g.FillPath(&b, &p); }
     }
     else {
-        const struct { int id; const T4 *t, *d; } kTools[8] = {{B_SHORTCUT, &tShortcut, &tShortcutD}, {B_FOLDER, &tFolder, &tFolderD}, {B_SHOTS, &tShots, &tShotsD}, {B_SAVES, &tSaves, &tSavesD},
-            {B_SHADER, &tShader, &tShaderD}, {B_LOGS, &tLogs, &tLogsD}, {B_GUIDE, &tGuide, &tGuideD}, {B_HD, &tHd, have_hd() ? &tHdDone : &tHdAdd}};
+        const struct { int id; const T4 *t, *d; } kTools[9] = {{B_SHORTCUT, &tShortcut, &tShortcutD}, {B_FOLDER, &tFolder, &tFolderD}, {B_SHOTS, &tShots, &tShotsD}, {B_SAVES, &tSaves, &tSavesD},
+            {B_SHADER, &tShader, &tShaderD}, {B_LOGS, &tLogs, &tLogsD}, {B_GUIDE, &tGuide, &tGuideD}, {B_HD, &tHd, have_hd() ? &tHdDone : &tHdAdd}, {B_PACK, &tPack, have_pack() ? &tPackDone : &tPackAdd}};
         const float w = (CW - 24 - 10) / 2;
-        for (int i = 0; i < 8; i++) { RectF r(CX + 12 + (i & 1) * (w + 10), 78 + (i >> 1) * 84.0f, w, 76); const bool h = add(kTools[i].id, r); soft_box(g, r, 14, h);
-            text(g, kTools[i].t->get(), RectF(r.X + 18, r.Y + 12, w - 36, 26), 16, h ? accent() : ink()); text(g, kTools[i].d->get(), RectF(r.X + 18, r.Y + 38, w - 36, 24), 13, ink2(), StringAlignmentNear, FontStyleRegular); }
+        for (int i = 0; i < 9; i++) { RectF r(CX + 12 + (i & 1) * (w + 10), 78 + (i >> 1) * 68.0f, w, 61); const bool h = add(kTools[i].id, r); soft_box(g, r, 14, h);
+            text(g, kTools[i].t->get(), RectF(r.X + 18, r.Y + 6, w - 36, 26), 16, h ? accent() : ink()); text(g, kTools[i].d->get(), RectF(r.X + 18, r.Y + 31, w - 36, 24), 13, ink2(), StringAlignmentNear, FontStyleRegular); }
         std::error_code ec; text(g, tCheck.get(), RectF(CX + 22, 424, 300, 28), 17, ink());
         const std::pair<const T4*, bool> state[3] = {{&tDisc, !eboot.empty()}, {&tTr, has_translation()}, {&tFaces, fs::exists(home / L"texturas" / L"retratos.d3p", ec)}};
         for (int i = 0; i < 3; i++) { const float x = CX + 22 + i * 256.0f; Pen p(state[i].second ? Color(255, 88, 214, 141) : Color(255, 240, 150, 90), 2.6f); p.SetStartCap(LineCapRound); p.SetEndCap(LineCapRound);
@@ -721,6 +724,7 @@ static void act(int id, int dir)
     case B_PLAY: play(); break;
     case B_PREP: prepare(); break;
     case B_HD: make_hd(); break;
+    case B_PACK: make_pack(); break;
     case B_HDWANT: if (!running) { load_options(); set_num("launcher_hd", !num("launcher_hd", 0)); save_options(); } break;
     case B_PREPCANCEL: stop_prepare(); break;
     case B_CHECK: check_updates(); break;
@@ -815,7 +819,7 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
             if (status_until && GetTickCount64() > status_until) { status_until = 0; repaint(); } }
         else poll_pad();
         return 0;
-    case WM_DROPFILES: { wchar_t f[1024] = L""; DragQueryFileW((HDROP)wp, 0, f, 1024); DragFinish((HDROP)wp); if (need_prepare() && !prep.on && !use_file(f)) say(tNoFile.get()); repaint(); return 0; }
+    case WM_DROPFILES: { wchar_t f[1024] = L""; DragQueryFileW((HDROP)wp, 0, f, 1024); DragFinish((HDROP)wp); if (is_pack(f)) { if (game_built()) make_pack(f); } else if (need_prepare() && !prep.on && !use_file(f)) say(tNoFile.get()); repaint(); return 0; }
     case WM_CLOSE: if (prep.on && MessageBoxW(w, tPrepQuit.get(), L"Disgaea 3", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return 0; DestroyWindow(w); return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
     }

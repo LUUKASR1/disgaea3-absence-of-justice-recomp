@@ -17,6 +17,20 @@ static const char* const d3_hd_source_sprite =
     "    float4 c = rsx_tex[1].Load(int3(at, 0));\n"
     "    return float4(c.rgb * c.a, c.a);\n"
     "}\n";
+/* A picture of a texture pack in the place of the sheet: four bilinear taps, colours weighed by their opacity. */
+static const char* const d3_hd_direct =
+    "float4 d3_direct(float2 uv, float2 gx, float2 gy) {\n"
+    "    uint w, h; rsx_tex[0].GetDimensions(w, h); float2 size = float2(w, h); float4 sum = 0.0;\n"
+    "    [unroll] for (int k = 0; k < 4; k++) {\n"
+    "        float2 t = (uv + gx * ((k & 1) * 0.5 - 0.25) + gy * ((k >> 1) * 0.5 - 0.25)) * size - 0.5, b = floor(t), f = t - b;\n"
+    "        [unroll] for (int j = 0; j < 4; j++) {\n"
+    "            float2 o = float2(j & 1, j >> 1), m = o * f + (1.0 - o) * (1.0 - f);\n"
+    "            float4 c = rsx_tex[0].Load(int3(int2(clamp(b + o, float2(0, 0), size - 1.0)), 0));\n"
+    "            sum += float4(c.rgb * c.a, c.a) * (m.x * m.y * 0.25);\n"
+    "        }\n"
+    "    }\n"
+    "    return sum.a > 0.002 ? float4(sum.rgb / sum.a, sum.a) : 0.0;\n"
+    "}\n";
 /* Not magnified: the game's own bilinear. */
 static const char* const d3_hd_small_sprite =
     "float4 d3_small(float2 uv, float2 gx, float2 gy, float2 t, float2 size) { return d3_pixel(t, size, 1.0); }\n";
@@ -136,7 +150,7 @@ static void d3_hd_patch(char* hlsl, size_t cap, u32 constants, u32 key)
                       strstr(hlsl, "rsx_tex[0].Sample(rsx_samp[0], ((input.tc0).xyzw).xy)");
     if (!sprite && !image) return;
     mainfn = sprite ? "PSOutput main(" : "float4 main(";
-    snprintf(block, sizeof block, "%s%s%s%s%s", sprite ? d3_hd_source_sprite : d3_hd_source_image, d3_hd_common,
+    snprintf(block, sizeof block, "%s%s%s%s%s%s", sprite ? d3_hd_source_sprite : d3_hd_source_image, sprite ? d3_hd_direct : "", d3_hd_common,
              sprite ? d3_hd_small_sprite : d3_hd_small_image, d3_hd_entry, mainfn);
     if (strlen(hlsl) + strlen(block) + 1600 > cap) return;
     hlsl_replace_all(hlsl, cap, mainfn, block);
@@ -145,9 +159,9 @@ static void d3_hd_patch(char* hlsl, size_t cap, u32 constants, u32 key)
     snprintf(block, sizeof block,
         "    float2 d3_gx = ddx(input.tc0.xy), d3_gy = ddy(input.tc0.xy);\n"
         "    if (fp_alpha.w > 0.5) {\n"
-        "        float4 d3_c = d3_hd(input.tc0.xy, d3_gx, d3_gy, fp_alpha.w) * saturate(input.col0) * fp_constants[%u].x;\n"
+        "        float4 d3_c = %sd3_hd(input.tc0.xy, d3_gx, d3_gy, fp_alpha.w)%s * saturate(input.col0) * fp_constants[%u].x;\n"
         "%s"
-        "    }\n%s", sprite ? 42u : 0u,
+        "    }\n%s", sprite ? "(fp_alpha.w > 3.5 ? d3_direct(input.tc0.xy, d3_gx, d3_gy) : " : "", sprite ? ")" : "", sprite ? 42u : 0u,
         sprite ? "        PSOutput _out; _out.t0 = d3_c; _out.t1 = d3_c; _out.t2 = d3_c; _out.t3 = d3_c;\n        return _out;\n"
                : "        float4 _o = d3_c;\n        return (_o == _o) ? _o : (float4)0;\n", anchor);
     hlsl_replace_all(hlsl, cap, anchor, block);
@@ -170,6 +184,8 @@ static float d3_hd_mode(const rsx_state* st, const D3D12DrawRecord* dr, const fl
     if (!st || !dr || !dr->tex[0].set) return 0.0f;
     const u32 f = dr->tex[0].fmt & 0x9Fu, w = dr->tex[0].w, h = dr->tex[0].h;
     if (f == 0x81u) {
+        const float first = floorf(fabsf(k[2] * k[3 * 4] * (1.0f - k[4 * 4]) * k[6 * 4])) * k[10 * 4] * 256.0f, row = floorf(k[11 * 4] * (float)dr->tex[1].h);
+        ((D3D12DrawRecord*)dr)->d3_pal = first >= 0.0f && first <= 240.0f && row >= 0.0f && row < 64.0f ? 1u + 4u * ((u32)(first + 0.5f) + 256u * (u32)row) : 0u;
         const int mode = d2_graphics_hd();
         if (!dr->tex[1].set || dr->tex[1].w != 256u) return 0.0f;
         return mode == 1 && d3_soft_palette(dr, k) ? 3.0f : (float)mode;

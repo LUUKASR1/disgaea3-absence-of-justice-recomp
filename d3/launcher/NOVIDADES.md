@@ -1,4 +1,7 @@
 # Português
+## Novidades da 1.5.0
+- Mouse de verdade, em todo o jogo: aponte e clique nos menus, clique na casa ou no personagem no mapa, ande e converse na base. Botão direito volta (na base, abre o menu), botão do meio é o triângulo e a roda rola as listas ou gira o mapa. Desligue em F1 > Sistema ou na página Vídeo.
+- Pack de sprites do Vita3K: em Extras, escolha o .zip ou .rar do pack de texturas de Disgaea 3: Absence of Detention (PCSB00098) que você baixou. Personagens, monstros e armas passam a usar os desenhos dele. Liga e desliga em F1 > Vídeo, na hora.
 ## Novidades da 1.4.0
 - Disco americano (BLUS30181): o launcher prepara a versão 1.00 a partir da sua ISO ou pasta, com cheats, editor de personagens e imagens HD.
 - Atualização americana 2.30, opcional, do mesmo jeito que a 3.00 europeia: ponha a sua, com os arquivos já abertos, na pasta "atualizacao".
@@ -41,6 +44,9 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.5.0
+- A real mouse, in the whole game: point and click in the menus, click a tile or a character on the map, walk and talk in the base. Right button goes back (in the base, it opens the menu), middle button is Triangle, and the wheel scrolls lists or turns the map. Turn it off in F1 > System or on the Video page.
+- Vita3K sprite pack: in Extras, choose the .zip or .rar of the Disgaea 3: Absence of Detention (PCSB00098) texture pack you downloaded. Characters, monsters and weapons then use its drawings. It switches on and off in F1 > Video, at once.
 ## What's new in 1.4.0
 - American disc (BLUS30181): the launcher prepares version 1.00 from your ISO or folder, with cheats, the character editor and HD pictures.
 - Optional American 2.30 update, just like the European 3.00: put yours, with the files already opened, in the "atualizacao" folder.
@@ -83,6 +89,9 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.5.0の新機能
+- 本格的なマウス操作：メニューは指してクリック、マップではマスやキャラをクリック、拠点では移動と会話もできます。右ボタンは戻る（拠点ではメニュー）、中ボタンは△、ホイールはリストのスクロールまたはマップの回転です。F1 > システム、またはビデオページでオフにできます。
+- Vita3Kのスプライトパック：「その他」で、ダウンロード済みのディスガイア3 Return（PCSB00098）用テクスチャパックの.zipか.rarを選ぶと、キャラ・モンスター・武器がその絵になります。F1 > ビデオですぐに切り替えられます。
 ## 1.4.0の新機能
 - 北米版ディスク（BLUS30181）に対応：お手持ちのISOまたはフォルダーから1.00を準備します。チート、キャラクター編集、HD画像も使えます。
 - 北米版の更新2.30にも対応（任意）：欧州版の3.00と同じく、開いた状態のファイルを「atualizacao」フォルダーに置いてください。
@@ -125,6 +134,9 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.5.0
+- Ratón de verdad en todo el juego: apunta y haz clic en los menús, haz clic en una casilla o un personaje del mapa, camina y habla en la base. El botón derecho vuelve (en la base, abre el menú), el central es Triángulo y la rueda recorre las listas o gira el mapa. Desactívalo en F1 > Sistema o en la página Vídeo.
+- Pack de sprites de Vita3K: en Extras, elige el .zip o .rar del pack de texturas de Disgaea 3: Absence of Detention (PCSB00098) que descargaste. Personajes, monstruos y armas pasan a usar sus dibujos. Se activa y desactiva en F1 > Vídeo, al momento.
 ## Novedades de la 1.4.0
 - Disco americano (BLUS30181): el launcher prepara la versión 1.00 a partir de tu ISO o carpeta, con trucos, editor de personajes e imágenes en HD.
 - Actualización americana 2.30, opcional, igual que la 3.00 europea: pon la tuya, con los archivos ya abiertos, en la carpeta "atualizacao".

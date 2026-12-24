@@ -11,6 +11,12 @@
 
 extern "C" void ps3_pad_set_keyboard_map(const int* vk, int count);
 extern "C" void d2_restart_with_api(int api);
+extern "C" void d3_mouse_enable(int on);
+extern "C" void d3_pack_set(int on);
+extern "C" int d3_pack_ready(void);
+extern "C" void d3_mouse_event(int kind, float x, float y, int v);
+extern "C" void d3_mouse_pad(unsigned* buttons, unsigned char* lx, unsigned char* ly);
+extern "C" void (*ps3_pad_host_hook)(unsigned* buttons, unsigned char* lx, unsigned char* ly);
 extern "C" void d2_graphics_set_post(const float* values, int enabled);
 extern "C" void d2_texture_set_dump(int on);
 extern "C" void d2_graphics_set_outline(int level);
@@ -49,7 +55,7 @@ constexpr int kShotKey = 14, kTurboKey = 15;
 constexpr int kRows = 10;
 constexpr int kMaxHits = 48;
 constexpr int A_KEY0 = 200;
-enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_INTERP, A_PAUSE, A_TAB0 = 100 };
+enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_INTERP, A_PAUSE, A_MOUSE, A_PACK, A_TAB0 = 100 };
 constexpr int kTabs = 6; // 0 video, 1 filters, 2 controls, 3 system, 4 cheats, 5 characters
 /* Cheats / characters tab actions (>= 300 so they never clash with the key-listening range 200..214). */
 constexpr int A_CH_TOG0 = 300, A_CH_EXP = 304, A_CH_OFF = 305, A_CH_PRESET = 306, A_CH_LOCK = 307, A_CH_UNIT = 308, A_CH_PAGE = 309, A_TR_TEST_OK = 310, A_TR_TEST_BLK = 311,
@@ -79,6 +85,8 @@ struct Config {
     unsigned hdr = 0; // 0 off, 1..3 on (highlight expansion); on/off needs a restart (swap chain format)
     unsigned interp = 1; // extra frames: 0 off, 1 the monitor's rate, else frames per second
     unsigned wide = 0; // screen shape: 0 monitor, 1 16:9, 2 21:9, 3 32:9
+    unsigned pack = 1; // redrawn sprites of a texture pack, when there is one
+    unsigned mouse = 1; // the mouse plays the game
     unsigned icons = 1; // button icons: 0 follows the controller, 1 PlayStation, 2 Xbox
     unsigned hd = 2; // sprites and textures: 0 original, 1 HD, 2 pixel perfect
     unsigned outline = 0; // black outline around the world sprites: 0 off .. 3 thick
@@ -114,7 +122,7 @@ static std::wstring W(const std::string& utf8)
 
 static bool is_known_key(const std::string& key)
 {
-    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "wide" || key == "interp" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "sharpen" ||
+    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "mouse" || key == "spritepack" || key == "wide" || key == "interp" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "sharpen" ||
         key == "scanlines" || key == "crtmask" || key == "vignette" || key == "vivid" || key == "aa" || key == "d3_out" || key == "d3_scale" ||
         key == "d3_fsr")
         return true;
@@ -149,6 +157,8 @@ static void load_config()
             else if (key == "hdr" && value >= 0 && value <= 3) cfg.hdr = (unsigned)value;
             else if (key == "interp" && value >= 0 && value <= 480) cfg.interp = (unsigned)value;
             else if (key == "wide" && value >= 0 && value <= 3) cfg.wide = (unsigned)value;
+            else if (key == "spritepack" && value >= 0 && value <= 1) cfg.pack = (unsigned)value;
+            else if (key == "mouse" && value >= 0 && value <= 1) cfg.mouse = (unsigned)value;
             else if (key == "icons" && value >= 0 && value <= 2) cfg.icons = (unsigned)value;
             else if (key == "hd" && value >= 0 && value <= 2) cfg.hd = (unsigned)value;
             else if (key == "outline" && value >= 0 && value <= 3) cfg.outline = (unsigned)value;
@@ -193,6 +203,8 @@ static void save_config()
     text += "lang=" + std::to_string(cfg.lang) + "\n";
     text += "showfps=" + std::to_string(cfg.show_fps ? 1 : 0) + "\n";
     text += "texdump=" + std::to_string(cfg.texdump ? 1 : 0) + "\n";
+    text += "spritepack=" + std::to_string(cfg.pack) + "\n";
+    text += "mouse=" + std::to_string(cfg.mouse) + "\n";
     text += "icons=" + std::to_string(cfg.icons) + "\n";
     text += "hd=" + std::to_string(cfg.hd) + "\n";
     text += "interp=" + std::to_string(cfg.interp) + "\n";
@@ -766,6 +778,8 @@ static void activate(int act, int dir)
     case A_INTERP: { static const unsigned rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int i = 0; i < 6; i++) if (rate[i] == cfg.interp) k = i;
         cfg.interp = rate[(k + 6 + dir) % 6]; d2_graphics_set_interp((int)cfg.interp); break; }
     case A_WIDE: cfg.wide = (cfg.wide + 4 + (unsigned)dir) % 4; video_dirty = shape_dirty = true; break;
+    case A_PACK: cfg.pack ^= 1u; d3_pack_set((int)cfg.pack); break;
+    case A_MOUSE: cfg.mouse ^= 1u; d3_mouse_enable((int)cfg.mouse); break;
     case A_ICONS: cfg.icons = (cfg.icons + 3 + (unsigned)dir) % 3; apply_icons(); break;
     case A_SPEED: speed_pick = (speed_pick + 4 + dir) % 4; apply_speed(); break;
     case A_HD: cfg.hd = (cfg.hd + 3 + (unsigned)dir) % 3; apply_post(); break;
@@ -895,6 +909,7 @@ static void layout_rows(Row* rows, std::string& hint)
         rows[5] = Row{A_VSYNC, "V-Sync", on_off[cfg.vsync ? 1 : 0], true, false};
         const std::string shapes[4] = {std::string("« ") + L("Do monitor", "Match monitor") + " »", "« 16:9 »", "« 21:9 »", "« 32:9 »"};
         rows[6] = Row{A_WIDE, L("Formato da tela", "Screen shape"), shapes[cfg.wide], true, false};
+        rows[7] = Row{A_PACK, L("Pack de sprites", "Sprite pack"), d3_pack_ready() ? on_off[cfg.pack ? 1 : 0] : std::string(L("adicione em Extras, no launcher", "add it in Extras, in the launcher")), d3_pack_ready() != 0, false};
         rows[8] = Row{A_RESET, L("Restaurar padrões", "Restore defaults"), "", true, true};
         rows[9] = Row{A_CLOSE, L("Voltar ao jogo", "Back to game"), "", true, true};
         hint = L("As mudanças valem ao fechar este menu, sem sair do jogo. O FSR 1.0 funciona com resolução interna até 100%.",
@@ -936,6 +951,7 @@ static void layout_rows(Row* rows, std::string& hint)
         static const char* const speeds[4] = {"« x1 »", "« x1.5 »", "« x2 »", "« x3 »"};
         const std::string icons[3] = {std::string("« ") + L("Automático", "Automatic") + " »", "« PlayStation »", "« Xbox »"};
         rows[3] = Row{A_ICONS, L("Ícones dos botões", "Button icons"), icons[cfg.icons], true, false};
+        rows[6] = Row{A_MOUSE, L("Mouse no jogo", "Mouse in the game"), on_off[cfg.mouse ? 1 : 0], true, false};
         rows[2] = Row{A_SPEED, L("Velocidade do jogo", "Game speed"), speeds[speed_pick], true, false};
         const std::string smooth = cfg.interp == 0 ? std::string("« ") + L("Desligado", "Off") + " »" : cfg.interp == 1 ? std::string("« ") + L("Do monitor", "Match monitor") + " »" : "« " + std::to_string(cfg.interp) + " fps »";
         rows[5] = Row{A_INTERP, L("Quadros extras (fluidez)", "Extra frames (smooth)"), smooth, true, false};
@@ -1670,6 +1686,29 @@ static void ensure_toast_window()
 
 /* ---- game window hook -------------------------------------------------------------------------------------- */
 
+/* The mouse plays the game (src/d3_mouse.cpp); in full screen the pointer hides after three seconds still. */
+constexpr UINT_PTR kMouseTimer = 0xD3;
+static ULONGLONG mouse_seen = 0;
+static void mouse_message(HWND h, UINT m, WPARAM w, LPARAM l)
+{
+    static LPARAM last = -1;
+    if (!cfg.mouse || is_open || (dlg && IsWindowVisible(dlg))) return;
+    if (m == WM_MOUSEMOVE) { if (l == last) return; last = l; }          /* Windows repeats it with the mouse still */
+    if (!mouse_seen) { mouse_seen = 1; if (cfg.fullscreen) SetCursor(LoadCursor(nullptr, IDC_ARROW)); }
+    mouse_seen = GetTickCount64();
+    RECT r; GetClientRect(h, &r);
+    const float x = (float)(short)LOWORD(l) / (float)std::max(1L, r.right), y = (float)(short)HIWORD(l) / (float)std::max(1L, r.bottom);
+    switch (m) {
+    case WM_MOUSEMOVE: d3_mouse_event(0, x, y, 0); break;
+    case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: SetCapture(h); d3_mouse_event(1, x, y, 0); break;
+    case WM_LBUTTONUP: ReleaseCapture(); d3_mouse_event(2, x, y, 0); break;
+    case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: d3_mouse_event(3, x, y, 0); break;
+    case WM_MBUTTONDOWN: d3_mouse_event(4, x, y, 0); break;
+    case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK: d3_mouse_event(HIWORD(w) == XBUTTON1 ? 5 : 6, x, y, 0); break;
+    case WM_MOUSEWHEEL: { static int part = 0; part += (short)HIWORD(w); const int n = part / WHEEL_DELTA; part -= n * WHEEL_DELTA; if (n) d3_mouse_event(7, 0, 0, n); break; }
+    }
+}
+
 static LRESULT CALLBACK game_hook(HWND h, UINT m, WPARAM w, LPARAM l)
 {
     switch (m) {
@@ -1682,6 +1721,16 @@ static LRESULT CALLBACK game_hook(HWND h, UINT m, WPARAM w, LPARAM l)
         break;
     case WM_KILLFOCUS:
         if (turbo) { turbo = false; apply_speed(); }
+        d3_mouse_event(8, 0, 0, 0);
+        break;
+    case WM_MOUSEACTIVATE:                              /* the click that brings the window to the front is not a click in the game */
+        if (GetForegroundWindow() != h && LOWORD(l) == HTCLIENT) return MA_ACTIVATEANDEAT;
+        break;
+    case WM_MOUSEMOVE: case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: case WM_LBUTTONUP: case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: case WM_MBUTTONDOWN: case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK: case WM_MOUSEWHEEL:
+        mouse_message(h, m, w, l);
+        break;
+    case WM_TIMER:
+        if (w == kMouseTimer) { if (mouse_seen && GetTickCount64() - mouse_seen > 3000) { mouse_seen = 0; if (cfg.fullscreen && !is_open) SetCursor(nullptr); } return 0; }
         break;
     case WM_KEYUP:
         if ((int)w == cfg.keys[kTurboKey] && turbo) { turbo = false; apply_speed(); return 0; }
@@ -1691,7 +1740,7 @@ static LRESULT CALLBACK game_hook(HWND h, UINT m, WPARAM w, LPARAM l)
         if (w == VK_RETURN && (l & (1 << 29))) { set_fullscreen(!cfg.fullscreen); save_config(); return 0; }
         break;
     case WM_SETCURSOR:
-        if (cfg.fullscreen && LOWORD(l) == HTCLIENT && !is_open) { SetCursor(nullptr); return TRUE; }
+        if (cfg.fullscreen && LOWORD(l) == HTCLIENT && !is_open) { SetCursor(cfg.mouse && mouse_seen ? LoadCursor(nullptr, IDC_ARROW) : nullptr); return TRUE; }
         break;
     }
     return CallWindowProcA(game_proc, h, m, w, l);
@@ -1725,6 +1774,10 @@ static void attach()
     game_proc = (WNDPROC)SetWindowLongPtrA(game, GWLP_WNDPROC, (LONG_PTR)game_hook);
     if (!game_proc) { fprintf(stderr, "[d3d12][ui] options panel unavailable: could not hook the window\n"); return; }
     attached = true;
+    d3_mouse_enable((int)cfg.mouse);
+    d3_pack_set((int)cfg.pack);
+    ps3_pad_host_hook = d3_mouse_pad;
+    SetTimer(game, kMouseTimer, 500, nullptr);
     const bool fullscreen = cfg.fullscreen;
     cfg.fullscreen = false;
     if (const char* ow = getenv("D2_OUTPUT_WIDTH"); !(ow && *ow)) apply_window_size(cfg.width, cfg.height);

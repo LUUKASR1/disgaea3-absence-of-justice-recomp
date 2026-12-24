@@ -52,6 +52,8 @@
 - 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas: prepara e atualiza o jogo, com troca de teclas, backup automático dos saves e aviso de versão nova.
 - 🏆 **Atualização 3.00 (Europa) ou 2.30 (EUA), opcional:** troféus e mapas novos, com saves separados. O launcher monta a partir da sua atualização.
 - 🧪 **Menu F1:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
+- 🖱️ **Mouse de verdade:** aponte e clique nos menus e no mapa, ande e converse na base.
+- 🎨 **Pack de sprites do Vita3K:** use o seu pack de Absence of Detention (PCSB00098) aqui, escolhendo o .zip ou .rar no launcher.
 
 ### 🎮 Compatibilidade
 
@@ -144,6 +146,8 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 - 🚀 **Glass launcher**, light or dark, in four languages: it prepares and updates the game, with key binding, automatic save backups and a new version notice.
 - 🏆 **Optional 3.00 (Europe) or 2.30 (US) update:** trophies and new maps, with separate saves. The launcher builds it from your own update.
 - 🧪 **F1 menu:** video, filters, keys, game speed, cheats and a character editor.
+- 🖱️ **A real mouse:** point and click in menus and on the map, walk and talk in the base.
+- 🎨 **Vita3K sprite pack:** use your Absence of Detention pack (PCSB00098) here, by choosing its .zip or .rar in the launcher.
 
 **Compatibility.** Europe BLES00452 1.00 and US BLUS30181 1.00 work, and so do their updates (3.00 and 2.30) if you provide your own already opened files. Other regions are untested. DLC is not supported yet. The European version was tested on Windows with an RTX 5070 and a 180 Hz monitor; the American one, so far, only in the test environment (Wine).
 

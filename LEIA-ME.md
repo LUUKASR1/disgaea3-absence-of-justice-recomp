@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.4.0
+# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.5.0
 
 ## Primeira vez (pacote do GitHub)
 1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00). O launcher reconhece sozinho qual e:
@@ -14,6 +14,9 @@ Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua 
 Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 
 - F1 (ou Start+Select): menu do jogo com Video, Filtros, Teclas, Sistema, Cheats e Personagens.
+- Mouse: aponta e clica nos menus; no mapa, clique leva o cursor ate a casa ou o personagem e um segundo clique confirma; na base, segure
+  para andar, clique num lugar para ir ate la ou num personagem para conversar. Direito = voltar (na base, menu), meio = triangulo,
+  laterais = quadrado e R2, roda = rolar listas ou girar o mapa. Os botoes desenhados na tela tambem sao clicaveis. Desligar: F1 > Sistema.
 - Segurar Espaco: acelera o jogo (x3). A tecla muda em F1 > Teclas ou no launcher.
 - Registros de cada partida: `dados\logs`. Saves e opcoes: `dados`.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
@@ -33,6 +36,12 @@ Retratos, bustos e interface ampliados por IA. Nao vem no pacote, porque derivam
 - Baixa o Real-ESRGAN (45 MB) e usa a placa de video, que precisa ter Vulkan. O tempo depende da placa. Pode cancelar: continua de onde parou.
 - O resultado sao tres arquivos em `texturas`. Aparecem em "Pixel perfeito" e "HD" (F1 > Video). Para tirar, escolha "Original" ou apague os arquivos.
 - Se ja tem esses arquivos de outra instalacao, copie a pasta `texturas`: o que existe nao e refeito.
+
+## Pack de sprites do Vita3K (opcional)
+O launcher aceita o pack de texturas feito para Disgaea 3: Absence of Detention (PCSB00098) no Vita3K. O pack e de quem o fez e nao vem
+com o port: baixe o seu e, em Extras > Pack de sprites do Vita3K, escolha o .zip ou .rar (ou arraste para a janela). Ele junta cerca de
+1.460 imagens de personagens, monstros e armas em texturas/vita.d3p. Liga e desliga em F1 > Video. Para tirar de vez, apague esse arquivo.
+Cenarios, interface e retratos do pack nao entram: na Vita eles tem outro recorte.
 
 ## Versao americana
 - Funciona como a europeia: preparacao, F1, cheats, editor, imagens HD e traducao. Cada regiao tem os proprios saves.

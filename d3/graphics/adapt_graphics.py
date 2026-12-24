@@ -138,9 +138,10 @@ def generate(source, output):
         '    int used;           /* referenced this frame */\n'
         '    ID3D12Resource *d2_rep, *d2_rep_up, *d2_orig; /* texture pack replacement (see texture_replace_adapter.inc) */\n'
         '    u32 d2_key, d2_w, d2_h, d2_fmt, d2_csum; int d2_valid, d2_swapped, d2_rgba;\n'
+        '    unsigned long long d3_sheet; u32 d3_sheet_csum, d3_sheet_key;  /* hash of a sprite sheet (sprite_pack_adapter.inc) */\n'
         '} VPTexSlot;')
     text = replace(text, '/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.',
-        '#include "texture_replace_adapter.inc"\n/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.')
+        '#include "texture_replace_adapter.inc"\n#include "sprite_pack_adapter.inc"\n/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.')
     text = replace(text, '                        DXGI_FORMAT sf =\n                            (_bf == 0x85',
         '                        DXGI_FORMAT sf = s_d3d.vp_tex[ts].d2_swapped ? DXGI_FORMAT_R8G8B8A8_UNORM :\n                            (_bf == 0x85')
     text = replace(text, '                s_d3d.cmd_list->lpVtbl->DrawInstanced(s_d3d.cmd_list,\n                    dr->vertex_count, 1, dr->vb_byte_offset / 256, 0);\n                /* VP_SUBMIT',
@@ -249,6 +250,15 @@ def generate(source, output):
     text = replace(text, 'RSX_FP_CTRL_AUTO, cube_mask, hlsl, sizeof(hlsl), &d2_nconst);', 'RSX_FP_CTRL_AUTO, cube_mask & 0xFu, hlsl, sizeof(hlsl), &d2_nconst);')
     text = replace(text, '    if (cube_mask) {\n', '    if (cube_mask & 0xFu) {\n')
     text = replace(text, 'uhash,d2_nconst,cube_mask);\n', 'uhash,d2_nconst,cube_mask);\n        d3_apply_samplers(hlsl,sizeof hlsl,cube_mask);\n')
+    # Disgaea 3: redrawn sprites of a texture pack (sprite_pack_adapter.inc).
+    text = replace(text, '                    if (ts >= 0) {\n                        DXGI_FORMAT sf =',
+        '                    if (ts >= 0) {\n'
+        '                        if (_u == 0 && _bf == 0x81 && !_cube) {\n'
+        '                            ID3D12Resource* d3_art = d3_pack_sprite(dr, &s_d3d.vp_tex[ts]);\n'
+        '                            if (d3_art) { srv_write(wslot, d3_art, DXGI_FORMAT_R8G8B8A8_UNORM, D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING); d3_pack_mode(dr); continue; }\n'
+        '                        }\n'
+        '                        DXGI_FORMAT sf =')
+    text = replace(text, '    u32 d2_capture_vs_hash;\n', '    u32 d2_capture_vs_hash;\n    u32 d3_pal;             /* 1 + where the 16 colours of a sprite start in its palette (sprite_pack_adapter.inc) */\n')
     # Disgaea 3: HD filters for sprites, interface and scenery (hd_filter_adapter.inc). Before the alpha test and the samplers are added.
     text = replace(text, '        char d2_epilogue[1024];\n', '        d3_hd_patch(hlsl,sizeof hlsl,d2_nconst,cube_mask);\n        char d2_epilogue[1024];\n')
     text = replace(text, 'static ID3D12PipelineState* vp_get_fp_pso(int vs_idx, u32 fp_addr, u32 blend, int nrt,\n', '#include "hd_filter_adapter.inc"\nstatic ID3D12PipelineState* vp_get_fp_pso(int vs_idx, u32 fp_addr, u32 blend, int nrt,\n')
@@ -314,8 +324,8 @@ def generate(source, output):
     text = replace(text, '    else                { vpx[2] = 1.0f;   vpx[6] = 0.0f;   }\n', '    else                { vpx[2] = 1.0f;   vpx[6] = 0.0f;   }\n    vpx[0] *= d3_x;\n')
     text = replace(text, '    s_d3d.draws[slot].d2_zs = d2_zs_key(st);', '    const float d3_x = d3_wide_record(slot, vs_idx, dr);\n    d3_interp_record(slot, vs_idx, st, dr);\n    s_d3d.draws[slot].d2_zs = d2_zs_key(st);')
     text = replace(text, '                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,', '                    if (cur_rt < 0) { d3_wide_viewport(dr, &dvp); d3_wide_sides(dr, rtv_handle); }\n                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,')
-    text = replace(text, '#include "hud_adapter.inc"\n', '#include "frame_stats_adapter.inc"\n#include "hud_adapter.inc"\n')
-    text = replace(text, 'static void render_frame(void)\n{', 'static void render_frame(void)\n{\n    d3_frame_stats();')
+    text = replace(text, '#include "hud_adapter.inc"\n', '#include "frame_stats_adapter.inc"\n#include "mouse_adapter.inc"\n#include "hud_adapter.inc"\n')
+    text = replace(text, 'static void render_frame(void)\n{', 'static void render_frame(void)\n{\n    d3_frame_stats();\n    d3_mouse_scan();\n    s_d3_pack_frame++;')
     text = replace(text, 'static void d3d12_draw_arrays(void* ud, u32 primitive, u32 first, u32 count)\n{\n',
         'static void d3d12_draw_arrays(void* ud, u32 primitive, u32 first, u32 count)\n{\n    if (s_d3d.draw_count >= MAX_DRAWS) d3_dropped_draws++;\n')
     text = replace(text, 'if (s_total < 20 || (s_total % 1000) == 0) {', 'if (s_total < 20) {')

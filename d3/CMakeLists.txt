@@ -19,7 +19,7 @@ add_custom_command(OUTPUT "${HLE_NID_TABLE}"
     COMMAND "${Python3_EXECUTABLE}" "${PS3RECOMP_DIR}/tools/gen_hle_nids.py" --out "${HLE_NID_TABLE}" --all
     DEPENDS "${PS3RECOMP_DIR}/tools/gen_hle_nids.py" ${HLE_MODULE_SOURCES})
 set(SPU_SOURCES ${SPU_LIFTED} "${PS3RECOMP_DIR}/runtime/spu/spu_dispatch_mt.c" "${GEN_DIR}/spu/spu_workloads.c")
-add_executable(${PROJECT_NAME} main.cpp src/d3_hooks.cpp src/d3_traducao.cpp src/d3_atualizacao.cpp src/d3_cheats.cpp src/d3_som.c src/d2_shader_trace.cpp src/d2_draw_trace.cpp
+add_executable(${PROJECT_NAME} main.cpp src/d3_hooks.cpp src/d3_traducao.cpp src/d3_mouse.cpp src/d3_atualizacao.cpp src/d3_cheats.cpp src/d3_som.c src/d2_shader_trace.cpp src/d2_draw_trace.cpp
     "${PS3RECOMP_DIR}/runtime/ppu/ppu_loader.cpp" "${PS3RECOMP_DIR}/runtime/ppu/ppu_hle.cpp"
     "${PS3RECOMP_DIR}/runtime/ppu/ppu_fs.cpp" "${PS3RECOMP_DIR}/runtime/ppu/ppu_sysprx.cpp"
     "${HLE_NID_TABLE}" ${RECOMP_SOURCES} ${SPU_SOURCES})

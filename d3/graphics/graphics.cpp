@@ -885,6 +885,13 @@ extern "C" uint8_t* d2_texture_replacement(const uint8_t* source,uint32_t source
     if(key==0x7b4c0b04fa5e31f4ull)if(auto* paint=button_painter.load())return paint(source,w,h,out_w,out_h);
     return d2_graphics_hd()!=0?d2tex::replacement(key,out_w,out_h):nullptr;     // pixel perfect keeps its sharp sprites; interface and portraits come redrawn in both
 }
+/* Redrawn sprites of a texture pack (sprite_pack_adapter.inc). */
+static std::atomic<int> pack_sprites{1};
+extern "C" int d3_pack_ready(void){d2tex::pack_index();return d2tex::sprite_pack()?1:0;}
+extern "C" int d3_pack_sprites(void){return pack_sprites.load()&&d2_graphics_hd()!=0&&d3_pack_ready();}
+extern "C" void d3_pack_set(int on){pack_sprites.store(on);}
+extern "C" int d3_pack_has(uint64_t key){return d2tex::pack_index().count(key)!=0;}
+extern "C" uint8_t* d3_pack_get(uint64_t key,uint32_t* w,uint32_t* h){return d2tex::replacement(key,w,h);}
 extern "C" void d2_texture_free(void* p) { std::free(p); }
 extern "C" void d2_screenshot_request(void){shot_request.store(1);}
 extern "C" unsigned d2_screenshot_last(char* path,unsigned size){

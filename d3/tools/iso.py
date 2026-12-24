@@ -78,7 +78,8 @@ class Iso:
 
     def cifrada(self, arqs):
         """uma copia crua do disco tem os setores do jogo cifrados: os arquivos nao comecam como deveriam"""
-        espera = {"PARAM.SFO": (b"\0PSF",), "USRDIR/EBOOT.BIN": (b"SCE\0", b"\x7fELF"), "USRDIR/Data/BG_en.dat": (b"NISPACK\0",), "USRDIR/Data/ANM_en.dat": (b"NISPACK\0",)}
+        espera = {"PARAM.SFO": (b"\0PSF",), "USRDIR/EBOOT.BIN": (b"SCE\0", b"\x7fELF"), "USRDIR/Data/BG_en.dat": (b"NISPACK\0",), "USRDIR/Data/ANM_en.dat": (b"NISPACK\0",),
+                  "USRDIR/Data/BG.dat": (b"NISPACK\0",), "USRDIR/Data/ANM.dat": (b"NISPACK\0",)}
         return any(n in arqs and not self.comeco(arqs[n]).startswith(m) for n, m in espera.items())
 
     def extrair(self, arqs, destino, aviso=lambda feito, total: None):

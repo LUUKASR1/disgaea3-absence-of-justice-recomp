@@ -34,8 +34,10 @@
   "resultado": "d62f00199d5c9e60c94b48a5319c3598b9c52997306d9367cd25840c27f61b0f"
  },
  "jogo": {
-  "versao": "BLES00452 1.00",
+  "versao": "BLES00452 1.00 e 3.00, BLUS30181 1.00 e 2.30",
   "carregado": "757b87e653ea1e4c361c9985663dc1520f6c680ac5fbc36eb8054cfa0267fe22",
-  "carregado300": "dc8aa6e2bedbe4520c2d8ffd68d25172deea29ed5b0b23bdbacbc5bee9b92ab8"
+  "carregado300": "dc8aa6e2bedbe4520c2d8ffd68d25172deea29ed5b0b23bdbacbc5bee9b92ab8",
+  "carregadousa": "d6c589d01c33a45d7fe637819cf3555153beb7178df238d266673d49b7895e37",
+  "carregadousa230": "a63e674c450bb6e5c8aef30d170c1ef4e9f19c75e853c8c59f9fead71f8f7a74"
  }
 }

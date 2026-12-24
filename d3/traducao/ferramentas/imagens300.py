@@ -1,11 +1,12 @@
-"""Leva ptbr_imagens.d3i, feito com o disco, para os dados da atualizacao 3.00: cada trecho segue a peca (e o bloco de animacao) a que pertence.
+"""Leva ptbr_imagens.d3i, feito com o disco, para os dados da atualizacao (3.00 ou, na americana, 2.30): cada trecho segue a peca (e o bloco de animacao) a que pertence.
 Uso: python3 imagens300.py <Data do disco> <ANM_en aberto da 3.00> <BG_en aberto da 3.00> <ptbr_imagens.d3i> <saida.d3i>"""
 import bisect, collections, os, struct, sys, zlib
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from nis import nispack_ler
 DATA, ANM, BG, ENTRADA, SAIDA = sys.argv[1:6]
 ler = lambda p: open(p, 'rb').read()
-par = [(ler(f'{DATA}/ANM_en.dat'), ler(ANM)), (ler(f'{DATA}/BG_en.dat'), ler(BG))]
+LINGUA = '_en' if os.path.exists(f'{DATA}/ANM_en.dat') else ''                  # disco americano: ANM.dat e BG.dat
+par = [(ler(f'{DATA}/ANM{LINGUA}.dat'), ler(ANM)), (ler(f'{DATA}/BG{LINGUA}.dat'), ler(BG))]
 
 def blocos(b):
     n = struct.unpack('>I', b[:4])[0]; p = 16; r = []

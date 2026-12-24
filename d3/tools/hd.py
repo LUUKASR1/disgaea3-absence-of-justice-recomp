@@ -49,7 +49,7 @@ def imagem(b):
     return (cru, w, h) if len(cru) == w * h * 4 else None
 
 def retratos():
-    b = next(b for n, b in pecas("START_en.dat", lambda n: n == "WF.lzs"))
+    b = next(b for n, b in pecas(START, lambda n: n == "WF.lzs"))
     for i in range(struct.unpack("<I", b[:4])[0]):
         o, _ = struct.unpack("<II", b[4 + 8 * i:12 + 8 * i])
         yield imagem(b"\0\1\1\1" + b[o + 4:o + 16 + 4 * int.from_bytes(b[o + 4:o + 6], "big") * int.from_bytes(b[o + 6:o + 8], "big")])
@@ -57,7 +57,8 @@ def retratos():
 def soltas(arq):
     return lambda: (imagem(b) for _, b in pecas(arq, lambda n: not n.startswith("cube") and n != "WF.lzs"))
 
-PACOTES = {"retratos": retratos, "hud": soltas("START_en.dat"), "bustos": soltas("BU.dat")}
+START = "START_en.dat" if (Path(sys.argv[1]) / "START_en.dat").exists() else "START.dat"      # disco europeu ou americano
+PACOTES = {"retratos": retratos, "hud": soltas(START), "bustos": soltas("BU.dat")}
 
 def por_baixo(rgb, a):
     """cor dos vizinhos por baixo do transparente, para a borda nao puxar preto"""

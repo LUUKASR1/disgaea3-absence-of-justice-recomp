@@ -1,0 +1,82 @@
+Grave|Tumba
+Hero|Hero
+Demon Lover|Ama Demônio
+Alumni|Ex-al.
+Demon Maniac|Demo. Maluco
+Honor Student|Aluno Exempl.
+Scrub Boss|Chefinho
+Event Area|Área Event
+No Effect|S/ Efeito
+Move |Mov. 
+Enemy |Inim. 
+Defeated |Derrot. 
+FX: π|Ef: π
+FX: Э|Ef: Э
+FX: η|Ef: η
+FX: ε|Ef: ε
+FX: ヾ|Ef: ヾ
+FX: λ|Ef: λ
+FX: -|Ef: -
+FX: Ξ|Ef: Ξ
+Elmt: α|Elem: α
+Elmt: β|Elem: β
+Elmt: γ|Elem: γ
+Elmt: δ|Elem: δ
+Range: 3|Alcan: 3
+Range: -|Alcan: -
+Evilities Equipped|Evilities Equipad.
+Move to Warehouse?|Mandar p/ o Dep.?
+Adjust BGM volume.|Volume da música.
+Adjust Sound Effects volume.|Ajusta o volume dos efeitos.
+Adjust in-game voice volume.|Ajusta o volume das vozes.
+Gate Guard|Vigia
+Practice Map|Mapa Treino
+Pirate Ship [|Navio Pir. [
+Panel |Pain. 
+sent to warehouse!|foi p/ o depósito!
+now be created!|pode ser feito!
+Prin the Vagabond|Prin, a Andarilha
+Poser|Metid
+to the Mystery Room!|p/ a Sala Misteriosa
+Cannot throw there.|Não pode arremessar
+Cannot throw onto that panel.|Não arremesse neste painel.
+Looted a Level Sphere!|Pegou Esfera de Nível!
+To the next level.|Ao próximo nível.
+Movement|Movim.
+Picture-Story Teller|Contadora de Contos
+Item World Hospital|Hospital dos Itens
+Evil Academy Nurse's Office|Enfermaria da Academia
+Land of Carnage Hospital|Hospital da Carnificina
+Skill Inheritor|Herdar Habil.
+Evility Inheritor|Herdar Evilities
+Ancient Combat Dojo|Dojo Antigo de Luta
+Evility Master|Mestre Evility
+Designer's Studio|Ateliê Estilista
+Heart Village, Item Worlder|Vila Coração, Mundo Itens
+Evil Academy, Item Worlder|Academia, Mundo dos Itens
+Land of Carnage, Item Worlder|Carnificina, Mundo dos Itens
+Evil Academy, Class Worlder|Academia, Mundo Classes
+Who will learn the Evility?|Quem aprende a Evility?
+Who will learn the Skill?|Quem aprende a Habilid.?
+Who will inherit the Skill?|Quem herda a Habilidade?
+Who's Skill will be boosted?|Habilidade de quem reforçar?
+Which Skill will be learned?|Qual Habilidade aprender?
+Which Skill will be boosted?|Qual Habilidade reforçar?
+[Move]|[Mov.]
+[Throw]|[Lança]
+[Crit Rate]|[Tx.Crít.]
+Nothing can be boosted.|Nada a reforçar.
+Who's color will be changed?|Mudar a cor de quem?
+Buy which music?|Comprar qual?
+Music Shop|Loja Músic
+○ Done/× Cancel|○ Ok/× Cancelar
+Archer Fan|Fã Arq.
+Mid Rep|Rep.Méd
+Max Rep|Rep.Máx
+Not enough Mana!|Falta Mana!
+Customer rank is too low|Nv. de cliente baixo
+Cannot change name|Não muda o nome
+Cannot reincarnate as a Prinny|Não reencarna como Prinny
+Party is full|Grupo cheio
+No Prinnies available|Sem Prinny disponível
+PA Mic|Microf

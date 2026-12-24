@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.3.0"
+#define D3_PORT_VERSION "1.4.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -192,10 +192,12 @@ static const char* const kDefaultIni[] = {
     "env.D2_PALETTE_POINT=1", "env.D2_DEPTH_STENCIL_FIX=1", "env.D2_FP_CONST_CACHE=1", "env.D2_CONSTANT_PAIR=1", "env.D2_CB_ENV_FAST=1", "env.SCREEN_AS_TEX=0"};
 
 /* Disgaea3.ini: only the paths change, everything else the player wrote stays. */
-/* pronto.txt: "<source ID>" for a game built from the disc (1.00), "<source ID> 300" when built with the player's update. */
-static bool built_300() { const auto l = read_lines(home / L"preparo" / L"pronto.txt"); return !l.empty() && l[0].size() > 4 && !l[0].compare(l[0].size() - 4, 4, " 300"); }
-/* 3.00 saves do not load in 1.00, so each version keeps its own. */
-static const wchar_t* hdd() { return built_300() ? L"hdd0-300" : L"hdd0"; }
+/* pronto.txt: "<source ID>" and what was built: nothing for the European disc (1.00), "300" with its update, "usa" for the American disc and
+ * "usa230" with its update. */
+static std::string built_kind() { const auto l = read_lines(home / L"preparo" / L"pronto.txt"); const size_t p = l.empty() ? std::string::npos : l[0].find(' '); return p == std::string::npos ? std::string() : l[0].substr(p + 1); }
+static bool built_update() { const std::string k = built_kind(); return k == "300" || k == "usa230"; }
+/* Saves made with the update do not load in 1.00, so each keeps its own. */
+static const wchar_t* hdd() { return built_update() ? L"hdd0-300" : L"hdd0"; }
 static bool write_paths()
 {
     const fs::path ini = home / L"Disgaea3.ini";
@@ -213,6 +215,11 @@ static bool write_paths()
     std::error_code ec;
     for (auto d : {hdd(), L"hdd1", L"shaders", L"logs"}) fs::create_directories(data_dir / d, ec);
     return !changed || write_lines(ini, lines);
+}
+static bool has_translation()
+{
+    std::error_code ec; for (auto n : {L"ptbr.d3t", L"ptbr300.d3t", L"ptbrusa.d3t", L"ptbrusa230.d3t"}) if (fs::exists(home / L"traducao" / n, ec)) return true;
+    return false;
 }
 static bool find_game(const fs::path& base)
 {
@@ -616,7 +623,7 @@ static void paint(Graphics& g)
         for (int i = 0; i < 8; i++) { RectF r(CX + 12 + (i & 1) * (w + 10), 78 + (i >> 1) * 84.0f, w, 76); const bool h = add(kTools[i].id, r); soft_box(g, r, 14, h);
             text(g, kTools[i].t->get(), RectF(r.X + 18, r.Y + 12, w - 36, 26), 16, h ? accent() : ink()); text(g, kTools[i].d->get(), RectF(r.X + 18, r.Y + 38, w - 36, 24), 13, ink2(), StringAlignmentNear, FontStyleRegular); }
         std::error_code ec; text(g, tCheck.get(), RectF(CX + 22, 424, 300, 28), 17, ink());
-        const std::pair<const T4*, bool> state[3] = {{&tDisc, !eboot.empty()}, {&tTr, fs::exists(home / L"traducao" / L"ptbr.d3t", ec)}, {&tFaces, fs::exists(home / L"texturas" / L"retratos.d3p", ec)}};
+        const std::pair<const T4*, bool> state[3] = {{&tDisc, !eboot.empty()}, {&tTr, has_translation()}, {&tFaces, fs::exists(home / L"texturas" / L"retratos.d3p", ec)}};
         for (int i = 0; i < 3; i++) { const float x = CX + 22 + i * 256.0f; Pen p(state[i].second ? Color(255, 88, 214, 141) : Color(255, 240, 150, 90), 2.6f); p.SetStartCap(LineCapRound); p.SetEndCap(LineCapRound);
             if (state[i].second) { PointF q[] = {{x, 474}, {x + 5, 479}, {x + 14, 468}}; g.DrawLines(&p, q, 3); } else { g.DrawLine(&p, x + 2, 468.f, x + 12, 479.f); g.DrawLine(&p, x + 12, 468.f, x + 2, 479.f); }
             text(g, state[i].first->get(), RectF(x + 22, 460, 220, 28), 15, ink()); }

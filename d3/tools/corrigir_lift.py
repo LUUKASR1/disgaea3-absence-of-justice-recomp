@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Correcoes do Disgaea 3 (BLES00452 1.00 e 3.00) sobre o codigo gerado. Cada trecho precisa existir exatamente uma vez.
-Uso: corrigir_lift.py <gen/recomp> [100|300]"""
+"""Correcoes do Disgaea 3 (BLES00452 1.00 e 3.00, BLUS30181 1.00 e 2.30) sobre o codigo gerado. Cada trecho precisa existir exatamente uma vez.
+Uso: corrigir_lift.py <gen/recomp> [100|300|usa100|usa230]"""
 import re
 import sys
 from pathlib import Path
 
 # rotulos e funcoes que mudam de lugar em cada executavel; os textos abaixo usam os da 1.00
-LUGARES = {"100": {}, "300": {"001EBD94": "0022F210", "001EBE08": "0022F284", "001EBA98": "0022EF14", "000796F0": "00086CF4"}}
+LUGARES = {"100": {}, "300": {"001EBD94": "0022F210", "001EBE08": "0022F284", "001EBA98": "0022EF14", "000796F0": "00086CF4"},
+           "usa100": {"001EBD94": "001F8B94", "001EBE08": "001F8C08", "001EBA98": "001F8898", "000796F0": "0007A390", "LARGURA": "001071FC"},
+           "usa230": {"001EBD94": "0023CDC0", "001EBE08": "0023CE34", "001EBA98": "0023CAC4", "000796F0": "00087C00", "LARGURA": "00123044"}}
 
 CORRECOES = [
     # func_001EB7AC (envio direto) e func_001EBC20 (fila de tarefas da SPU): o jogo marca status=1 ANTES de copiar os parametros e conta com a
@@ -25,6 +27,13 @@ CORRECOES = [
     ("Cheats: aviso ao subir de nivel", [
         ("void func_000796F0(ppu_context* ctx) {\n",
          "void d3_cheat_exp(uint32_t);\nvoid func_000796F0(ppu_context* ctx) {\n    d3_cheat_exp((uint32_t)ctx->gpr[3]);\n"),
+    ]),
+]
+# A americana nao conhece as letras acentuadas (F042 a F07E, desenhadas por d3_traducao.cpp): elas ocupam a largura da letra sem o sinal.
+CORRECOES_USA = [
+    ("Texto: largura das letras acentuadas", [
+        ("void func_LARGURA(ppu_context* ctx) {\n",
+         "unsigned d3_letra_base(unsigned);\nvoid func_LARGURA(ppu_context* ctx) {\n    ctx->gpr[3] = d3_letra_base((unsigned)ctx->gpr[3]);\n"),
     ]),
 ]
 
@@ -51,7 +60,7 @@ def main(pasta, versao="100"):
         return t
     arquivos = {p: p.read_text(encoding="utf-8") for p in sorted(Path(pasta).glob("ppu_recomp_*.cpp"))}
     mudou = set()
-    for nome, trocas in CORRECOES:
+    for nome, trocas in CORRECOES + (CORRECOES_USA if versao.startswith("usa") else []):
         for antes, depois in trocas:
             antes, depois = lugar(antes), lugar(depois)
             if sum(t.count(depois) for t in arquivos.values()) == 1:

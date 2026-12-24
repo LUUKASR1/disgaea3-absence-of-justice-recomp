@@ -1,4 +1,8 @@
 # Português
+## Novidades da 1.4.0
+- Disco americano (BLUS30181): o launcher prepara a versão 1.00 a partir da sua ISO ou pasta, com cheats, editor de personagens e imagens HD.
+- Atualização americana 2.30, opcional, do mesmo jeito que a 3.00 europeia: ponha a sua, com os arquivos já abertos, na pasta "atualizacao".
+- Tradução para português também na americana. A fonte dela não tem acentos, então o port desenha as letras que faltam.
 ## Novidades da 1.3.0
 - Atualização europeia 3.00, opcional: ponha a sua, com os arquivos já abertos, na pasta "atualizacao" e clique em "Instalar a sua atualização 3.00". Traz troféus, correções e mapas novos. Dá para voltar para a 1.00 quando quiser.
 - Cada versão tem os próprios saves. Na primeira vez, a 3.00 começa com uma cópia dos seus.
@@ -37,6 +41,10 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.4.0
+- American disc (BLUS30181): the launcher prepares version 1.00 from your ISO or folder, with cheats, the character editor and HD pictures.
+- Optional American 2.30 update, just like the European 3.00: put yours, with the files already opened, in the "atualizacao" folder.
+- The Brazilian Portuguese translation works on the American version too.
 ## What's new in 1.3.0
 - European 3.00 update, optional: put yours, with the files already opened, in the "atualizacao" folder and click "Install your 3.00 update". It brings trophies, fixes and new maps. You can go back to 1.00 at any time.
 - Each version has its own saves. The first time, 3.00 starts with a copy of yours.
@@ -75,6 +83,10 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.4.0の新機能
+- 北米版ディスク（BLUS30181）に対応：お手持ちのISOまたはフォルダーから1.00を準備します。チート、キャラクター編集、HD画像も使えます。
+- 北米版の更新2.30にも対応（任意）：欧州版の3.00と同じく、開いた状態のファイルを「atualizacao」フォルダーに置いてください。
+- ポルトガル語（ブラジル）翻訳が北米版でも使えます。
 ## 1.3.0の新機能
 - 欧州版の更新3.00に対応（任意）：開いた状態のファイルを「atualizacao」フォルダーに置き、「お持ちの更新3.00を適用」を押してください。トロフィー、修正、新しいマップが追加されます。いつでも1.00に戻せます。
 - セーブデータはバージョンごとに別々です。3.00の初回起動時に、今のセーブをコピーします。
@@ -113,6 +125,10 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.4.0
+- Disco americano (BLUS30181): el launcher prepara la versión 1.00 a partir de tu ISO o carpeta, con trucos, editor de personajes e imágenes en HD.
+- Actualización americana 2.30, opcional, igual que la 3.00 europea: pon la tuya, con los archivos ya abiertos, en la carpeta "atualizacao".
+- La traducción al portugués de Brasil también funciona en la americana.
 ## Novedades de la 1.3.0
 - Actualización europea 3.00, opcional: pon la tuya, con los archivos ya abiertos, en la carpeta "atualizacao" y pulsa "Instalar tu actualización 3.00". Trae trofeos, correcciones y mapas nuevos. Puedes volver a la 1.00 cuando quieras.
 - Cada versión tiene sus propias partidas. La primera vez, la 3.00 empieza con una copia de las tuyas.

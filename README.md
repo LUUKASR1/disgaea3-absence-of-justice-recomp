@@ -9,6 +9,7 @@
 <img alt="Windows" src="https://img.shields.io/badge/Windows-x64%20%C2%B7%20DirectX%2012-0078D4?style=for-the-badge&logo=windows">
 <br>
 <img alt="Europa" src="https://img.shields.io/badge/Europa-BLES00452%201.00%20%2F%203.00-2554C7?style=flat-square">
+<img alt="EUA" src="https://img.shields.io/badge/EUA-BLUS30181%201.00%20%2F%202.30-2554C7?style=flat-square">
 <img alt="Launcher" src="https://img.shields.io/badge/launcher-EN%20%C2%B7%20PT%20%C2%B7%20JA%20%C2%B7%20ES-6a3fd6?style=flat-square">
 <img alt="Jogo" src="https://img.shields.io/badge/jogo-EN%20%C2%B7%20PT--BR-6a3fd6?style=flat-square">
 <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues"><img alt="Ajuda bem-vinda" src="https://img.shields.io/badge/ajuda-bem--vinda-ff5e73?style=flat-square"></a>
@@ -39,7 +40,7 @@
 3. Abra `Disgaea3.exe`, clique em **PREPARAR** e espere. O launcher extrai a ISO, baixa o compilador, converte o código do seu disco e compila.
 4. O botão vira **JOGAR**.
 
-**Você precisa de:** sua cópia BLES00452 1.00, em ISO já decifrada ou pasta, mais os arquivos decifrados `EBOOT.elf` e `NisGraphics.spu.elf` ao lado da ISO ou em `PS3_GAME\USRDIR` (eles não existem dentro da ISO; o projeto não decifra nada nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres (8 GB com a ISO). A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
+**Você precisa de:** sua cópia europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), em ISO já decifrada ou pasta, mais os arquivos decifrados `EBOOT.elf` e `NisGraphics.spu.elf` ao lado da ISO ou em `PS3_GAME\USRDIR` (eles não existem dentro da ISO; o projeto não decifra nada nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres (8 GB com a ISO). A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
 
 ### ✨ Destaques
 
@@ -49,7 +50,7 @@
 - ✨ **Retratos, bustos e interface em HD, opcionais:** o launcher cria no seu PC, a partir do seu disco. Baixa 45 MB e usa a placa de vídeo (Vulkan).
 - 🇧🇷 **Tradução PT-BR:** história, menus, guias, narração, quadrinhos e títulos dos capítulos. Magias, armas, itens, classes e clubes ficam em inglês.
 - 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas: prepara e atualiza o jogo, com troca de teclas, backup automático dos saves e aviso de versão nova.
-- 🏆 **Atualização 3.00, opcional:** troféus e mapas novos, com saves separados. O launcher monta a partir da sua atualização.
+- 🏆 **Atualização 3.00 (Europa) ou 2.30 (EUA), opcional:** troféus e mapas novos, com saves separados. O launcher monta a partir da sua atualização.
 - 🧪 **Menu F1:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
 
 ### 🎮 Compatibilidade
@@ -58,10 +59,12 @@
 |---|:---:|
 | **Europa** · BLES00452 1.00 | ✅ Funciona |
 | **Europa** · atualização 3.00 | ✅ Funciona, com os seus arquivos já abertos |
+| **Estados Unidos** · BLUS30181 1.00 | ✅ Funciona |
+| **Estados Unidos** · atualização 2.30 | ✅ Funciona, com os seus arquivos já abertos |
 | Outras regiões | ⚪ Não testadas |
 | DLC | ❌ Ainda não suportada |
 
-Testado no Windows com uma RTX 5070 e monitor de 180 Hz. O que já foi testado e o que ainda falta está no [manual](LEIA-ME.md).
+A europeia foi testada no Windows com uma RTX 5070 e monitor de 180 Hz; a americana, por enquanto, só no ambiente de teste (Wine). O que já foi testado e o que ainda falta está no [manual](LEIA-ME.md).
 
 ### ⚙️ Configuração inicial
 
@@ -129,7 +132,7 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 3. Open `Disgaea3.exe`, click **PREPARE** and wait. The launcher extracts the ISO, downloads the compiler, converts the code from your disc and compiles it.
 4. The button becomes **PLAY**.
 
-**You need:** your own BLES00452 1.00 copy, as an already decrypted ISO or a folder, plus the decrypted files `EBOOT.elf` and `NisGraphics.spu.elf` next to the ISO or in `PS3_GAME\USRDIR` (they do not exist inside the ISO; the project decrypts nothing and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space (8 GB with the ISO). Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
+**You need:** your own European (BLES00452 1.00) or American (BLUS30181 1.00) copy, as an already decrypted ISO or a folder, plus the decrypted files `EBOOT.elf` and `NisGraphics.spu.elf` next to the ISO or in `PS3_GAME\USRDIR` (they do not exist inside the ISO; the project decrypts nothing and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space (8 GB with the ISO). Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
 
 **Highlights**
 
@@ -139,10 +142,10 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 - ✨ **Optional HD portraits, busts and interface:** the launcher makes them on your PC, from your disc. It downloads 45 MB and uses your graphics card (Vulkan).
 - 🇧🇷 **Brazilian Portuguese translation** of the story, menus, guides, narration, comic pages and chapter titles.
 - 🚀 **Glass launcher**, light or dark, in four languages: it prepares and updates the game, with key binding, automatic save backups and a new version notice.
-- 🏆 **Optional 3.00 update:** trophies and new maps, with separate saves. The launcher builds it from your own update.
+- 🏆 **Optional 3.00 (Europe) or 2.30 (US) update:** trophies and new maps, with separate saves. The launcher builds it from your own update.
 - 🧪 **F1 menu:** video, filters, keys, game speed, cheats and a character editor.
 
-**Compatibility.** Europe BLES00452 1.00 works, and so does the 3.00 update if you provide your own already opened files. Other regions are untested. DLC is not supported yet. Tested on Windows with an RTX 5070 and a 180 Hz monitor.
+**Compatibility.** Europe BLES00452 1.00 and US BLUS30181 1.00 work, and so do their updates (3.00 and 2.30) if you provide your own already opened files. Other regions are untested. DLC is not supported yet. The European version was tested on Windows with an RTX 5070 and a 180 Hz monitor; the American one, so far, only in the test environment (Wine).
 
 **First run.** A new installation starts in English, full screen at 1920×1080, V-Sync off, extra frames at the monitor's rate, pixel perfect sprites, light sharpening and scanlines, and an FPS counter. Change anything in the launcher or with **F1** (**Start + Select** on a controller).
 

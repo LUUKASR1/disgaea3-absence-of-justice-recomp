@@ -1,0 +1,126 @@
+Exp.|EXP
+Item Rank: Normal|Classe do Item: Normal
+Item Rank: Rare|Classe do Item: Raro
+ was born from| nasceu de
+an innocent parent!|um pai inocente!
+No Color change|Cor Fixa
+Ice Element|Elemento Ice
+Evilities Possessed|Evilities do Pers.
+ Ally Character| Aliado
+Move |Mover 
+panels + |painéis + 
+Receive |Receber 
+Enemy |Inimigo 
+Defeated |Derrotado 
+enemy + |inimigo + 
+Counter |Contra 
+Height |Altura 
+panel, Crit Damage + |painel, Crítico + 
+panel, Crit Rate + |painel, Taxa Crítica + 
+      (None)|    (Nenhum)
+ (Other)| (Outro)
+   (None)| (Nenhum)
+     (None)|   (Nenhum)
+ is working hard.| está dando duro.
+Conquer Rate|Conquista
+    Empty Seat|    Lugar Vago
+ Mere Member| Mero Membro
+BGM Volume  |Vol. Música 
+SFX Volume   |Vol. Efeitos 
+While the HDD access indicator is flashing, data is being deleted.|Enquanto a luz do disco pisca, os dados são apagados.
+Do not switch off the power during this time.|Não desligue enquanto isso.
+While the HDD access indicator is flashing, data is being saved.|Enquanto a luz do disco pisca, os dados são salvos.
+△ Unequip/ъэ Switch Char|△ Desequipar/ъэ Trocar
+△ Sort/ъэ Switch Char|△ Ordenar/ъэ Trocar
+[A] moves the cursor to the upper left when pressing Up on the map.|Para cima no mapa, [A] leva o cursor para a esquerda superior.
+[Skip] will skip the ally's attack animation.|[Pular] pula a animação de ataque dos aliados.
+[Skip] will skip the enemy's attack animation.|[Pular] pula a animação de ataque dos inimigos.
+[Skip] will skip the Geo Panel and Magichange animations.|[Pular] pula animações de Painel Geo e Magichange.
+Select English or Japanese voiceover|Escolhe a dublagem em inglês ou japonês
+Select [L] to make the status screen's numbers bigger.|[G] aumenta os números da tela de status.
+Select character display: [A] Smooth, [B] Sharp(less graphic).|Exibição dos personagens: [A] Suave, [B] Nítida (mais pixels).
+Ally Effect|Ef. Aliados
+Enemy Effect|Ef. Inimigos
+Level up!|Subiu de nível!
+ Level Spheres gained!| Esferas de Nível ganhas!
+Are you sure you want|Quer mesmo
+to skip the story?|pular a história?
+       Yes|       Sim
+       No|       Não
+Enter Dark World?|Entrar no Mundo Sombrio?
+Item level up|Nível do item subiu
+Base Panel |Painel Base 
+Panel |Painel 
+Block |Bloco 
+ is imprisoned, and| está na prisão:
+cannot be dispatched!|não pode sair!
+Club|Clube
+Equipment|Equipar
+㍉ Item bag|㍉ Bolsa
+                  None  |                  Nada  
+(%d step)|(%d passo)
+Cannot execute from this angle.(○ Adjust)|Não dá para executar deste ângulo.(○ Ajustar)
+Cannot end turn from this angle.(○ Adjust)|Não dá para encerrar deste ângulo.(○ Ajustar)
+Check Dark Sun's status.|Vê o estado do Sol Negro.
+Select character|Escolha o personagem
+Court Gate: Advance to the courthouse.|Portão do Tribunal: vai para o tribunal.
+ Level Spheres acquired!| Esferas de Nível obtidas!
+Friendly Unit!|Unidade amiga!
+Out of range|Fora do alcance
+Select character to throw with б or χ.(○ Confirm)|Escolha quem arremessar com б ou χ.(○ Confirmar)
+Select partner to Magichange with. ○ Confirm Target/□ Exit|Escolha o parceiro do Magichange. ○ Confirmar/□ Sair
+ was delivered, but can't be kept!| foi entregue, mas não cabe na bolsa!
+ was delivered!| foi entregue!
+Going to Item World.|Vai para o Mundo dos Itens.
+You can only have|Só pode haver
+1 Bailiff per item.|1 Bailiff por item.
+Cannot combine|Não dá para juntar
+                  ○ Yes|                  ○ Sim
+                  × No|                  × Não
+Going to the Class World.|Vai para o Mundo das Classes.
+      Will be changed to|      Vai mudar para
+Product Rank    %d|Nv. Produto     %d
+Customer Rank %d|Nv. Cliente   %d
+View help|Ver ajuda
+Buying item.|Compra itens.
+Selling item in Item Bag or Warehouse.|Vende itens da Bolsa ou do Depósito.
+will be purchased|será comprado
+Heal&Revive|Curar e Reviver
+Learn a Evility.|Aprende uma Evility.
+Boosted %2d times|Reforçado %2d vezes
+%s End. LV %04d.|%s Fim. NV %04d.
+...By # times killed|...Por mortes
+Inheritance Rate |Taxa Herança 
+Reincarnation # |Reencarnações 
+Total LV |Nv Total 
+Legendary Rep |Rep. Lendário 
+Limit has been reached|Limite atingido
+Customer rank is too low|Nível de cliente muito baixo
+Request has been approved|O pedido foi aprovado
+No sessions have been opened yet|Nenhuma sessão foi aberta ainda
+Cannot change name|Não pode mudar o nome
+Cannot reincarnate as a Prinny|Não pode reencarnar como Prinny
+Party is full|O grupo está cheio
+No Prinnies available|Nenhum Prinny disponível
+Already passed|Já aprovado
+Distribute bonus points with φ button.(φ&□ to increase by 10)|Distribua os pontos com φ (φ e □ para somar de 10 em 10)
+Item bag and warehouse is full!|A bolsa e o depósito estão cheios!
+RQ Co. will temporarily hold the item(s).|A RQ guardará o(s) item(ns) por um tempo.
+will be deleted|serão apagados
+attendance|presença
+killed|mortes
+Level |Nível 
+Attendance |Presença 
+Killed |Mortes 
+Place cursor on Rep & select bribe with ○.  △ Vote|Ponha o cursor no Rep. e suborne com ○.  △ Votar
+Influence |Influên. 
+are in less favor!|menos favoráveis!
+Preferred Item |Item Preferido 
+Educational Emphasis |Foco do Ensino 
+Change Name|Mudar Nome
+□: Change Name|□: Mudar Nome
+  (None)| (Nenhum)
+ (None)| (Nenhum)
+ appeared!| apareceu!
+      ○ Yes|      ○ Sim
+      × No|      × Não

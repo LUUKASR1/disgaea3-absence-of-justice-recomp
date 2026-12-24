@@ -1,5 +1,6 @@
 """Desenha em portugues os textos que no jogo sao imagens e grava ptbr_imagens.d3i, so com as diferencas para o disco.
 Uso: python3 imagens.py <pasta Data do disco> <saida.d3i> [pasta para conferir]
+Os arquivos tambem podem vir um a um, como na atualizacao americana: "<ANM>|<BG>" no lugar da pasta.
 Precisa de Pillow, numpy e opencv. As fontes livres ficam em ../fontes."""
 import sys, os, struct, zlib, re
 import numpy as np, cv2
@@ -7,7 +8,8 @@ from PIL import Image, ImageDraw, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI + '/..')
 from nis import nispack_ler
 def fonte(n, p, t): return ImageFont.truetype(f'{AQUI}/../fontes/{n}-latin-{p}-normal.woff', t)
-DATA, SAIDA = sys.argv[1], sys.argv[2]; VER = sys.argv[3] if len(sys.argv) > 3 else None
+DATA, SAIDA = sys.argv[1], sys.argv[2]; SOLTOS = dict(zip(('ANM.dat', 'BG.dat'), DATA.split('|'))) if '|' in DATA else {}
+VER = sys.argv[3] if len(sys.argv) > 3 else None
 
 T = {}; k = None
 for l in open(AQUI + '/../pt/imagens.txt', encoding='utf8').read().split('\n'):
@@ -19,7 +21,7 @@ for l in open(AQUI + '/../pt/imagens.txt', encoding='utf8').read().split('\n'):
 
 class Pac:                                                   # um arquivo do disco e a copia que recebe as mudancas
     def __init__(s, nome):
-        s.nome = nome; s.a = np.fromfile(f'{DATA}/{nome}', np.uint8); s.b = s.a.copy(); s.e = {n: (o, t) for n, o, t, _ in nispack_ler(s.a.tobytes())}
+        s.nome = nome; s.a = np.fromfile(SOLTOS.get(nome) or f'{DATA}/{nome}', np.uint8); s.b = s.a.copy(); s.e = {n: (o, t) for n, o, t, _ in nispack_ler(s.a.tobytes())}
 class Anim:
     def __init__(s, pac, arq, ident):
         o, t = pac.e[arq]; n = int.from_bytes(pac.b[o:o + 4].tobytes(), 'big'); p = o + 16
@@ -63,7 +65,8 @@ def narracao(txt, h, tam, maxw):
     a = c + (1 - c) * g; L = np.where(a > 0, (1 - c) * g / np.maximum(a, 1e-6), 1)
     return np.dstack([L * 255] * 3 + [a * 255]).round().astype(np.uint8)
 
-anm, bg = Pac('ANM_en.dat'), Pac('BG_en.dat')
+LINGUA = '_en' if os.path.exists(f'{DATA}/ANM_en.dat') else ''                  # o disco americano so tem um idioma: ANM.dat e BG.dat
+anm, bg = Pac(f'ANM{LINGUA}.dat'), Pac(f'BG{LINGUA}.dat')
 prova = {}
 MAXW = 1184
 for ident, arq in ((8201, '0102'), (8202, '0202'), (8203, '0302'), (8204, '0402'), (8205, '0502'), (8206, '0602'), (8208, '0802'), (8209, '0902'), (8210, '1002'), (8211, '1200')):

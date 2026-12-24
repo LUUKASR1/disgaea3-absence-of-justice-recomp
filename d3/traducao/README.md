@@ -4,3 +4,4 @@
 - `python3 montar.py` gera `ptbr.d3t`, que contem so a traducao. O jogo monta `dados/traducao/START_pt.dat` a partir do seu disco.
 - Nomes de magias, armas, itens, classes e clubes ficam em ingles.
 - `python3 imagens.py <pasta Data> ptbr_imagens.d3i` redesenha os textos que sao imagens (`pt/imagens.txt`). Usa o disco ingles e o frances, que vem no mesmo Blu-ray.
+- `pt/*_usa.txt`: so o que muda na versao americana: menus que ficam no `EBOOT.elf` (`prog_usa.txt`), versoes curtas dos que o programa copia com tamanho fixo (`curtos_usa.txt`), falas e tabelas. O resto e aproveitado da europeia, pelo texto original.

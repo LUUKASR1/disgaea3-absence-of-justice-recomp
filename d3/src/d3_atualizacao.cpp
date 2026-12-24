@@ -1,8 +1,8 @@
 /* Versao 3.00: o jogo roda com o disco e com a pasta da atualizacao (/dev_hdd0/game/BLES00452). A pessoa poe os arquivos da atualizacao dela em
  * "atualizacao", ao lado do programa, com qualquer nome que comece igual (START_en.edat, START_en_edat.unedat...); aqui eles sao conferidos e
  * ligados no lugar que o jogo espera. Nada e decifrado: um arquivo ainda protegido (NPD) e recusado com aviso. */
-#include "d3_versao.h"
-#if D3_VERSAO == 300
+#include "d3_versoes.h"
+#if D3_ATUALIZADO
 #include <windows.h>
 #include <algorithm>
 #include <cstdint>
@@ -18,8 +18,8 @@ namespace fs = std::filesystem;
 enum Estado { FALTA, PROTEGIDO, ERRADO, BOM };
 struct Item { const char* nome; const char* destino; int tipo; };       /* tipo 0 EBOOT.elf, 1 NISPACK, 2 PARAM.SFO, 3 som */
 static const Item kItens[] = {
-    {"EBOOT", "USRDIR/EBOOT.elf", 0}, {"PARAM", "PARAM.SFO", 2}, {"START_en", "USRDIR/Data/START_en.edat", 1}, {"ANM_en", "USRDIR/Data/ANM_en.edat", 1},
-    {"BG_en", "USRDIR/Data/BG_en.edat", 1}, {"BU", "USRDIR/Data/BU.edat", 1}, {"SndPak_3", "USRDIR/Data/SOUND/SndPak_3.pak", 3},
+    {"EBOOT", "USRDIR/EBOOT.elf", 0}, {"PARAM", "PARAM.SFO", 2}, {"START" D3_LINGUA, "USRDIR/Data/START" D3_LINGUA ".edat", 1}, {"ANM" D3_LINGUA, "USRDIR/Data/ANM" D3_LINGUA ".edat", 1},
+    {"BG" D3_LINGUA, "USRDIR/Data/BG" D3_LINGUA ".edat", 1}, {"BU", "USRDIR/Data/BU.edat", 1}, {"SndPak_3", "USRDIR/Data/SOUND/SndPak_3.pak", 3},
     {"SndPak_4", "USRDIR/Data/SOUND/SndPak_4.pak", 3}, {"SndPak_5", "USRDIR/Data/SOUND/SndPak_5.pak", 3}, {"SndPak_6", "USRDIR/Data/SOUND/SndPak_6.pak", 3},
     {"SndPak_7", "USRDIR/Data/SOUND/SndPak_7.pak", 3}, {"SndPak_8", "USRDIR/Data/SOUND/SndPak_8.pak", 3}, {"SndPak_9", "USRDIR/Data/SOUND/SndPak_9.pak", 3},
     {"SndPak_10", "USRDIR/Data/SOUND/SndPak_10.pak", 3}};
@@ -29,7 +29,7 @@ static Estado conferir(const fs::path& p, int tipo)
     unsigned char b[32] = {}; std::ifstream f(p, std::ios::binary); if (!f) return FALTA;
     f.read((char*)b, sizeof b); if (f.gcount() < 16) return ERRADO;
     if (!memcmp(b, "NPD\0", 4) || !memcmp(b, "SCE\0", 4)) return PROTEGIDO;
-    if (tipo == 0) return !memcmp(b, "\x7f" "ELF", 4) && b[28] == 0x00 && b[29] == 0x2A && b[30] == 0x05 && b[31] == 0x28 ? BOM : ERRADO;
+    if (tipo == 0) return !memcmp(b, "\x7f" "ELF", 4) && ((uint32_t)b[28] << 24 | (uint32_t)b[29] << 16 | (uint32_t)b[30] << 8 | b[31]) == D3_ENTRADA ? BOM : ERRADO;
     if (tipo == 1) return !memcmp(b, "NISPACK\0", 8) ? BOM : ERRADO;
     if (tipo == 2) return !memcmp(b, "\0PSF", 4) ? BOM : ERRADO;
     return BOM;
@@ -37,6 +37,10 @@ static Estado conferir(const fs::path& p, int tipo)
 static bool serve(const std::string& arquivo, const char* nome)
 {
     const size_t n = strlen(nome);
+#if D3_EUA
+    if (arquivo.size() > n + 3 && (!_strnicmp(arquivo.c_str() + n, "_en.", 4) || !_strnicmp(arquivo.c_str() + n, "_fr.", 4) || !_strnicmp(arquivo.c_str() + n, "_en_", 4) || !_strnicmp(arquivo.c_str() + n, "_fr_", 4))
+        && _strnicmp(nome, "BG", 2)) return false;       /* textos da europeia; os cenarios (BG) sao os mesmos */
+#endif
     return arquivo.size() > n && !_strnicmp(arquivo.c_str(), nome, n) && (arquivo[n] == '.' || arquivo[n] == '_' || arquivo[n] == ' ' || arquivo[n] == '(');
 }
 /* Sem copiar de novo quando da: um segundo nome para o mesmo arquivo. */
@@ -65,13 +69,18 @@ bool d3_atualizacao(std::string& elf)
     const char* h = getenv("PS3_HDD0_ROOT"); if (!h || !*h) return true;
     char exe[MAX_PATH * 2] = {}; GetModuleFileNameA(nullptr, exe, sizeof exe);
     const char* onde = getenv("D3_ATUALIZACAO"); const char* hd = getenv("D3_TEXTURAS");      /* pastas de outra instalacao */
-    const fs::path origem = onde && *onde ? fs::path(onde) : fs::path(exe).parent_path() / "atualizacao", destino = fs::path(h) / "game" / "BLES00452"; std::error_code ec;
+    const fs::path origem = onde && *onde ? fs::path(onde) : fs::path(exe).parent_path() / "atualizacao", destino = fs::path(h) / "game" / D3_TITULO; std::error_code ec;
     /* Primeira vez na 3.00: comeca com uma copia dos saves da 1.00. Os originais ficam onde estao. */
     if (const fs::path novo = fs::path(h) / "home", velho = fs::path(h).parent_path() / "hdd0" / "home"; novo != velho && !fs::exists(novo, ec) && fs::exists(velho, ec)) {
         fs::copy(velho, novo, fs::copy_options::recursive, ec); printf("[d3] saves da 1.00 copiados%s\n", ec ? ": falhou" : ""); ec.clear();
     }
-    std::vector<fs::path> achados;
-    for (auto& e : fs::recursive_directory_iterator(origem, fs::directory_options::skip_permission_denied, ec)) if (e.is_regular_file(ec)) achados.push_back(e.path());
+    std::vector<fs::path> achados;                          /* D3_ATUALIZACAO aceita mais de uma pasta, separadas por ; */
+    const std::string pastas = origem.string();
+    for (size_t p = 0; p <= pastas.size();) {
+        const size_t q = std::min(pastas.find(';', p), pastas.size());
+        if (q > p) for (auto& e : fs::recursive_directory_iterator(fs::path(pastas.substr(p, q - p)), fs::directory_options::skip_permission_denied, ec)) if (e.is_regular_file(ec)) achados.push_back(e.path());
+        ec.clear(); p = q + 1;
+    }
     for (auto& p : achados) if (p.filename() == "PARAM.SFO" && fs::is_directory(p.parent_path() / "USRDIR", ec)) resto(p.parent_path(), destino);
     if (hd && *hd) for (auto& e : fs::directory_iterator(hd, ec)) {
         const fs::path d = fs::path(exe).parent_path() / "texturas" / e.path().filename();
@@ -87,7 +96,8 @@ bool d3_atualizacao(std::string& elf)
         } else (melhor == PROTEGIDO ? protegido : melhor == ERRADO ? errado : falta) += std::string("  ") + i.nome + "\n";
     }
     if (falta.empty() && protegido.empty() && errado.empty()) { elf = (destino / "USRDIR/EBOOT.elf").string(); return true; }
-    std::string m = "Disgaea 3 3.00: ponha os arquivos da sua atualiza\xC3\xA7\xC3\xA3o em\n" + origem.string() + "\n";
+    char versao[8]; snprintf(versao, sizeof versao, "%d.%02d", D3_VERSAO / 100, D3_VERSAO % 100);
+    std::string m = std::string("Disgaea 3 ") + versao + ": ponha os arquivos da sua atualiza\xC3\xA7\xC3\xA3o em\n" + origem.string() + "\n";
     if (!falta.empty()) m += "\nFaltam / Missing:\n" + falta;
     if (!protegido.empty()) m += "\nAinda protegidos / Still protected:\n" + protegido;
     if (!errado.empty()) m += "\nN\xC3\xA3o servem / Not valid:\n" + errado;

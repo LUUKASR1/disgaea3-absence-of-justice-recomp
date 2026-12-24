@@ -285,7 +285,7 @@ def da_iso(arquivo, usrdir):
                 anotar("ISO", arquivo, iso.tamanho, len(arqs), "arquivos")
                 if iso.cifrada(arqs):
                     raise Falha("isocifrada")
-                if b"BLES00452" not in sfo:
+                if not any(t in sfo for t in (b"BLES00452", b"BLUS30181")):
                     raise Falha("isoversao")
                 tem = sum(f.stat().st_size for f in parte.rglob("*") if f.is_file()) if parte.exists() else 0
                 gb = max(0, sum(n for p in arqs.values() for _, n in p) - tem) / (1 << 30) + 0.2
@@ -315,27 +315,31 @@ def da_iso(arquivo, usrdir):
         raise Falha("elf", ", ".join(falta))
     inicio = 20.0
 
-ENTRADA_300 = 0x2A0528
-PEDIDOS_300 = {"START_en": b"NISPACK\0", "ANM_en": b"NISPACK\0", "BG_en": b"NISPACK\0", "BU": b"NISPACK\0", **{f"SndPak_{n}": b"" for n in range(3, 11)}}
+# cada disco: final do nome dos arquivos de dados, versao da atualizacao, ponto de entrada do EBOOT.elf dela e como ela aparece em ferramentas.json.
+# "" e "300" sao as pastas e marcas da europeia desde a 1.1.0; a americana usa "usa" e "usa230".
+DISCOS = {"": ("_en", "300", 0x2A0528), "usa": ("", "230", 0x2B0510)}
 
-def atualizacao(port):
-    """pasta "atualizacao" ao lado do launcher -> {nome: arquivo} da versao 3.00, ou None. Aceita qualquer nome que comece igual, como o jogo"""
+def atualizacao(port, disco):
+    """pasta "atualizacao" ao lado do launcher -> {nome: arquivo} da atualizacao deste disco, ou None. Aceita qualquer nome que comece igual, como o jogo"""
+    lingua, versao, entrada = DISCOS[disco]
+    pedidos = {f"START{lingua}": b"NISPACK\0", f"ANM{lingua}": b"NISPACK\0", f"BG{lingua}": b"NISPACK\0", "BU": b"NISPACK\0", **{f"SndPak_{n}": b"" for n in range(3, 11)}}
     arqs = [p for p in (port / "atualizacao").rglob("*") if p.is_file()]
     def comeca(p, n=32):
         with open(p, "rb") as f:
             return f.read(n)
-    elf = next((p for p in arqs if p.name.lower().startswith("eboot") and comeca(p)[:4] == b"\x7fELF" and int.from_bytes(comeca(p)[24:32], "big") == ENTRADA_300), None)
+    elf = next((p for p in arqs if p.name.lower().startswith("eboot") and comeca(p)[:4] == b"\x7fELF" and int.from_bytes(comeca(p)[24:32], "big") == entrada), None)
     if not elf:
         return None
     achados = {"EBOOT": elf}
-    for nome, magia in PEDIDOS_300.items():
-        bons = [p for p in arqs if re.match(re.escape(nome) + r"[._ (]", p.name, re.I) and comeca(p).startswith(magia) and comeca(p)[:4] != b"NPD\0"]
+    for nome, magia in pedidos.items():
+        outra = r"(?!_(en|fr)[._])" if not lingua and nome[:3] in ("STA", "ANM") else ""        # textos da europeia nao servem na americana
+        bons = [p for p in arqs if re.match(re.escape(nome) + outra + r"[._ (]", p.name, re.I) and comeca(p).startswith(magia) and comeca(p)[:4] != b"NPD\0"]
         if bons:
             achados[nome] = bons[0]
-    falta = [n for n in PEDIDOS_300 if n not in achados]
+    falta = [n for n in pedidos if n not in achados]
     if falta:
         raise Falha("atualizacao", ", ".join(falta))
-    if codigo_do_elf(elf) != PINOS["jogo"]["carregado300"]:
+    if codigo_do_elf(elf) != PINOS["jogo"]["carregado" + (disco + versao)]:
         raise Falha("versao300")
     return achados
 
@@ -360,10 +364,13 @@ def principal(port, elf, iso, hd, so_hd):
     for f in (elf, usrdir / "NisGraphics.spu.elf"):
         if not f.is_file():
             raise Falha("disco", f.name)
-    if codigo_do_elf(elf) != PINOS["jogo"]["carregado"]:
+    codigo = codigo_do_elf(elf)
+    disco = next((d for d in DISCOS if codigo == PINOS["jogo"]["carregado" + d]), None)
+    if disco is None:
         raise Falha("versao")
-    novo = None if so_hd else atualizacao(port)
-    v = "300" if novo else ""
+    lingua = DISCOS[disco][0]
+    novo = None if so_hd else atualizacao(port, disco)
+    v = disco + (DISCOS[disco][1] if novo else "")
     if hd:
         fim = 15.0 if so_hd else 75.0
     avanco(0, "conferir")
@@ -377,7 +384,7 @@ def principal(port, elf, iso, hd, so_hd):
         raise Falha("espaco", f"{falta} GB")
 
     # 1. ferramentas
-    imagens = all((usrdir / "Data" / a).exists() for a in ("ANM_en.dat", "ANM_fr.dat", "BG_en.dat", "BG_fr.dat"))
+    imagens = all((usrdir / "Data" / a).exists() for a in (("ANM_en.dat", "ANM_fr.dat", "BG_en.dat", "BG_fr.dat") if lingua else ("ANM.dat", "BG.dat")))
     fora = lambda nome: not re.match(r"(i686|armv7|arm64ec|aarch64)-|python/|busybox/|bin/(i686|armv7|arm64ec|aarch64)-", nome)
     lista = [("compilador", ferr / "llvm-mingw", fora, True), ("cmake", ferr / "cmake", lambda n: n.startswith("cmake/data/"), False),
              ("ninja", ferr / "ninja", lambda n: n.endswith("ninja.exe"), False)]
@@ -426,14 +433,17 @@ def principal(port, elf, iso, hd, so_hd):
     quero = hashlib.sha256(b"".join((base / "d3/tools" / f).read_bytes() for f in ("gerar_codigo.py", "corrigir_lift.py")) + (base / "ps3recomp.ok").read_bytes()).hexdigest()
     if not (gen.exists() and marca.exists() and marca.read_text() == quero):
         avanco(24, "gerar")
-        if gen.exists():
-            shutil.rmtree(gen)
+        feito = base / (gen.name + "-novo")
+        if feito.exists():
+            shutil.rmtree(feito)
         def linha(l):
             m = re.search(r"\((\d+)%\)", l)
             if m:
                 avanco(24 + 6 * int(m[1]) / 100, "gerar")
-        if rodar([sys.executable, base / "d3/tools/gerar_codigo.py", novo["EBOOT"].parent if novo else usrdir, gen], base, env, linha):
+        if rodar([sys.executable, base / "d3/tools/gerar_codigo.py", novo["EBOOT"].parent if novo else usrdir, feito], base, env, linha):
             raise Falha("gerar")
+        espelhar(feito, gen)                            # o que saiu igual fica com a data antiga e nao e compilado de novo
+        shutil.rmtree(feito)
         marca.write_text(quero)
 
     # 3. compilar
@@ -475,24 +485,33 @@ def principal(port, elf, iso, hd, so_hd):
     (port / "preparo/pronto.txt").write_text((FONTE / "ID").read_text().strip() + (" " + v if v else ""))
 
     # 4. narracao, quadrinhos e titulos em portugues: um extra, nunca impede o jogo
-    alvo = port / "traducao/ptbr_imagens.d3i"
-    marca = base / "imagens.ok"
-    quero = hashlib.sha256((base / "d3/traducao/ferramentas/imagens.py").read_bytes() + (base / "d3/traducao/pt/imagens.txt").read_bytes()).hexdigest()
-    if imagens and not (alvo.exists() and (not marca.exists() or marca.read_text() == quero)):
+    ferramentas = base / "d3/traducao/ferramentas"
+    quero = hashlib.sha256((ferramentas / "imagens.py").read_bytes() + (base / "d3/traducao/pt/imagens.txt").read_bytes()).hexdigest()
+    def desenhar(dados, nome, marca):
+        alvo = port / "traducao" / (nome + "_imagens.d3i")
+        if not imagens or alvo.exists() and (not marca.exists() or marca.read_text() == quero):
+            return alvo
         avanco(95, "imagens")
-        feito = base / "ptbr_imagens.d3i"
-        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens.py", usrdir / "Data", feito], base, com_extras, limite=600) == 0:
+        feito = base / (nome + "_imagens.d3i")
+        if rodar([sys.executable, ferramentas / "imagens.py", dados, feito], base, com_extras, limite=600) == 0:
             alvo.parent.mkdir(exist_ok=True)
             trocar(feito, alvo)
             marca.write_text(quero)
         else:
             anotar("imagens em portugues: nao foi possivel; o jogo segue com as originais")
-    if novo and alvo.exists():                          # a 3.00 tem os mesmos desenhos em outras posicoes
-        levado = base / "ptbr300_imagens.d3i"
-        if rodar([sys.executable, base / "d3/traducao/ferramentas/imagens300.py", usrdir / "Data", novo["ANM_en"], novo["BG_en"], alvo, levado], base, env, limite=600) == 0:
-            trocar(levado, port / "traducao/ptbr300_imagens.d3i")
-        else:
-            anotar("imagens em portugues na 3.00: nao foi possivel")
+        return alvo
+    if disco == "usa" and novo:                         # so tem um idioma: desenha direto nos arquivos da atualizacao
+        desenhar(f"{novo['ANM']}|{novo['BG']}", "ptbrusa230", base / "imagensusa230.ok")
+    elif disco == "usa":
+        desenhar(usrdir / "Data", "ptbrusa", base / "imagensusa.ok")
+    else:
+        alvo = desenhar(usrdir / "Data", "ptbr", base / "imagens.ok")
+        if novo and alvo.exists():                      # a 3.00 tem os mesmos desenhos em outras posicoes
+            levado = base / "ptbr300_imagens.d3i"
+            if rodar([sys.executable, ferramentas / "imagens300.py", usrdir / "Data", novo["ANM_en"], novo["BG_en"], alvo, levado], base, env, limite=600) == 0:
+                trocar(levado, port / "traducao/ptbr300_imagens.d3i")
+            else:
+                anotar("imagens em portugues na 3.00: nao foi possivel")
     if hd:
         inicio, fim = fim, 100.0
         criar_hd(port, usrdir, base, ferr, com_extras)

@@ -4,7 +4,7 @@
 
 > Para jogar, use o [pacote pronto](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest): o launcher faz estes passos sozinho. Este guia é para quem quer mexer no código.
 
-Você precisa da sua cópia do jogo (BLES00452 1.00), com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME/USRDIR`. O projeto não decifra arquivos do disco nem fornece chaves.
+Você precisa da sua cópia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME/USRDIR`. O projeto não decifra arquivos do disco nem fornece chaves.
 
 **Ferramentas:** Git, Python 3.10 ou mais novo, CMake 3.20 ou mais novo, Ninja e [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases) 20260616 (UCRT, x86_64) no `PATH`. Os comandos abaixo são para um terminal bash, no Linux ou no Git Bash. O executável oficial é compilado no Linux.
 
@@ -26,7 +26,9 @@ python3 d3/tools/gerar_codigo.py "/caminho/para/PS3_GAME/USRDIR"
 
 A pasta `gen/` contém código convertido do jogo. Não a publique.
 
-Para a atualização 3.00, passe a pasta que tem o `EBOOT.elf` dela e outra saída: `python3 d3/tools/gerar_codigo.py "/caminho/para/a/atualizacao/USRDIR" gen300`. Depois compile com `-DGEN_DIR=$PWD/gen300` e outra pasta de build. Os textos ficam em `ptbr300.d3t`, e as imagens saem de `d3/traducao/ferramentas/imagens300.py`.
+Para a atualização (3.00 na europeia, 2.30 na americana), passe a pasta que tem o `EBOOT.elf` dela e outra saída: `python3 d3/tools/gerar_codigo.py "/caminho/para/a/atualizacao/USRDIR" gen300`. Depois compile com `-DGEN_DIR=$PWD/gen300` e outra pasta de build. Os textos ficam em `ptbr300.d3t`, e as imagens saem de `d3/traducao/ferramentas/imagens300.py`. Na americana, os textos são `ptbrusa.d3t` e `ptbrusa230.d3t`, e as imagens saem de `imagens.py`, passando uma pasta com `ANM.dat` e `BG.dat`.
+
+O que muda entre as versões está em `d3/src/d3_versoes.h` e `d3/tools/corrigir_lift.py`.
 
 ## 3. Compilar
 
@@ -51,7 +53,7 @@ Crie uma pasta `PORT` ao lado de `PS3_GAME`, copie `Disgaea3.exe` e `Disgaea3Rec
 
 Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
 
-**Montar o pacote do GitHub** (sem nada do jogo): `python3 d3/tools/montar_lancamento.py Disgaea3.exe <pasta com ptbr.d3t e ptbr300.d3t> LEIA-ME.md python-3.13.17-embed-amd64.zip PORT`. As versões e os SHA-256 de tudo o que o launcher baixa estão em [`ferramentas.json`](../d3/tools/ferramentas.json).
+**Montar o pacote do GitHub** (sem nada do jogo): `python3 d3/tools/montar_lancamento.py Disgaea3.exe <pasta com os quatro .d3t> LEIA-ME.md python-3.13.17-embed-amd64.zip PORT`. As versões e os SHA-256 de tudo o que o launcher baixa estão em [`ferramentas.json`](../d3/tools/ferramentas.json).
 
 ---
 
@@ -59,7 +61,7 @@ Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
 
 > To play, use the [ready package](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest): the launcher runs these steps for you. This guide is for working on the code.
 
-You need your own copy of the game (BLES00452 1.00), with `EBOOT.elf` and `NisGraphics.spu.elf` in `PS3_GAME/USRDIR`. The project does not decrypt disc files and does not provide keys.
+You need your own copy of the game, European (BLES00452 1.00) or American (BLUS30181 1.00), with `EBOOT.elf` and `NisGraphics.spu.elf` in `PS3_GAME/USRDIR`. The project does not decrypt disc files and does not provide keys.
 
 **Tools:** Git, Python 3.10+, CMake 3.20+, Ninja and [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases) 20260616 (UCRT, x86_64) on your `PATH`. The commands are for a bash terminal, on Linux or Git Bash. The official executable is built on Linux.
 

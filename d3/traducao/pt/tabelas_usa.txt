@@ -1,0 +1,8 @@
+charhelp|104|0|Baixinho briguento de pavio curto.
+charhelp|57|92|Castigo físico é a matéria preferida.
+charhelp|64|92|Professora modelo que seduz os alunos.
+committee|3|90|Esquisitos que juraram estudar os cantos das salas.
+committee|5|310|Mais turnos de Magichange e efeito maior das armas.
+teacher|7|92|Professora modelo que seduz os alunos.
+teacher|0|188|Castigo físico é a matéria preferida.
+teacher|7|188|O fã-clube dela não para de crescer.

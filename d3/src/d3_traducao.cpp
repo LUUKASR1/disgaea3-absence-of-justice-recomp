@@ -1,13 +1,15 @@
 /* Traducao dos textos do jogo. O arquivo START_en.dat do dono nao e alterado: na primeira vez (ou quando a traducao
  * muda) uma copia traduzida e montada em <dados>/traducao/START_pt.dat e o jogo passa a abrir essa copia.
  * traducao.d3t: "D3TR" + registros {u8 tipo, u8 n, nome[n], u16 indice, u16 desloc, u16 limite, u16 tam, bytes}:
- *   T campo fixo de tabela; P texto do programa (InProgramTxtDB); D fala (indice = roteiro, desloc = grupo). */
-#include "d3_versao.h"
+ *   T campo fixo de tabela; P texto do programa (InProgramTxtDB); D fala (indice = roteiro, desloc = grupo);
+ *   X texto que na versao americana fica dentro do EBOOT (8 bytes: FNV-1a do original; o resto e a traducao). */
+#include "d3_versoes.h"
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <algorithm>
+#include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -118,6 +120,102 @@ static Bytes programa(const Bytes& d, const std::map<unsigned, const Reg*>& M)
     return out;
 }
 
+/* ---- A fonte da versao americana nao tem letras acentuadas. Elas sao desenhadas aqui, a partir das letras do proprio jogo, nos quadros
+ * vazios da imagem (36 por linha, 28x28, o primeiro byte de cada ponto e a cobertura), e a tabela font.ffm passa a apontar para elas. */
+static bool lzs_abrir(const Bytes& b, Bytes& out)
+{
+    auto le = [&](size_t q) { return (uint32_t)b[q] | (uint32_t)b[q + 1] << 8 | (uint32_t)b[q + 2] << 16 | (uint32_t)b[q + 3] << 24; };
+    if (b.size() < 16 || le(4) > (8u << 20)) return false;
+    const size_t n = le(4); const uint8_t esc = b[12]; out.clear(); out.reserve(n);
+    for (size_t p = 16; out.size() < n;) {
+        if (p >= b.size()) return false;
+        const uint8_t c = b[p++]; if (c != esc) { out.push_back(c); continue; }
+        if (p >= b.size()) return false;
+        unsigned d = b[p++]; if (d == esc) { out.push_back(esc); continue; }
+        if (d > esc) d--;
+        if (p >= b.size() || !d || d > out.size()) return false;
+        for (unsigned k = b[p++]; k; k--) out.push_back(out[out.size() - d]);
+    }
+    return true;
+}
+static Bytes lzs_fechar(const Bytes& d, const Bytes& modelo)
+{
+    size_t vezes[256] = {}; for (uint8_t c : d) vezes[c]++;
+    const unsigned esc = (unsigned)(std::min_element(vezes, vezes + 256) - vezes);
+    Bytes o(modelo.begin(), modelo.begin() + 16); o[12] = (uint8_t)esc;
+    for (size_t p = 0; p < d.size();) {
+        size_t melhor = 0, dist = 0; const size_t max = std::min<size_t>(255, d.size() - p);
+        for (size_t k = 1; k <= 254 && k <= p && melhor < max; k++) {
+            size_t n = 0; while (n < max && n < k && d[p + n] == d[p + n - k]) n++;      /* o jogo copia em bloco: o trecho nao pode alcancar a si mesmo */
+            if (n > melhor) { melhor = n; dist = k; }
+        }
+        if (melhor >= 4) { o.push_back((uint8_t)esc); o.push_back((uint8_t)(dist < esc ? dist : dist + 1)); o.push_back((uint8_t)melhor); p += melhor; }
+        else { o.push_back(d[p]); if (d[p] == esc) o.push_back((uint8_t)esc); p++; }
+    }
+    const uint32_t c = (uint32_t)o.size() - 4; for (int i = 0; i < 4; i++) o[8 + i] = (uint8_t)(c >> 8 * i);
+    return o;
+}
+static size_t ffm_pos(unsigned c) { const unsigned a = c >> 8, b = c & 255; return 206 + ((a < 0xA0 ? a - 0x81 : a - 0xC1) * 192 + b - 0x40) * 2; }
+static bool acentos(Bytes& ffm, Bytes& lzs)
+{
+    auto indice = [&](unsigned c) { const size_t p = ffm_pos(c); return p + 2 <= ffm.size() ? (unsigned)ffm[p] << 8 | ffm[p + 1] : 0u; };
+    if (ffm.size() != 48746 || indice(0xF065)) return false;                      /* a europeia ja tem */
+    Bytes t; if (!lzs_abrir(lzs, t) || t.size() < 16 + 1024 * 256 * 4) return false;
+    unsigned livre = 0; for (size_t p = 206; p < 206 + 60 * 192 * 2; p += 2) livre = std::max(livre, (unsigned)ffm[p] << 8 | ffm[p + 1]);
+    if (!livre || livre > 200) return false;
+    auto ponto = [&](unsigned g, int x, int y) { return &t[16 + ((g / 36 * 28 + (unsigned)y) * 1024 + g % 36 * 28 + (unsigned)x) * 4]; };
+    /* letra acentuada (Latin-1), letra base e sinal */
+    static const struct { unsigned char c; char base, sinal; } L[] = {
+        {0xC0, 'A', '`'}, {0xC1, 'A', '\''}, {0xC2, 'A', '^'}, {0xC3, 'A', '~'}, {0xC4, 'A', ':'}, {0xC7, 'C', ','}, {0xC8, 'E', '`'}, {0xC9, 'E', '\''}, {0xCA, 'E', '^'},
+        {0xCD, 'I', '\''}, {0xD1, 'N', '~'}, {0xD3, 'O', '\''}, {0xD4, 'O', '^'}, {0xD5, 'O', '~'}, {0xD6, 'O', ':'}, {0xDA, 'U', '\''}, {0xDC, 'U', ':'},
+        {0xE0, 'a', '`'}, {0xE1, 'a', '\''}, {0xE2, 'a', '^'}, {0xE3, 'a', '~'}, {0xE4, 'a', ':'}, {0xE7, 'c', ','}, {0xE8, 'e', '`'}, {0xE9, 'e', '\''}, {0xEA, 'e', '^'},
+        {0xED, 'i', '\''}, {0xF1, 'n', '~'}, {0xF3, 'o', '\''}, {0xF4, 'o', '^'}, {0xF5, 'o', '~'}, {0xF6, 'o', ':'}, {0xFA, 'u', '\''}, {0xFC, 'u', ':'}};
+    for (const auto& l : L) {
+        const bool maior = l.base < 'a';
+        const unsigned de = indice(maior ? 0x8260u + (unsigned)(l.base - 'A') : 0x8281u + (unsigned)(l.base - 'a')), g = ++livre;
+        if (!de || g >= 9 * 36) return false;
+        float m[28][28] = {}; int x0 = 28, x1 = 0;
+        for (int y = 0; y < 28; y++) for (int x = 0; x < 28; x++) {
+            m[y][x] = ponto(de, x, y)[0] / 255.f; if (m[y][x] > .3f) { x0 = std::min(x0, x); x1 = std::max(x1, x); }
+        }
+        if (l.base == 'i') for (int y = 0; y < 8; y++) for (int x = 0; x < 28; x++) m[y][x] = 0;
+        if (maior && l.sinal != ',') {                                            /* maiuscula: 20 linhas em 17, para o sinal caber em cima */
+            float n[28][28] = {};
+            for (int y = 7; y < 24; y++) {
+                const float a = 4 + (float)(y - 7) * 20 / 17, b = a + 20.f / 17;
+                for (int k = (int)a; k < 24 && (float)k < b; k++) {
+                    const float w = (std::min(b, (float)k + 1) - std::max(a, (float)k)) * 17 / 20; for (int x = 0; x < 28; x++) n[y][x] += m[k][x] * w;
+                }
+            }
+            memcpy(m, n, sizeof m);
+        }
+        const float topo = maior ? 1.6f : 2.9f, cx = std::max(3.2f, (float)(x0 + x1 + 1) / 2); std::vector<std::pair<float, float>> P;
+        auto S = [&](float x, float y) { P.push_back({cx + x, y}); };
+        switch (l.sinal) {
+        case '\'': S(-1.0f, topo + 3.6f); S(1.6f, topo); break;
+        case '`': S(1.0f, topo + 3.6f); S(-1.6f, topo); break;
+        case '^': S(-3.2f, topo + 3.4f); S(0, topo); S(3.2f, topo + 3.4f); break;
+        case '~': for (int i = 0; i <= 8; i++) S(-4.0f + (float)i, topo + 1.9f + (float)(i == 0 || i == 4 || i == 8 ? 0 : i < 4 ? -1 : 1) * (i % 4 == 2 ? 1.2f : .9f)); break;
+        case ',': S(.2f, 23.6f); S(.2f, 24.9f); S(1.7f, 25.6f); S(1.2f, 26.7f); S(-1.4f, 26.7f); break;
+        }
+        for (int y = 0; y < 28; y++) for (int x = 0; x < 28; x++) {
+            const float px = (float)x + .5f, py = (float)y + .5f; float d = 99;
+            if (l.sinal == ':') for (int k = -1; k <= 1; k += 2) d = std::min(d, std::max(std::abs(px - cx - 2.6f * (float)k), std::abs(py - topo - 2)) - .2f);
+            for (size_t i = 0; i + 1 < P.size(); i++) {
+                const float ax = P[i].first, ay = P[i].second, bx = P[i + 1].first - ax, by = P[i + 1].second - ay;
+                const float k = std::clamp(((px - ax) * bx + (py - ay) * by) / (bx * bx + by * by), 0.f, 1.f), ex = px - ax - k * bx, ey = py - ay - k * by;
+                d = std::min(d, std::sqrt(ex * ex + ey * ey));
+            }
+            m[y][x] = std::max(m[y][x], std::clamp((l.sinal == ',' ? 1.25f : 1.5f) - d, 0.f, 1.f));
+            uint8_t* q = ponto(g, x, y); memcpy(q, ponto(de, 0, 0), 4); q[0] = (uint8_t)(m[y][x] * 255 + .5f);
+        }
+        const size_t p = ffm_pos(0xF042u + l.c - 0xC0u); ffm[p] = (uint8_t)(g >> 8); ffm[p + 1] = (uint8_t)g;
+    }
+    { const size_t p = ffm_pos(0xF059); const unsigned g = indice(0x817E); ffm[p] = (uint8_t)(g >> 8); ffm[p + 1] = (uint8_t)g; }        /* x de vezes */
+    lzs = lzs_fechar(t, lzs);
+    return true;
+}
+
 extern "C" int d3_traducao_montar(const char* origem, const char* traducao, const char* destino)
 {
     const Bytes in = ler(fs::path(origem));
@@ -140,9 +238,12 @@ extern "C" int d3_traducao_montar(const char* origem, const char* traducao, cons
         if ((uint64_t)L.back().off + L.back().tam > in.size()) return 0;
     }
     std::sort(L.begin(), L.end(), [](const E& a, const E& b) { return a.off < b.off; });
-    Bytes out(in.begin(), in.begin() + L[0].off);
+    Bytes out(in.begin(), in.begin() + L[0].off), fonte[2];                 /* font.ffm e font.lzs, com os acentos */
+    for (const E& e : L) for (int k = 0; k < 2; k++) if (e.nome == (k ? "font.lzs" : "font.ffm")) fonte[k].assign(in.begin() + e.off, in.begin() + e.off + e.tam);
+    if (fonte[0].empty() || fonte[1].empty() || !acentos(fonte[0], fonte[1])) fonte[0].clear();
     for (const E& e : L) {
         Bytes d(in.begin() + e.off, in.begin() + e.off + e.tam);
+        if (!fonte[0].empty() && (e.nome == "font.ffm" || e.nome == "font.lzs")) d = fonte[e.nome == "font.lzs"];
         if (e.nome == "talk.dat") d = falas(d, fala);
         else if (e.nome == "InProgramTxtDB.dat") d = programa(d, prog);
         else if (e.nome.size() > 4) {
@@ -180,6 +281,70 @@ static bool portugues(const fs::path& dir)
     while (std::getline(f, l)) if (l.rfind("lang=", 0) == 0) return l[5] == '0';
     return false;
 }
+#if D3_EUA
+/* Chamada na rotina do jogo que da a largura de cada letra: a acentuada vale como a letra sem o sinal. */
+unsigned d3_letra_base(unsigned c)
+{
+    static const char kBase[] = "AAAAAAACEEEEIIIIDNOOOOO*OUUUUYPsaaaaaaaceeeeiiiidnooooo-ouuuuyp";      /* de 0xC0 a 0xFE */
+    const unsigned k = (c & 0xFFFF) - 0xF042u; if (k >= sizeof kBase - 1) return c;
+    const char b = kBase[k];
+    return b == '*' ? 0x817Eu : b >= 'a' ? 0x8281u + (unsigned)(b - 'a') : b >= 'A' ? 0x8260u + (unsigned)(b - 'A') : c;
+}
+/* Os textos de menu da americana ficam dentro do programa. Depois de carregar o EBOOT, cada um e achado pelo original: a traducao entra no
+ * mesmo lugar quando cabe; se nao cabe, vai para uma area nova e as palavras que apontavam para o texto passam a apontar para la. */
+#include "ppu_recomp.h"
+#include "vm.h"
+void d3_traducao_programa(const char* elf)
+{
+    const char* s = getenv("D2_SETTINGS_DIR"); if (!s || !*s) return;
+    const fs::path dir(s); if (!portugues(dir)) return;
+    const std::vector<Reg> R = ler_traducao(ler(dir.parent_path() / "traducao" / D3_PTBR ".d3t"));
+    std::map<uint64_t, const Reg*> M;
+    for (const Reg& r : R) if (r.tipo == 'X' && r.b.size() > 8) M[(uint64_t)be32(&r.b[0]) << 32 | be32(&r.b[4])] = &r;
+    const Bytes e = ler(fs::path(elf)); if (M.empty() || e.size() < 64) return;
+    struct Seg { uint32_t v, n; }; std::vector<Seg> G;
+    for (uint32_t i = 0, ph = be32(&e[36]), n = (uint32_t)e[56] << 8 | e[57]; i < n && ph + 56 * i + 56 <= e.size(); i++) {
+        const uint8_t* h = &e[ph + 56 * i]; if (be32(h) == 1 && be32(h + 36)) G.push_back({be32(h + 20), be32(h + 36)});
+    }
+    if (G.size() < 2) return;
+    uint8_t* const mem = (uint8_t*)vm_base; const Seg dados = G.back();
+    std::map<uint32_t, std::vector<uint32_t>> aponta;              /* endereco -> palavras da area de dados que o guardam */
+    for (uint32_t a = dados.v; a + 4 <= dados.v + dados.n; a += 4) { const uint32_t w = be32(mem + a); if (w >= G[0].v && w < dados.v + dados.n) aponta[w].push_back(a); }
+    constexpr uint32_t AREA = 0x78000000u, TAM = 0x40000u; uint32_t livre = AREA; unsigned no_lugar = 0, mudou = 0, nada = 0;
+    if (vm_commit(AREA, TAM)) return;
+    for (const Seg& g : G) for (uint32_t p = g.v, fim = g.v + g.n; p < fim;) {
+        if (!mem[p]) { p++; continue; }
+        uint32_t q = p; while (q < fim && mem[q]) q++;
+        if (q >= fim) break;
+        auto acha = [&](uint32_t de) { uint64_t h = 0xCBF29CE484222325ull; for (uint32_t k = de; k < q; k++) h = (h ^ mem[k]) * 0x100000001B3ull; return M.find(h); };
+        auto levar = [&](uint32_t de, const uint8_t* t, uint32_t n) {                  /* para a area nova, com as palavras que apontam para ele */
+            if (livre + n + 8 > AREA + TAM) return false;
+            memcpy(mem + livre, t, n); mem[livre + n] = 0;
+            for (uint32_t a : aponta[de]) put32(mem + a, livre);
+            livre += (n + 8) & ~7u; return true;
+        };
+        const auto it = acha(p);
+        /* o compilador do jogo junta textos com o mesmo final: "Settings" pode ser so um ponteiro para o meio de outro */
+        for (auto w = aponta.upper_bound(p); w != aponta.end() && w->first < q; ++w) {
+            if ((w->first - p) & 1) continue;
+            const auto f = acha(w->first); const uint32_t de = w->first;
+            if (f != M.end()) { if (levar(de, &f->second->b[8], (uint32_t)f->second->b.size() - 8)) mudou++; }
+            else if (it != M.end()) { const Bytes c(mem + de, mem + q); levar(de, c.data(), q - de); }
+        }
+        if (it != M.end()) {
+            const uint8_t* t = &it->second->b[8]; const uint32_t n = (uint32_t)it->second->b.size() - 8, justo = ((q + 8) & ~7u) - p;       /* o que vem depois e alinhado em 8 */
+            uint32_t z = q; while (z < fim && !mem[z]) z++;
+            const auto dentro = aponta.lower_bound(q);
+            const bool tabela = z - p >= 32 && z - p >= justo + 8 && (dentro == aponta.end() || dentro->first >= z);
+            if (n < justo || (n < z - p && tabela)) { memset(mem + p, 0, q - p); memcpy(mem + p, t, n); no_lugar++; }
+            else if (aponta.count(p) && levar(p, t, n)) mudou++;
+            else nada++;
+        }
+        p = q + 1;
+    }
+    printf("[d3] textos do programa em portugues: %u no lugar, %u em area nova, %u sem espaco\n", no_lugar, mudou, nada);
+}
+#endif
 /* Textos que sao imagens (narracao, quadrinhos, titulos dos capitulos). ptbr_imagens.d3i: "D3IM", u32 trechos, bruto, comprimido, tamanho de
  * ANM_en.dat e de BG_en.dat no disco, zlib de {u8 arquivo, u32 desloc, u32 tam, bytes}. Os trechos entram por cima do que o jogo acabou de ler. */
 #define STB_IMAGE_STATIC
@@ -189,15 +354,8 @@ static bool portugues(const fs::path& dir)
 #include "../../ps3recomp/libs/codec/stb_image.h"
 struct Trecho { uint32_t off, tam; const uint8_t* b; };
 static Bytes g_img; static std::vector<Trecho> g_img_t[2]; static bool g_img_vale[2];
-/* A 3.00 le os dados da atualizacao (.edat); a traducao dela tem outras posicoes e fica em arquivos proprios. */
-#if D3_VERSAO == 300
-#define D3_EXT ".edat"
-#define D3_PTBR "ptbr300"
-#else
-#define D3_EXT ".dat"
-#define D3_PTBR "ptbr"
-#endif
-static const char* const kImg[2] = {"/Data/ANM_en" D3_EXT, "/Data/BG_en" D3_EXT};
+/* Cada versao tem os textos em outras posicoes: a traducao dela fica em arquivos proprios (D3_PTBR). */
+static const char* const kImg[2] = {"/Data/ANM" D3_LINGUA D3_EXT, "/Data/BG" D3_LINGUA D3_EXT};
 static void imagens_abrir(int k, const char* host)
 {
     static bool lido; static uint32_t disco[2];
@@ -237,14 +395,14 @@ extern "C" void d3_traducao_imagens(const char* guest, uint64_t pos, uint8_t* da
 extern "C" int d3_traducao_abrir(const char* guest, char* host, size_t cap)
 {
     for (int k = 0; k < 2; k++) if (strstr(guest, kImg[k])) { imagens_abrir(k, host); return 0; }
-    if (!strstr(guest, "/Data/START_en" D3_EXT)) return 0;
+    if (!strstr(guest, "/Data/START" D3_LINGUA D3_EXT)) return 0;
     const char* s = getenv("D2_SETTINGS_DIR");
     if (!s || !*s) return 0;
-    const fs::path dir(s), tr = dir.parent_path() / "traducao" / D3_PTBR ".d3t", dst = dir / "traducao" / (D3_VERSAO == 300 ? "START_pt300.dat" : "START_pt.dat"), sel = dir / "traducao" / (D3_VERSAO == 300 ? "origem300.txt" : "origem.txt");
+    const fs::path dir(s), tr = dir.parent_path() / "traducao" / D3_PTBR ".d3t", dst = dir / "traducao" / "START_pt" D3_COPIA ".dat", sel = dir / "traducao" / "origem" D3_COPIA ".txt";
     std::error_code ec;
     if (!portugues(dir) || !fs::exists(tr, ec)) { printf("[d3] textos originais\n"); return 0; }
     const std::string marca = std::to_string(fs::file_size(tr, ec)) + " " + std::to_string((long long)fs::last_write_time(tr, ec).time_since_epoch().count())
-                            + " " + std::to_string(fs::file_size(host, ec)) + " v1";
+                            + " " + std::to_string(fs::file_size(host, ec)) + " v2";
     std::string tem; { std::ifstream f(sel); std::getline(f, tem); }
     if (tem != marca || !fs::exists(dst, ec)) {
         if (!d3_traducao_montar(host, tr.string().c_str(), dst.string().c_str())) { printf("[d3] falha ao montar a traducao\n"); return 0; }

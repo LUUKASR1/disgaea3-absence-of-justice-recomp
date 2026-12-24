@@ -36,7 +36,7 @@ static int hidden_file(const char* path)
         const char* v = std::getenv("D3_MOVIE_SKIP");
         return v && *v ? std::strcmp(v, "0") != 0 : !avc_decoder_available();
     }();
-    if (!skip || !std::strstr(path, "/Data/dis3_0_")) return 0;
+    if (!skip || !std::strstr(path, "/Data/dis3_0")) return 0;
     std::printf("[d3] video de abertura pulado\n");
     return 1;
 }

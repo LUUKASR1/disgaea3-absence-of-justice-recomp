@@ -18,7 +18,7 @@ static const T4
     tPrepElf{{L"Essa pasta tem o EBOOT.BIN do disco, mas falta o EBOOT.elf decifrado da sua cópia.", L"That folder has the disc's EBOOT.BIN, but the decrypted EBOOT.elf of your copy is missing.",
               L"EBOOT.BINはありますが、復号済みのEBOOT.elfがありません。", L"Esa carpeta tiene el EBOOT.BIN del disco, pero falta el EBOOT.elf descifrado de tu copia."}};
 static const T4
-    tVer300{{L"Instalar a sua atualização 3.00", L"Install your 3.00 update", L"お持ちの更新3.00を適用", L"Instalar tu actualización 3.00"}},
+    tVer300{{L"Instalar a sua atualização", L"Install your update", L"お持ちの更新を適用：", L"Instalar tu actualización"}},
     tVer100{{L"Voltar para a versão 1.00", L"Go back to version 1.00", L"バージョン1.00に戻す", L"Volver a la versión 1.00"}},
     tHd{{L"Retratos e interface em HD", L"HD portraits and interface", L"HDの顔グラフィックとUI", L"Retratos e interfaz en HD"}},
     tHdAdd{{L"Opcional: criar neste PC, a partir do disco", L"Optional: made on this PC, from your disc", L"任意：ディスクからこのPCで作成", L"Opcional: se crean en este PC, desde tu disco"}},
@@ -52,12 +52,12 @@ static const PrepName kPrepFail[] = {
     {"internet", {{L"O download falhou. Confira a internet e tente de novo.", L"The download failed. Check the internet and try again.", L"ダウンロードに失敗しました。接続を確認して再試行してください。", L"La descarga falló. Comprueba internet e inténtalo de nuevo."}}},
     {"espaco", {{L"Falta espaço no disco. São necessários ", L"Not enough disk space. Needed: ", L"ディスクの空き容量が不足しています。必要：", L"Falta espacio en el disco. Se necesitan "}}},
     {"disco", {{L"Falta na pasta USRDIR do jogo: ", L"Missing from the game's USRDIR folder: ", L"USRDIRに見つかりません：", L"Falta en la carpeta USRDIR del juego: "}}},
-    {"versao", {{L"Este EBOOT.elf não é o da versão BLES00452 1.00, a única que funciona hoje.", L"This EBOOT.elf is not from BLES00452 1.00, the only version that works today.", L"このEBOOT.elfはBLES00452 1.00のものではありません。現在はこの版のみ対応です。", L"Este EBOOT.elf no es de BLES00452 1.00, la única versión que funciona hoy."}}},
+    {"versao", {{L"Este EBOOT.elf não é o do disco 1.00 europeu (BLES00452) nem do americano (BLUS30181).", L"This EBOOT.elf is not from the European (BLES00452) or American (BLUS30181) 1.00 disc.", L"このEBOOT.elfは欧州版（BLES00452）または北米版（BLUS30181）1.00のものではありません。", L"Este EBOOT.elf no es del disco 1.00 europeo (BLES00452) ni del americano (BLUS30181)."}}},
     {"iso", {{L"Não consegui ler essa ISO. Ela está incompleta ou não é um disco de PS3.", L"Could not read that ISO. It is incomplete or not a PS3 disc.", L"このISOを読み込めません。不完全か、PS3のディスクではありません。", L"No se pudo leer esa ISO. Está incompleta o no es un disco de PS3."}}},
     {"atualizacao", {{L"Na pasta atualizacao faltam, ou ainda estão protegidos: ", L"In the atualizacao folder, missing or still protected: ", L"atualizacaoフォルダーにないか、保護されたままです：", L"En la carpeta atualizacao faltan, o siguen protegidos: "}}},
-    {"versao300", {{L"O EBOOT.elf da pasta atualizacao não é o da atualização europeia 3.00.", L"The EBOOT.elf in the atualizacao folder is not from the European 3.00 update.", L"atualizacaoのEBOOT.elfは欧州版更新3.00のものではありません。", L"El EBOOT.elf de la carpeta atualizacao no es de la actualización europea 3.00."}}},
+    {"versao300", {{L"O EBOOT.elf da pasta atualizacao não é o da atualização 3.00 (europeia) ou 2.30 (americana).", L"The EBOOT.elf in the atualizacao folder is not from the 3.00 (European) or 2.30 (American) update.", L"atualizacaoのEBOOT.elfは更新3.00（欧州版）または2.30（北米版）のものではありません。", L"El EBOOT.elf de la carpeta atualizacao no es de la actualización 3.00 (europea) o 2.30 (americana)."}}},
     {"isocifrada", {{L"Essa ISO ainda está cifrada. O launcher precisa de uma cópia já decifrada do seu disco.", L"That ISO is still encrypted. The launcher needs an already decrypted copy of your disc.", L"このISOは暗号化されたままです。復号済みのコピーが必要です。", L"Esa ISO aún está cifrada. El launcher necesita una copia ya descifrada de tu disco."}}},
-    {"isoversao", {{L"Essa ISO não é da versão BLES00452, a única que funciona hoje.", L"That ISO is not BLES00452, the only version that works today.", L"このISOはBLES00452ではありません。現在はこの版のみ対応です。", L"Esa ISO no es BLES00452, la única versión que funciona hoy."}}},
+    {"isoversao", {{L"Essa ISO não é do disco europeu (BLES00452) nem do americano (BLUS30181).", L"That ISO is not the European (BLES00452) or American (BLUS30181) disc.", L"このISOは欧州版（BLES00452）でも北米版（BLUS30181）でもありません。", L"Esa ISO no es del disco europeo (BLES00452) ni del americano (BLUS30181)."}}},
     {"elf", {{L"ISO extraída. Agora ponha em PS3_GAME\\USRDIR os arquivos já decifrados da sua cópia e clique em PREPARAR: ", L"ISO extracted. Now put the already decrypted files of your copy in PS3_GAME\\USRDIR and click PREPARE: ", L"ISOを展開しました。復号済みのファイルをPS3_GAME\\USRDIRに置き、「準備する」を押してください：", L"ISO extraída. Ahora pon en PS3_GAME\\USRDIR los archivos ya descifrados de tu copia y pulsa PREPARAR: "}}},
     {"aberto", {{L"Feche o jogo e tente de novo: ", L"Close the game and try again: ", L"ゲームを終了して再試行してください：", L"Cierra el juego e inténtalo de nuevo: "}}},
     {"pasta", {{L"Não consegui criar a pasta de trabalho.", L"Could not create the working folder.", L"作業フォルダーを作成できませんでした。", L"No se pudo crear la carpeta de trabajo."}}},
@@ -69,20 +69,36 @@ static struct { bool on = false, stopped = false; float pct = 0; std::string ste
 static std::string first_line(const fs::path& p) { auto l = read_lines(p); return l.empty() ? std::string() : l[0]; }
 static bool can_prepare() { std::error_code ec; return fs::exists(home / L"preparo" / L"fonte" / L"ID", ec) && fs::exists(home / L"preparo" / L"python" / L"python.exe", ec); }
 static bool game_built() { std::error_code ec; return fs::exists(home / L"Disgaea3Recomp.exe", ec); }
-/* The player's own 3.00 update, in "atualizacao" next to the launcher: its decrypted EBOOT.elf tells. Looked up again at most every 3 seconds. */
+static fs::path iso, iso_bad;                                             /* iso_bad: refused, so the next click asks for another */
+/* The entry point of a decrypted EBOOT.elf tells which game it is. 0: not one. */
+static uint32_t elf_entry(const fs::path& p)
+{
+    unsigned char b[32] = {}; std::ifstream f(p, std::ios::binary); f.read((char*)b, sizeof b);
+    return f && !memcmp(b, "\x7f" "ELF", 4) ? (uint32_t)b[28] << 24 | (uint32_t)b[29] << 16 | (uint32_t)b[30] << 8 | b[31] : 0;
+}
+/* 1 European disc (BLES00452), 2 American disc (BLUS30181), 0 something else. Sector 1 of a PS3 disc names the game. */
+static int iso_region(const fs::path& p)
+{
+    char b[48] = {}; std::ifstream f(p, std::ios::binary); f.seekg(2048); f.read(b, sizeof b);
+    if (!f || memcmp(b, "PlayStation3", 12)) return 0;
+    return !memcmp(b + 16, "BLES-00452", 10) ? 1 : !memcmp(b + 16, "BLUS-30181", 10) ? 2 : 0;
+}
+static bool american() { return eboot.empty() ? iso_region(iso) == 2 : elf_entry(eboot) == 0x2603F8; }
+/* The player's own update for this disc, in "atualizacao" next to the launcher: its decrypted EBOOT.elf tells. Looked up again at most every 3 seconds. */
 static bool has_update()
 {
     static ULONGLONG when = 0; static bool found = false;
     if (when && GetTickCount64() - when < 3000) return found;
-    when = GetTickCount64(); found = false; std::error_code ec;
-    for (auto it = fs::recursive_directory_iterator(home / L"atualizacao", fs::directory_options::skip_permission_denied, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec)) {
-        if (_wcsnicmp(it->path().filename().c_str(), L"EBOOT", 5) || !it->is_regular_file(ec)) continue;
-        char b[32] = {}; std::ifstream f(it->path(), std::ios::binary); f.read(b, sizeof b);
-        if (f && !memcmp(b, "\x7f" "ELF", 4) && !memcmp(b + 28, "\0\x2A\x05\x28", 4)) return found = true;
-    }
+    when = GetTickCount64(); found = false; std::error_code ec; const uint32_t want = american() ? 0x2B0510 : 0x2A0528;
+    for (auto it = fs::recursive_directory_iterator(home / L"atualizacao", fs::directory_options::skip_permission_denied, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec))
+        if (!_wcsnicmp(it->path().filename().c_str(), L"EBOOT", 5) && it->is_regular_file(ec) && elf_entry(it->path()) == want) return found = true;
     return found;
 }
-static std::string wanted_build() { return first_line(home / L"preparo" / L"fonte" / L"ID") + (has_update() ? " 300" : ""); }
+static std::string wanted_build()
+{
+    const char* kind = american() ? has_update() ? " usa230" : " usa" : has_update() ? " 300" : "";
+    return first_line(home / L"preparo" / L"fonte" / L"ID") + kind;
+}
 /* A game built here by an older version. One that came ready made has no pronto.txt and is left alone. */
 static bool game_outdated()
 {
@@ -92,20 +108,14 @@ static bool game_outdated()
 }
 static std::wstring update_label()
 {
-    if (has_update() && !built_300()) return tVer300.get();
-    if (!has_update() && built_300()) return tVer100.get();
+    if (has_update() && !built_update()) return tVer300.get() + std::wstring(american() ? L" 2.30" : L" 3.00");
+    if (!has_update() && built_update()) return tVer100.get();
     return tPrepUpdate.get() + widen(D3_PORT_VERSION);
 }
 static bool have_hd() { std::error_code ec; for (auto n : {L"retratos.d3p", L"hud.d3p", L"bustos.d3p"}) if (!fs::exists(home / L"texturas" / n, ec)) return false; return true; }
 static bool need_prepare() { return !game_built() && can_prepare(); }
 
-/* The player's disc image. Sector 1 of a PS3 disc names the game, so one lying next to the launcher is found by itself. */
-static fs::path iso, iso_bad;                                             /* iso_bad: refused, so the next click asks for another */
-static bool our_iso(const fs::path& p)
-{
-    char b[48] = {}; std::ifstream f(p, std::ios::binary); f.seekg(2048); f.read(b, sizeof b);
-    return f && !memcmp(b, "PlayStation3", 12) && !memcmp(b + 16, "BLES-00452", 10);
-}
+/* The player's disc image: one lying next to the launcher is found by itself. */
 static bool is_iso(const fs::path& p) { return _wcsicmp(p.extension().c_str(), L".iso") == 0; }
 static void find_iso()
 {
@@ -113,7 +123,7 @@ static void find_iso()
     iso.clear();
     for (const fs::path& d : {home, home.parent_path()})
         for (auto& e : fs::directory_iterator(d, fs::directory_options::skip_permission_denied, ec))
-            if (is_iso(e.path()) && e.path() != iso_bad && our_iso(e.path())) { iso = e.path(); return; }
+            if (is_iso(e.path()) && e.path() != iso_bad && iso_region(e.path())) { iso = e.path(); return; }
 }
 static bool use_file(const fs::path& p)
 {
@@ -191,7 +201,8 @@ static std::wstring fail_text()
 static void prep_event(const PrepLine& l)
 {
     if (l.end) {
-        if (eboot.empty() && find_game(home)) { write_paths(); load_art(); }
+        if (eboot.empty() && find_game(home)) load_art();
+        if (!eboot.empty()) write_paths();                               /* the build may have changed which saves folder is used */
         prep.on = false; CloseHandle(prep.job); prep.job = nullptr; SetThreadExecutionState(ES_CONTINUOUS); FLASHWINFO f{sizeof f, wnd, FLASHW_ALL | FLASHW_TIMERNOFG, 0, 0}; FlashWindowEx(&f);
         if (prep.stopped) { prep.fail.clear(); say(tPrepStopped.get()); }
         else if (prep.fail == "hd") { prep.fail.clear(); refresh_saves(); say(tHdFail.get()); status_until += 20000; }

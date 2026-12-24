@@ -1,7 +1,7 @@
-# Disgaea 3 (BLES00452) - port nativo para Windows - versao 1.3.0 (estavel)
+# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.4.0
 
 ## Primeira vez (pacote do GitHub)
-1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo (BLES00452 1.00):
+1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00). O launcher reconhece sozinho qual e:
    - ISO: ponha ao lado do launcher, ou escolha/arraste para a janela. Ele extrai o jogo para `PORT\PS3_GAME` (cerca de 3 GB). Depois a ISO nao e mais usada.
    - Pasta: ponha esta pasta `PORT` ao lado de `PS3_GAME`.
    Nos dois casos, os arquivos ja decifrados `EBOOT.elf` e `NisGraphics.spu.elf` precisam estar em `PS3_GAME\USRDIR` (ou ao lado da ISO). Eles nao existem dentro da ISO, e o launcher nao decifra arquivos nem ISOs cifradas.
@@ -18,13 +18,13 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Registros de cada partida: `dados\logs`. Saves e opcoes: `dados`.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
-## Atualizacao europeia 3.00 (opcional)
-O jogo roda na versao 1.00 do disco. Se voce tem a atualizacao 3.00 (BLES00452), o launcher monta essa versao:
-1. Ponha a pasta da sua atualizacao em `PORT\atualizacao`. Precisa ter, ja abertos: `EBOOT.elf`, `START_en`, `ANM_en`, `BG_en` e `BU` (comecam com `NISPACK`; se comecarem com `NPD`, ainda estao protegidos), mais `SndPak_3` a `SndPak_10`. O launcher nao abre arquivos protegidos.
-2. Clique em "Instalar a sua atualizacao 3.00". Compila de novo, entao demora como na primeira vez.
-- Saves: os da 3.00 ficam em `dados\hdd0-300` e nao abrem na 1.00. Os da 1.00 continuam em `dados\hdd0`; a 3.00 comeca com uma copia deles.
+## Atualizacao do jogo (opcional)
+O jogo roda na versao 1.00 do disco. Se voce tem a atualizacao do seu disco, 3.00 na europeia ou 2.30 na americana, o launcher monta essa versao:
+1. Ponha a pasta da sua atualizacao em `PORT\atualizacao`. Precisa ter, ja abertos: `EBOOT.elf`, `PARAM.SFO`, `START_en`, `ANM_en`, `BG_en` e `BU` (na americana, `START`, `ANM`, `BG` e `BU`; comecam com `NISPACK`; se comecarem com `NPD`, ainda estao protegidos), mais `SndPak_3` a `SndPak_10`. O launcher nao abre arquivos protegidos.
+2. Clique em "Instalar a sua atualizacao". Compila de novo, entao demora como na primeira vez.
+- Saves: os da atualizacao ficam em `dados\hdd0-300` e nao abrem na 1.00. Os da 1.00 continuam em `dados\hdd0`; a atualizacao comeca com uma copia deles.
 - Para voltar: tire a pasta de `atualizacao` e clique em "Voltar para a versao 1.00".
-- Em portugues, as falas que so existem na 3.00 (cerca de 4.700, a maior parte de conteudo extra) ainda aparecem no idioma original.
+- Em portugues, as falas que so existem na atualizacao (cerca de 4.700, a maior parte de conteudo extra) ainda aparecem no idioma original. Na 2.30, alguns menus novos tambem.
 - DLC ainda nao e suportada.
 
 ## Imagens em HD (opcional)
@@ -34,7 +34,18 @@ Retratos, bustos e interface ampliados por IA. Nao vem no pacote, porque derivam
 - O resultado sao tres arquivos em `texturas`. Aparecem em "Pixel perfeito" e "HD" (F1 > Video). Para tirar, escolha "Original" ou apague os arquivos.
 - Se ja tem esses arquivos de outra instalacao, copie a pasta `texturas`: o que existe nao e refeito.
 
+## Versao americana
+- Funciona como a europeia: preparacao, F1, cheats, editor, imagens HD e traducao. Cada regiao tem os proprios saves.
+- Em portugues: as letras acentuadas sao desenhadas pelo port, porque a fonte americana nao tem. Os menus ficam dentro do `EBOOT.elf` e sao trocados na memoria; o arquivo nao muda. Alguns foram abreviados para caber.
+- O carimbo "Denied" da Assembleia continua em ingles: a versao em portugues usa uma animacao que so existe no disco europeu.
+- Com o portugues ligado, as letras dos textos nao entram nas imagens HD.
+
 ## Mudancas
+1.4.0
+- Disco americano (BLUS30181 1.00) e atualizacao americana 2.30, com traducao, cheats, editor e imagens HD.
+- O que muda entre as quatro versoes fica em `d3/src/d3_versoes.h`.
+- Preparacao: o codigo gerado que nao mudou nao e mais compilado de novo.
+
 1.3.0
 - Versao 3.00 (atualizacao europeia) pelo launcher, com cheats, editor, traducao e imagens HD. As duas versoes tem saves separados.
 - O gerador de codigo reconhece as duas versoes pelo executavel; os arquivos com funcoes gigantes sao escolhidos pelo conteudo.
@@ -131,6 +142,7 @@ Retratos, bustos e interface ampliados por IA. Nao vem no pacote, porque derivam
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+1.4.0: americana 1.00 (historia, base, batalha, cheats, gravar) e 2.30 (titulo, base, batalha, cheats, trofeus, gravar), em portugues. Preparacao pelo launcher com o disco americano.
 1.0.0: instalacao nova (launcher e jogo criam as opcoes padrao, jogo em ingles). A correcao dos ~42 fps foi conferida em simulacao com os tempos do registro de um PC a 180 Hz.
 0.13: abertura inteira com narracao e quadrinhos em portugues.
 0.12: base, menu, Status, dialogos com busto, mapa das areas, inicio de batalha e abertura do jogo, com as imagens HD ligadas em Pixel perfeito.

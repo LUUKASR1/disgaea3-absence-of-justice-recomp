@@ -151,6 +151,7 @@ Cenarios, interface e retratos do pack nao entram: na Vita eles tem outro recort
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+1.5.0: mouse na americana 2.30 (menus, listas, base, conversas, mapa, enviar e mover unidades) e na europeia 3.00 (titulo e tela cheia); pack de sprites nas duas, por .zip e por pasta; atualizacao por cima da 1.4.0.
 1.4.0: americana 1.00 (historia, base, batalha, cheats, gravar) e 2.30 (titulo, base, batalha, cheats, trofeus, gravar), em portugues. Preparacao pelo launcher com o disco americano.
 1.0.0: instalacao nova (launcher e jogo criam as opcoes padrao, jogo em ingles). A correcao dos ~42 fps foi conferida em simulacao com os tempos do registro de um PC a 180 Hz.
 0.13: abertura inteira com narracao e quadrinhos em portugues.
@@ -163,6 +164,7 @@ Cenarios, interface e retratos do pack nao entram: na Vita eles tem outro recort
 Antes: titulo, saves, base, dialogos, tela cheia, filtros, batalha, traducao, backup e restauracao.
 
 ## Ainda nao testado
+1.5.0 no Windows de verdade: mouse, pack escolhido em .rar (depende do tar do Windows) e pack com placa de video real.
 1.0.0 em monitor de 180 Hz, com e sem V-Sync.
 Troca ao vivo do HDR (o ambiente de teste nao tem suporte).
 Quadros extras durante golpes especiais.

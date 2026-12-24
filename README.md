@@ -42,6 +42,14 @@
 
 **Você precisa de:** sua cópia europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), em ISO já decifrada ou pasta, mais os arquivos decifrados `EBOOT.elf` e `NisGraphics.spu.elf` ao lado da ISO ou em `PS3_GAME\USRDIR` (eles não existem dentro da ISO; o projeto não decifra nada nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres (8 GB com a ISO). A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
 
+### 🆕 Novo na 1.5.0
+
+<p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>🖱️ <b>Mouse em todo o jogo.</b> Escolher a unidade, abrir o menu e mover no mapa, tudo no clique (vídeo acelerado).</sub></p>
+
+<p align="center"><img src="docs/images/pack-antes-depois.jpg" width="820"><br><sub>🎨 <b>Pack de sprites do Vita3K.</b> O mesmo momento, sem e com o pack. Troca na hora em F1 > Vídeo.</sub></p>
+
+O pack é de quem o fez e não vem com o port. Baixe o seu, feito para *Absence of Detention* (PCSB00098), e escolha o .zip ou .rar em **Extras** no launcher. Entram personagens, monstros e armas; cenários, interface e retratos continuam os do PS3.
+
 ### ✨ Destaques
 
 - 🎞️ **60 fps, e a taxa do monitor:** o jogo roda a 60 e o port desenha quadros a mais entre um e outro, para 120, 144, 180 Hz ou mais.
@@ -77,7 +85,7 @@ Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desl
 ## 🖼️ Galeria / Gallery
 
 <table>
-<tr><td align="center"><img src="docs/images/jogo-dialogo-busto.jpg" width="300"><br><sub>Diálogo / Dialogue</sub></td><td align="center"><img src="docs/images/jogo-batalha.jpg" width="300"><br><sub>Batalha / Battle</sub></td><td align="center"><img src="docs/images/jogo-escadaria.jpg" width="300"><br><sub>Cena / Scene</sub></td></tr>
+<tr><td align="center"><img src="docs/images/jogo-dialogo-busto.jpg" width="300"><br><sub>Diálogo / Dialogue</sub></td><td align="center"><img src="docs/images/jogo-batalha-pack.jpg" width="300"><br><sub>Batalha, com o pack / Battle, with the pack</sub></td><td align="center"><img src="docs/images/jogo-escadaria.jpg" width="300"><br><sub>Cena / Scene</sub></td></tr>
 <tr><td align="center"><img src="docs/images/jogo-quarto.jpg" width="300"><br><sub>Quarto do Mao / Mao's room</sub></td><td align="center"><img src="docs/images/jogo-batalha-envio.jpg" width="300"><br><sub>Painel Base / Base Panel</sub></td><td align="center"><img src="docs/images/menu-f1-video.jpg" width="300"><br><sub>Menu F1 / F1 menu</sub></td></tr>
 </table>
 
@@ -91,7 +99,8 @@ Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desl
 
 <table>
 <tr><td align="center"><img src="docs/images/launcher-inicio.jpg" width="300"><br><sub>Início / Home</sub></td><td align="center"><img src="docs/images/launcher-video.jpg" width="300"><br><sub>Vídeo / Video</sub></td><td align="center"><img src="docs/images/launcher-controles.jpg" width="300"><br><sub>Controles / Controls</sub></td></tr>
-<tr><td align="center"><img src="docs/images/launcher-saves.jpg" width="300"><br><sub>Saves e backups</sub></td><td align="center"><img src="docs/images/launcher-novidades.jpg" width="300"><br><sub>Novidades / What's new</sub></td><td align="center"><img src="docs/images/launcher-preparar.jpg" width="300"><br><sub>Preparação / Preparing</sub></td></tr>
+<tr><td align="center"><img src="docs/images/launcher-saves.jpg" width="300"><br><sub>Saves e backups</sub></td><td align="center"><img src="docs/images/launcher-extras.jpg" width="300"><br><sub>Extras, com o pack / Extras, with the pack</sub></td></tr>
+<tr><td align="center"><img src="docs/images/launcher-novidades.jpg" width="300"><br><sub>Novidades / What's new</sub></td><td align="center"><img src="docs/images/launcher-preparar.jpg" width="300"><br><sub>Preparação / Preparing</sub></td></tr>
 </table>
 
 **Imagens em HD (opcional) / HD pictures (optional)**
@@ -135,6 +144,14 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 4. The button becomes **PLAY**.
 
 **You need:** your own European (BLES00452 1.00) or American (BLUS30181 1.00) copy, as an already decrypted ISO or a folder, plus the decrypted files `EBOOT.elf` and `NisGraphics.spu.elf` next to the ISO or in `PS3_GAME\USRDIR` (they do not exist inside the ISO; the project decrypts nothing and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space (8 GB with the ISO). Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
+
+**New in 1.5.0**
+
+<p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>🖱️ <b>A mouse for the whole game.</b> Pick a unit, open its menu and move it on the map, all by clicking (sped up video).</sub></p>
+
+<p align="center"><img src="docs/images/pack-antes-depois.jpg" width="820"><br><sub>🎨 <b>Vita3K sprite pack.</b> The same moment, without and with the pack. It switches at once in F1 > Video.</sub></p>
+
+The pack belongs to its author and does not come with the port. Download yours, made for *Absence of Detention* (PCSB00098), and choose its .zip or .rar in **Extras** in the launcher. Characters, monsters and weapons are used; scenery, interface and portraits stay as on PS3.
 
 **Highlights**
 

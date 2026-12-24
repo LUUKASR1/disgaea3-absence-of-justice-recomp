@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.5.0"
+#define D3_PORT_VERSION "1.5.1"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -83,7 +83,7 @@ static const T4
     tP2{{L"Recomendado", L"Recommended", L"おすすめ", L"Recomendado"}},
     tP3{{L"Máximo", L"Maximum", L"最高", L"Máximo"}},
     tP4{{L"Personalizado", L"Custom", L"カスタム", L"Personalizado"}},
-    tMouse{{L"Mouse no jogo", L"Mouse in the game", L"マウス操作", L"Ratón en el juego"}},
+    tMouse{{L"Mouse no jogo (F10)", L"Mouse in the game (F10)", L"マウス操作 (F10)", L"Ratón en el juego (F10)"}},
     tIcons{{L"Ícones dos botões", L"Button icons", L"ボタン表示", L"Iconos de botones"}},
     tAutoIcons{{L"Automático", L"Automatic", L"自動", L"Automático"}},
     tKeyHead{{L"Clique em um botão e aperte a tecla nova. No controle, tudo já funciona sem configurar.",
@@ -446,7 +446,7 @@ static const wchar_t* const kXbox[kKeys] = {L"", L"", L"", L"", L"A", L"B", L"X"
 static void take_key(int vk)
 {
     const int i = listening; listening = -1;
-    if (vk != VK_ESCAPE && vk > 0 && vk < 255 && vk != VK_F1 && vk != VK_F11 && vk != VK_LWIN && vk != VK_RWIN && vk != VK_APPS && !running) {
+    if (vk != VK_ESCAPE && vk > 0 && vk < 255 && vk != VK_F1 && vk != VK_F10 && vk != VK_F11 && vk != VK_LWIN && vk != VK_RWIN && vk != VK_APPS && !running) {
         load_options(); const int old = key_of(i);
         for (int j = 0; j < kKeys; j++) if (j != i && key_of(j) == vk) put_key(j, old);          /* two buttons never share a key: they swap */
         put_key(i, vk); save_options();

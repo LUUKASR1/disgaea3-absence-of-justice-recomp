@@ -97,6 +97,9 @@ struct Config {
 static Config cfg;
 static HWND game = nullptr, panel = nullptr, backdrop = nullptr;
 static WNDPROC game_proc = nullptr;
+static HCURSOR pointer();
+static void set_mouse(bool on);
+static void notice_drop();
 static bool is_open = false;
 static int page = 0, hover = A_NONE, listening = -1;
 static ULONGLONG api_armed_until = 0;
@@ -527,7 +530,7 @@ static std::string key_name(int vk)
 
 static bool key_bindable(int vk)
 {
-    return vk > 0 && vk < 255 && vk != VK_F1 && vk != VK_F11 && vk != VK_ESCAPE && vk != VK_LWIN && vk != VK_RWIN && vk != VK_APPS;
+    return vk > 0 && vk < 255 && vk != VK_F1 && vk != VK_F10 && vk != VK_F11 && vk != VK_ESCAPE && vk != VK_LWIN && vk != VK_RWIN && vk != VK_APPS;
 }
 
 static void assign_key(int index, int vk)
@@ -779,7 +782,7 @@ static void activate(int act, int dir)
         cfg.interp = rate[(k + 6 + dir) % 6]; d2_graphics_set_interp((int)cfg.interp); break; }
     case A_WIDE: cfg.wide = (cfg.wide + 4 + (unsigned)dir) % 4; video_dirty = shape_dirty = true; break;
     case A_PACK: cfg.pack ^= 1u; d3_pack_set((int)cfg.pack); break;
-    case A_MOUSE: cfg.mouse ^= 1u; d3_mouse_enable((int)cfg.mouse); break;
+    case A_MOUSE: set_mouse(!cfg.mouse); break;
     case A_ICONS: cfg.icons = (cfg.icons + 3 + (unsigned)dir) % 3; apply_icons(); break;
     case A_SPEED: speed_pick = (speed_pick + 4 + dir) % 4; apply_speed(); break;
     case A_HD: cfg.hd = (cfg.hd + 3 + (unsigned)dir) % 3; apply_post(); break;
@@ -951,7 +954,7 @@ static void layout_rows(Row* rows, std::string& hint)
         static const char* const speeds[4] = {"« x1 »", "« x1.5 »", "« x2 »", "« x3 »"};
         const std::string icons[3] = {std::string("« ") + L("Automático", "Automatic") + " »", "« PlayStation »", "« Xbox »"};
         rows[3] = Row{A_ICONS, L("Ícones dos botões", "Button icons"), icons[cfg.icons], true, false};
-        rows[6] = Row{A_MOUSE, L("Mouse no jogo", "Mouse in the game"), on_off[cfg.mouse ? 1 : 0], true, false};
+        rows[6] = Row{A_MOUSE, L("Mouse no jogo (F10)", "Mouse in the game (F10)"), on_off[cfg.mouse ? 1 : 0], true, false};
         rows[2] = Row{A_SPEED, L("Velocidade do jogo", "Game speed"), speeds[speed_pick], true, false};
         const std::string smooth = cfg.interp == 0 ? std::string("« ") + L("Desligado", "Off") + " »" : cfg.interp == 1 ? std::string("« ") + L("Do monitor", "Match monitor") + " »" : "« " + std::to_string(cfg.interp) + " fps »";
         rows[5] = Row{A_INTERP, L("Quadros extras (fluidez)", "Extra frames (smooth)"), smooth, true, false};
@@ -1123,7 +1126,7 @@ static LRESULT CALLBACK panel_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         if (is_open && page >= 4) panel_redraw();   // keep the cheat values live (the engine publishes ~4 times a second)
         return 0;
     case WM_SETCURSOR:
-        SetCursor(LoadCursor(nullptr, IDC_ARROW));
+        SetCursor(pointer());
         return TRUE;
     case WM_MOUSEACTIVATE: return MA_ACTIVATE;
     }
@@ -1162,6 +1165,7 @@ static void open_panel()
     hover = A_NONE;
     listening = -1;
     is_open = true;
+    notice_drop();
     d2_graphics_set_menu_pause(1);   // the game stands still while the menu is open
     ShowWindow(panel, SW_SHOW);
     SetForegroundWindow(panel);
@@ -1413,6 +1417,7 @@ static LRESULT CALLBACK dlg_proc(HWND h, UINT m, WPARAM w, LPARAM l)
     switch (m) {
     case WM_ERASEBKGND: return 1;
     case WM_MOUSEACTIVATE: return MA_NOACTIVATE;
+    case WM_SETCURSOR: SetCursor(pointer()); return TRUE;
     case WM_TIMER: dlg_tick(h); return 0;
     case WM_PAINT: {
         PAINTSTRUCT ps;
@@ -1496,6 +1501,8 @@ static void push_notice(const std::string& title, const std::string& text, int k
 {
     if (toast_queue.size() < 6) toast_queue.push_back(Notice{title, text, kind});
 }
+
+static void notice_drop() { toast_queue.clear(); toast_active = false; if (toast) ShowWindow(toast, SW_HIDE); }
 
 /* Controller hot-plug notice: XInput is polled from the toast timer (no extra link dependency). */
 typedef DWORD(WINAPI* XInputGetStateFn)(DWORD, void*);
@@ -1689,12 +1696,51 @@ static void ensure_toast_window()
 /* The mouse plays the game (src/d3_mouse.cpp); in full screen the pointer hides after three seconds still. */
 constexpr UINT_PTR kMouseTimer = 0xD3;
 static ULONGLONG mouse_seen = 0;
+
+/* The pointer is the hand of the game's own menus, in the size the game draws it. Its picture comes from the user's disc while the game
+ * runs (graphics/mouse_adapter.inc); the arrow of Windows is used until then, and whenever the mouse is off. */
+static std::vector<uint32_t> hand_art;
+static int hand_w = 0, hand_h = 0;
+static HCURSOR hand_make(int size)
+{
+    using namespace Gdiplus;
+    if (hand_art.empty() || !d2glass::start()) return nullptr;
+    const int w = std::max(1, MulDiv(hand_w, size, hand_h));
+    Bitmap from(hand_w, hand_h, hand_w * 4, PixelFormat32bppARGB, (BYTE*)hand_art.data()), to(w, size, PixelFormat32bppPARGB);
+    { Graphics g(&to); g.Clear(Color(0, 0, 0, 0)); g.SetInterpolationMode(w == hand_w ? InterpolationModeNearestNeighbor : InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf);
+      g.DrawImage(&from, Rect(0, 0, w, size), 0, 0, hand_w, hand_h, UnitPixel); }
+    HICON icon = nullptr; HCURSOR out = nullptr; ICONINFO ii = {};
+    if (to.GetHICON(&icon) != Ok || !icon) return nullptr;
+    if (GetIconInfo(icon, &ii)) {
+        ii.fIcon = FALSE; ii.xHotspot = (DWORD)(w * 33 / 38); ii.yHotspot = (DWORD)(size * 15 / 36);      /* the tip of the finger */
+        out = (HCURSOR)CreateIconIndirect(&ii); DeleteObject(ii.hbmColor); DeleteObject(ii.hbmMask);
+    }
+    DestroyIcon(icon);
+    return out;
+}
+static HCURSOR pointer()
+{
+    static HCURSOR hand = nullptr; static int made = 0;
+    if (!cfg.mouse || hand_art.empty()) return LoadCursor(nullptr, IDC_ARROW);
+    RECT r = {}; if (game) GetClientRect(game, &r);
+    const int size = std::clamp(MulDiv(std::min((int)r.bottom, (int)r.right * 9 / 16), 36, 720), 28, 160);
+    if (size != made) { HCURSOR old = hand; hand = hand_make(size); made = size; if (old) { if (GetCursor() == old) SetCursor(hand); DestroyCursor(old); } }
+    return hand ? hand : LoadCursor(nullptr, IDC_ARROW);
+}
+static bool pointer_over_game() { POINT p; return game && GetCursorPos(&p) && WindowFromPoint(p) == game; }
+
+/* F10 and F1 > System: with it off the pad and the keyboard play alone and the pointer leaves the full screen. */
+static void set_mouse(bool on)
+{
+    cfg.mouse = on ? 1u : 0u; mouse_seen = 0; d3_mouse_enable(on ? 1 : 0);
+    if (pointer_over_game()) SetCursor(cfg.fullscreen && !on ? nullptr : pointer());
+}
 static void mouse_message(HWND h, UINT m, WPARAM w, LPARAM l)
 {
     static LPARAM last = -1;
     if (!cfg.mouse || is_open || (dlg && IsWindowVisible(dlg))) return;
     if (m == WM_MOUSEMOVE) { if (l == last) return; last = l; }          /* Windows repeats it with the mouse still */
-    if (!mouse_seen) { mouse_seen = 1; if (cfg.fullscreen) SetCursor(LoadCursor(nullptr, IDC_ARROW)); }
+    if (!mouse_seen) { mouse_seen = 1; if (cfg.fullscreen) SetCursor(pointer()); }
     mouse_seen = GetTickCount64();
     RECT r; GetClientRect(h, &r);
     const float x = (float)(short)LOWORD(l) / (float)std::max(1L, r.right), y = (float)(short)HIWORD(l) / (float)std::max(1L, r.bottom);
@@ -1736,11 +1782,22 @@ static LRESULT CALLBACK game_hook(HWND h, UINT m, WPARAM w, LPARAM l)
         if ((int)w == cfg.keys[kTurboKey] && turbo) { turbo = false; apply_speed(); return 0; }
         if (w == VK_SNAPSHOT && cfg.keys[kShotKey] == VK_SNAPSHOT) { d2_screenshot_request(); return 0; }
         break;
+    case WM_SYSKEYUP:
+        if (w == VK_F10) return 0;                      /* Windows would open the window's menu and stop the game */
+        break;
     case WM_SYSKEYDOWN:
+        if (w == VK_F10 && std::find(std::begin(cfg.keys), std::end(cfg.keys), VK_F10) == std::end(cfg.keys)) {
+            if (l & (1 << 30)) return 0;
+            set_mouse(!cfg.mouse); save_config(); panel_redraw();
+            notice_drop();
+            if (cfg.mouse) push_notice(L("Mouse ligado", "Mouse on"), L("F10 desliga", "F10 turns it off"), 1);
+            else push_notice(L("Mouse desligado", "Mouse off"), L("F10 liga de novo", "F10 turns it back on"), 2);
+            return 0;
+        }
         if (w == VK_RETURN && (l & (1 << 29))) { set_fullscreen(!cfg.fullscreen); save_config(); return 0; }
         break;
     case WM_SETCURSOR:
-        if (cfg.fullscreen && LOWORD(l) == HTCLIENT && !is_open) { SetCursor(cfg.mouse && mouse_seen ? LoadCursor(nullptr, IDC_ARROW) : nullptr); return TRUE; }
+        if (LOWORD(l) == HTCLIENT && !is_open) { SetCursor(cfg.fullscreen && !(cfg.mouse && mouse_seen) ? nullptr : pointer()); return TRUE; }
         break;
     }
     return CallWindowProcA(game_proc, h, m, w, l);
@@ -1786,4 +1843,16 @@ static void attach()
 }
 
 } // namespace d2opt
+extern "C" int d3_mouse_art_wants(void) { return d2opt::hand_art.empty() ? 1 : 0; }
+extern "C" void d3_mouse_art(const unsigned char* p, unsigned pitch, int w, int h)
+{
+    std::vector<uint32_t> art((size_t)w * h); size_t solid = 0;
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+        const unsigned char* c = p + (size_t)y * pitch + x * 4; const uint32_t a = c[0];
+        art[(size_t)y * w + x] = a << 24 | (uint32_t)c[1] << 16 | (uint32_t)c[2] << 8 | c[3]; solid += a > 127;
+    }
+    if (solid < art.size() / 5 || solid > art.size() * 9 / 10) return;       /* not the hand yet */
+    d2opt::hand_w = w; d2opt::hand_h = h; d2opt::hand_art.swap(art);
+    if (d2opt::pointer_over_game() && !d2opt::is_open && GetCursor()) SetCursor(d2opt::pointer());
+}
 int d3_menu_english() { return (int)d2opt::cfg.lang; }

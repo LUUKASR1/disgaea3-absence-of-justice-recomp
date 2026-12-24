@@ -1,4 +1,8 @@
 # Português
+## Novidades da 1.5.1
+- O ponteiro do mouse agora é a mãozinha do próprio jogo, do mesmo tamanho em qualquer resolução.
+- F10 desliga e liga o mouse a qualquer momento. Continua também em F1 > Sistema e na página Vídeo.
+
 ## Novidades da 1.5.0
 - Mouse de verdade, em todo o jogo: aponte e clique nos menus, clique na casa ou no personagem no mapa, ande e converse na base. Botão direito volta (na base, abre o menu), botão do meio é o triângulo e a roda rola as listas ou gira o mapa. Desligue em F1 > Sistema ou na página Vídeo.
 - Pack de sprites do Vita3K: em Extras, escolha o .zip ou .rar do pack de texturas de Disgaea 3: Absence of Detention (PCSB00098) que você baixou. Personagens, monstros e armas passam a usar os desenhos dele. Liga e desliga em F1 > Vídeo, na hora.
@@ -44,6 +48,10 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.5.1
+- The mouse pointer is now the game's own little hand, in the same size at any resolution.
+- F10 turns the mouse off and on at any time. It is still in F1 > System and on the Video page too.
+
 ## What's new in 1.5.0
 - A real mouse, in the whole game: point and click in the menus, click a tile or a character on the map, walk and talk in the base. Right button goes back (in the base, it opens the menu), middle button is Triangle, and the wheel scrolls lists or turns the map. Turn it off in F1 > System or on the Video page.
 - Vita3K sprite pack: in Extras, choose the .zip or .rar of the Disgaea 3: Absence of Detention (PCSB00098) texture pack you downloaded. Characters, monsters and weapons then use its drawings. It switches on and off in F1 > Video, at once.
@@ -89,6 +97,10 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.5.1の新機能
+- マウスポインターがゲーム本来の手のカーソルになりました。どの解像度でも同じ大きさです。
+- F10でいつでもマウスのオン・オフを切り替えられます。F1 > システムとビデオのページでも変更できます。
+
 ## 1.5.0の新機能
 - 本格的なマウス操作：メニューは指してクリック、マップではマスやキャラをクリック、拠点では移動と会話もできます。右ボタンは戻る（拠点ではメニュー）、中ボタンは△、ホイールはリストのスクロールまたはマップの回転です。F1 > システム、またはビデオページでオフにできます。
 - Vita3Kのスプライトパック：「その他」で、ダウンロード済みのディスガイア3 Return（PCSB00098）用テクスチャパックの.zipか.rarを選ぶと、キャラ・モンスター・武器がその絵になります。F1 > ビデオですぐに切り替えられます。
@@ -134,6 +146,10 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.5.1
+- El puntero del ratón ahora es la manita del propio juego, del mismo tamaño en cualquier resolución.
+- F10 apaga y enciende el ratón en cualquier momento. También sigue en F1 > Sistema y en la página Vídeo.
+
 ## Novedades de la 1.5.0
 - Ratón de verdad en todo el juego: apunta y haz clic en los menús, haz clic en una casilla o un personaje del mapa, camina y habla en la base. El botón derecho vuelve (en la base, abre el menú), el central es Triángulo y la rueda recorre las listas o gira el mapa. Desactívalo en F1 > Sistema o en la página Vídeo.
 - Pack de sprites de Vita3K: en Extras, elige el .zip o .rar del pack de texturas de Disgaea 3: Absence of Detention (PCSB00098) que descargaste. Personajes, monstruos y armas pasan a usar sus dibujos. Se activa y desactiva en F1 > Vídeo, al momento.

@@ -8,6 +8,8 @@ extern void d3_mouse_camera(const float* rows);
 extern int  d3_mouse_ray(float* x, float* y);
 extern void d3_mouse_hit(float w);
 extern void d3_mouse_end(float share);
+extern int  d3_mouse_art_wants(void);
+extern void d3_mouse_art(const unsigned char* argb, u32 pitch, int w, int h);
 
 /* Nearest map triangle under a point of the screen: its camera distance, or 0. */
 static float d3_mouse_cast(float px, float py)
@@ -40,8 +42,32 @@ static float d3_mouse_cast(float px, float py)
     return best;
 }
 
+/* The pointer is the little hand of the game: it is copied from the sheet that is in memory the first time the game draws it. */
+static void d3_mouse_find_art(void)
+{
+    extern uint8_t* vm_base;
+    if (!vm_base || !s_d3d.vp_vb_mapped || !d3_mouse_art_wants()) return;
+    for (u32 d = 0; d < s_d3d.draw_count; d++) {
+        const D3D12DrawRecord* r = &s_d3d.draws[d];
+        if (!r->is_vp || r->is_clear || r->vs_idx < 0 || r->vs_idx >= s_d3d.vp_vs_n || !s_d3d.vp_vs[r->vs_idx].d3_screen || !r->tex[0].set || !r->tex[0].off ||
+            r->tex[0].w != 256u || r->tex[0].h != 256u || (r->tex[0].fmt & 0xBFu) != 0xA5u || r->vb_byte_offset % 256u ||
+            r->vb_byte_offset / 256u + r->vertex_count > MAX_VERTICES || r->vertex_count % 6u) continue;
+        const float* v = (const float*)((const char*)s_d3d.vp_vb_mapped + (u64)s_d3d.vp_parity * MAX_VERTICES * 256u + r->vb_byte_offset);
+        for (u32 i = 0; i < r->vertex_count; i += 6) {
+            float a[2] = {9, 9}, b[2] = {-9, -9};
+            for (u32 k = 0; k < 3; k++) for (int c = 0; c < 2; c++) { const float t = v[(i + k) * 64 + 32 + c]; if (t < a[c]) a[c] = t; if (t > b[c]) b[c] = t; }
+            const int x0 = (int)(a[0] * 256 + .5f), y0 = (int)(a[1] * 256 + .5f), x1 = (int)(b[0] * 256 + .5f), y1 = (int)(b[1] * 256 + .5f);
+            if (x0 != 97 || y0 != 88 || x1 != 135 || y1 != 124) continue;
+            const u32 pitch = r->tex[0].src_pitch > 1024u ? r->tex[0].src_pitch : 1024u;
+            d3_mouse_art(vm_base + r->tex[0].off + 88u * pitch + 97u * 4u, pitch, 38, 36);
+            return;
+        }
+    }
+}
+
 static void d3_mouse_scan(void)
 {
+    d3_mouse_find_art();
     if (!s_d3d.vp_vb_mapped || !s_d3d.vp_cb_mapped || !d3_mouse_wants()) return;
     d3_mouse_begin();
     struct { const float* m; u32 n; } cam[8]; int cams = 0;

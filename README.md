@@ -42,9 +42,9 @@
 
 **Você precisa de:** sua cópia europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), em ISO já decifrada ou pasta, mais os arquivos decifrados `EBOOT.elf` e `NisGraphics.spu.elf` ao lado da ISO ou em `PS3_GAME\USRDIR` (eles não existem dentro da ISO; o projeto não decifra nada nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres (8 GB com a ISO). A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
 
-### 🆕 Novo na 1.5.0
+### 🆕 Novo na 1.5
 
-<p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>🖱️ <b>Mouse em todo o jogo.</b> Escolher a unidade, abrir o menu e mover no mapa, tudo no clique (vídeo acelerado).</sub></p>
+<p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>🖱️ <b>Mouse em todo o jogo.</b> Escolher a unidade, abrir o menu e mover no mapa, tudo no clique, com a mãozinha do próprio jogo (vídeo acelerado). F10 desliga e liga.</sub></p>
 
 <p align="center"><img src="docs/images/pack-antes-depois.jpg" width="820"><br><sub>🎨 <b>Pack de sprites do Vita3K.</b> O mesmo momento, sem e com o pack. Troca na hora em F1 > Vídeo.</sub></p>
 
@@ -60,7 +60,7 @@ O pack é de quem o fez e não vem com o port. Baixe o seu, feito para *Absence 
 - 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas: prepara e atualiza o jogo, com troca de teclas, backup automático dos saves e aviso de versão nova.
 - 🏆 **Atualização 3.00 (Europa) ou 2.30 (EUA), opcional:** troféus e mapas novos, com saves separados. O launcher monta a partir da sua atualização.
 - 🧪 **Menu F1:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
-- 🖱️ **Mouse de verdade:** aponte e clique nos menus e no mapa, ande e converse na base.
+- 🖱️ **Mouse de verdade:** aponte e clique nos menus e no mapa, ande e converse na base. F10 desliga e liga.
 - 🎨 **Pack de sprites do Vita3K:** use o seu pack de Absence of Detention (PCSB00098) aqui, escolhendo o .zip ou .rar no launcher.
 
 ### 🎮 Compatibilidade
@@ -145,9 +145,9 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 
 **You need:** your own European (BLES00452 1.00) or American (BLUS30181 1.00) copy, as an already decrypted ISO or a folder, plus the decrypted files `EBOOT.elf` and `NisGraphics.spu.elf` next to the ISO or in `PS3_GAME\USRDIR` (they do not exist inside the ISO; the project decrypts nothing and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space (8 GB with the ISO). Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
 
-**New in 1.5.0**
+**New in 1.5**
 
-<p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>🖱️ <b>A mouse for the whole game.</b> Pick a unit, open its menu and move it on the map, all by clicking (sped up video).</sub></p>
+<p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>🖱️ <b>A mouse for the whole game.</b> Pick a unit, open its menu and move it on the map, all by clicking, with the game's own little hand (sped up video). F10 turns it off and on.</sub></p>
 
 <p align="center"><img src="docs/images/pack-antes-depois.jpg" width="820"><br><sub>🎨 <b>Vita3K sprite pack.</b> The same moment, without and with the pack. It switches at once in F1 > Video.</sub></p>
 
@@ -163,7 +163,7 @@ The pack belongs to its author and does not come with the port. Download yours, 
 - 🚀 **Glass launcher**, light or dark, in four languages: it prepares and updates the game, with key binding, automatic save backups and a new version notice.
 - 🏆 **Optional 3.00 (Europe) or 2.30 (US) update:** trophies and new maps, with separate saves. The launcher builds it from your own update.
 - 🧪 **F1 menu:** video, filters, keys, game speed, cheats and a character editor.
-- 🖱️ **A real mouse:** point and click in menus and on the map, walk and talk in the base.
+- 🖱️ **A real mouse:** point and click in menus and on the map, walk and talk in the base. F10 turns it off and on.
 - 🎨 **Vita3K sprite pack:** use your Absence of Detention pack (PCSB00098) here, by choosing its .zip or .rar in the launcher.
 
 **Compatibility.** Europe BLES00452 1.00 and US BLUS30181 1.00 work, and so do their updates (3.00 and 2.30) if you provide your own already opened files. Other regions are untested. DLC is not supported yet. The European version was tested on Windows with an RTX 5070 and a 180 Hz monitor; the American one, so far, only in the test environment (Wine).

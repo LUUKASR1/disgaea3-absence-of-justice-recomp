@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.6.0
+# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.6.0-beta (mouse em teste)
 
 ## Primeira vez (pacote do GitHub)
 1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00). O launcher reconhece sozinho qual e:

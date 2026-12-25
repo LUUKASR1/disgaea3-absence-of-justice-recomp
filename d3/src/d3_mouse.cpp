@@ -8,6 +8,8 @@
  *   mapa      clique leva o cursor ate a casa ou o personagem; clique onde ele ja esta confirma (duplo clique faz os dois)
  *   base      segurar anda na direcao do ponteiro; clicar num lugar anda ate la; clicar num personagem anda e conversa
  *   dialogos  clique avanca
+ *   camera    arrastar com o direito ou o meio (d2_d3d12_options.inc): para os lados gira um quarto de volta, para cima ou baixo muda o
+ *             zoom. O jogo nao usa o analogico direito: a camera dele so tem L1, R1 e L2
  *   direito = circulo (na base, abre o menu), meio = triangulo, laterais = quadrado e R2, roda = lista ou girar o mapa */
 #include <algorithm>
 #include <cmath>
@@ -237,7 +239,7 @@ bool walk_step(const Scene& s, float* sx, float* sy)
 extern "C" {
 void d3_mouse_enable(int on) { std::lock_guard<std::mutex> l(mu); enabled = on != 0; if (!enabled) { play = {}; menu = {}; map_ = {}; walk = {}; click = held = false; ntaps = wheel = 0; } }
 
-/* From the window. kind: 0 move, 1 left down, 2 left up, 3 right, 4 middle, 5 first side, 6 second side, 7 wheel (v: notches), 8 leaves */
+/* From the window. kind: 0 move, 1 left down, 2 left up, 3 right, 4 middle, 5 first side, 6 second side, 7 wheel (v: notches), 8 leaves, 9 turns the camera (v: 1 right, -1 left, 0 zoom) */
 void d3_mouse_event(int kind, float x, float y, int v)
 {
     std::lock_guard<std::mutex> l(mu);
@@ -257,9 +259,12 @@ void d3_mouse_event(int kind, float x, float y, int v)
     case 6: tap(R2); break;
     case 7: wheel = std::max(-6, std::min(6, wheel + v)); break;
     case 8: held = false; menu.on = false; break;
+    case 9: if (ntaps < 2) tap(v > 0 ? L1 : v < 0 ? R1 : L2); break;          /* dragged to the right, the front of the map goes to the right */
     }
 }
 
+/* A list with the hand is open: there is no camera to turn, so the right button answers at once. */
+int d3_mouse_in_menu(void) { std::lock_guard<std::mutex> l(mu); return fresh && now.hand; }
 int d3_mouse_wants(void) { std::lock_guard<std::mutex> l(mu); return enabled && last_use && (GetTickCount64() - last_use < 6000 || held || walk.stage || map_.stage); }
 void d3_mouse_begin(void) { work.clear(); order_ = 0; }
 void d3_mouse_quad(uint32_t tex, uint32_t w, uint32_t h, const float* b, float z, const float* uv)
@@ -312,7 +317,7 @@ void d3_mouse_pad(unsigned* buttons, unsigned char* lx, unsigned char* ly)
     if (!enabled || !last_use) return;
     static float sx, sy; static bool moving;
     if (play.n > 0) {                                                     /* one reading pressed, one released */
-        if (!play.phase) { *buttons |= play.mask; play.phase = 1; } else { play.phase = 0; if (!--play.n) settle = frame + 5; }
+        if (!play.phase) { *buttons |= play.mask; play.phase = 1; } else { play.phase = 0; if (!--play.n) settle = frame + 3; }
         return;
     }
     if (ntaps) { unsigned b = taps[0]; if (b == CIRCLE && fresh && hero(now)) b = TRIANGLE; press(b, 1); ntaps--; memmove(taps, taps + 1, sizeof taps - sizeof taps[0]); return; }

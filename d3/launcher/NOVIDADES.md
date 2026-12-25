@@ -1,4 +1,9 @@
 # Português
+## Novidades da 1.6.0
+- Gire a câmera com o mouse: segure o botão direito ou o do meio e arraste para os lados. Para cima ou para baixo muda o zoom. A sensibilidade fica em F1 > Sistema.
+- Teclado WASD + Espaço em um clique, em F1 > Teclas ou na página Controles: WASD anda, Espaço confirma, Q e E giram a câmera, C muda o zoom, R abre o menu e X volta. As setas continuam valendo, e acelerar passa para Ctrl.
+- A mãozinha do mouse agora aponta para cima e afunda ao clicar, e a seleção dos menus acompanha o mouse mais rápido.
+
 ## Novidades da 1.5.1
 - O ponteiro do mouse agora é a mãozinha do próprio jogo, do mesmo tamanho em qualquer resolução.
 - F10 desliga e liga o mouse a qualquer momento. Continua também em F1 > Sistema e na página Vídeo.
@@ -48,6 +53,11 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## What's new in 1.6.0
+- Turn the camera with the mouse: hold the right or middle button and drag sideways. Up or down changes the zoom. The sensitivity is in F1 > System.
+- WASD + Space keyboard in one click, in F1 > Keys or on the Controls page: WASD walks, Space confirms, Q and E turn the camera, C changes the zoom, R opens the menu and X goes back. The arrows still work, and speeding up moves to Ctrl.
+- The hand of the mouse now points up and goes down when you click, and the menu selection follows the mouse faster.
+
 ## What's new in 1.5.1
 - The mouse pointer is now the game's own little hand, in the same size at any resolution.
 - F10 turns the mouse off and on at any time. It is still in F1 > System and on the Video page too.
@@ -97,6 +107,11 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.6.0の新機能
+- マウスでカメラを回せます。右ボタンか中ボタンを押したまま左右にドラッグ、上下でズームが変わります。感度はF1 > システムで変更できます。
+- WASD＋スペースの配置をワンクリックで設定できます（F1 > キー、または操作ページ）。WASDで移動、スペースで決定、QとEでカメラ、Cでズーム、Rでメニュー、Xで戻る。矢印キーも使え、早送りはCtrlになります。
+- マウスの手のカーソルが上を指すようになり、クリックで沈みます。メニューの選択もより速くマウスに追従します。
+
 ## 1.5.1の新機能
 - マウスポインターがゲーム本来の手のカーソルになりました。どの解像度でも同じ大きさです。
 - F10でいつでもマウスのオン・オフを切り替えられます。F1 > システムとビデオのページでも変更できます。
@@ -146,6 +161,11 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.6.0
+- Gira la cámara con el ratón: mantén el botón derecho o el central y arrastra hacia los lados. Hacia arriba o abajo cambia el zoom. La sensibilidad está en F1 > Sistema.
+- Teclado WASD + Espacio con un clic, en F1 > Teclas o en la página Controles: WASD camina, Espacio confirma, Q y E giran la cámara, C cambia el zoom, R abre el menú y X vuelve. Las flechas siguen funcionando, y acelerar pasa a Ctrl.
+- La manita del ratón ahora apunta hacia arriba y baja al hacer clic, y la selección de los menús sigue al ratón más rápido.
+
 ## Novedades de la 1.5.1
 - El puntero del ratón ahora es la manita del propio juego, del mismo tamaño en cualquier resolución.
 - F10 apaga y enciende el ratón en cualquier momento. También sigue en F1 > Sistema y en la página Vídeo.

@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.5.1
+# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.6.0
 
 ## Primeira vez (pacote do GitHub)
 1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00). O launcher reconhece sozinho qual e:
@@ -17,8 +17,12 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 - Mouse: aponta e clica nos menus; no mapa, clique leva o cursor ate a casa ou o personagem e um segundo clique confirma; na base, segure
   para andar, clique num lugar para ir ate la ou num personagem para conversar. Direito = voltar (na base, menu), meio = triangulo,
   laterais = quadrado e R2, roda = rolar listas ou girar o mapa. Os botoes desenhados na tela tambem sao clicaveis. O ponteiro e a maozinha do jogo.
+  Camera: segure o direito ou o meio e arraste. Para os lados gira um quarto de volta, para cima ou para baixo muda o zoom. A sensibilidade
+  fica em F1 > Sistema. Quanto o mouse pode andar e ainda ser um clique: `camdead` em `dados\settings.ini` (padrao 24).
   F10 desliga e liga o mouse a qualquer momento (tambem em F1 > Sistema e no launcher, pagina Video).
-- Segurar Espaco: acelera o jogo (x3). A tecla muda em F1 > Teclas ou no launcher.
+- WASD + Espaco: em F1 > Teclas, "Usar WASD + Espaco" (ou no launcher, pagina Controles). WASD anda, Espaco confirma, X volta, R menu, F quadrado,
+  Q e E giram a camera, C zoom, V = R2, Ctrl acelera. As setas continuam valendo.
+- Segurar Espaco (Ctrl no esquema WASD): acelera o jogo (x3). A tecla muda em F1 > Teclas ou no launcher.
 - Registros de cada partida: `dados\logs`. Saves e opcoes: `dados`.
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
@@ -152,6 +156,7 @@ Cenarios, interface e retratos do pack nao entram: na Vita eles tem outro recort
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+1.6.0: WASD, setas e Espaco na base; arrastar para girar e dar zoom na base e em batalha; ponteiro novo. O analogico direito foi conferido: o jogo nao usa.
 1.5.1: ponteiro do jogo na janela, em tela cheia e no menu F1; F10 ligando e desligando.
 1.5.0: mouse na americana 2.30 (menus, listas, base, conversas, mapa, enviar e mover unidades) e na europeia 3.00 (titulo e tela cheia); pack de sprites nas duas, por .zip e por pasta; atualizacao por cima da 1.4.0.
 1.4.0: americana 1.00 (historia, base, batalha, cheats, gravar) e 2.30 (titulo, base, batalha, cheats, trofeus, gravar), em portugues. Preparacao pelo launcher com o disco americano.

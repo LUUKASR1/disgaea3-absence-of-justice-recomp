@@ -15,6 +15,7 @@ extern "C" void d3_mouse_enable(int on);
 extern "C" void d3_pack_set(int on);
 extern "C" int d3_pack_ready(void);
 extern "C" void d3_mouse_event(int kind, float x, float y, int v);
+extern "C" int d3_mouse_in_menu(void);
 extern "C" void d3_mouse_pad(unsigned* buttons, unsigned char* lx, unsigned char* ly);
 extern "C" void (*ps3_pad_host_hook)(unsigned* buttons, unsigned char* lx, unsigned char* ly);
 extern "C" void d2_graphics_set_post(const float* values, int enabled);
@@ -55,13 +56,15 @@ constexpr int kShotKey = 14, kTurboKey = 15;
 constexpr int kRows = 10;
 constexpr int kMaxHits = 48;
 constexpr int A_KEY0 = 200;
-enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_INTERP, A_PAUSE, A_MOUSE, A_PACK, A_TAB0 = 100 };
+enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_INTERP, A_PAUSE, A_MOUSE, A_CAM, A_PACK, A_TAB0 = 100 };
 constexpr int kTabs = 6; // 0 video, 1 filters, 2 controls, 3 system, 4 cheats, 5 characters
 /* Cheats / characters tab actions (>= 300 so they never clash with the key-listening range 200..214). */
 constexpr int A_CH_TOG0 = 300, A_CH_EXP = 304, A_CH_OFF = 305, A_CH_PRESET = 306, A_CH_LOCK = 307, A_CH_UNIT = 308, A_CH_PAGE = 309, A_TR_TEST_OK = 310, A_TR_TEST_BLK = 311,
               A_CH_GEN0 = 320, A_CH_CHR0 = 340, kCells = 16, kCharPerPage = 14;
 
 constexpr int kDefaultKeys[kKeys] = {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, 'Z', 'X', 'A', 'S', 'Q', 'W', '1', '2', VK_RETURN, VK_TAB, VK_F12, VK_SPACE};
+/* WASD walks, Space confirms, Q and E turn the camera; the arrows go on working (pad_hook). The launcher has the same table. */
+constexpr int kWasdKeys[kKeys] = {'W', 'S', 'A', 'D', VK_SPACE, 'X', 'F', 'R', 'Q', 'E', 'C', 'V', VK_RETURN, VK_TAB, VK_F12, VK_CONTROL};
 constexpr int kResW[] = {960, 1280, 1600, 1920, 2560};
 constexpr int kResH[] = {540, 720, 900, 1080, 1440};
 constexpr int kResCount = 5;
@@ -87,6 +90,7 @@ struct Config {
     unsigned wide = 0; // screen shape: 0 monitor, 1 16:9, 2 21:9, 3 32:9
     unsigned pack = 1; // redrawn sprites of a texture pack, when there is one
     unsigned mouse = 1; // the mouse plays the game
+    unsigned cam = 2, camdead = 24; // turning the camera by dragging: 0 off, 1 low, 2 medium, 3 high; counts of the mouse that are still a click
     unsigned icons = 1; // button icons: 0 follows the controller, 1 PlayStation, 2 Xbox
     unsigned hd = 2; // sprites and textures: 0 original, 1 HD, 2 pixel perfect
     unsigned outline = 0; // black outline around the world sprites: 0 off .. 3 thick
@@ -125,7 +129,7 @@ static std::wstring W(const std::string& utf8)
 
 static bool is_known_key(const std::string& key)
 {
-    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "mouse" || key == "spritepack" || key == "wide" || key == "interp" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "sharpen" ||
+    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "mouse" || key == "camsens" || key == "camdead" || key == "spritepack" || key == "wide" || key == "interp" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "sharpen" ||
         key == "scanlines" || key == "crtmask" || key == "vignette" || key == "vivid" || key == "aa" || key == "d3_out" || key == "d3_scale" ||
         key == "d3_fsr")
         return true;
@@ -162,6 +166,8 @@ static void load_config()
             else if (key == "wide" && value >= 0 && value <= 3) cfg.wide = (unsigned)value;
             else if (key == "spritepack" && value >= 0 && value <= 1) cfg.pack = (unsigned)value;
             else if (key == "mouse" && value >= 0 && value <= 1) cfg.mouse = (unsigned)value;
+            else if (key == "camsens" && value >= 0 && value <= 3) cfg.cam = (unsigned)value;
+            else if (key == "camdead" && value >= 1 && value <= 400) cfg.camdead = (unsigned)value;
             else if (key == "icons" && value >= 0 && value <= 2) cfg.icons = (unsigned)value;
             else if (key == "hd" && value >= 0 && value <= 2) cfg.hd = (unsigned)value;
             else if (key == "outline" && value >= 0 && value <= 3) cfg.outline = (unsigned)value;
@@ -207,7 +213,7 @@ static void save_config()
     text += "showfps=" + std::to_string(cfg.show_fps ? 1 : 0) + "\n";
     text += "texdump=" + std::to_string(cfg.texdump ? 1 : 0) + "\n";
     text += "spritepack=" + std::to_string(cfg.pack) + "\n";
-    text += "mouse=" + std::to_string(cfg.mouse) + "\n";
+    text += "mouse=" + std::to_string(cfg.mouse) + "\ncamsens=" + std::to_string(cfg.cam) + "\ncamdead=" + std::to_string(cfg.camdead) + "\n";
     text += "icons=" + std::to_string(cfg.icons) + "\n";
     text += "hd=" + std::to_string(cfg.hd) + "\n";
     text += "interp=" + std::to_string(cfg.interp) + "\n";
@@ -533,6 +539,8 @@ static bool key_bindable(int vk)
     return vk > 0 && vk < 255 && vk != VK_F1 && vk != VK_F10 && vk != VK_F11 && vk != VK_ESCAPE && vk != VK_LWIN && vk != VK_RWIN && vk != VK_APPS;
 }
 
+static bool keys_are(const int (&k)[kKeys]) { return std::equal(k, k + kKeys, cfg.keys); }
+
 static void assign_key(int index, int vk)
 {
     if (index < 0 || index >= kKeys) return;
@@ -783,6 +791,7 @@ static void activate(int act, int dir)
     case A_WIDE: cfg.wide = (cfg.wide + 4 + (unsigned)dir) % 4; video_dirty = shape_dirty = true; break;
     case A_PACK: cfg.pack ^= 1u; d3_pack_set((int)cfg.pack); break;
     case A_MOUSE: set_mouse(!cfg.mouse); break;
+    case A_CAM: cfg.cam = (cfg.cam + 4u + (unsigned)dir) % 4u; break;
     case A_ICONS: cfg.icons = (cfg.icons + 3 + (unsigned)dir) % 3; apply_icons(); break;
     case A_SPEED: speed_pick = (speed_pick + 4 + dir) % 4; apply_speed(); break;
     case A_HD: cfg.hd = (cfg.hd + 3 + (unsigned)dir) % 3; apply_post(); break;
@@ -818,7 +827,8 @@ static void activate(int act, int dir)
         }
         break;
     case A_KEYS_RESET:
-        for (int i = 0; i < kKeys; i++) cfg.keys[i] = kDefaultKeys[i];
+        { const bool wasd = keys_are(kDefaultKeys);
+          for (int i = 0; i < kKeys; i++) cfg.keys[i] = wasd ? kWasdKeys[i] : kDefaultKeys[i]; }
         apply_keymap();
         break;
     case A_CLOSE: break; /* handled by the caller */
@@ -944,7 +954,7 @@ static void layout_rows(Row* rows, std::string& hint)
         hint = status + (status.empty() ? "" : "\n") + L("Clique: + · botão direito: − · Shift ×10 · Ctrl ×100 · Shift+Ctrl: máx./mín. · roda do mouse também funciona.",
                                  "Click: + · right click: − · Shift ×10 · Ctrl ×100 · Shift+Ctrl: max/min · the mouse wheel works too.");
     } else if (page == 2) {
-        rows[8] = Row{A_KEYS_RESET, L("Restaurar teclas", "Restore keys"), "", true, true};
+        rows[8] = Row{A_KEYS_RESET, keys_are(kDefaultKeys) ? L("Usar WASD + Espaço", "Use WASD + Space") : keys_are(kWasdKeys) ? L("Voltar às teclas padrão", "Back to the default keys") : L("Restaurar teclas", "Restore keys"), "", true, true};
         rows[9] = Row{A_CLOSE, L("Voltar ao jogo", "Back to game"), "", true, true};
         hint = L("Clique em uma ação e aperte a nova tecla (Esc cancela). Vale quando não há controle conectado ou junto com ele.",
                  "Click an action and press the new key (Esc cancels). Applies with no controller connected or together with one.");
@@ -955,15 +965,17 @@ static void layout_rows(Row* rows, std::string& hint)
         const std::string icons[3] = {std::string("« ") + L("Automático", "Automatic") + " »", "« PlayStation »", "« Xbox »"};
         rows[3] = Row{A_ICONS, L("Ícones dos botões", "Button icons"), icons[cfg.icons], true, false};
         rows[6] = Row{A_MOUSE, L("Mouse no jogo (F10)", "Mouse in the game (F10)"), on_off[cfg.mouse ? 1 : 0], true, false};
+        { const char* const v[4] = {L("Desligado", "Off"), L("Baixa", "Low"), L("Média", "Medium"), L("Alta", "High")};
+          rows[7] = Row{A_CAM, L("Arrastar gira a câmera", "Drag turns the camera"), std::string("« ") + v[cfg.cam] + " »", cfg.mouse != 0, false}; }
         rows[2] = Row{A_SPEED, L("Velocidade do jogo", "Game speed"), speeds[speed_pick], true, false};
         const std::string smooth = cfg.interp == 0 ? std::string("« ") + L("Desligado", "Off") + " »" : cfg.interp == 1 ? std::string("« ") + L("Do monitor", "Match monitor") + " »" : "« " + std::to_string(cfg.interp) + " fps »";
         rows[5] = Row{A_INTERP, L("Quadros extras (fluidez)", "Extra frames (smooth)"), smooth, true, false};
         if (restart_pending)
-            rows[7] = Row{A_RESTART, GetTickCount64() < restart_armed_until ? L("Clique de novo: reiniciar o jogo", "Click again: restart the game") : L("Reiniciar agora para trocar o idioma", "Restart now to change the language"), "", true, true};
+            rows[8] = Row{A_RESTART, GetTickCount64() < restart_armed_until ? L("Clique de novo: reiniciar o jogo", "Click again: restart the game") : L("Reiniciar agora para trocar o idioma", "Restart now to change the language"), "", true, true};
         rows[4] = Row{A_FPS, L("Mostrar FPS", "Show FPS"), on_off[cfg.show_fps ? 1 : 0], true, false};
         rows[9] = Row{A_CLOSE, L("Voltar ao jogo", "Back to game"), "", true, true};
-        hint = L("O jogo fica pausado enquanto este menu está aberto. O idioma das falas e menus do jogo muda ao abrir de novo. A velocidade volta ao normal quando o jogo fecha; para acelerar só um trecho, segure a tecla da aba Teclas (Espaço).",
-                 "The game stays paused while this menu is open. The language of the game's own text changes the next time it opens. The speed returns to normal when the game closes; to skip ahead for a moment, hold the key set in the Keys tab (Space).");
+        hint = std::string(L("O jogo fica pausado neste menu. O idioma das falas e menus muda ao abrir o jogo de novo. Para acelerar só um trecho, segure ", "The game is paused in this menu. The language of the game's own text changes the next time it opens. To speed up for a moment, hold ")) +
+               key_name(cfg.keys[kTurboKey]) + L(". Câmera: arraste com o botão direito ou do meio, para os lados gira, para cima ou para baixo muda o zoom.", ". Camera: drag with the right or middle button, sideways to turn, up or down to zoom.");
     }
 }
 
@@ -1697,22 +1709,27 @@ static void ensure_toast_window()
 constexpr UINT_PTR kMouseTimer = 0xD3;
 static ULONGLONG mouse_seen = 0;
 
-/* The pointer is the hand of the game's own menus, in the size the game draws it. Its picture comes from the user's disc while the game
- * runs (graphics/mouse_adapter.inc); the arrow of Windows is used until then, and whenever the mouse is off. */
+/* The pointer is the hand of the game's own menus, turned so that the finger points up, in the size the game draws it. Its picture comes
+ * from the user's disc while the game runs (graphics/mouse_adapter.inc); the arrow of Windows is used until then, and whenever the mouse
+ * is off. With the button down the hand goes down on the tip of its finger. */
 static std::vector<uint32_t> hand_art;
 static int hand_w = 0, hand_h = 0;
-static HCURSOR hand_make(int size)
+static bool hand_down = false;
+constexpr float kTipX = 15.5f / 36, kTipY = 3.0f / 38;                      /* the tip of the finger */
+static HCURSOR hand_make(int size, bool down)
 {
     using namespace Gdiplus;
     if (hand_art.empty() || !d2glass::start()) return nullptr;
     const int w = std::max(1, MulDiv(hand_w, size, hand_h));
+    const float tx = std::floor(w * kTipX), ty = std::floor(size * kTipY);
     Bitmap from(hand_w, hand_h, hand_w * 4, PixelFormat32bppARGB, (BYTE*)hand_art.data()), to(w, size, PixelFormat32bppPARGB);
-    { Graphics g(&to); g.Clear(Color(0, 0, 0, 0)); g.SetInterpolationMode(w == hand_w ? InterpolationModeNearestNeighbor : InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf);
+    { Graphics g(&to); g.Clear(Color(0, 0, 0, 0)); g.SetInterpolationMode(w == hand_w && !down ? InterpolationModeNearestNeighbor : InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf);
+      if (down) { g.TranslateTransform(tx, ty); g.RotateTransform(-5); g.ScaleTransform(0.88f, 0.88f); g.TranslateTransform(-tx, -ty); }
       g.DrawImage(&from, Rect(0, 0, w, size), 0, 0, hand_w, hand_h, UnitPixel); }
     HICON icon = nullptr; HCURSOR out = nullptr; ICONINFO ii = {};
     if (to.GetHICON(&icon) != Ok || !icon) return nullptr;
     if (GetIconInfo(icon, &ii)) {
-        ii.fIcon = FALSE; ii.xHotspot = (DWORD)(w * 33 / 38); ii.yHotspot = (DWORD)(size * 15 / 36);      /* the tip of the finger */
+        ii.fIcon = FALSE; ii.xHotspot = (DWORD)tx; ii.yHotspot = (DWORD)ty;
         out = (HCURSOR)CreateIconIndirect(&ii); DeleteObject(ii.hbmColor); DeleteObject(ii.hbmMask);
     }
     DestroyIcon(icon);
@@ -1720,12 +1737,16 @@ static HCURSOR hand_make(int size)
 }
 static HCURSOR pointer()
 {
-    static HCURSOR hand = nullptr; static int made = 0;
+    static HCURSOR hand[2] = {}; static int made = 0;
     if (!cfg.mouse || hand_art.empty()) return LoadCursor(nullptr, IDC_ARROW);
     RECT r = {}; if (game) GetClientRect(game, &r);
-    const int size = std::clamp(MulDiv(std::min((int)r.bottom, (int)r.right * 9 / 16), 36, 720), 28, 160);
-    if (size != made) { HCURSOR old = hand; hand = hand_make(size); made = size; if (old) { if (GetCursor() == old) SetCursor(hand); DestroyCursor(old); } }
-    return hand ? hand : LoadCursor(nullptr, IDC_ARROW);
+    const int size = std::clamp(MulDiv(std::min((int)r.bottom, (int)r.right * 9 / 16), 38, 720), 30, 168);
+    if (size != made) {
+        HCURSOR old[2] = {hand[0], hand[1]}; made = size;
+        for (int i = 0; i < 2; i++) { hand[i] = hand_make(size, i != 0); if (old[i]) { if (GetCursor() == old[i]) SetCursor(hand[i]); DestroyCursor(old[i]); } }
+    }
+    HCURSOR h = hand[hand_down ? 1 : 0];
+    return h ? h : LoadCursor(nullptr, IDC_ARROW);
 }
 static bool pointer_over_game() { POINT p; return game && GetCursorPos(&p) && WindowFromPoint(p) == game; }
 
@@ -1735,6 +1756,52 @@ static void set_mouse(bool on)
     cfg.mouse = on ? 1u : 0u; mouse_seen = 0; d3_mouse_enable(on ? 1 : 0);
     if (pointer_over_game()) SetCursor(cfg.fullscreen && !on ? nullptr : pointer());
 }
+/* The camera: with the right or the middle button held, the movement comes from Raw Input, which neither stops at the edge of the screen
+ * nor changes with the pointer speed of Windows. Below the dead zone it was a click. The game turns a quarter at a time, so every
+ * stretch of the way asks for one turn, and not faster than it can turn. */
+static struct { UINT up; int kind; float x, y; long ax, ay; bool moved; POINT from; ULONGLONG next; bool abs_ok; long absx, absy; } cam = {};
+static void cam_end(bool click)
+{
+    if (!cam.up) return;
+    const auto c = cam; cam = {};
+    ReleaseCapture();
+    if (c.moved) { if (c.abs_ok) SetCursorPos(c.from.x, c.from.y); mouse_seen = GetTickCount64(); SetCursor(pointer()); } else if (click) d3_mouse_event(c.kind, c.x, c.y, 0);
+}
+static void cam_raw(LPARAM l)
+{
+    if (!cam.up) return;
+    RAWINPUT r; UINT n = sizeof r;
+    if (GetRawInputData((HRAWINPUT)l, RID_INPUT, &r, &n, sizeof(RAWINPUTHEADER)) == (UINT)-1 || r.header.dwType != RIM_TYPEMOUSE) return;
+    long dx = r.data.mouse.lLastX, dy = r.data.mouse.lLastY;
+    if (r.data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE) {                       /* remote desktop, virtual machine, tablet */
+        const bool all = (r.data.mouse.usFlags & MOUSE_VIRTUAL_DESKTOP) != 0;
+        const long x = MulDiv(dx, GetSystemMetrics(all ? SM_CXVIRTUALSCREEN : SM_CXSCREEN), 65535), y = MulDiv(dy, GetSystemMetrics(all ? SM_CYVIRTUALSCREEN : SM_CYSCREEN), 65535);
+        dx = cam.abs_ok ? x - cam.absx : 0; dy = cam.abs_ok ? y - cam.absy : 0; cam.absx = x; cam.absy = y; cam.abs_ok = true;
+    }
+    static const long step[4] = {1, 520, 300, 170};
+    const long s = step[cfg.cam], z = (long)cfg.camdead;
+    cam.ax += dx; cam.ay += dy;
+    if (!cam.moved) {
+        if (std::max(std::labs(cam.ax), std::labs(cam.ay)) < z) return;
+        cam.moved = true; SetCursor(nullptr);                                /* it comes back where it was */
+        if (std::labs(cam.ax) >= std::labs(cam.ay)) { cam.ax = cam.ax > 0 ? s / 2 : -s / 2; cam.ay = 0; } else { cam.ay = cam.ay > 0 ? s / 2 : -s / 2; cam.ax = 0; }
+    }
+    cam.ax = std::clamp(cam.ax, -s, s); cam.ay = std::clamp(cam.ay, -s, s);
+    if (GetTickCount64() < cam.next) return;
+    if (std::labs(cam.ax) >= s) { d3_mouse_event(9, cam.x, cam.y, cam.ax > 0 ? 1 : -1); cam.ax = cam.ay = 0; cam.next = GetTickCount64() + 350; }
+    else if (std::labs(cam.ay) >= s) { d3_mouse_event(9, cam.x, cam.y, 0); cam.ax = cam.ay = 0; cam.next = GetTickCount64() + 350; }
+}
+
+/* With WASD, or any keys that leave the arrows free, the arrows still move. */
+static void pad_hook(unsigned* buttons, unsigned char* lx, unsigned char* ly)
+{
+    static const struct { int vk; unsigned b; } A[4] = {{VK_UP, 0x10}, {VK_RIGHT, 0x20}, {VK_DOWN, 0x40}, {VK_LEFT, 0x80}};
+    for (const auto& a : A) if ((GetAsyncKeyState(a.vk) & 0x8000) && std::find(std::begin(cfg.keys), std::end(cfg.keys), a.vk) == std::end(cfg.keys)) {
+        *buttons |= a.b; if (a.b & 0x50) *ly = a.b == 0x10 ? 0 : 255; else *lx = a.b == 0x80 ? 0 : 255;
+    }
+    d3_mouse_pad(buttons, lx, ly);
+}
+
 static void mouse_message(HWND h, UINT m, WPARAM w, LPARAM l)
 {
     static LPARAM last = -1;
@@ -1744,10 +1811,18 @@ static void mouse_message(HWND h, UINT m, WPARAM w, LPARAM l)
     mouse_seen = GetTickCount64();
     RECT r; GetClientRect(h, &r);
     const float x = (float)(short)LOWORD(l) / (float)std::max(1L, r.right), y = (float)(short)HIWORD(l) / (float)std::max(1L, r.bottom);
+    if (cam.up) {                                                           /* turning the camera: nothing else is a click, and the pointer waits in its place */
+        POINT p; if (m == cam.up) cam_end(true); else if (cam.moved && !cam.abs_ok && GetCursorPos(&p) && (p.x != cam.from.x || p.y != cam.from.y)) SetCursorPos(cam.from.x, cam.from.y);
+        return;
+    }
+    if (cfg.cam && (m == WM_RBUTTONDOWN || m == WM_RBUTTONDBLCLK || m == WM_MBUTTONDOWN) && !(w & MK_LBUTTON) && !d3_mouse_in_menu()) {
+        cam = {}; cam.up = m == WM_MBUTTONDOWN ? WM_MBUTTONUP : WM_RBUTTONUP; cam.kind = m == WM_MBUTTONDOWN ? 4 : 3; cam.x = x; cam.y = y; GetCursorPos(&cam.from);
+        SetCapture(h); return;
+    }
     switch (m) {
     case WM_MOUSEMOVE: d3_mouse_event(0, x, y, 0); break;
-    case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: SetCapture(h); d3_mouse_event(1, x, y, 0); break;
-    case WM_LBUTTONUP: ReleaseCapture(); d3_mouse_event(2, x, y, 0); break;
+    case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: SetCapture(h); hand_down = true; SetCursor(pointer()); d3_mouse_event(1, x, y, 0); break;
+    case WM_LBUTTONUP: ReleaseCapture(); hand_down = false; SetCursor(pointer()); d3_mouse_event(2, x, y, 0); break;
     case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: d3_mouse_event(3, x, y, 0); break;
     case WM_MBUTTONDOWN: d3_mouse_event(4, x, y, 0); break;
     case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK: d3_mouse_event(HIWORD(w) == XBUTTON1 ? 5 : 6, x, y, 0); break;
@@ -1758,6 +1833,8 @@ static void mouse_message(HWND h, UINT m, WPARAM w, LPARAM l)
 static LRESULT CALLBACK game_hook(HWND h, UINT m, WPARAM w, LPARAM l)
 {
     switch (m) {
+    case WM_INPUT: cam_raw(l); break;
+    case WM_CAPTURECHANGED: if (cam.up && (HWND)l != h) cam_end(false); break;
     case WM_KEYDOWN:
         if ((int)w == cfg.keys[kShotKey] && w != VK_SNAPSHOT) { if (!(l & (1 << 30))) d2_screenshot_request(); return 0; }
         if ((int)w == cfg.keys[kTurboKey]) { if (!turbo) { turbo = true; apply_speed(); } return 0; }
@@ -1767,16 +1844,16 @@ static LRESULT CALLBACK game_hook(HWND h, UINT m, WPARAM w, LPARAM l)
         break;
     case WM_KILLFOCUS:
         if (turbo) { turbo = false; apply_speed(); }
-        d3_mouse_event(8, 0, 0, 0);
+        hand_down = false; cam_end(false); d3_mouse_event(8, 0, 0, 0);
         break;
     case WM_MOUSEACTIVATE:                              /* the click that brings the window to the front is not a click in the game */
         if (GetForegroundWindow() != h && LOWORD(l) == HTCLIENT) return MA_ACTIVATEANDEAT;
         break;
-    case WM_MOUSEMOVE: case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: case WM_LBUTTONUP: case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: case WM_MBUTTONDOWN: case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK: case WM_MOUSEWHEEL:
+    case WM_MOUSEMOVE: case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: case WM_LBUTTONUP: case WM_RBUTTONDOWN: case WM_RBUTTONDBLCLK: case WM_RBUTTONUP: case WM_MBUTTONDOWN: case WM_MBUTTONUP: case WM_XBUTTONDOWN: case WM_XBUTTONDBLCLK: case WM_MOUSEWHEEL:
         mouse_message(h, m, w, l);
         break;
     case WM_TIMER:
-        if (w == kMouseTimer) { if (mouse_seen && GetTickCount64() - mouse_seen > 3000) { mouse_seen = 0; if (cfg.fullscreen && !is_open) SetCursor(nullptr); } return 0; }
+        if (w == kMouseTimer) { if (mouse_seen && GetTickCount64() - mouse_seen > 3000 && !hand_down && !cam.up) { mouse_seen = 0; if (cfg.fullscreen && !is_open) SetCursor(nullptr); } return 0; }
         break;
     case WM_KEYUP:
         if ((int)w == cfg.keys[kTurboKey] && turbo) { turbo = false; apply_speed(); return 0; }
@@ -1833,7 +1910,8 @@ static void attach()
     attached = true;
     d3_mouse_enable((int)cfg.mouse);
     d3_pack_set((int)cfg.pack);
-    ps3_pad_host_hook = d3_mouse_pad;
+    ps3_pad_host_hook = pad_hook;
+    { RAWINPUTDEVICE d = {1, 2, 0, game}; RegisterRawInputDevices(&d, 1, sizeof d); }
     SetTimer(game, kMouseTimer, 500, nullptr);
     const bool fullscreen = cfg.fullscreen;
     cfg.fullscreen = false;
@@ -1852,7 +1930,9 @@ extern "C" void d3_mouse_art(const unsigned char* p, unsigned pitch, int w, int 
         art[(size_t)y * w + x] = a << 24 | (uint32_t)c[1] << 16 | (uint32_t)c[2] << 8 | c[3]; solid += a > 127;
     }
     if (solid < art.size() / 5 || solid > art.size() * 9 / 10) return;       /* not the hand yet */
-    d2opt::hand_w = w; d2opt::hand_h = h; d2opt::hand_art.swap(art);
+    std::vector<uint32_t> up(art.size());                                    /* the game's points to the right: a quarter turn */
+    for (int y = 0; y < w; y++) for (int x = 0; x < h; x++) up[(size_t)y * h + x] = art[(size_t)x * w + (w - 1 - y)];
+    d2opt::hand_w = h; d2opt::hand_h = w; d2opt::hand_art.swap(up);
     if (d2opt::pointer_over_game() && !d2opt::is_open && GetCursor()) SetCursor(d2opt::pointer());
 }
 int d3_menu_english() { return (int)d2opt::cfg.lang; }

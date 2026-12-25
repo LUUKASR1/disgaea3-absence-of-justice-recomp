@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.5.1"
+#define D3_PORT_VERSION "1.6.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -91,6 +91,7 @@ static const T4
               L"ボタンをクリックして新しいキーを押してください。コントローラーは設定不要です。",
               L"Haz clic en un botón y pulsa la tecla nueva. El mando funciona sin configurar."}},
     tPress{{L"Aperte uma tecla…", L"Press a key…", L"キーを押す…", L"Pulsa una tecla…"}},
+    tWasd{{L"Usar WASD + Espaço", L"Use WASD + Space", L"WASD＋スペース", L"Usar WASD + Espacio"}},
     tReset{{L"Voltar ao padrão", L"Restore defaults", L"初期設定に戻す", L"Restaurar valores"}},
     tNowSave{{L"Save atual", L"Current save", L"現在のセーブ", L"Partida actual"}},
     tBackups{{L"Backups", L"Backups", L"バックアップ", L"Copias"}},
@@ -348,10 +349,11 @@ constexpr int kPages = 6; static const int kNav[kPages] = {0, 5, 1, 2, 3, 4};   
 static int next_page(int step) { for (int i = 0; i < kPages; i++) if (kNav[i] == page) return kNav[(i + step + kPages) % kPages]; return 0; }
 struct Item { int id; RectF r; };
 static std::vector<Item> items;
-enum { B_PLAY = 1, B_BACKUP, B_SAVES, B_SHORTCUT, B_FOLDER, B_SHOTS, B_LOGS, B_SHADER, B_GUIDE, B_KEYRESET, B_LANG = 20, B_LIGHT = 26, B_DARK, B_MIN = 30, B_CLOSE, B_PAGE = 40, B_KEY = 60, B_ROW = 100, B_USE = 200 };
+enum { B_PLAY = 1, B_BACKUP, B_SAVES, B_SHORTCUT, B_FOLDER, B_SHOTS, B_LOGS, B_SHADER, B_GUIDE, B_KEYRESET, B_KEYWASD, B_LANG = 20, B_LIGHT = 26, B_DARK, B_MIN = 30, B_CLOSE, B_PAGE = 40, B_KEY = 60, B_ROW = 100, B_USE = 200 };
 constexpr int kRows = 14, kKeys = 16;
 static const int kResH[5] = {720, 900, 1080, 1440, 2160}, kResW[5] = {1280, 1600, 1920, 2560, 3840}, kPct[5] = {50, 75, 100, 150, 200};
 static const int kDefaultKeys[kKeys] = {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, 'Z', 'X', 'A', 'S', 'Q', 'W', '1', '2', VK_RETURN, VK_TAB, VK_F12, VK_SPACE};
+static const int kWasdKeys[kKeys] = {'W', 'S', 'A', 'D', VK_SPACE, 'X', 'F', 'R', 'Q', 'E', 'C', 'V', VK_RETURN, VK_TAB, VK_F12, VK_CONTROL};
 
 static void repaint() { InvalidateRect(wnd, nullptr, FALSE); }
 static void say(const std::wstring& s) { status = s; status_until = GetTickCount64() + 6000; repaint(); }
@@ -594,6 +596,7 @@ static void paint(Graphics& g)
             if (kXbox[i][0]) text(g, kXbox[i], RectF(r.X + 206, r.Y, 46, r.Height), 13, ink2(), StringAlignmentCenter, FontStyleRegular);
             text(g, listening == i ? tPress.get() : key_name(key_of(i)), RectF(r.X + 250, r.Y, w - 262, r.Height), 15, accent(), StringAlignmentCenter); }
         pill(g, B_KEYRESET, RectF(CX + CW - 12 - 200, 536, 200, 38), tReset.get(), 14, false, !running);
+        pill(g, B_KEYWASD, RectF(CX + CW - 12 - 200 - 10 - 220, 536, 220, 38), tWasd.get(), 14, false, !running);
     }
     else if (page == 3) {
         save_card(g, now_save, CX + 22, 82, CW - 260, tNowSave.get());
@@ -739,7 +742,7 @@ static void act(int id, int dir)
     case B_LOGS: open_folder(data_dir / L"logs"); break;
     case B_SHADER: if (!running) clear_shaders(); break;
     case B_GUIDE: ShellExecuteW(wnd, L"open", L"notepad.exe", (L"\"" + (home / L"LEIA-ME.md").wstring() + L"\"").c_str(), nullptr, SW_SHOW); break;
-    case B_KEYRESET: if (!running) { load_options(); for (int i = 0; i < kKeys; i++) put_key(i, kDefaultKeys[i]); save_options(); } break;
+    case B_KEYRESET: case B_KEYWASD: if (!running) { load_options(); for (int i = 0; i < kKeys; i++) put_key(i, id == B_KEYWASD ? kWasdKeys[i] : kDefaultKeys[i]); save_options(); } break;
     case B_LIGHT: case B_DARK: light = id == B_LIGHT; if (!running) { load_options(); set_num("launcher_light", light); save_options(); } break;
     case B_MIN: ShowWindow(wnd, SW_MINIMIZE); break;
     case B_CLOSE: SendMessageW(wnd, WM_CLOSE, 0, 0); return;

@@ -30,8 +30,7 @@ static int version_number(const std::string& v)                    /* "v0.9", "0
         else if (v[i] == '.' && digit && n < 2) { n++; digit = false; } else return 0; }
     return digit && n ? p[0] * 1000000 + p[1] * 1000 + p[2] : 0;
 }
-/* "1.6.0-beta" comes just before 1.6.0, so whoever tests is told when the final one is out */
-static const int kThisVersion = [] { const std::string v = D3_PORT_VERSION; const size_t t = v.find('-'); return version_number(v.substr(0, t)) - (t != std::string::npos ? 1 : 0); }();
+static const int kThisVersion = version_number(D3_PORT_VERSION);
 static bool news_unseen() { return num("launcher_seen", 0) != kThisVersion; }
 
 /* A top-level key of a JSON object: strings unescaped to UTF-8, anything else as written. */

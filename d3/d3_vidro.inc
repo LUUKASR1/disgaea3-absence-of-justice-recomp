@@ -13,13 +13,14 @@ static bool start()
 }
 
 struct Backdrop {
-    std::unique_ptr<Bitmap> sharp, blur; POINT origin = {0, 0};
+    std::unique_ptr<Bitmap> sharp, blur; POINT origin = {0, 0}; SIZE shown = {0, 0};
+    void place(HWND game) { RECT c; if (GetClientRect(game, &c) && c.right > 0) shown = SIZE{c.right, c.bottom}; origin = POINT{0, 0}; ClientToScreen(game, &origin); }   /* the window changed: the same picture, stretched */
     /* client area of the game, taken while our own window is still hidden */
     void take(HWND game)
     {
         sharp.reset(); blur.reset();
         RECT c; if (!start() || !GetClientRect(game, &c) || c.right < 16 || c.bottom < 16) return;
-        origin = POINT{0, 0}; ClientToScreen(game, &origin);
+        place(game);
         HDC screen = GetDC(nullptr), mem = CreateCompatibleDC(screen); HBITMAP bmp = CreateCompatibleBitmap(screen, c.right, c.bottom); HGDIOBJ old = SelectObject(mem, bmp);
         const BOOL copied = BitBlt(mem, 0, 0, c.right, c.bottom, screen, origin.x, origin.y, SRCCOPY); SelectObject(mem, old);
         if (copied) sharp.reset(Bitmap::FromHBITMAP(bmp, nullptr));
@@ -74,12 +75,12 @@ static void sheet(Graphics& g, const Backdrop& bd, POINT win, int w, int h, floa
 {
     g.SetSmoothingMode(SmoothingModeAntiAlias); g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit); g.SetPixelOffsetMode(PixelOffsetModeHalf);
     const float ox = (float)(bd.origin.x - win.x), oy = (float)(bd.origin.y - win.y); const RectF all(0, 0, (float)w, (float)h);
-    if (bd.sharp) g.DrawImage(bd.sharp.get(), RectF(ox, oy, (float)bd.sharp->GetWidth(), (float)bd.sharp->GetHeight()), 0, 0, (float)bd.sharp->GetWidth(), (float)bd.sharp->GetHeight(), UnitPixel);
+    if (bd.sharp) g.DrawImage(bd.sharp.get(), RectF(ox, oy, (float)bd.shown.cx, (float)bd.shown.cy), 0, 0, (float)bd.sharp->GetWidth(), (float)bd.sharp->GetHeight(), UnitPixel);
     else g.Clear(Color(255, 14, 10, 28));
     GraphicsPath p; shape(p, all, radius * s);
     if (bd.sharp && bd.blur) {
         g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
-        TextureBrush t(bd.blur.get(), WrapModeClamp); const float k = (float)bd.sharp->GetWidth() / bd.blur->GetWidth(), v = (float)bd.sharp->GetHeight() / bd.blur->GetHeight();
+        TextureBrush t(bd.blur.get(), WrapModeClamp); const float k = (float)bd.shown.cx / bd.blur->GetWidth(), v = (float)bd.shown.cy / bd.blur->GetHeight();
         Matrix m(k, 0, 0, v, ox, oy); t.SetTransform(&m); g.FillPath(&t, &p);
     }
     LinearGradientBrush tint(PointF(0, -1), PointF(0, (float)h + 1), Color(120, 46, 34, 84), Color(172, 10, 10, 30)); g.FillPath(&tint, &p);

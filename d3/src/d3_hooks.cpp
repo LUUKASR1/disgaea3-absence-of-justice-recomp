@@ -41,6 +41,8 @@ static int hidden_file(const char* path)
     return 1;
 }
 void d3_cheats_register();   /* d3_cheats.cpp */
+void d3_trofeus_register();  /* d3_trofeus.cpp */
+void d3_controle_register(); /* d3_controle.cpp */
 static void ok(ppu_context* ctx) { ctx->gpr[3] = 0; }   /* sem sensor de movimento no PC */
 
 extern "C" void ps3_load_prx_modules(void) {
@@ -55,6 +57,8 @@ extern "C" void ps3_load_prx_modules(void) {
     ps3_hle_register_ctx(0x3A33C1FDu, "_cellGcmFunc15", ok);
 
     d3_cheats_register();
+    d3_trofeus_register();
+    d3_controle_register();
     std::printf("[d3] sem PRX externo\n");
 }
 extern "C" int ps3_spu_poll_idle_graphics(int image_id)

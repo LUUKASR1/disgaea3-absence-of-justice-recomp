@@ -874,9 +874,12 @@ extern "C" void d2_texture_dump(const uint8_t* source,uint32_t source_bytes,uint
 }
 extern "C" void d2_texture_set_dump(int on) { d2tex::set_dump(on!=0); }
 extern "C" int d2_texture_dump_enabled(void) { return d2tex::dump_enabled()?1:0; }
-static std::atomic<uint8_t*(*)(const uint8_t*,uint32_t,uint32_t,uint32_t*,uint32_t*)> button_painter{nullptr};static std::atomic<uint32_t> texture_epoch{1};
+static std::atomic<uint8_t*(*)(const uint8_t*,uint32_t,uint32_t,uint32_t*,uint32_t*)> button_painter{nullptr};static std::atomic<uint32_t> texture_epoch{1},button_epoch{0};
 extern "C" int d2_graphics_hd(void);
-extern "C" void d2_texture_set_buttons(uint8_t*(*paint)(const uint8_t*,uint32_t,uint32_t,uint32_t*,uint32_t*)){if(button_painter.exchange(paint)!=paint)texture_epoch.fetch_add(0x10001u);}
+extern "C" void d2_texture_set_buttons(uint8_t*(*paint)(const uint8_t*,uint32_t,uint32_t,uint32_t*,uint32_t*)){if(button_painter.exchange(paint)!=paint)button_epoch.fetch_add(1);}
+/* The sheet of buttons is 256x256: changing it must not read every other texture again. */
+extern "C" void d2_texture_buttons_again(void){button_epoch.fetch_add(1);}
+extern "C" uint32_t d2_texture_button_epoch(uint32_t w,uint32_t h){return w==256&&h==256?button_epoch.load()*0x9E3779B1u:0u;}
 extern "C" uint32_t d2_texture_epoch(void){return texture_epoch.load();}
 extern "C" int d2_texture_pack_enabled(void) { return 1; }
 extern "C" uint8_t* d2_texture_replacement(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format,uint32_t* out_w,uint32_t* out_h)
@@ -889,8 +892,8 @@ extern "C" uint8_t* d2_texture_replacement(const uint8_t* source,uint32_t source
 static std::atomic<int> pack_sprites{1};
 extern "C" int d3_pack_ready(void){d2tex::pack_index();return d2tex::sprite_pack()?1:0;}
 extern "C" int d3_pack_sprites(void){return pack_sprites.load()&&d2_graphics_hd()!=0&&d3_pack_ready();}
-extern "C" void d3_pack_set(int on){pack_sprites.store(on);}
-extern "C" int d3_pack_has(uint64_t key){return d2tex::pack_index().count(key)!=0;}
+extern "C" void d3_pack_set(int on){pack_sprites.store(on);if(d2tex::vita_on().exchange(on)!=on)texture_epoch.fetch_add(0x10001u);}
+extern "C" int d3_pack_has(uint64_t key){return d2tex::entry(key)!=nullptr;}
 extern "C" uint8_t* d3_pack_get(uint64_t key,uint32_t* w,uint32_t* h){return d2tex::replacement(key,w,h);}
 extern "C" void d2_texture_free(void* p) { std::free(p); }
 extern "C" void d2_screenshot_request(void){shot_request.store(1);}

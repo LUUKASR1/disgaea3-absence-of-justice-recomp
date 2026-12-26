@@ -2,8 +2,8 @@
 """Leva para o jogo um pacote de texturas feito para a versao de PS Vita no Vita3K (Disgaea 3: Absence of Detention, PCSB00098).
 
 O pacote e de quem o fez e nao vem com o port: o jogador aponta o .zip, o .rar ou a pasta que ele mesmo baixou. Cada imagem do Vita3K tem
-no nome a assinatura da textura da Vita; vita3k.tab diz a qual folha de sprites e paleta do PS3 ela corresponde. As imagens nao sao
-alteradas, so reunidas em texturas/vita.d3p.
+no nome a assinatura da textura da Vita; vita3k.tab diz a qual folha de sprites e paleta, cenario ou fundo do PS3 ela corresponde. As
+imagens nao sao alteradas, so reunidas em texturas/vita.d3p; os cenarios do PS3 ficam de cabeca para baixo, e o bit 31 do tamanho avisa.
 Uso: pack_vita.py <pacote.zip | pacote.rar | pasta> <pasta texturas do jogo>"""
 import os
 import re
@@ -22,9 +22,9 @@ def falha(motivo):
 
 def tabela():
     b = (AQUI / "vita3k.tab").read_bytes(); n = struct.unpack("<I", b[4:8])[0]; t = {}
-    assert b[:4] == b"D3V1"
+    assert b[:4] == b"D3V2"
     for i in range(n):
-        v, k = struct.unpack("<QQ", b[8 + 16 * i:24 + 16 * i]); t.setdefault(v, []).append(k)
+        v, k, virar = struct.unpack("<QQI", b[8 + 20 * i:28 + 20 * i]); t.setdefault(v, []).append((k, virar << 31))
     return t
 
 def imagens(origem, trabalho):
@@ -59,7 +59,7 @@ def main():
             s.write(b"\0" * (8 + 16 * total))
             for n, (v, ler) in enumerate(lista):
                 if v in vistos: continue
-                vistos.add(v); b = ler(); o = s.tell(); s.write(b); indice += [(k, o, len(b)) for k in t[v]]
+                vistos.add(v); b = ler(); o = s.tell(); s.write(b); indice += [(k, o, len(b) | virar) for k, virar in t[v]]
                 if n % 40 == 0: print(f"@@ {20 + 78 * n / len(lista):.0f} pack {n}/{len(lista)}", flush=True)
             s.seek(0); s.write(b"D3P1" + struct.pack("<I", len(indice)) + b"".join(struct.pack("<QII", *x) for x in indice))
     os.replace(novo, destino / "vita.d3p"); print(f"@@ 100 pack {len(vistos)}", flush=True)

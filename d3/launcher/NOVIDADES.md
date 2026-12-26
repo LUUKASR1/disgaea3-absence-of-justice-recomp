@@ -1,5 +1,16 @@
 # Português
-## Novidades da 1.6.0 (mouse em teste)
+## Novidades da 1.7.0
+- As opções do port agora fazem parte do próprio jogo, com as janelas, a letra e a mãozinha dele: abra "Opções" no título ou no menu e troque de página com L1 e R1. São as opções do jogo e mais oito páginas: Jogo, Vídeo, Filtros, Controles, Teclas, Troféus, Cheats e Personagens. Valem no controle, no teclado e no mouse. (Nas versões sem a atualização 3.00 europeia, abre um painel por cima do jogo.)
+- Pack de texturas do Vita: agora também cenários, fundos e telas, além de mais personagens. Quem já tinha o pack precisa adicioná-lo de novo em Extras. O que não existe no jogo do PS3 fica de fora.
+- Telas cheias de texto, como as opções e os menus, ficaram muito mais leves.
+- Aba Troféus: os 51 troféus, com os ícones do jogo, a data de cada um e quanto falta para a platina. A platina agora sai sozinha, e cada troféu mostra um aviso. Precisa da versão 3.00 (ou 2.30 americana).
+- Com o mouse em uso, o dedo parado dos menus some e fica só a mãozinha do ponteiro. No teclado ou no controle ele volta.
+- Os botões na tela mostram as teclas do seu teclado, e voltam aos do controle quando você pega nele.
+- Contador de FPS novo: simples ou detalhado, com gráfico, no canto que você escolher.
+- O vídeo de abertura pode ser ligado em Opções > Jogo.
+- Corrigido: tocar em Alt parava o jogo, e o nome dos saves aparecia com símbolos estranhos.
+
+## Novidades da 1.6.0
 - Gire a câmera com o mouse: segure o botão direito ou o do meio e arraste para os lados. Para cima ou para baixo muda o zoom. A sensibilidade fica em F1 > Sistema.
 - Teclado WASD + Espaço em um clique, em F1 > Teclas ou na página Controles: WASD anda, Espaço confirma, Q e E giram a câmera, C muda o zoom, R abre o menu e X volta. As setas continuam valendo, e acelerar passa para Ctrl.
 - A mãozinha do mouse agora aponta para cima e afunda ao clicar, e a seleção dos menus acompanha o mouse mais rápido.
@@ -53,7 +64,18 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
-## What's new in 1.6.0 (mouse test)
+## New in 1.7.0
+- The port's options are now part of the game itself, with its windows, font and hand: open "Settings" in the title or the menu and change page with L1 and R1. The game's own settings come first, then eight pages: Game, Video, Filters, Controls, Keys, Trophies, Cheats and Characters. They work with the controller, the keyboard and the mouse. (Versions other than the European 3.00 open a panel over the game.)
+- Vita texture pack: scenery, backgrounds and screens too, and more characters. If you already had the pack, add it again in Extras. What the PS3 game does not have stays out.
+- Screens full of text, such as the settings and the menus, are much lighter.
+- Trophies tab: all 51 trophies with the game's own icons, the date of each one and how far the platinum is. The platinum now unlocks by itself, and every trophy shows a notice. Needs version 3.00 (or the American 2.30).
+- With the mouse in use, the resting hand of the menus goes away and only the pointer stays. It comes back with the keyboard or the controller.
+- The buttons on the screen show your keyboard's keys, and go back to the controller's when you pick it up.
+- New FPS counter: simple or detailed, with a graph, in the corner you choose.
+- The opening movie can be turned on in Settings > Game.
+- Fixed: tapping Alt stopped the game, and save names showed strange symbols.
+
+## What's new in 1.6.0
 - Turn the camera with the mouse: hold the right or middle button and drag sideways. Up or down changes the zoom. The sensitivity is in F1 > System.
 - WASD + Space keyboard in one click, in F1 > Keys or on the Controls page: WASD walks, Space confirms, Q and E turn the camera, C changes the zoom, R opens the menu and X goes back. The arrows still work, and speeding up moves to Ctrl.
 - The hand of the mouse now points up and goes down when you click, and the menu selection follows the mouse faster.
@@ -107,7 +129,7 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
-## 1.6.0の新機能（マウステスト版）
+## 1.6.0の新機能
 - マウスでカメラを回せます。右ボタンか中ボタンを押したまま左右にドラッグ、上下でズームが変わります。感度はF1 > システムで変更できます。
 - WASD＋スペースの配置をワンクリックで設定できます（F1 > キー、または操作ページ）。WASDで移動、スペースで決定、QとEでカメラ、Cでズーム、Rでメニュー、Xで戻る。矢印キーも使え、早送りはCtrlになります。
 - マウスの手のカーソルが上を指すようになり、クリックで沈みます。メニューの選択もより速くマウスに追従します。
@@ -161,7 +183,7 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
-## Novedades de la 1.6.0 (ratón en prueba)
+## Novedades de la 1.6.0
 - Gira la cámara con el ratón: mantén el botón derecho o el central y arrastra hacia los lados. Hacia arriba o abajo cambia el zoom. La sensibilidad está en F1 > Sistema.
 - Teclado WASD + Espacio con un clic, en F1 > Teclas o en la página Controles: WASD camina, Espacio confirma, Q y E giran la cámara, C cambia el zoom, R abre el menú y X vuelve. Las flechas siguen funcionando, y acelerar pasa a Ctrl.
 - La manita del ratón ahora apunta hacia arriba y baja al hacer clic, y la selección de los menús sigue al ratón más rápido.

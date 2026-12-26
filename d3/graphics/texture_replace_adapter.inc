@@ -81,12 +81,12 @@ static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips
     VPTexSlot* t = &s_d3d.vp_tex[slot];
     if (!t->res) return slot;
     if (t->d2_valid && t->d2_key == t->key && t->d2_w == w && t->d2_h == h && t->d2_fmt == fmt &&
-        t->d2_csum == (t->csum ^ d2_texture_epoch())) {
+        t->d2_csum == (t->csum ^ d2_texture_epoch() ^ d2_texture_button_epoch(w, h))) {
         if (t->d2_rep) { t->d2_orig = t->res; t->res = t->d2_rep; t->d2_swapped = 1; }
         return slot;
     }
     d2_rep_free(t);
-    t->d2_valid = 1; t->d2_key = t->key; t->d2_w = w; t->d2_h = h; t->d2_fmt = fmt; t->d2_csum = t->csum ^ d2_texture_epoch();
+    t->d2_valid = 1; t->d2_key = t->key; t->d2_w = w; t->d2_h = h; t->d2_fmt = fmt; t->d2_csum = t->csum ^ d2_texture_epoch() ^ d2_texture_button_epoch(w, h);
     rsx_tex_layout tl;
     rsx_texture_layout_pitched(fmt, w, h, src_pitch, &tl);
     u32 basef = fmt & 0x9F;

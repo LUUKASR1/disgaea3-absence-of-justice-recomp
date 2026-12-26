@@ -8,6 +8,8 @@ extern void d3_mouse_camera(const float* rows);
 extern int  d3_mouse_ray(float* x, float* y);
 extern void d3_mouse_hit(float w);
 extern void d3_mouse_end(float share);
+extern void d3_mouse_end_light(int texts);
+extern int  d3_mouse_hand_hidden(void);
 extern int  d3_mouse_art_wants(void);
 extern void d3_mouse_art(const unsigned char* argb, u32 pitch, int w, int h);
 
@@ -68,11 +70,15 @@ static void d3_mouse_find_art(void)
 static void d3_mouse_scan(void)
 {
     d3_mouse_find_art();
-    if (!s_d3d.vp_vb_mapped || !s_d3d.vp_cb_mapped || !d3_mouse_wants()) return;
+    if (!s_d3d.vp_vb_mapped || !s_d3d.vp_cb_mapped) return;
+    /* 2 and 3: the mouse is resting. Only the hand is looked for and, with 3, the texts when there is one: this memory is slow to read. */
+    const int wants = d3_mouse_wants(); if (!wants) return;
     d3_mouse_begin();
+    float* hand[4]; int hands = 0;
     struct { const float* m; u32 n; } cam[8]; int cams = 0;
-    for (u32 d = 0; d < s_d3d.draw_count; d++) {
+    for (int pass = 0; pass < (wants == 3 ? 2 : 1) && (!pass || hands); pass++) for (u32 d = 0; d < s_d3d.draw_count; d++) {
         const D3D12DrawRecord* r = &s_d3d.draws[d];
+        if (wants > 1 && !(r->tex[0].h == 256u && r->tex[0].w == (pass ? 1024u : 256u))) continue;
         if (!r->is_vp || r->is_clear || r->rt_off || r->vs_idx < 0 || r->vs_idx >= s_d3d.vp_vs_n || r->cb_slot >= MAX_DRAWS || !r->vertex_count) continue;
         if (s_d3d.vp_vs[r->vs_idx].d3_own) {                      /* the map: the camera is the matrix most of it uses */
             const float* m = s_d3_mats[(u64)s_d3d.vp_parity * MAX_DRAWS + r->cb_slot]; int i = 0;
@@ -91,13 +97,20 @@ static void d3_mouse_scan(void)
                 if (x < box[0]) box[0] = x; if (x > box[2]) box[2] = x; if (y < box[1]) box[1] = y; if (y > box[3]) box[3] = y;
                 if (c[0] < uv[0]) uv[0] = c[0]; if (c[0] > uv[2]) uv[2] = c[0]; if (c[1] < uv[1]) uv[1] = c[1]; if (c[1] > uv[3]) uv[3] = c[1];
             }
+            if (r->tex[0].w == 256u && r->tex[0].h == 256u && z < 0.99f && hands < 4 && fabsf(uv[0] * 256 - 97) < 1 && fabsf(uv[1] * 256 - 88) < 1 &&
+                fabsf(uv[2] * 256 - 135) < 1 && fabsf(uv[3] * 256 - 124) < 1) hand[hands++] = (float*)v + i * 64;
             d3_mouse_quad(r->tex[0].set ? r->tex[0].raw : 0, r->tex[0].w, r->tex[0].h, box, z, uv);
         }
     }
     int best = -1;
+    if (wants == 1) {
     for (int i = 0; i < cams; i++) if (best < 0 || cam[i].n > cam[best].n) best = i;
     if (best >= 0) d3_mouse_camera(cam[best].m);
     float x, y;
     if (d3_mouse_ray(&x, &y)) d3_mouse_hit(best >= 0 ? d3_mouse_cast(x, y) : 0.0f);
+    }
+    if (hands && d3_mouse_hand_hidden())                          /* its corners go to one point: it is there and is not seen */
+        for (int q = 0; q < hands; q++) for (int k = 1; k < 6; k++) { hand[q][k * 64] = hand[q][0]; hand[q][k * 64 + 1] = hand[q][1]; }
+    if (wants > 1) { d3_mouse_end_light(wants == 3); return; }
     d3_mouse_end(d3_wide_on() ? d3_wide_width() / (float)s_d3d.width : 1.0f);
 }

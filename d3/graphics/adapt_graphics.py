@@ -310,6 +310,18 @@ def generate(source, output):
     # Disgaea 3: less work per draw (fast_adapter.inc).
     text = replace(text, '            d2_upload_constant_pair_parts(slot,st->vertex_constants,\n                RSX_MAX_VERTEX_CONSTANTS*16u,d2_tail,sizeof d2_tail,d2_fp,sizeof d2_fp);', '            d2_tail[0] *= d3_x;\n            if (!d3_slow()) d3_upload_constants(slot, vs_idx, st, d2_tail, d2_fp);\n            else d2_upload_constant_pair_parts(slot,st->vertex_constants,\n                RSX_MAX_VERTEX_CONSTANTS*16u,d2_tail,sizeof d2_tail,d2_fp,sizeof d2_fp);')
     text = replace(text, '    s_d3d.vp_parity ^= 1;  /* next frame\'s records go to the other half */', '    s_d3d.vp_parity ^= 1;  /* next frame\'s records go to the other half */\n    s_d3_frame++;')
+    # The per-draw records and the mouse read the vertices back: in upload memory (write-combined) every read is a trip to the RAM, and a screen
+    # full of text fell to 20 fps. Same buffer, in memory the processor caches; the card reads it the same way.
+    text = replace(text, '''        if (SUCCEEDED(s_d3d.device->lpVtbl->CreateCommittedResource(s_d3d.device, &hp,
+                D3D12_HEAP_FLAG_NONE, &bd, D3D12_RESOURCE_STATE_GENERIC_READ, NULL,
+                &IID_ID3D12Resource, (void**)&s_d3d.vp_vb)))''', '''        D3D12_HEAP_PROPERTIES d3_hp = {0}; d3_hp.Type = D3D12_HEAP_TYPE_CUSTOM;
+        d3_hp.CPUPageProperty = D3D12_CPU_PAGE_PROPERTY_WRITE_BACK; d3_hp.MemoryPoolPreference = D3D12_MEMORY_POOL_L0;
+        if (SUCCEEDED(s_d3d.device->lpVtbl->CreateCommittedResource(s_d3d.device, &d3_hp,
+                D3D12_HEAP_FLAG_NONE, &bd, D3D12_RESOURCE_STATE_GENERIC_READ, NULL,
+                &IID_ID3D12Resource, (void**)&s_d3d.vp_vb)) ||
+            SUCCEEDED(s_d3d.device->lpVtbl->CreateCommittedResource(s_d3d.device, &hp,
+                D3D12_HEAP_FLAG_NONE, &bd, D3D12_RESOURCE_STATE_GENERIC_READ, NULL,
+                &IID_ID3D12Resource, (void**)&s_d3d.vp_vb)))''')
     if text.count('    d2_vertex_context_prepare(state);\n') != 6: raise RuntimeError('Vertex uploads changed')
     text = text.replace('    d2_vertex_context_prepare(state);\n', '    d2_vertex_context_prepare(state); d3_vertex_prepare(state);\n')
     text = replace(text, '    double start=d2_sample_begin(5);\n    read_vp_vertex_d2_sample_impl(state,vi,out16);', '    if (d3_vertex_read(state, vi, out16)) return;\n    double start=d2_sample_begin(5);\n    read_vp_vertex_d2_sample_impl(state,vi,out16);')

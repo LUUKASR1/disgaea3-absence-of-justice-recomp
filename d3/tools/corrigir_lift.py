@@ -37,6 +37,13 @@ CORRECOES_USA = [
     ]),
 ]
 
+# A tela de opcoes da europeia 3.00 ganha as paginas do port (src/d3_opcoes_nativas.cpp).
+CORRECOES_300 = [
+    ("Opcoes: paginas do port na tela do jogo", [
+        ("void func_000F6458(ppu_context* ctx) {\n", "void d3_opcoes_original(ppu_context* ctx) {\n"),
+    ]),
+]
+
 def cabecalho(pasta):
     """ppu_recomp.h: leituras e escritas embutidas de verdade. A area de controle e os rotulos do GCM ficam no caminho completo, que acorda
     o leitor de comandos."""
@@ -60,7 +67,7 @@ def main(pasta, versao="100"):
         return t
     arquivos = {p: p.read_text(encoding="utf-8") for p in sorted(Path(pasta).glob("ppu_recomp_*.cpp"))}
     mudou = set()
-    for nome, trocas in CORRECOES + (CORRECOES_USA if versao.startswith("usa") else []):
+    for nome, trocas in CORRECOES + (CORRECOES_USA if versao.startswith("usa") else CORRECOES_300 if versao == "300" else []):
         for antes, depois in trocas:
             antes, depois = lugar(antes), lugar(depois)
             if sum(t.count(depois) for t in arquivos.values()) == 1:

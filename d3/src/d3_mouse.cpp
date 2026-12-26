@@ -19,15 +19,17 @@
 #include <cstdlib>
 #include <cstring>
 #include <mutex>
+#include <string>
 #include <vector>
 #include <windows.h>
+#include "d3_opcoes_nativas.h"
 
 namespace {
 enum : unsigned { UP = 0x10, RIGHT = 0x20, DOWN = 0x40, LEFT = 0x80, TRIANGLE = 0x1000, CIRCLE = 0x2000, CROSS = 0x4000, SQUARE = 0x8000, L1 = 0x400, R1 = 0x800, L2 = 0x100, R2 = 0x200 };
 constexpr float kTile = 12.0f;                 /* side of a map tile in the units of the map */
-struct Box { float x0, y0, x1, y1, z; int order; float cx() const { return (x0 + x1) / 2; } float cy() const { return (y0 + y1) / 2; }
+struct Box { float x0, y0, x1, y1, z; int order; char ch = 0; float cx() const { return (x0 + x1) / 2; } float cy() const { return (y0 + y1) / 2; }
              bool has(float x, float y, float m = 0) const { return x >= x0 - m && x <= x1 + m && y >= y0 - m && y <= y1 + m; } };
-struct Row { float x0, x1, y; };
+struct Row { float x0, x1, y; std::string text; };
 struct Vec { float x, y, z; };
 struct Scene {
     bool hand = false, cursor = false, camera = false, talk = false;
@@ -41,7 +43,7 @@ Scene work, now; int order_ = 0;
 unsigned frame = 0; bool fresh = false;
 bool enabled = true; int logging = -1;
 float share = 1.0f, nx = 0.5f, ny = 0.5f;      /* pointer, 0..1 of the window */
-ULONGLONG last_use = 0;
+ULONGLONG last_use = 0; constexpr ULONGLONG kRest = 1500;   /* the mouse has nothing left to do after this */
 bool held = false; ULONGLONG held_since = 0;
 struct { bool on, click, fresh; int tries, last; bool side; } menu;
 std::vector<std::pair<float, float>> dead;       /* lines the hand cannot reach (titles), learned by trying */
@@ -57,6 +59,13 @@ float my() { return ny * 720; }
 void press(unsigned mask, int n = 1) { play = {mask, n, 0}; }
 bool near_(float a, float b) { return std::fabs(a - b) < 0.004f; }
 bool uv_is(const float* u, float a, float b, float c, float d) { return near_(u[0], a) && near_(u[1], b) && near_(u[2], c) && near_(u[3], d); }
+
+/* The game's font sheet: cells of 28 pixels, 36 in a row, in the order of the alphabet. The rest only says that something is there. */
+char letter(const float* uv)
+{
+    const int i = (int)std::lround(uv[1] * 256 / 28) * 36 + (int)std::lround(uv[0] * 1024 / 28);
+    return i >= 91 && i < 117 ? (char)('A' + i - 91) : i >= 117 && i < 143 ? (char)('a' + i - 117) : '?';
+}
 
 /* screen point and camera distance -> place of the map */
 Vec place(const float* m, float sx, float sy, float w)
@@ -116,15 +125,32 @@ void build_rows(Scene& s)
     for (size_t i = 0; i < g.size();) {
         size_t j = i; while (j < g.size() && g[j].cy() - g[i].cy() < 9) j++;
         std::sort(g.begin() + i, g.begin() + j, [](const Box& a, const Box& b) { return a.x0 < b.x0; });
-        for (size_t k = i; k < j;) { Row r{g[k].x0, g[k].x1, g[k].cy()}; while (++k < j && g[k].x0 - r.x1 < 26) r.x1 = std::max(r.x1, g[k].x1); s.rows.push_back(r); }
+        for (size_t k = i; k < j;) { Row r{g[k].x0, g[k].x1, g[k].cy(), std::string(1, g[k].ch)}; while (++k < j && g[k].x0 - r.x1 < 26) { r.x1 = std::max(r.x1, g[k].x1); r.text += g[k].ch; } s.rows.push_back(std::move(r)); }
         i = j;
     }
 }
+
+/* The hand is on "Settings" of the title or of the main menu: the port's options open from there (d3_pad_filter). */
+bool on_settings(const Scene& s)
+{
+    if (!s.hand) return false;
+    for (const Row& r : s.rows)
+        if (std::fabs(r.y - (s.h.cy() - 2)) < 13 && r.x0 > s.h.x1 - 40 && r.x0 < s.h.x1 + 40) return r.text == "Settings" || r.text == "Op??es" || r.text == "Options";
+    return false;
+}
+
+/* The hand of the menus and the pointer say the same thing: with the mouse in use only the pointer stays, as in Disgaea 5. The wheel moves the
+ * hand away from the pointer, so there it comes back until the mouse moves. */
+bool using_mouse = false, hide_hand = true, wheeled = false;
+/* What the game reads from the controller, last of all (d3_controle.cpp). */
+struct { bool settings = false, wait_up = false, pass = false; int inject = 0; unsigned prev = 0, held = 0; } gate;
+void (*open_options)() = nullptr;
 
 void menu_step(const Scene& s)
 {
     const float x = mx(), y = my(), hy = s.h.cy() - 2;
     Box whole{s.h.x0 - 10, 0, 1280, 720, 0, 0};
+    if (menu.click) if (const unsigned b = d3_nativas_botao(x, y)) { press(b); menu.on = menu.click = false; return; }     /* the arrows of the title */
     const Box* p = panel_at(s, s.h.x1 - 4, hy, 40); if (!p) p = &whole;
     Box all = *p;                                                                                                 /* a menu in stacked boxes is one menu */
     for (bool more = p != &whole; more;) { more = false; for (const Box& q : s.panels) if (std::fabs(q.x0 - all.x0) < 5 && std::fabs(q.x1 - all.x1) < 5 && ((q.y0 < all.y0 && q.y1 > all.y0 - 14) || (q.y1 > all.y1 && q.y0 < all.y1 + 14))) { all.y0 = std::min(all.y0, q.y0); all.y1 = std::max(all.y1, q.y1); more = true; } }
@@ -245,27 +271,58 @@ void d3_mouse_event(int kind, float x, float y, int v)
     std::lock_guard<std::mutex> l(mu);
     if (!enabled) return;
     const ULONGLONG t = GetTickCount64();
-    if (t - last_use > 6000) fresh = false;
+    if (t - last_use > kRest) fresh = false;
     last_use = t;
     if (kind < 7) { nx = x; ny = y; }
     auto tap = [&](unsigned b) { if (ntaps < 8) taps[ntaps++] = b; menu.on = menu.click = click = false; map_.stage = walk.stage = 0; map_.hold = 0; };
     switch (kind) {
-    case 0: if (!menu.click) menu = {true, false, false, 0, 0, false}; break;
+    case 0: wheeled = false; if (!menu.click) menu = {true, false, false, 0, 0, false}; break;
     case 1: held = true; held_since = t; click = true; break;
     case 2: held = false; break;
     case 3: tap(CIRCLE); break;
     case 4: tap(TRIANGLE); break;
     case 5: tap(SQUARE); break;
     case 6: tap(R2); break;
-    case 7: wheel = std::max(-6, std::min(6, wheel + v)); break;
+    case 7: wheeled = true; wheel = std::max(-6, std::min(6, wheel + v)); break;
     case 8: held = false; menu.on = false; break;
     case 9: if (ntaps < 2) tap(v > 0 ? L1 : v < 0 ? R1 : L2); break;          /* dragged to the right, the front of the map goes to the right */
     }
 }
 
 /* A list with the hand is open: there is no camera to turn, so the right button answers at once. */
-int d3_mouse_in_menu(void) { std::lock_guard<std::mutex> l(mu); return fresh && now.hand; }
-int d3_mouse_wants(void) { std::lock_guard<std::mutex> l(mu); return enabled && last_use && (GetTickCount64() - last_use < 6000 || held || walk.stage || map_.stage); }
+int d3_mouse_in_menu(void) { std::lock_guard<std::mutex> l(mu); return now.hand; }
+/* What to read from this frame. 1: everything, while the mouse moves or something it asked for is on the way. 2: only the hand, to hide it.
+ * 3: the hand and the texts, to know whether it is on "Settings": one frame in three. 0: nothing. */
+int d3_mouse_wants(void)
+{
+    static unsigned n = 0;
+    std::lock_guard<std::mutex> l(mu);
+    if (enabled && last_use && (GetTickCount64() - last_use < kRest || held || click || wheel || ntaps || play.n || menu.on || walk.stage || map_.stage)) return 1;
+    if (n++ % 3 == 0) return d3_nativas_tem() ? 2 : 3;                      /* the game's own options have the pages: nothing to look for in the texts */
+    return enabled && using_mouse && hide_hand ? 2 : 0;
+}
+int d3_mouse_onde(float* x, float* y) { std::lock_guard<std::mutex> l(mu); *x = mx(); *y = my(); return enabled && using_mouse && !wheeled; }
+float d3_mouse_parte(void) { std::lock_guard<std::mutex> l(mu); return share; }
+void d3_mouse_in_use(int on) { std::lock_guard<std::mutex> l(mu); using_mouse = on != 0; if (on) wheeled = false; }
+void d3_mouse_hide_hand(int on) { std::lock_guard<std::mutex> l(mu); hide_hand = on != 0; }
+int d3_mouse_hand_hidden(void) { std::lock_guard<std::mutex> l(mu); return enabled && using_mouse && hide_hand && !wheeled; }
+void d3_options_hook(void (*open)()) { open_options = open; }
+/* The menu closed: what is still held closed it, and is not for the game. original: the game's own settings are asked for. */
+void d3_pad_release(int original) { std::lock_guard<std::mutex> l(mu); gate.wait_up = true; gate.held = 0; gate.pass = original != 0; gate.inject = original ? 4 : 0; }
+/* buttons as the game would read them -> as it reads them */
+unsigned d3_pad_filter(unsigned b, int fresh_report)
+{
+    std::unique_lock<std::mutex> l(mu);
+    if (gate.wait_up) { if (b) return 0; gate.wait_up = false; gate.prev = 0; }
+    if (gate.inject > 0) { if (fresh_report) gate.inject--; b |= CROSS; }
+    const unsigned pressed = b & ~gate.prev; gate.prev = b;
+    bool open = false;
+    if (pressed & CROSS) { if (gate.pass) gate.pass = false; else if (gate.settings && open_options) { gate.held = CROSS; open = true; say("settings: the port's options"); } }
+    gate.held &= b; b &= ~gate.held;
+    l.unlock();
+    if (open) open_options();
+    return b;
+}
 void d3_mouse_begin(void) { work.clear(); order_ = 0; }
 void d3_mouse_quad(uint32_t tex, uint32_t w, uint32_t h, const float* b, float z, const float* uv)
 {
@@ -279,7 +336,7 @@ void d3_mouse_quad(uint32_t tex, uint32_t w, uint32_t h, const float* b, float z
         return;
     }
     if (z < 0.9f || z >= 0.99f) return;
-    if (w == 1024 && h == 256) { work.glyphs.push_back(q); return; }
+    if (w == 1024 && h == 256) { work.glyphs.push_back(q); work.glyphs.back().ch = letter(uv); return; }
     if (w == 1288 && h == 936 && bw > 700) work.talk = true;           /* the box of the conversations */
     if (w == 256 && h == 256 && bh > 24 && bh < 32 && bw > 24 && bw < 32 && uv[3] - uv[1] < 0.13f && uv[3] - uv[1] > 0.1f) {         /* the sheet with the buttons of the controller */
         static const struct { float u, v; unsigned b; } key[8] = {{4, 0, SQUARE}, {44, 0, TRIANGLE}, {84, 0, CIRCLE}, {4, 64, CROSS}, {4, 32, R1}, {46, 32, R2}, {44, 68, L1}, {86, 68, L2}};
@@ -302,11 +359,18 @@ void d3_mouse_hit(float w)
     const Vec at = place(work.m, rx, ry, w + (m ? 1.0f : 0.0f));        /* a little inside, so that a side belongs to its block */
     if (m) { map_.at = at; map_.stage = 2; } else if (k) { walk.at = at; walk.stage = 2; }
 }
+void d3_mouse_end_light(int texts)
+{
+    if (texts) build_rows(work);
+    std::lock_guard<std::mutex> l(mu);
+    now.hand = work.hand; now.h = work.h;                    /* the rest of what is known stays as old as it was */
+    if (texts || !work.hand) gate.settings = on_settings(work);
+}
 void d3_mouse_end(float part)
 {
     build_rows(work);
     std::lock_guard<std::mutex> l(mu);
-    std::swap(work, now); share = part; frame++; fresh = true;
+    std::swap(work, now); share = part; frame++; fresh = true; gate.settings = on_settings(now);
     if (getenv("D3_MOUSE_TRACE") && now.cursor && now.camera) { const Vec c = place(now.m, now.c.cx(), now.c.cy(), distance(now.c)); printf("[pos] %u %.1f %.1f\n", frame, c.x, c.z); }
 }
 

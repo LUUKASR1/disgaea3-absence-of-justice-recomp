@@ -42,23 +42,27 @@
 
 **Você precisa de:** sua cópia europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), em ISO já decifrada ou pasta, mais os arquivos decifrados `EBOOT.elf` e `NisGraphics.spu.elf` ao lado da ISO ou em `PS3_GAME\USRDIR` (eles não existem dentro da ISO; o projeto não decifra nada nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres (8 GB com a ISO). A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
 
-### 🧪 Em teste: mouse e teclado (pré-release 1.6.0-beta)
+### 🆕 Novo na 1.7
+
+⚙️ **Opções dentro do jogo.** As opções do port agora são telas do próprio jogo, com as janelas, a letra e a mãozinha dele. Abra "Opções" no título ou no menu e troque de página com L1 e R1: Jogo, Vídeo, Filtros, Controles, Teclas, Troféus, Cheats e Personagens.
+
+<p align="center"><img src="docs/images/opcoes-nativas.jpg" width="820"><br><sub>Na europeia 3.00. Nas outras versões, as mesmas opções abrem em um painel por cima do jogo.</sub></p>
+
+🏆 **Troféus com progresso até a platina.** Os 51 troféus com os ícones do jogo, a data de cada um e um aviso a cada conquista. Precisa da atualização 3.00 (ou 2.30 americana).
+
+<p align="center"><img src="docs/images/trofeus.jpg" width="820"><br><sub>A página de troféus e o aviso na tela.</sub></p>
+
+🎨 **Pack HD do Vita, agora com cenários.** Além de personagens, monstros e armas, entram cenários, fundos e telas do pack feito para *Absence of Detention* (PCSB00098), e as figuras que saíam com as cores de outra variante foram corrigidas.
+
+<p align="center"><img src="docs/images/pack-cenario.jpg" width="820"><br><sub>O mesmo lugar, sem e com o pack. Troca na hora em Opções > Vídeo.</sub></p>
+
+O pack é de quem o fez e não vem com o port. Baixe o seu e escolha o .zip ou .rar em **Extras** no launcher. Quem já usava o pack precisa adicioná-lo de novo.
+
+- 🖱️ **Câmera no mouse:** segure o botão direito ou o do meio e arraste. Com o mouse em uso, o dedo parado dos menus some.
+- ⌨️ **WASD + Espaço** em um clique, em Teclas ou no launcher.
+- ⚡ **Telas cheias de texto mais leves** e contador de FPS novo.
 
 <p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>Escolher a unidade, abrir o menu e mover no mapa, tudo no clique (vídeo acelerado).</sub></p>
-
-- 🖱️ **Câmera no mouse:** segure o botão direito ou o do meio e arraste. Para os lados gira, para cima ou para baixo muda o zoom. Sensibilidade em F1 > Sistema.
-- ⌨️ **WASD + Espaço** em um clique, em F1 > Teclas ou no launcher.
-- 👆 **Ponteiro novo:** a mãozinha do jogo aponta para cima e afunda ao clicar.
-
-Ainda não foi testado em muitos PCs. Baixe a [pré-release](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases) se quiser ajudar e conte o que achou nas [issues](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues). Para a versão estável, use a [última release](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest).
-
-### 🆕 Novo na 1.5
-
-🖱️ **Mouse em todo o jogo:** aponte e clique nos menus e no mapa, ande e converse na base. F10 desliga e liga.
-
-<p align="center"><img src="docs/images/pack-antes-depois.jpg" width="820"><br><sub>🎨 <b>Pack de sprites do Vita3K.</b> O mesmo momento, sem e com o pack. Troca na hora em F1 > Vídeo.</sub></p>
-
-O pack é de quem o fez e não vem com o port. Baixe o seu, feito para *Absence of Detention* (PCSB00098), e escolha o .zip ou .rar em **Extras** no launcher. Entram personagens, monstros e armas; cenários, interface e retratos continuam os do PS3.
 
 ### ✨ Destaques
 
@@ -69,9 +73,9 @@ O pack é de quem o fez e não vem com o port. Baixe o seu, feito para *Absence 
 - 🇧🇷 **Tradução PT-BR:** história, menus, guias, narração, quadrinhos e títulos dos capítulos. Magias, armas, itens, classes e clubes ficam em inglês.
 - 🚀 **Launcher em vidro**, claro ou escuro, em quatro idiomas: prepara e atualiza o jogo, com troca de teclas, backup automático dos saves e aviso de versão nova.
 - 🏆 **Atualização 3.00 (Europa) ou 2.30 (EUA), opcional:** troféus e mapas novos, com saves separados. O launcher monta a partir da sua atualização.
-- 🧪 **Menu F1:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
+- ⚙️ **Opções dentro do jogo:** vídeo, filtros, teclas, velocidade do jogo, cheats e editor de personagens.
 - 🖱️ **Mouse de verdade:** aponte e clique nos menus e no mapa, ande e converse na base. F10 desliga e liga.
-- 🎨 **Pack de sprites do Vita3K:** use o seu pack de Absence of Detention (PCSB00098) aqui, escolhendo o .zip ou .rar no launcher.
+- 🎨 **Pack HD do Vita (Vita3K):** use o seu pack de Absence of Detention (PCSB00098) aqui, escolhendo o .zip ou .rar no launcher.
 
 ### 🎮 Compatibilidade
 
@@ -84,11 +88,11 @@ O pack é de quem o fez e não vem com o port. Baixe o seu, feito para *Absence 
 | Outras regiões | ⚪ Não testadas |
 | DLC | ❌ Ainda não suportada |
 
-A europeia foi testada no Windows com uma RTX 5070 e monitor de 180 Hz; a americana, por enquanto, só no ambiente de teste (Wine). O que já foi testado e o que ainda falta está no [manual](LEIA-ME.md).
+A europeia foi testada no Windows com uma RTX 5070 e monitor de 180 Hz; a americana foi jogada só no ambiente de teste (Wine) e, no Windows, conferida até a tela de título. O que já foi testado e o que ainda falta está no [manual](LEIA-ME.md).
 
 ### ⚙️ Configuração inicial
 
-Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desligado, quadros extras na taxa do monitor, pixel perfeito, nitidez e scanlines leves e contador de FPS. Tudo muda no launcher ou no **F1** (**Start + Select** no controle).
+Uma instalação nova abre em inglês, em tela cheia 1920×1080, com V-Sync desligado, quadros extras na taxa do monitor, pixel perfeito, nitidez e scanlines leves e contador de FPS. Tudo muda no launcher ou em **Opções**, dentro do jogo (**F1** ou **Start + Select** também abrem).
 
 ---
 
@@ -155,23 +159,27 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 
 **You need:** your own European (BLES00452 1.00) or American (BLUS30181 1.00) copy, as an already decrypted ISO or a folder, plus the decrypted files `EBOOT.elf` and `NisGraphics.spu.elf` next to the ISO or in `PS3_GAME\USRDIR` (they do not exist inside the ISO; the project decrypts nothing and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space (8 GB with the ISO). Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
 
-**In testing: mouse and keyboard (pre-release 1.6.0-beta)**
+**New in 1.7**
+
+⚙️ **Settings inside the game.** The port's settings are now screens of the game itself, with its windows, font and hand. Open "Settings" in the title or the menu and change page with L1 and R1: Game, Video, Filters, Controls, Keys, Trophies, Cheats and Characters.
+
+<p align="center"><img src="docs/images/opcoes-nativas.jpg" width="820"><br><sub>On the European 3.00. On the other versions the same settings open in a panel over the game.</sub></p>
+
+🏆 **Trophies with progress to platinum.** All 51 trophies with the game's icons, the date of each one and a notice when you earn one. Needs the 3.00 update (or the American 2.30).
+
+<p align="center"><img src="docs/images/trofeus.jpg" width="820"><br><sub>The trophies page and the notice on screen.</sub></p>
+
+🎨 **Vita HD pack, now with scenery.** Besides characters, monsters and weapons, the scenery, backgrounds and screens of the pack made for *Absence of Detention* (PCSB00098) are used, and figures that showed up in the colours of another variant are fixed.
+
+<p align="center"><img src="docs/images/pack-cenario.jpg" width="820"><br><sub>The same place, without and with the pack. It switches at once in Settings > Video.</sub></p>
+
+The pack belongs to its author and does not come with the port. Download yours and choose its .zip or .rar in **Extras** in the launcher. If you already used the pack, add it again.
+
+- 🖱️ **Camera on the mouse:** hold the right or middle button and drag. While the mouse is in use, the still finger of the menus goes away.
+- ⌨️ **WASD + Space** in one click, in Keys or in the launcher.
+- ⚡ **Lighter text-heavy screens** and a new FPS counter.
 
 <p align="center"><img src="docs/images/mouse.gif" width="720"><br><sub>Picking a unit, opening its menu and moving it on the map, all by clicking (sped up video).</sub></p>
-
-- 🖱️ **Camera on the mouse:** hold the right or middle button and drag. Sideways turns, up or down changes the zoom. Sensitivity in F1 > System.
-- ⌨️ **WASD + Space** in one click, in F1 > Keys or in the launcher.
-- 👆 **New pointer:** the game's little hand points up and goes down when you click.
-
-It has not been tested on many PCs yet. Get the [pre-release](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases) if you want to help, and tell us how it went in the [issues](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues). For the stable version, use the [latest release](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest).
-
-**New in 1.5**
-
-🖱️ **A mouse for the whole game:** point and click in menus and on the map, walk and talk in the base. F10 turns it off and on.
-
-<p align="center"><img src="docs/images/pack-antes-depois.jpg" width="820"><br><sub>🎨 <b>Vita3K sprite pack.</b> The same moment, without and with the pack. It switches at once in F1 > Video.</sub></p>
-
-The pack belongs to its author and does not come with the port. Download yours, made for *Absence of Detention* (PCSB00098), and choose its .zip or .rar in **Extras** in the launcher. Characters, monsters and weapons are used; scenery, interface and portraits stay as on PS3.
 
 **Highlights**
 
@@ -182,13 +190,13 @@ The pack belongs to its author and does not come with the port. Download yours, 
 - 🇧🇷 **Brazilian Portuguese translation** of the story, menus, guides, narration, comic pages and chapter titles.
 - 🚀 **Glass launcher**, light or dark, in four languages: it prepares and updates the game, with key binding, automatic save backups and a new version notice.
 - 🏆 **Optional 3.00 (Europe) or 2.30 (US) update:** trophies and new maps, with separate saves. The launcher builds it from your own update.
-- 🧪 **F1 menu:** video, filters, keys, game speed, cheats and a character editor.
+- ⚙️ **Settings inside the game:** video, filters, keys, game speed, cheats and a character editor.
 - 🖱️ **A real mouse:** point and click in menus and on the map, walk and talk in the base. F10 turns it off and on.
-- 🎨 **Vita3K sprite pack:** use your Absence of Detention pack (PCSB00098) here, by choosing its .zip or .rar in the launcher.
+- 🎨 **Vita HD pack (Vita3K):** use your Absence of Detention pack (PCSB00098) here, by choosing its .zip or .rar in the launcher.
 
-**Compatibility.** Europe BLES00452 1.00 and US BLUS30181 1.00 work, and so do their updates (3.00 and 2.30) if you provide your own already opened files. Other regions are untested. DLC is not supported yet. The European version was tested on Windows with an RTX 5070 and a 180 Hz monitor; the American one, so far, only in the test environment (Wine).
+**Compatibility.** Europe BLES00452 1.00 and US BLUS30181 1.00 work, and so do their updates (3.00 and 2.30) if you provide your own already opened files. Other regions are untested. DLC is not supported yet. The European version was tested on Windows with an RTX 5070 and a 180 Hz monitor; the American one was played only in the test environment (Wine) and, on Windows, checked up to the title screen.
 
-**First run.** A new installation starts in English, full screen at 1920×1080, V-Sync off, extra frames at the monitor's rate, pixel perfect sprites, light sharpening and scanlines, and an FPS counter. Change anything in the launcher or with **F1** (**Start + Select** on a controller).
+**First run.** A new installation starts in English, full screen at 1920×1080, V-Sync off, extra frames at the monitor's rate, pixel perfect sprites, light sharpening and scanlines, and an FPS counter. Change anything in the launcher or in **Settings**, inside the game (**F1** or **Start + Select** also open it).
 
 **Help.** Open an [issue](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues) with the newest log from `dados\logs` and a screenshot if possible. Pull requests are welcome.
 

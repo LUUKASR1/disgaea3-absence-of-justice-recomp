@@ -1,4 +1,4 @@
-/* Disgaea 3 launcher (Windows): one small native window. It edits the same settings.ini as the F1 menu, keeps the
+/* Disgaea 3 launcher (Windows): one small native window. It edits the same settings.ini as the menu of the game, keeps the
  * paths in Disgaea3.ini right when the folder moves, backs the saves up and starts Disgaea3Recomp.exe.
  * The artwork comes from the player's own disc files (PIC1.PNG); nothing from the game is stored here. */
 #define UNICODE
@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.6.0-beta"
+#define D3_PORT_VERSION "1.7.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -60,13 +60,13 @@ static const T4
     tSoft{{L"Scanlines leves", L"Light scanlines", L"走査線（弱）", L"Scanlines suaves"}},
     tScan{{L"Scanlines fortes", L"Strong scanlines", L"走査線（強）", L"Scanlines fuertes"}},
     tCrt{{L"TV de tubo (CRT)", L"CRT television", L"ブラウン管", L"Televisor CRT"}},
-    tCustom{{L"Personalizado (F1)", L"Custom (F1)", L"カスタム (F1)", L"Personalizado (F1)"}},
+    tCustom{{L"Personalizado", L"Custom", L"カスタム", L"Personalizado"}},
     tVsync{{L"V-Sync", L"V-Sync", L"垂直同期", L"V-Sync"}},
     tFps{{L"Mostrar FPS", L"Show FPS", L"FPS表示", L"Mostrar FPS"}},
     tOn{{L"Ligado", L"On", L"オン", L"Activado"}},
     tOff{{L"Desligado", L"Off", L"オフ", L"Desactivado"}},
-    tHint{{L"No jogo, F1 (ou Start+Select) abre todas as opções.", L"In game, F1 (or Start+Select) opens every option.",
-           L"ゲーム中はF1（またはStart+Select）で全設定を開けます。", L"En el juego, F1 (o Start+Select) abre todas las opciones."}},
+    tHint{{L"No jogo, Opções, Esc ou Start+Select abre tudo.", L"In game, Settings, Esc or Start+Select opens it all.",
+           L"ゲーム中はEsc（またはStart+Select）で全設定を開けます。", L"En el juego, Settings, Esc o Start+Select abre todo."}},
     tHome{{L"Início", L"Home", L"ホーム", L"Inicio"}},
     tVideo{{L"Vídeo", L"Video", L"映像", L"Vídeo"}},
     tKeys{{L"Controles", L"Controls", L"操作", L"Controles"}},
@@ -85,6 +85,8 @@ static const T4
     tP4{{L"Personalizado", L"Custom", L"カスタム", L"Personalizado"}},
     tMouse{{L"Mouse no jogo (F10)", L"Mouse in the game (F10)", L"マウス操作 (F10)", L"Ratón en el juego (F10)"}},
     tIcons{{L"Ícones dos botões", L"Button icons", L"ボタン表示", L"Iconos de botones"}},
+    tKeyIcons{{L"Teclado", L"Keyboard", L"キーボード", L"Teclado"}},
+    tDetail{{L"Detalhado", L"Detailed", L"詳細", L"Detallado"}},
     tAutoIcons{{L"Automático", L"Automatic", L"自動", L"Automático"}},
     tKeyHead{{L"Clique em um botão e aperte a tecla nova. No controle, tudo já funciona sem configurar.",
               L"Click a button and press the new key. Controllers work without any setup.",
@@ -392,12 +394,12 @@ static void row_text(int i, std::wstring& name, std::wstring& value)
     case 5: name = tUp.get(); value = num("d3_fsr", 0) ? L"AMD FSR 1.0" : L"Bilinear"; break;
     case 6: { name = tSprites.get(); const int h = num("hd", 1); value = h == 1 ? L"HD" : h == 2 ? tPixel.get() : L"Original"; break; }
     case 7: { name = tFilter.get(); const T4* f[5] = {&tNone, &tSoft, &tScan, &tCrt, &tCustom}; value = f[filter_index()]->get(); break; }
-    case 8: { name = tIcons.get(); const int k = num("icons", 0); value = k == 1 ? L"PlayStation" : k == 2 ? L"Xbox" : tAutoIcons.get(); break; }
+    case 8: { name = tIcons.get(); const int k = num("icons", 0); value = k == 1 ? L"PlayStation" : k == 2 ? L"Xbox" : k == 3 ? tKeyIcons.get() : tAutoIcons.get(); break; }
     case 13: name = tMouse.get(); value = num("mouse", 1) ? tOn.get() : tOff.get(); break;
     case 9: name = tVsync.get(); value = num("vsync", 1) ? tOn.get() : tOff.get(); break;
     case 10: { name = tShape.get(); const int k = num("wide", 0); value = k == 1 ? L"16:9" : k == 2 ? L"21:9" : k == 3 ? L"32:9" : tAuto.get(); break; }
     case 12: { name = tSmooth.get(); const int k = num("interp", 1); if (k == 0) value = tOff.get(); else if (k == 1) value = tAuto.get(); else { swprintf(b, 64, L"%d fps", k); value = b; } break; }
-    default: name = tFps.get(); value = num("showfps", 0) ? tOn.get() : tOff.get(); break;
+    default: name = tFps.get(); value = num("showfps", 0) == 2 ? tDetail.get() : num("showfps", 0) ? tOn.get() : tOff.get(); break;
     }
 }
 static void row_change(int i, int d)
@@ -415,12 +417,12 @@ static void row_change(int i, int d)
     case 6: { static const int order[3] = {1, 2, 0}; int k = 0; for (int j = 0; j < 3; j++) if (order[j] == num("hd", 1)) k = j; set_num("hd", order[(k + d + 3) % 3]); break; }
     case 7: { const int n = filter_index(), k = n > 3 ? (d > 0 ? 0 : 3) : (n + d + 4) % 4;
               set_num("scanlines", kFilters[k][0]); set_num("crtmask", kFilters[k][1]); set_num("vignette", kFilters[k][2]); break; }
-    case 8: set_num("icons", (num("icons", 0) + d + 3) % 3); break;
+    case 8: set_num("icons", (num("icons", 0) + d + 4) % 4); break;
     case 13: set_num("mouse", !num("mouse", 1)); break;
     case 9: set_num("vsync", !num("vsync", 1)); break;
     case 10: set_num("wide", (num("wide", 0) + d + 4) % 4); break;
     case 12: { static const int rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int j = 0; j < 6; j++) if (rate[j] == num("interp", 1)) k = j; set_num("interp", rate[(k + d + 6) % 6]); break; }
-    default: set_num("showfps", !num("showfps", 0)); break;
+    default: set_num("showfps", (num("showfps", 0) + d + 3) % 3); break;
     }
     save_options(); repaint();
 }

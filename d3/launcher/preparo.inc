@@ -28,7 +28,7 @@ static const T4
     tHdFail{{L"Não deu para criar as imagens em HD (a placa precisa de Vulkan). O jogo funciona com as originais.", L"The HD pictures could not be made (the GPU needs Vulkan). The game works with the original ones.",
              L"HD画像を作成できませんでした（Vulkan対応GPUが必要）。元の画像で遊べます。", L"No se pudieron crear las imágenes en HD (la GPU necesita Vulkan). El juego funciona con las originales."}},
     tHdPack{{L"Para criar as imagens, use a pasta PORT do pacote do GitHub.", L"To make the pictures, use the PORT folder of the GitHub package.", L"画像の作成にはGitHubパッケージのPORTフォルダーが必要です。", L"Para crear las imágenes, usa la carpeta PORT del paquete de GitHub."}},
-    tPack{{L"Pack de sprites do Vita3K", L"Vita3K sprite pack", L"Vita3Kのスプライトパック", L"Pack de sprites de Vita3K"}},
+    tPack{{L"Pack HD do Vita (Vita3K)", L"Vita HD pack (Vita3K)", L"VitaのHDパック（Vita3K）", L"Pack HD de Vita (Vita3K)"}},
     tPackAdd{{L"Opcional: escolha o .zip ou .rar (PCSB00098)", L"Optional: choose the .zip or .rar (PCSB00098)", L"任意：.zipまたは.rarを選択（PCSB00098）", L"Opcional: elige el .zip o .rar (PCSB00098)"}},
     tPackDone{{L"Pronto. Ligue ou desligue em F1 > Vídeo", L"Ready. Switch it in F1 > Video", L"準備済み（F1 > ビデオで切替）", L"Listo. Actívalo en F1 > Vídeo"}},
     tPackPick{{L"Escolha o pack de texturas do Disgaea 3 para o Vita3K", L"Choose the Disgaea 3 texture pack for Vita3K", L"Vita3K用ディスガイア3テクスチャパックを選択", L"Elige el pack de texturas de Disgaea 3 para Vita3K"}},
@@ -52,7 +52,7 @@ static const PrepName kPrepStep[] = {
     {"configurar", {{L"Configurando", L"Configuring", L"設定中", L"Configurando"}}},
     {"compilar", {{L"Compilando. É a parte mais demorada", L"Compiling. This is the longest part", L"コンパイル中（最も時間がかかります）", L"Compilando. Es la parte más larga"}}},
     {"imagens", {{L"Desenhando os textos em português", L"Drawing the Portuguese texts", L"ポルトガル語の画像を作成中", L"Dibujando los textos en portugués"}}},
-    {"pack", {{L"Preparando o pack de sprites", L"Preparing the sprite pack", L"スプライトパックを準備中", L"Preparando el pack de sprites"}}},
+    {"pack", {{L"Preparando o pack HD do Vita", L"Preparing the Vita HD pack", L"VitaのHDパックを準備中", L"Preparando el pack HD de Vita"}}},
     {"hd", {{L"Ampliando as imagens em HD com a sua placa", L"Enlarging the HD pictures with your GPU", L"GPUでHD画像を作成中", L"Ampliando las imágenes en HD con tu GPU"}}},
     {"instalar", {{L"Finalizando", L"Finishing", L"仕上げ中", L"Finalizando"}}}};
 static const PrepName kPrepFail[] = {

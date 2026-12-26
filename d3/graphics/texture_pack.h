@@ -218,7 +218,8 @@ inline void dump(const uint8_t *source, uint32_t source_bytes, uint32_t w, uint3
 
 // Replacements: loose PNG files named <hash>*.png in the pack folder, and *.d3p packs in the "texturas" folder next to the
 // program ("D3P1", count, then count x {hash, offset, size}, little endian, then the PNG/JPEG files). Loose files win.
-struct Entry { std::string path; uint32_t offset, size; };
+struct Entry { std::string path; uint32_t offset, size; };             // bit 31 of the size: upside down on the PS3
+inline std::atomic<int> &vita_on() { static std::atomic<int> v{1}; return v; }   // the player's Vita3K pack: sprites, scenery and backgrounds
 
 inline std::string program_dir() {
   char p[MAX_PATH * 2] = {};
@@ -237,6 +238,7 @@ template <class F> inline void each_file(const std::string &dir, const char *mas
 }
 
 inline bool &sprite_pack() { static bool there = false; return there; }   // a pack made by tools/pack_vita.py was found
+inline std::unordered_map<uint64_t, Entry> &vita_index() { static std::unordered_map<uint64_t, Entry> m; return m; }   // filled by pack_index()
 inline const std::unordered_map<uint64_t, Entry> &pack_index() {
   static const std::unordered_map<uint64_t, Entry> idx = [] {
     std::unordered_map<uint64_t, Entry> m;
@@ -251,7 +253,7 @@ inline const std::unordered_map<uint64_t, Entry> &pack_index() {
         for (uint32_t i = 0; i < n; i++) {
           uint64_t h; uint32_t v[2];
           if (std::fread(&h, 8, 1, f) != 1 || std::fread(v, 4, 2, f) != 2) break;
-          m[h] = Entry{path, v[0], v[1]};
+          (name == "vita.d3p" ? vita_index() : m)[h] = Entry{path, v[0], v[1]};
         }
       std::fclose(f);
     });
@@ -262,27 +264,35 @@ inline const std::unordered_map<uint64_t, Entry> &pack_index() {
       const uint64_t v = std::strtoull(hex, &end, 16);
       if (end == hex + 16) m[v] = Entry{loose + "\\" + name, 0, 0};
     });
-    std::fprintf(stderr, "[textures] texture pack: %zu replacement(s)\n", m.size());
+    std::fprintf(stderr, "[textures] texture pack: %zu replacement(s)\n", m.size() + vita_index().size());
     return m;
   }();
   return idx;
 }
 
+inline const Entry *entry(uint64_t key) {
+  const auto &m = pack_index();
+  if (vita_on().load()) if (const auto v = vita_index().find(key); v != vita_index().end()) return &v->second;
+  const auto it = m.find(key);
+  return it == m.end() ? nullptr : &it->second;
+}
+
 inline uint8_t *load_replacement(uint64_t key, uint32_t *ow, uint32_t *oh) {
-  const auto &idx = pack_index();
-  const auto it = idx.find(key);
-  if (it == idx.end()) return nullptr;
-  std::FILE *f = std::fopen(it->second.path.c_str(), "rb");
+  const Entry *e = entry(key);
+  if (!e) return nullptr;
+  const bool flip = (e->size >> 31) != 0;
+  std::FILE *f = std::fopen(e->path.c_str(), "rb");
   if (!f) return nullptr;
-  uint32_t size = it->second.size;
+  uint32_t size = e->size & 0x7FFFFFFFu;
   if (!size) { std::fseek(f, 0, SEEK_END); size = uint32_t(std::ftell(f)); }
-  std::fseek(f, long(it->second.offset), SEEK_SET);
+  std::fseek(f, long(e->offset), SEEK_SET);
   std::vector<uint8_t> data(size < (64u << 20) ? size : 0);
   const bool ok = !data.empty() && std::fread(data.data(), 1, data.size(), f) == data.size();
   std::fclose(f);
   int x = 0, y = 0, n = 0;
   uint8_t *px = ok ? stbi_load_from_memory(data.data(), int(data.size()), &x, &y, &n, 4) : nullptr;
   if (!px || x <= 0 || y <= 0) return nullptr;
+  if (flip) for (int a = 0, b = y - 1; a < b; a++, b--) std::swap_ranges(px + size_t(a) * x * 4, px + size_t(a + 1) * x * 4, px + size_t(b) * x * 4);
   *ow = uint32_t(x);
   *oh = uint32_t(y);
   return px;
@@ -292,7 +302,7 @@ inline uint8_t *load_replacement(uint64_t key, uint32_t *ow, uint32_t *oh) {
 // holds the game: until the picture is ready the answer is null with *ow = 1, and the caller asks again on the next frame.
 inline uint8_t *replacement(uint64_t key, uint32_t *ow, uint32_t *oh) {
   *ow = *oh = 0;
-  if (!pack_index().count(key)) return nullptr;
+  if (!entry(key)) return nullptr;
   struct Job { int state = 0; uint8_t *px = nullptr; uint32_t w = 0, h = 0; };   // 0 queued, 1 ready, 2 unusable
   struct Desk { std::mutex m; std::condition_variable cv; std::unordered_map<uint64_t, Job> jobs; std::vector<uint64_t> queue; bool started = false; };
   static Desk &d = *new Desk;                                                    // never destroyed: the thread outlives main's statics

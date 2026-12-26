@@ -1,4 +1,4 @@
-# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.6.0-beta (mouse em teste)
+# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.7.0
 
 ## Primeira vez (pacote do GitHub)
 1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00). O launcher reconhece sozinho qual e:
@@ -13,7 +13,8 @@ Pode cancelar ou fechar: na proxima vez continua de onde parou. Se falhar, o mot
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
 Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 
-- F1 (ou Start+Select): menu do jogo com Video, Filtros, Teclas, Sistema, Cheats e Personagens.
+- "Opcoes", no titulo ou no menu: na europeia 3.00, o proprio jogo desenha as paginas do port (Jogo, Video, Filtros, Controles, Teclas, Trofeus,
+  Cheats e Personagens; L1 e R1 trocam de pagina). Nas outras versoes abre um painel por cima do jogo. F1, Esc ou Start+Select tambem abrem.
 - Mouse: aponta e clica nos menus; no mapa, clique leva o cursor ate a casa ou o personagem e um segundo clique confirma; na base, segure
   para andar, clique num lugar para ir ate la ou num personagem para conversar. Direito = voltar (na base, menu), meio = triangulo,
   laterais = quadrado e R2, roda = rolar listas ou girar o mapa. Os botoes desenhados na tela tambem sao clicaveis. O ponteiro e a maozinha do jogo.
@@ -42,11 +43,11 @@ Retratos, bustos e interface ampliados por IA. Nao vem no pacote, porque derivam
 - O resultado sao tres arquivos em `texturas`. Aparecem em "Pixel perfeito" e "HD" (F1 > Video). Para tirar, escolha "Original" ou apague os arquivos.
 - Se ja tem esses arquivos de outra instalacao, copie a pasta `texturas`: o que existe nao e refeito.
 
-## Pack de sprites do Vita3K (opcional)
+## Pack HD do Vita, feito para o Vita3K (opcional)
 O launcher aceita o pack de texturas feito para Disgaea 3: Absence of Detention (PCSB00098) no Vita3K. O pack e de quem o fez e nao vem
-com o port: baixe o seu e, em Extras > Pack de sprites do Vita3K, escolha o .zip ou .rar (ou arraste para a janela). Ele junta cerca de
-1.460 imagens de personagens, monstros e armas em texturas/vita.d3p. Liga e desliga em F1 > Video. Para tirar de vez, apague esse arquivo.
-Cenarios, interface e retratos do pack nao entram: na Vita eles tem outro recorte.
+com o port: baixe o seu e, em Extras > Pack HD do Vita, escolha o .zip ou .rar (ou arraste para a janela). Ele junta cerca de
+1.300 imagens de personagens, monstros, armas, cenarios, fundos e telas em texturas/vita.d3p. Liga e desliga em Opcoes > Video. Para tirar de vez, apague esse arquivo.
+O que a versao de PS3 nao tem, ou tem com outro recorte ou outra cor, fica de fora.
 
 ## Versao americana
 - Funciona como a europeia: preparacao, F1, cheats, editor, imagens HD e traducao. Cada regiao tem os proprios saves.
@@ -156,6 +157,7 @@ Cenarios, interface e retratos do pack nao entram: na Vita eles tem outro recort
 - Linha `[FPS]` no registro a cada 10 segundos.
 
 ## Testado (executavel do Windows no Wine, D3D12 por software)
+1.7.0 no Windows de verdade: europeia 3.00 (opcoes nativas com teclado e mouse, pack HD, janela e tela cheia, trofeu ganho pulando 100 vezes na base, com aviso e contagem). Europeia 1.00, americana 1.00 e 2.30: compiladas e abertas ate o titulo.
 1.6.0: WASD, setas e Espaco na base; arrastar para girar e dar zoom na base e em batalha; ponteiro novo. O analogico direito foi conferido: o jogo nao usa.
 1.5.1: ponteiro do jogo na janela, em tela cheia e no menu F1; F10 ligando e desligando.
 1.5.0: mouse na americana 2.30 (menus, listas, base, conversas, mapa, enviar e mover unidades) e na europeia 3.00 (titulo e tela cheia); pack de sprites nas duas, por .zip e por pasta; atualizacao por cima da 1.4.0.

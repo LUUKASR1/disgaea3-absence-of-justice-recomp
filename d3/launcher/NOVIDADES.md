@@ -1,7 +1,7 @@
 # Português
 ## Novidades da 1.7.0
 - As opções do port agora fazem parte do próprio jogo, com as janelas, a letra e a mãozinha dele: abra "Opções" no título ou no menu e troque de página com L1 e R1. São as opções do jogo e mais oito páginas: Jogo, Vídeo, Filtros, Controles, Teclas, Troféus, Cheats e Personagens. Valem no controle, no teclado e no mouse. (Nas versões sem a atualização 3.00 europeia, abre um painel por cima do jogo.)
-- Pack de texturas do Vita: agora também cenários, fundos e telas, além de mais personagens. Quem já tinha o pack precisa adicioná-lo de novo em Extras. O que não existe no jogo do PS3 fica de fora.
+- Pack de texturas do Vita: agora também cenários, fundos e telas, além de mais personagens. Corrigidas as figuras que apareciam com as cores de outra variante. Quem já tinha o pack precisa adicioná-lo de novo em Extras. O que não existe no jogo do PS3 fica de fora.
 - Telas cheias de texto, como as opções e os menus, ficaram muito mais leves.
 - Aba Troféus: os 51 troféus, com os ícones do jogo, a data de cada um e quanto falta para a platina. A platina agora sai sozinha, e cada troféu mostra um aviso. Precisa da versão 3.00 (ou 2.30 americana).
 - Com o mouse em uso, o dedo parado dos menus some e fica só a mãozinha do ponteiro. No teclado ou no controle ele volta.
@@ -66,7 +66,7 @@
 # English
 ## New in 1.7.0
 - The port's options are now part of the game itself, with its windows, font and hand: open "Settings" in the title or the menu and change page with L1 and R1. The game's own settings come first, then eight pages: Game, Video, Filters, Controls, Keys, Trophies, Cheats and Characters. They work with the controller, the keyboard and the mouse. (Versions other than the European 3.00 open a panel over the game.)
-- Vita texture pack: scenery, backgrounds and screens too, and more characters. If you already had the pack, add it again in Extras. What the PS3 game does not have stays out.
+- Vita texture pack: scenery, backgrounds and screens too, and more characters. Figures that showed up in the colours of another variant are fixed. If you already had the pack, add it again in Extras. What the PS3 game does not have stays out.
 - Screens full of text, such as the settings and the menus, are much lighter.
 - Trophies tab: all 51 trophies with the game's own icons, the date of each one and how far the platinum is. The platinum now unlocks by itself, and every trophy shows a notice. Needs version 3.00 (or the American 2.30).
 - With the mouse in use, the resting hand of the menus goes away and only the pointer stays. It comes back with the keyboard or the controller.
@@ -129,6 +129,13 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.7.0の新機能
+- 移植版の設定がゲーム内のメニューになりました。タイトルかメニューの「Options」を開き、L1とR1でページを切り替えます。ゲーム、映像、フィルター、操作、キー、トロフィー、チート、キャラクター。コントローラー、キーボード、マウスに対応。（欧州版3.00以外ではゲームの上にパネルが開きます。）
+- トロフィーページ：51個のトロフィーをアイコン付きで表示し、獲得日とプラチナまでの進み具合がわかります。3.00（米国版は2.30）のアップデートが必要です。
+- VitaのHDパック：背景、マップ、画面にも対応し、キャラクターも増えました。別の色違いの絵が表示される問題も修正しました。導入済みの方は「その他」からもう一度追加してください。
+- マウスの使用中はメニューの指カーソルが消えます。
+- FPS表示を一新し、文字の多い画面も軽くなりました。
+
 ## 1.6.0の新機能
 - マウスでカメラを回せます。右ボタンか中ボタンを押したまま左右にドラッグ、上下でズームが変わります。感度はF1 > システムで変更できます。
 - WASD＋スペースの配置をワンクリックで設定できます（F1 > キー、または操作ページ）。WASDで移動、スペースで決定、QとEでカメラ、Cでズーム、Rでメニュー、Xで戻る。矢印キーも使え、早送りはCtrlになります。
@@ -183,6 +190,13 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.7.0
+- Las opciones del port ahora son parte del propio juego: abre "Options" en el título o en el menú y cambia de página con L1 y R1. Juego, Vídeo, Filtros, Controles, Teclas, Trofeos, Trucos y Personajes, con mando, teclado o ratón. (En las versiones distintas de la europea 3.00 se abre un panel sobre el juego.)
+- Página de trofeos: los 51, con los iconos del juego, la fecha de cada uno y cuánto falta para el platino. Necesita la actualización 3.00 (o 2.30 americana).
+- Pack HD de Vita: ahora también escenarios, fondos y pantallas, y más personajes. Corregidas las figuras que salían con los colores de otra variante. Si ya tenías el pack, añádelo otra vez en Extras.
+- Al usar el ratón, el dedo fijo de los menús desaparece.
+- Contador de FPS nuevo, y las pantallas con mucho texto van más ligeras.
+
 ## Novedades de la 1.6.0
 - Gira la cámara con el ratón: mantén el botón derecho o el central y arrastra hacia los lados. Hacia arriba o abajo cambia el zoom. La sensibilidad está en F1 > Sistema.
 - Teclado WASD + Espacio con un clic, en F1 > Teclas o en la página Controles: WASD camina, Espacio confirma, Q y E giran la cámara, C cambia el zoom, R abre el menú y X vuelve. Las flechas siguen funcionando, y acelerar pasa a Ctrl.

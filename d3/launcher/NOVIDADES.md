@@ -1,4 +1,9 @@
 # Português
+## Novidades da 1.8.0
+- **Câmera na batalha:** em **Opções > Controles > Câmera na batalha**, escolha **Do jogo**, **Manter zoom** ou **Zoom e giro** para começar cada batalha como você deixou a última. Vale depois de fechar o jogo.
+- Importação e exportação de saves em `.zip` direto na aba Saves (ou arrastando o `.zip` para o launcher).
+- Aceita saves em subpastas, ignora lixo como `__MACOSX/`, faz backup automático antes de importar e pergunta se você quer **Mesclar** (só os slots do ZIP) ou **Substituir tudo**.
+
 ## Novidades da 1.7.0
 - As opções do port agora fazem parte do próprio jogo, com as janelas, a letra e a mãozinha dele: abra "Opções" no título ou no menu e troque de página com L1 e R1. São as opções do jogo e mais oito páginas: Jogo, Vídeo, Filtros, Controles, Teclas, Troféus, Cheats e Personagens. Valem no controle, no teclado e no mouse. (Nas versões sem a atualização 3.00 europeia, abre um painel por cima do jogo.)
 - Pack de texturas do Vita: agora também cenários, fundos e telas, além de mais personagens. Corrigidas as figuras que apareciam com as cores de outra variante. Quem já tinha o pack precisa adicioná-lo de novo em Extras. O que não existe no jogo do PS3 fica de fora.
@@ -64,6 +69,11 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## New in 1.8.0
+- **Battle camera:** in **Settings > Controls > Battle camera**, choose **Game default**, **Keep zoom** or **Zoom and angle** so each battle starts the way you left the last one. Kept after closing the game.
+- Save import and export as `.zip` right from the Saves tab (or by dragging the `.zip` onto the launcher).
+- Accepts saves inside subfolders, skips `__MACOSX/` junk, backs up current saves automatically before importing, and asks whether to **Merge** (only slots from the ZIP) or **Replace all**.
+
 ## New in 1.7.0
 - The port's options are now part of the game itself, with its windows, font and hand: open "Settings" in the title or the menu and change page with L1 and R1. The game's own settings come first, then eight pages: Game, Video, Filters, Controls, Keys, Trophies, Cheats and Characters. They work with the controller, the keyboard and the mouse. (Versions other than the European 3.00 open a panel over the game.)
 - Vita texture pack: scenery, backgrounds and screens too, and more characters. Figures that showed up in the colours of another variant are fixed. If you already had the pack, add it again in Extras. What the PS3 game does not have stays out.
@@ -129,6 +139,11 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.8.0の新機能
+- **戦闘カメラ:** **設定 > 操作 > 戦闘カメラ** で **ゲーム標準**・**ズームを維持**・**ズームと角度** を選択可能。前回の戦闘終了時の状態を次の戦闘へ引き継ぎます。
+- セーブタブ（またはランチャーへのドラッグ＆ドロップ）から、セーブデータの `.zip` 読込・書出に対応。
+- サブフォルダー内のセーブに対応し、`__MACOSX/` を除外。読込前に自動バックアップを取り、**統合**（ZIP内のスロットのみ）か**すべて置換**かを選択できます。
+
 ## 1.7.0の新機能
 - 移植版の設定がゲーム内のメニューになりました。タイトルかメニューの「Options」を開き、L1とR1でページを切り替えます。ゲーム、映像、フィルター、操作、キー、トロフィー、チート、キャラクター。コントローラー、キーボード、マウスに対応。（欧州版3.00以外ではゲームの上にパネルが開きます。）
 - トロフィーページ：51個のトロフィーをアイコン付きで表示し、獲得日とプラチナまでの進み具合がわかります。3.00（米国版は2.30）のアップデートが必要です。
@@ -190,6 +205,11 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.8.0
+- **Cámara en batalla:** en **Ajustes > Controles > Cámara en batalla**, elige **Del juego**, **Mantener zoom** o **Zoom y ángulo** para empezar cada batalla como dejaste la última. Se conserva al cerrar el juego.
+- Importación y exportación de partidas en `.zip` desde la pestaña Partidas (o arrastrando el `.zip` al launcher).
+- Acepta partidas en subcarpetas, ignora `__MACOSX/`, crea copia automática antes de importar y pregunta si quieres **Combinar** (solo los espacios del ZIP) o **Reemplazar todo**.
+
 ## Novedades de la 1.7.0
 - Las opciones del port ahora son parte del propio juego: abre "Options" en el título o en el menú y cambia de página con L1 y R1. Juego, Vídeo, Filtros, Controles, Teclas, Trofeos, Trucos y Personajes, con mando, teclado o ratón. (En las versiones distintas de la europea 3.00 se abre un panel sobre el juego.)
 - Página de trofeos: los 51, con los iconos del juego, la fecha de cada uno y cuánto falta para el platino. Necesita la actualización 3.00 (o 2.30 americana).

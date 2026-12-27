@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.7.0"
+#define D3_PORT_VERSION "1.8.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -41,6 +41,18 @@ static const T4
     tRunning{{L"JOGO ABERTO", L"GAME RUNNING", L"起動中", L"JUEGO ABIERTO"}},
     tBackup{{L"Fazer backup agora", L"Back up now", L"今すぐバックアップ", L"Hacer copia ahora"}},
     tSaves{{L"Pasta dos saves", L"Saves folder", L"セーブフォルダー", L"Carpeta de partidas"}},
+    tImport{{L"Importar (.zip)", L"Import (.zip)", L"読込 (.zip)", L"Importar (.zip)"}},
+    tExport{{L"Exportar (.zip)", L"Export (.zip)", L"書出 (.zip)", L"Exportar (.zip)"}},
+    tImportPick{{L"Escolha o ZIP de saves do Disgaea 3 (PS3)", L"Choose a Disgaea 3 (PS3) saves ZIP", L"Disgaea 3 (PS3) のセーブZIPを選択", L"Elige el ZIP de partidas de Disgaea 3 (PS3)"}},
+    tExportPick{{L"Salvar backup dos saves (.zip)", L"Save saves backup (.zip)", L"セーブのバックアップを保存 (.zip)", L"Guardar copia de partidas (.zip)"}},
+    tImportAsk{{L"Você já tem saves aqui. Como deseja importar?\n\nSim = Mesclar (adiciona/atualiza só os slots do ZIP)\nNão = Substituir tudo (faz backup antes)\nCancelar = Não fazer nada",
+                L"You already have saves here. How should they be imported?\n\nYes = Merge (add/update only slots in the ZIP)\nNo = Replace all (backs up current saves first)\nCancel = Do nothing",
+                L"すでにセーブデータがあります。どう読み込みますか？\n\nはい = 統合（ZIP内のスロットのみ追加・更新）\nいいえ = すべて置換（先にバックアップを作成）\nキャンセル = 中止",
+                L"Ya tienes partidas aquí. ¿Cómo quieres importar?\n\nSí = Combinar (añade/actualiza solo los espacios del ZIP)\nNo = Reemplazar todo (guarda copia antes)\nCancelar = No hacer nada"}},
+    tImportNone{{L"Nenhum save (SAVEDATA.DAT) encontrado nesse ZIP.", L"No save (SAVEDATA.DAT) found in that ZIP.", L"そのZIPにセーブ（SAVEDATA.DAT）がありません。", L"No se encontró ninguna partida (SAVEDATA.DAT) en ese ZIP."}},
+    tImportOk{{L"Saves importados: ", L"Saves imported: ", L"読み込み完了：", L"Partidas importadas: "}},
+    tExportOk{{L"Saves exportados em ZIP.", L"Saves exported to ZIP.", L"セーブをZIPに書き出しました。", L"Partidas exportadas en ZIP."}},
+    tZipBad{{L"Não consegui abrir esse arquivo .zip.", L"Could not open that .zip file.", L"その.zipファイルを開けませんでした。", L"No se pudo abrir ese archivo .zip."}},
     tShortcut{{L"Atalho na área de trabalho", L"Desktop shortcut", L"デスクトップに作成", L"Acceso directo"}},
     tFolder{{L"Trocar a pasta do jogo", L"Change game folder", L"ゲームフォルダー変更", L"Cambiar carpeta"}},
     tGameLang{{L"Idioma do jogo", L"Game language", L"ゲームの言語", L"Idioma del juego"}},
@@ -72,6 +84,15 @@ static const T4
     tKeys{{L"Controles", L"Controls", L"操作", L"Controles"}},
     tSavesTab{{L"Saves", L"Saves", L"セーブ", L"Partidas"}},
     tExtras{{L"Extras", L"Extras", L"その他", L"Extras"}},
+    tTrophies{{L"Troféus", L"Trophies", L"トロフィー", L"Trofeos"}},
+    tNoTrophies{{L"Nenhum troféu encontrado (precisa da atualização 3.00 europeia ou 2.30 americana).",
+                 L"No trophies found (requires European 3.00 or American 2.30 update).",
+                 L"トロフィーが見つかりません（欧州3.00または北米2.30が必要）。",
+                 L"No se encontraron trofeos (requiere actualización europea 3.00 o americana 2.30)."}},
+    tToPlat{{L"até a platina", L"to platinum", L"プラチナまで", L"para platino"}},
+    tTrAll{{L"Todos", L"All", L"すべて", L"Todos"}},
+    tTrGot{{L"Conquistados", L"Earned", L"獲得済み", L"Conseguidos"}},
+    tTrMiss{{L"Faltando", L"Missing", L"未獲得", L"Pendientes"}},
     tLight{{L"Claro", L"Light", L"ライト", L"Claro"}},
     tDark{{L"Escuro", L"Dark", L"ダーク", L"Oscuro"}},
     tContinue{{L"Último save", L"Latest save", L"最新のセーブ", L"Última partida"}},
@@ -289,6 +310,106 @@ static bool restore_saves(const fs::path& from, std::wstring& text)
     if (ec) { text = widen(ec.message()); std::error_code e2; fs::rename(old, saves_dir(), e2); return false; }
     fs::remove_all(old, ec); return true;
 }
+static DWORD run_hidden(std::wstring cmd, const fs::path& cwd = {}, std::string* capture = nullptr)
+{
+    HANDLE rd = nullptr, wr = nullptr;
+    SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE};
+    if (capture) CreatePipe(&rd, &wr, &sa, 0), SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
+    STARTUPINFOW si{}; si.cb = sizeof si; si.dwFlags = STARTF_USESHOWWINDOW | (capture ? STARTF_USESTDHANDLES : 0);
+    si.wShowWindow = SW_HIDE; si.hStdOutput = wr; si.hStdError = wr;
+    PROCESS_INFORMATION pi{};
+    if (!CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, capture ? TRUE : FALSE, CREATE_NO_WINDOW, nullptr, cwd.empty() ? nullptr : cwd.c_str(), &si, &pi)) {
+        if (rd) CloseHandle(rd); if (wr) CloseHandle(wr); return 1;
+    }
+    if (wr) CloseHandle(wr);
+    if (capture) {
+        char buf[4096]; DWORD n = 0;
+        while (ReadFile(rd, buf, sizeof buf, &n, nullptr) && n) capture->append(buf, n);
+        CloseHandle(rd);
+    }
+    WaitForSingleObject(pi.hProcess, 120000);
+    DWORD code = 1; GetExitCodeProcess(pi.hProcess, &code);
+    CloseHandle(pi.hThread); CloseHandle(pi.hProcess);
+    return code;
+}
+static std::wstring ps_quote(const std::wstring& s) { std::wstring o = L"'"; for (wchar_t c : s) { o += c; if (c == L'\'') o += L'\''; } return o + L"'"; }
+static bool zip_has_savedata(const fs::path& zip)
+{
+    std::string out;
+    if (run_hidden(L"tar.exe -tf \"" + zip.wstring() + L"\"", {}, &out) != 0) return false;
+    std::string low = out; for (char& c : low) c = (char)tolower((unsigned char)c);
+    return low.find("savedata.dat") != std::string::npos;
+}
+static bool has_any_save(const fs::path& dir)
+{
+    std::error_code ec;
+    for (auto& e : fs::recursive_directory_iterator(dir, ec))
+        if (e.is_regular_file(ec) && !_wcsicmp(e.path().filename().c_str(), L"SAVEDATA.DAT")) return true;
+    return false;
+}
+static std::vector<fs::path> find_save_slots(const fs::path& root)
+{
+    std::vector<fs::path> slots; std::error_code ec;
+    for (auto& e : fs::recursive_directory_iterator(root, ec)) {
+        if (!e.is_regular_file(ec) || _wcsicmp(e.path().filename().c_str(), L"SAVEDATA.DAT")) continue;
+        const std::wstring p = e.path().wstring();
+        if (p.find(L"__MACOSX") != std::wstring::npos) continue;
+        const fs::path dir = e.path().parent_path();
+        if (std::find(slots.begin(), slots.end(), dir) == slots.end()) slots.push_back(dir);
+    }
+    return slots;
+}
+static bool extract_zip(const fs::path& zip, const fs::path& dst)
+{
+    std::error_code ec; fs::remove_all(dst, ec); fs::create_directories(dst, ec);
+    if (run_hidden(L"tar.exe -xf \"" + zip.wstring() + L"\" -C \"" + dst.wstring() + L"\"") == 0) return true;
+    fs::remove_all(dst, ec); fs::create_directories(dst, ec);
+    return run_hidden(L"powershell.exe -NoProfile -NonInteractive -Command \"Expand-Archive -LiteralPath " + ps_quote(zip.wstring()) + L" -DestinationPath " + ps_quote(dst.wstring()) + L" -Force\"") == 0;
+}
+/* 0 ok, 1 cancelled, 2 bad zip, 3 no saves in zip, 4 error */
+static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::wstring& err)
+{
+    count = 0; std::error_code ec;
+    const fs::path tmp = fs::temp_directory_path(ec) / (L"d3_ps3_imp_" + std::to_wstring(GetTickCount64()));
+    if (!extract_zip(zip, tmp)) { fs::remove_all(tmp, ec); return 2; }
+    auto slots = find_save_slots(tmp);
+    if (slots.empty()) { fs::remove_all(tmp, ec); return 3; }
+    bool merge = true;
+    if (has_any_save(saves_dir())) {
+        const int r = MessageBoxW(parent, tImportAsk.get(), L"Disgaea 3", MB_YESNOCANCEL | MB_ICONQUESTION | MB_DEFBUTTON1);
+        if (r == IDCANCEL) { fs::remove_all(tmp, ec); return 1; }
+        merge = (r == IDYES);
+    }
+    if (backup_saves(err) == 3) { fs::remove_all(tmp, ec); return 4; }
+    const fs::path fresh = fs::path(saves_dir()).concat(L".imp_novo"), old = fs::path(saves_dir()).concat(L".imp_antigo");
+    fs::remove_all(fresh, ec); fs::remove_all(old, ec); ec.clear();
+    fs::create_directories(fresh, ec);
+    if (merge && fs::exists(saves_dir(), ec)) fs::copy(saves_dir(), fresh, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+    if (ec) { err = widen(ec.message()); fs::remove_all(fresh, ec); fs::remove_all(tmp, ec); return 4; }
+    for (const auto& s : slots) {
+        fs::path name = s == tmp ? fs::path(L"IMPORTED") : s.filename();
+        fs::path to = fresh / name;
+        std::error_code e2; fs::remove_all(to, e2); fs::create_directories(to, e2);
+        fs::copy(s, to, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+        if (ec) { err = widen(ec.message()); fs::remove_all(fresh, e2); fs::remove_all(tmp, e2); return 4; }
+        count++;
+    }
+    if (fs::exists(saves_dir(), ec)) { fs::rename(saves_dir(), old, ec); if (ec) { err = widen(ec.message()); fs::remove_all(fresh, ec); fs::remove_all(tmp, ec); return 4; } }
+    fs::rename(fresh, saves_dir(), ec);
+    if (ec) { err = widen(ec.message()); std::error_code e2; fs::rename(old, saves_dir(), e2); fs::remove_all(fresh, e2); fs::remove_all(tmp, e2); return 4; }
+    fs::remove_all(old, ec); fs::remove_all(tmp, ec);
+    return 0;
+}
+static bool export_saves_zip(const fs::path& dst, std::wstring& err)
+{
+    if (!has_any_save(saves_dir())) return false;
+    std::error_code ec; fs::remove(dst, ec);
+    if (run_hidden(L"tar.exe -a -cf \"" + dst.wstring() + L"\" -C \"" + saves_dir().wstring() + L"\" .") == 0 && fs::exists(dst, ec)) return true;
+    fs::remove(dst, ec);
+    const std::wstring cmd = L"powershell.exe -NoProfile -NonInteractive -Command \"Compress-Archive -Path " + ps_quote((saves_dir() / L"*").wstring()) + L" -DestinationPath " + ps_quote(dst.wstring()) + L" -Force\"";
+    if (run_hidden(cmd) == 0 && fs::exists(dst, ec)) return true;
+    err = dst.filename().wstring(); return false;
+}
 
 /* ---- what a save holds: PARAM.SFO (texts the game wrote) and SAVEDATA.DAT ------------------------------------------ */
 struct SaveInfo { bool ok = false; std::wstring chapter, playtime, leader, when; uint64_t hl = 0; int level = 0, people = 0; std::unique_ptr<Bitmap> icon; };
@@ -344,14 +465,14 @@ static std::wstring grouped(uint64_t v) { std::wstring s = std::to_wstring(v); f
 constexpr int W = 1080, H = 660, NAV = 236, CX = 268, CW = W - CX - 16;
 static HWND wnd; static double S = 1; static int hot = -1, page = 0, listening = -1, scroll = 0; static bool running = false, light = false;
 static std::wstring status; static ULONGLONG status_until = 0;
-static std::unique_ptr<Image> art;
+static std::unique_ptr<Image> art, game_icon;
 static std::unique_ptr<Bitmap> back, veil;            /* the disc art at window size: sharp and blurred */
 static SaveInfo now_save; static std::vector<std::pair<fs::path, SaveInfo>> list;
-constexpr int kPages = 6; static const int kNav[kPages] = {0, 5, 1, 2, 3, 4};      /* pages in the order of the menu; 5 = what's new */
+constexpr int kPages = 7; static const int kNav[kPages] = {0, 6, 5, 1, 2, 3, 4};      /* 6 = trophies, 5 = what's new */
 static int next_page(int step) { for (int i = 0; i < kPages; i++) if (kNav[i] == page) return kNav[(i + step + kPages) % kPages]; return 0; }
 struct Item { int id; RectF r; };
 static std::vector<Item> items;
-enum { B_PLAY = 1, B_BACKUP, B_SAVES, B_SHORTCUT, B_FOLDER, B_SHOTS, B_LOGS, B_SHADER, B_GUIDE, B_KEYRESET, B_KEYWASD, B_LANG = 20, B_LIGHT = 26, B_DARK, B_MIN = 30, B_CLOSE, B_PAGE = 40, B_KEY = 60, B_ROW = 100, B_USE = 200 };
+enum { B_PLAY = 1, B_BACKUP, B_SAVES, B_IMPORT, B_EXPORT, B_SHORTCUT, B_FOLDER, B_SHOTS, B_LOGS, B_SHADER, B_GUIDE, B_KEYRESET, B_KEYWASD, B_TR_STRIP, B_TR_FLT = 16, B_LANG = 20, B_LIGHT = 26, B_DARK, B_MIN = 30, B_CLOSE, B_PAGE = 40, B_KEY = 60, B_ROW = 100, B_USE = 200 };
 constexpr int kRows = 14, kKeys = 16;
 static const int kResH[5] = {720, 900, 1080, 1440, 2160}, kResW[5] = {1280, 1600, 1920, 2560, 3840}, kPct[5] = {50, 75, 100, 150, 200};
 static const int kDefaultKeys[kKeys] = {VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, 'Z', 'X', 'A', 'S', 'Q', 'W', '1', '2', VK_RETURN, VK_TAB, VK_F12, VK_SPACE};
@@ -458,10 +579,10 @@ static void take_key(int vk)
     repaint();
 }
 
-/* ---- drawing: glass over the disc art; dark and light */
-static Color ink() { return light ? Color(255, 34, 24, 52) : Color(255, 255, 255, 255); }
-static Color ink2() { return light ? Color(255, 88, 74, 112) : Color(255, 214, 208, 232); }
-static Color accent() { return light ? Color(255, 190, 22, 104) : Color(255, 255, 190, 220); }
+/* ---- drawing: gothic obsidian, brushed silver, antique gold & crimson (Disgaea D2 style) over the disc art */
+static Color ink() { return light ? Color(255, 34, 24, 52) : Color(255, 242, 238, 228); }
+static Color ink2() { return light ? Color(255, 88, 74, 112) : Color(255, 197, 204, 217); }
+static Color accent() { return light ? Color(255, 168, 34, 54) : Color(255, 240, 195, 94); }
 static void text(Graphics& g, const std::wstring& s, RectF r, float size, Color c, StringAlignment al = StringAlignmentNear, int style = FontStyleBold, bool wrap = false)
 {
     if (s.empty()) return;
@@ -477,39 +598,51 @@ static void make_back()
 {
     const int w = (int)(W * S), h = (int)(H * S);
     d2glass::Backdrop d; d.sharp = std::make_unique<Bitmap>(w, h, PixelFormat32bppRGB);
-    { Graphics g(d.sharp.get()); LinearGradientBrush bg(Point(0, 0), Point(w, h), Color(255, 74, 24, 104), Color(255, 14, 10, 40)); g.FillRectangle(&bg, 0, 0, w, h);
+    { Graphics g(d.sharp.get()); LinearGradientBrush bg(Point(0, 0), Point(w, h), Color(255, 20, 24, 36), Color(255, 10, 12, 18)); g.FillRectangle(&bg, 0, 0, w, h);
       g.SetInterpolationMode(InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf);
       if (art) {       /* 1920x1080 with the group portrait in a middle column; that column fills the area right of the menu */
         const float aw = (float)art->GetWidth(), ah = (float)art->GetHeight(), sw = aw * 0.4040f, sh = sw * H / W;
         const float x = (float)(NAV * 0.55 * S); g.DrawImage(art.get(), RectF(x, 0, (float)w, (float)h), aw * 0.3640f, ah * 0.185f, sw, sh, UnitPixel);
         const GraphicsState st = g.Save(); g.SetClip(RectF(0, 0, x + 1, (float)h)); g.TranslateTransform(2 * x, 0); g.ScaleTransform(-1, 1);   /* mirrored under the menu */
-        g.DrawImage(art.get(), RectF(x, 0, (float)w, (float)h), aw * 0.3640f, ah * 0.185f, sw, sh, UnitPixel); g.Restore(st); } }
+        g.DrawImage(art.get(), RectF(x, 0, (float)w, (float)h), aw * 0.3640f, ah * 0.185f, sw, sh, UnitPixel); g.Restore(st); }
+      LinearGradientBrush vg(Point(0, 0), Point(w, h), Color(130, 10, 12, 18), Color(165, 14, 8, 18)); g.FillRectangle(&vg, 0, 0, w, h); }
     d.soften(); back = std::move(d.sharp); veil = std::make_unique<Bitmap>(w, h, PixelFormat32bppRGB);
     Graphics g(veil.get()); g.SetInterpolationMode(InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf);
     ImageAttributes ia; ia.SetWrapMode(WrapModeTileFlipXY); g.DrawImage(d.blur.get(), Rect(0, 0, w, h), 0, 0, (INT)d.blur->GetWidth(), (INT)d.blur->GetHeight(), UnitPixel, &ia);
 }
+static void gold_diamonds(Graphics& g, RectF r)
+{
+    SolidBrush db(Color(210, 217, 166, 72));
+    const float d = 2.8f, ins = 10.f;
+    PointF pts[4][4] = {
+        {{r.X + ins, r.Y + ins - d}, {r.X + ins + d, r.Y + ins}, {r.X + ins, r.Y + ins + d}, {r.X + ins - d, r.Y + ins}},
+        {{r.X + r.Width - ins, r.Y + ins - d}, {r.X + r.Width - ins + d, r.Y + ins}, {r.X + r.Width - ins, r.Y + ins + d}, {r.X + r.Width - ins - d, r.Y + ins}},
+        {{r.X + ins, r.Y + r.Height - ins - d}, {r.X + ins + d, r.Y + r.Height - ins}, {r.X + ins, r.Y + r.Height - ins + d}, {r.X + ins - d, r.Y + r.Height - ins}},
+        {{r.X + r.Width - ins, r.Y + r.Height - ins - d}, {r.X + r.Width - ins + d, r.Y + r.Height - ins}, {r.X + r.Width - ins, r.Y + r.Height - ins + d}, {r.X + r.Width - ins - d, r.Y + r.Height - ins}}
+    };
+    for (int i = 0; i < 4; i++) g.FillPolygon(&db, pts[i], 4);
+}
 static void pane(Graphics& g, RectF r, float radius)
 {
     GraphicsPath p; d2glass::shape(p, r, radius);
-    for (int i = 5; i > 0; i--) { GraphicsPath o; d2glass::shape(o, RectF(r.X - i, r.Y - i + 3, r.Width + 2 * i, r.Height + 2 * i), radius + i); SolidBrush b(Color(10, 0, 0, 0)); g.FillPath(&b, &o); }
-    if (veil) { TextureBrush t(veil.get(), WrapModeClamp); Matrix m((REAL)(1 / S), 0, 0, (REAL)(1 / S), 0, 0); t.SetTransform(&m); g.FillPath(&t, &p); }
-    if (light) d2glass::round(g, r, radius, Color(196, 255, 255, 255), Color(168, 240, 232, 250)); else d2glass::round(g, r, radius, Color(112, 46, 34, 84), Color(176, 12, 10, 34));
-    { Region keep; g.GetClip(&keep); g.SetClip(&p, CombineModeIntersect); const float h = r.Height * 0.4f;
-      LinearGradientBrush sh(PointF(0, r.Y - 1), PointF(0, r.Y + h + 1), Color(light ? 90 : 44, 255, 255, 255), Color(0, 255, 255, 255)); g.FillRectangle(&sh, r.X, r.Y, r.Width, h); g.SetClip(&keep); }
-    d2glass::edge(g, r, radius, Color(light ? 240 : 165, 255, 255, 255), Color(light ? 120 : 44, 255, 255, 255), 1.2f);
+    for (int i = 4; i > 0; i--) { GraphicsPath o; d2glass::shape(o, RectF(r.X - i, r.Y - i + 3, r.Width + 2 * i, r.Height + 2 * i), radius + i); SolidBrush b(Color(16, 0, 0, 0)); g.FillPath(&b, &o); }
+    if (light) d2glass::round(g, r, radius, Color(215, 250, 248, 244), Color(200, 234, 230, 224));
+    else d2glass::round(g, r, radius, Color(224, 16, 20, 30), Color(238, 10, 12, 18));
+    d2glass::edge(g, r, radius, light ? Color(180, 130, 110, 90) : Color(210, 96, 104, 122), light ? Color(120, 90, 70, 60) : Color(160, 62, 69, 84), 1.3f);
+    if (!light) gold_diamonds(g, r);
 }
 static void soft_box(Graphics& g, RectF r, float a, bool lit)
 {
-    if (light) { d2glass::round(g, r, a, lit ? Color(255, 255, 255, 255) : Color(120, 255, 255, 255), lit ? Color(235, 255, 236, 246) : Color(84, 255, 255, 255)); d2glass::edge(g, r, a, lit ? Color(190, 214, 60, 140) : Color(70, 90, 60, 120), lit ? Color(150, 214, 60, 140) : Color(40, 90, 60, 120), 1); }
-    else { d2glass::round(g, r, a, lit ? Color(86, 255, 255, 255) : Color(34, 255, 255, 255), lit ? Color(48, 255, 255, 255) : Color(16, 255, 255, 255)); d2glass::edge(g, r, a, lit ? Color(150, 255, 255, 255) : Color(56, 255, 255, 255), lit ? Color(46, 255, 255, 255) : Color(18, 255, 255, 255), 1); }
+    if (light) { d2glass::round(g, r, a, lit ? Color(255, 255, 255, 255) : Color(145, 255, 255, 255), lit ? Color(240, 244, 232, 234) : Color(110, 245, 242, 238)); d2glass::edge(g, r, a, lit ? Color(210, 200, 50, 70) : Color(80, 100, 90, 100), lit ? Color(170, 163, 38, 56) : Color(50, 90, 80, 90), lit ? 1.4f : 1.0f); }
+    else { d2glass::round(g, r, a, lit ? Color(255, 42, 46, 62) : Color(210, 26, 30, 42), lit ? Color(255, 26, 29, 40) : Color(215, 16, 18, 26)); d2glass::edge(g, r, a, lit ? Color(240, 217, 166, 72) : Color(160, 62, 69, 84), lit ? Color(200, 200, 50, 70) : Color(120, 44, 50, 62), lit ? 1.5f : 1.0f); }
 }
 static bool add(int id, RectF r) { items.push_back({id, r}); return hot == id; }
 static void pill(Graphics& g, int id, RectF r, const std::wstring& s, float size, bool primary, bool enabled = true)
 {
-    const bool h = add(id, r) && enabled; const float a = r.Height / 2;
-    if (primary) { d2glass::round(g, r, a, enabled ? (h ? Color(255, 255, 140, 196) : Color(245, 255, 104, 176)) : Color(150, 120, 104, 140), enabled ? (h ? Color(255, 190, 92, 255) : Color(240, 158, 66, 236)) : Color(150, 84, 70, 104));
-                   d2glass::edge(g, r, a, Color(h ? 255 : 190, 255, 255, 255), Color(60, 255, 255, 255), 1.3f); text(g, s, r, size, Color(enabled ? 255 : 170, 255, 255, 255), StringAlignmentCenter); }
-    else { soft_box(g, r, a, h); text(g, s, r, size, enabled ? (h ? ink() : ink2()) : Color(120, 150, 144, 172), StringAlignmentCenter); }
+    const bool h = add(id, r) && enabled; const float a = std::min(12.f, r.Height / 2);
+    if (primary) { d2glass::round(g, r, a, enabled ? (h ? Color(255, 224, 62, 84) : Color(255, 200, 50, 70)) : Color(170, 84, 54, 62), enabled ? (h ? Color(255, 148, 28, 46) : Color(255, 124, 24, 40)) : Color(170, 50, 32, 38));
+                   d2glass::edge(g, r, a, enabled ? (h ? Color(255, 245, 212, 122) : Color(220, 217, 166, 72)) : Color(90, 120, 100, 105), Color(160, 95, 19, 32), h ? 1.8f : 1.3f); text(g, s, r, size, Color(enabled ? 255 : 170, 255, 248, 236), StringAlignmentCenter); }
+    else { soft_box(g, r, a, h); text(g, s, r, size, enabled ? (h ? accent() : ink()) : Color(120, 140, 146, 160), StringAlignmentCenter); }
 }
 static void nav_icon(Graphics& g, int i, float x, float y, Color c)
 {
@@ -520,6 +653,7 @@ static void nav_icon(Graphics& g, int i, float x, float y, Color c)
     case 2: { GraphicsPath s; d2glass::shape(s, RectF(x - 1, y + 4, 20, 11), 5.5f); g.DrawPath(&p, &s); g.DrawLine(&p, x + 3, y + 9.5f, x + 7, y + 9.5f); g.DrawLine(&p, x + 5, y + 7.5f, x + 5, y + 11.5f); g.FillEllipse(&b, x + 11.f, y + 9.5f, 2.6f, 2.6f); g.FillEllipse(&b, x + 14.f, y + 7.f, 2.6f, 2.6f); break; }
     case 3: { PointF q[] = {{x + 1, y + 1}, {x + 13, y + 1}, {x + 17, y + 5}, {x + 17, y + 17}, {x + 1, y + 17}}; g.DrawPolygon(&p, q, 5); g.DrawRectangle(&p, x + 5, y + 10, 8.f, 7.f); g.DrawLine(&p, x + 6, y + 1, x + 6, y + 5); g.DrawLine(&p, x + 6, y + 5, x + 11, y + 5); break; }
     case 5: { PointF q[] = {{x + 1, y + 6}, {x + 6, y + 6}, {x + 14, y + 1}, {x + 14, y + 17}, {x + 6, y + 12}, {x + 1, y + 12}}; g.DrawPolygon(&p, q, 6); g.DrawLine(&p, x + 17.5f, y + 7.f, x + 17.5f, y + 11.f); break; }
+    case 6: { PointF q[] = {{x + 3, y + 2}, {x + 15, y + 2}, {x + 13, y + 10}, {x + 5, y + 10}}; g.DrawPolygon(&p, q, 4); g.DrawLine(&p, x + 9, y + 10, x + 9, y + 15); g.DrawLine(&p, x + 4.5f, y + 16, x + 13.5f, y + 16); break; }
     default: for (int k = 0; k < 4; k++) { GraphicsPath s; d2glass::shape(s, RectF(x + (k & 1) * 10.f, y + (k >> 1) * 10.f, 7.5f, 7.5f), 2); g.DrawPath(&p, &s); }
     }
 }
@@ -541,27 +675,42 @@ static std::wstring stamp_text(const std::wstring& n)              /* saves-YYYY
 static void pick_folder();
 static void load_art();
 #include "preparo.inc"
+#include "trofeus_launcher.inc"
 static void paint(Graphics& g)
 {
     items.clear(); if (!back) make_back();
     const int pw = (int)(W * S), ph = (int)(H * S);
     g.ResetTransform(); g.DrawImage(page ? veil.get() : back.get(), Rect(0, 0, pw, ph), 0, 0, pw, ph, UnitPixel); g.ScaleTransform((REAL)S, (REAL)S);
     g.SetSmoothingMode(SmoothingModeAntiAlias); g.SetInterpolationMode(InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf); g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
-    if (page) { SolidBrush b(light ? Color(70, 255, 255, 255) : Color(70, 8, 4, 20)); g.FillRectangle(&b, 0, 0, W, H); }
+    if (page) { SolidBrush b(light ? Color(85, 245, 242, 238) : Color(120, 10, 12, 18)); g.FillRectangle(&b, 0, 0, W, H); }
 
-    /* menu */
-    pane(g, RectF(16, 16, NAV, H - 32), 22);
-    text(g, L"DISGAEA 3", RectF(34, 30, NAV - 36, 44), 32, ink());
-    text(g, L"Absence of Justice", RectF(36, 70, NAV - 36, 22), 14, accent(), StringAlignmentNear, FontStyleRegular);
-    const T4* nav[kPages] = {&tHome, &tVideo, &tKeys, &tSavesTab, &tExtras, &tNews};
-    for (int k = 0; k < kPages; k++) { const int i = kNav[k]; RectF r(28, 112 + k * 48.0f, NAV - 24, 42); const bool h = add(B_PAGE + i, r);
-        if (page == i) d2glass::active(g, r, 1); else if (h) soft_box(g, r, 11, true);
-        const Color c = page == i ? Color(255, 255, 255, 255) : h ? ink() : ink2(); nav_icon(g, i, 44, r.Y + 12, c); text(g, nav[i]->get(), RectF(76, r.Y, NAV - 80, r.Height), 16, c);
-        if (i == 5 && (update_ready() || news_unseen())) { SolidBrush dot(Color(255, 255, 77, 109)); Pen rim(Color(255, 255, 255, 255), 1.6f); g.FillEllipse(&dot, r.X + r.Width - 24, r.Y + 15, 12.f, 12.f); g.DrawEllipse(&rim, r.X + r.Width - 24, r.Y + 15, 12.f, 12.f); } }
+    /* obsidian sidebar (D2 style) */
+    pane(g, RectF(16, 16, NAV, H - 32), 16);
+    { LinearGradientBrush div(PointF((REAL)(16 + NAV), 32.f), PointF((REAL)(16 + NAV), (REAL)(H - 32)), Color(0, 217, 166, 72), Color(200, 200, 50, 70));
+      Pen dp(&div, 1.8f); g.DrawLine(&dp, (REAL)(16 + NAV), 36.f, (REAL)(16 + NAV), (REAL)(H - 36)); }
+    if (game_icon) {
+        const float iw = 54.f, ih = iw * game_icon->GetHeight() / std::max(1u, game_icon->GetWidth());
+        GraphicsPath ip; d2glass::shape(ip, RectF(28, 28, iw, ih), 8);
+        Region k; g.GetClip(&k); g.SetClip(&ip, CombineModeIntersect);
+        g.DrawImage(game_icon.get(), RectF(28, 28, iw, ih), 0, 0, (REAL)game_icon->GetWidth(), (REAL)game_icon->GetHeight(), UnitPixel);
+        g.SetClip(&k); d2glass::edge(g, RectF(28, 28, iw, ih), 8, Color(230, 217, 166, 72), Color(140, 200, 50, 70), 1.4f);
+        text(g, L"DISGAEA 3", RectF(90, 28, NAV - 102, 28), 22, ink());
+        text(g, L"Absence of Justice", RectF(90, 53, NAV - 102, 18), 11.5f, accent(), StringAlignmentNear, FontStyleRegular);
+    } else {
+        text(g, L"DISGAEA 3", RectF(34, 28, NAV - 36, 36), 28, ink());
+        text(g, L"Absence of Justice", RectF(36, 62, NAV - 36, 20), 13, accent(), StringAlignmentNear, FontStyleRegular);
+    }
+    const T4* nav[kPages] = {&tHome, &tVideo, &tKeys, &tSavesTab, &tExtras, &tNews, &tTrophies};
+    for (int k = 0; k < kPages; k++) { const int i = kNav[k]; RectF r(28, 96 + k * 42.0f, NAV - 24, 37); const bool h = add(B_PAGE + i, r);
+        if (page == i) { d2glass::round(g, r, 9, Color(255, 163, 38, 56), Color(255, 95, 19, 32)); d2glass::edge(g, r, 9, Color(h ? 255 : 210, 217, 166, 72), Color(160, 200, 50, 70), h ? 1.6f : 1.1f); }
+        else if (h) soft_box(g, r, 9, true);
+        const Color c = page == i ? Color(255, 255, 248, 236) : h ? accent() : ink2(); nav_icon(g, i, 42, r.Y + 9, c); text(g, nav[i]->get(), RectF(72, r.Y, NAV - 78, r.Height), 15, c);
+        if (i == 5 && (update_ready() || news_unseen())) { SolidBrush dot(Color(255, 240, 195, 94)); Pen rim(Color(255, 10, 12, 18), 1.4f); g.FillEllipse(&dot, r.X + r.Width - 22, r.Y + 13, 10.f, 10.f); g.DrawEllipse(&rim, r.X + r.Width - 22, r.Y + 13, 10.f, 10.f); } }
     for (int i = 0; i < 4; i++) { RectF r(28 + (i & 1) * 108.0f, H - 172 + (i >> 1) * 38.0f, 104, 32); const bool h = add(B_LANG + i, r);
-        if (i == lang) d2glass::active(g, r, 1); else soft_box(g, r, 10, h); text(g, kLangName[i], r, 13, i == lang ? Color(255, 255, 255, 255) : ink2(), StringAlignmentCenter); }
+        if (i == lang) { d2glass::round(g, r, 8, Color(255, 163, 38, 56), Color(255, 95, 19, 32)); d2glass::edge(g, r, 8, Color(210, 217, 166, 72), Color(140, 200, 50, 70), 1.1f); }
+        else soft_box(g, r, 8, h); text(g, kLangName[i], r, 13, i == lang ? Color(255, 255, 248, 236) : ink2(), StringAlignmentCenter); }
     for (int i = 0; i < 2; i++) { RectF r(28 + i * 108.0f, H - 90.0f, 104, 32); const bool h = add(i ? B_DARK : B_LIGHT, r), on = (i == 0) == light;
-        if (on) soft_box(g, r, 10, true); else if (h) soft_box(g, r, 10, false); text(g, (i ? tDark : tLight).get(), r, 13, on ? ink() : ink2(), StringAlignmentCenter); }
+        if (on) soft_box(g, r, 8, true); else if (h) soft_box(g, r, 8, false); text(g, (i ? tDark : tLight).get(), r, 13, on ? accent() : ink2(), StringAlignmentCenter); }
     text(g, L"PC  •  v" D3_PORT_VERSION, RectF(28, H - 52, NAV - 24, 20), 12, ink2(), StringAlignmentCenter, FontStyleRegular);
 
     /* window buttons */
@@ -570,18 +719,27 @@ static void paint(Graphics& g)
 
     const bool note = GetTickCount64() < status_until;
     if (page == 0) {
+        if (!eboot.empty()) {
+            const std::wstring ed = american() ? (built_update() ? L"US  •  v2.30" : L"US  •  v1.00") : (built_update() ? L"EU  •  v3.00" : L"EU  •  v1.00");
+            RectF eb(CX, 22, 126, 26); d2glass::round(g, eb, 8, Color(210, 10, 12, 18), Color(230, 16, 20, 30));
+            d2glass::edge(g, eb, 8, Color(210, 217, 166, 72), Color(130, 200, 50, 70), 1.1f);
+            text(g, ed, eb, 11.5f, Color(255, 240, 195, 94), StringAlignmentCenter);
+        }
         if (game_outdated() && !prep.on) pill(g, B_PREP, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_label(), 15, true, !running);
         else if (update_ready() || news_unseen()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_ready() ? tNewer.get() + release.tag : tSeeNews.get() + widen(D3_PORT_VERSION), 15, true);
-        pane(g, RectF(CX, H - 176, CW, 160), 22);
+        if (!prep.on) paint_trophy_strip(g, CX, H - 176 - 62);
+        pane(g, RectF(CX, H - 176, CW, 160), 16);
         const bool building = paint_prepare(g); if (need_prepare() && !prep.on) paint_hd_choice(g);
         if (!building) save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
         if (!building) pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
         text(g, note ? status : eboot.empty() && !need_prepare() ? tPick.get() : eboot.empty() && iso.empty() ? tPrepDrop.get() : tHint.get(), RectF(CX + 22, H - 54, CW - 44, 30), 14, note || eboot.empty() ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
         return;
     }
-    text(g, nav[page]->get(), RectF(CX + 6, 18, 500, 40), 28, Color(255, 255, 255, 255).GetR() && light ? ink() : Color(255, 255, 255, 255));
-    const RectF body(CX, 66, CW, H - 66 - 16); pane(g, body, 22);
+    text(g, nav[page]->get(), RectF(CX + 6, 18, 500, 40), 28, light ? ink() : Color(255, 242, 238, 228));
+    const RectF body(CX, 66, CW, H - 66 - 16); pane(g, body, 16);
     float bottom = H - 16 - 42; text(g, note ? status : tHint.get(), RectF(CX + 22, bottom, CW - 44, 34), 14, note ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
+
+    if (page == 6) { paint_trophies_page(g); return; }
 
     if (page == 1) for (int i = 0; i < kRows; i++) {
         RectF r(CX + 12, 74 + i * 37.4f, CW - 24, 35); const bool h = add(B_ROW + i, r); std::wstring n, v; row_text(kOrder[i], n, v);
@@ -601,8 +759,11 @@ static void paint(Graphics& g)
         pill(g, B_KEYWASD, RectF(CX + CW - 12 - 200 - 10 - 220, 536, 220, 38), tWasd.get(), 14, false, !running);
     }
     else if (page == 3) {
-        save_card(g, now_save, CX + 22, 82, CW - 260, tNowSave.get());
-        pill(g, B_BACKUP, RectF(CX + CW - 22 - 210, 92, 210, 40), tBackup.get(), 14, true, !running); pill(g, B_SAVES, RectF(CX + CW - 22 - 210, 140, 210, 38), tSaves.get(), 14, false);
+        save_card(g, now_save, CX + 22, 82, CW - 300, tNowSave.get());
+        pill(g, B_BACKUP, RectF(CX + CW - 22 - 250, 82, 250, 34), tBackup.get(), 14, true, !running);
+        pill(g, B_SAVES, RectF(CX + CW - 22 - 250, 121, 250, 32), tSaves.get(), 13, false);
+        pill(g, B_IMPORT, RectF(CX + CW - 22 - 250, 158, 121, 32), tImport.get(), 13, false, !running);
+        pill(g, B_EXPORT, RectF(CX + CW - 22 - 121, 158, 121, 32), tExport.get(), 13, false, !running);
         text(g, tBackups.get(), RectF(CX + 22, 200, 200, 26), 17, ink()); text(g, tBackupInfo.get(), RectF(CX + 22, 224, CW - 44, 22), 13, ink2(), StringAlignmentNear, FontStyleRegular);
         if (list.empty()) text(g, tNoBackup.get(), RectF(CX, 330, CW, 40), 16, ink2(), StringAlignmentCenter, FontStyleRegular);
         for (int i = 0; i < 5 && scroll + i < (int)list.size(); i++) { auto& b = list[(size_t)(scroll + i)]; RectF r(CX + 12, 254 + i * 66.0f, CW - 24, 60); soft_box(g, r, 12, false);
@@ -649,8 +810,11 @@ static bool game_running()
 }
 static void load_art()
 {
-    art.reset(); std::error_code ec; const fs::path p = eboot.parent_path().parent_path() / L"PIC1.PNG";
+    art.reset(); game_icon.reset(); std::error_code ec;
+    const fs::path p = eboot.parent_path().parent_path() / L"PIC1.PNG";
+    const fs::path ic = eboot.parent_path().parent_path() / L"ICON0.PNG";
     if (!eboot.empty() && fs::exists(p, ec)) { auto i = std::make_unique<Image>(p.c_str()); if (i->GetLastStatus() == Ok) art = std::move(i); }
+    if (!eboot.empty() && fs::exists(ic, ec)) { auto i = std::make_unique<Image>(ic.c_str()); if (i->GetLastStatus() == Ok) game_icon = std::move(i); }
 }
 static void pick_folder()
 {
@@ -683,6 +847,42 @@ static void do_restore(int i)
     const fs::path from = list[(size_t)i].first;
     if (MessageBoxW(wnd, (std::wstring(tAsk.get()) + stamp_text(from.filename().wstring())).c_str(), L"Disgaea 3", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return;
     std::wstring t; const bool ok = restore_saves(from, t); refresh_saves(); say(ok ? tRestored.get() : tFail.get() + t);
+}
+static void do_import_zip(fs::path p = {})
+{
+    if (running) return;
+    if (p.empty()) {
+        IFileOpenDialog* d = nullptr;
+        if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&d)))) return;
+        const COMDLG_FILTERSPEC types[] = {{L"Saves ZIP (*.zip)", L"*.zip"}};
+        DWORD o = 0; d->GetOptions(&o); d->SetOptions(o | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST); d->SetTitle(tImportPick.get()); d->SetFileTypes(1, types);
+        IShellItem* it = nullptr; PWSTR w = nullptr;
+        if (SUCCEEDED(d->Show(wnd)) && SUCCEEDED(d->GetResult(&it))) { if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &w))) { p = w; CoTaskMemFree(w); } it->Release(); }
+        d->Release(); if (p.empty()) return;
+    }
+    int count = 0; std::wstring err;
+    const int r = import_saves_zip(p, wnd, count, err);
+    refresh_saves();
+    if (r == 0) say(std::wstring(tImportOk.get()) + std::to_wstring(count));
+    else if (r == 2) say(tZipBad.get());
+    else if (r == 3) say(tImportNone.get());
+    else if (r == 4) say(std::wstring(tFail.get()) + err);
+}
+static void do_export_zip()
+{
+    if (running) return;
+    if (!has_any_save(saves_dir())) { say(tNoSave.get()); return; }
+    IFileSaveDialog* d = nullptr;
+    if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&d)))) return;
+    SYSTEMTIME st; GetLocalTime(&st); wchar_t def[64];
+    swprintf(def, 64, L"disgaea3-ps3-saves-%04d%02d%02d.zip", st.wYear, st.wMonth, st.wDay);
+    const COMDLG_FILTERSPEC types[] = {{L"ZIP (*.zip)", L"*.zip"}};
+    d->SetTitle(tExportPick.get()); d->SetFileTypes(1, types); d->SetDefaultExtension(L"zip"); d->SetFileName(def);
+    fs::path dst; IShellItem* it = nullptr; PWSTR w = nullptr;
+    if (SUCCEEDED(d->Show(wnd)) && SUCCEEDED(d->GetResult(&it))) { if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &w))) { dst = w; CoTaskMemFree(w); } it->Release(); }
+    d->Release(); if (dst.empty()) return;
+    std::wstring err;
+    say(export_saves_zip(dst, err) ? tExportOk.get() : std::wstring(tFail.get()) + err);
 }
 static void open_folder(const fs::path& p) { std::error_code ec; fs::create_directories(p, ec); ShellExecuteW(wnd, L"open", p.c_str(), nullptr, nullptr, SW_SHOW); }
 static void open_shots()
@@ -720,6 +920,7 @@ static void play()
 static void go(int p);
 static void act(int id, int dir)
 {
+    if (id >= B_TR_FLT && id < B_TR_FLT + 3) { g_tr_filter = id - B_TR_FLT; g_tr_scroll = 0; filter_trophies(); repaint(); return; }
     if (id >= B_USE) { if (!running) do_restore(id - B_USE); return; }
     if (id >= B_ROW) { row_change(kOrder[id - B_ROW], dir); return; }
     if (id >= B_KEY && id < B_KEY + kKeys) { if (!running) listening = id - B_KEY; }
@@ -736,8 +937,11 @@ static void act(int id, int dir)
     case B_GET: if (update_ready()) ShellExecuteW(wnd, L"open", (kReleasePage + release.tag).c_str(), nullptr, nullptr, SW_SHOW); break;
     case B_ONSTART: if (!running) { load_options(); set_num("launcher_check", !num("launcher_check", 1)); save_options(); } break;
     case B_BANNER: go(5); return;
+    case B_TR_STRIP: go(6); return;
     case B_BACKUP: if (!running) do_backup(); break;
     case B_SAVES: open_folder(saves_dir()); break;
+    case B_IMPORT: if (!running) do_import_zip(); break;
+    case B_EXPORT: if (!running) do_export_zip(); break;
     case B_SHORTCUT: do_shortcut(); break;
     case B_FOLDER: if (!running && !prep.on) pick_folder(); break;
     case B_SHOTS: open_shots(); break;
@@ -757,7 +961,9 @@ static void go(int p)
 {
     page = p; listening = -1; news_scroll = 0;
     if (p == 5 && news_unseen() && !running) { load_options(); set_num("launcher_seen", kThisVersion); save_options(); }
-    if (p == 0 || p == 3) refresh_saves(); repaint();
+    if (p == 0 || p == 3) refresh_saves();
+    if (p == 0 || p == 6) refresh_trophies();
+    repaint();
 }
 static void move(int dx, int dy)
 {
@@ -807,6 +1013,7 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
     case WM_APP + 2: { std::unique_ptr<PrepLine> l((PrepLine*)lp); prep_event(*l); return 0; }
     case WM_APP + 1: { std::unique_ptr<Release> r((Release*)lp); release = *r; repaint(); return 0; }
     case WM_MOUSEWHEEL: if (page == 5) { news_scroll = std::clamp(news_scroll - (short)HIWORD(wp) * 60.f / WHEEL_DELTA, 0.f, news_max); repaint(); return 0; }
+        if (page == 6) { const int rows = ((int)g_tr_view.size() + 1) / 2; g_tr_scroll = std::clamp(g_tr_scroll - (short)HIWORD(wp) / WHEEL_DELTA, 0, std::max(0, rows - 5)); repaint(); return 0; }
         if (page == 3) { scroll = std::clamp(scroll - (short)HIWORD(wp) / WHEEL_DELTA, 0, std::max(0, (int)list.size() - 5)); repaint(); } return 0;
     case WM_LBUTTONDOWN: { const int h = hit(lp); if (listening >= 0) { listening = -1; repaint(); }
         if (h < 0) { ReleaseCapture(); SendMessageW(w, WM_NCLBUTTONDOWN, HTCAPTION, 0); }
@@ -819,12 +1026,12 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
         case VK_TAB: go(next_page(GetKeyState(VK_SHIFT) & 0x8000 ? -1 : 1)); break;
         case VK_RETURN: case VK_SPACE: act(hot < 0 ? B_PLAY : hot, 1); break; case VK_ESCAPE: if (page) { go(0); } else SendMessageW(w, WM_CLOSE, 0, 0); break; } return 0;
     case WM_TIMER:
-        if (wp == 1) { const bool r = game_running(); if (r != running) { running = r; if (!r) { load_options(); refresh_saves(); ShowWindow(w, SW_RESTORE); SetForegroundWindow(w); } repaint(); }
+        if (wp == 1) { const bool r = game_running(); if (r != running) { running = r; if (!r) { load_options(); refresh_saves(); refresh_trophies(); ShowWindow(w, SW_RESTORE); SetForegroundWindow(w); } repaint(); }
             if (prep.on) repaint();
             if (status_until && GetTickCount64() > status_until) { status_until = 0; repaint(); } }
         else poll_pad();
         return 0;
-    case WM_DROPFILES: { wchar_t f[1024] = L""; DragQueryFileW((HDROP)wp, 0, f, 1024); DragFinish((HDROP)wp); if (is_pack(f)) { if (game_built()) make_pack(f); } else if (need_prepare() && !prep.on && !use_file(f)) say(tNoFile.get()); repaint(); return 0; }
+    case WM_DROPFILES: { wchar_t f[1024] = L""; DragQueryFileW((HDROP)wp, 0, f, 1024); DragFinish((HDROP)wp); if (is_pack(f)) { if (game_built()) make_pack(f); } else if (!_wcsicmp(fs::path(f).extension().c_str(), L".zip") && zip_has_savedata(f)) { do_import_zip(f); } else if (need_prepare() && !prep.on && !use_file(f)) say(tNoFile.get()); repaint(); return 0; }
     case WM_CLOSE: if (prep.on && MessageBoxW(w, tPrepQuit.get(), L"Disgaea 3", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return 0; DestroyWindow(w); return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
     }
@@ -839,7 +1046,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
     wchar_t me[MAX_PATH * 2] = L""; GetModuleFileNameW(nullptr, me, MAX_PATH * 2); home = fs::path(me).parent_path();
     load_paths(); if (need_prepare() && eboot.empty()) find_iso(); d3_write_defaults(data_dir / L"settings.ini"); load_options();
     lang = num("launcher_lang", EN); if (lang < 0 || lang > 3) lang = EN;
-    light = num("launcher_light", 0) != 0; load_art(); running = game_running(); refresh_saves();
+    light = num("launcher_light", 0) != 0; load_art(); running = game_running(); refresh_saves(); refresh_trophies();
     HDC dc = GetDC(nullptr); S = GetDeviceCaps(dc, LOGPIXELSX) / 96.0; ReleaseDC(nullptr, dc);
     const int sw = GetSystemMetrics(SM_CXSCREEN), sh = GetSystemMetrics(SM_CYSCREEN); if (sh >= 1400 && S < 1.5) S = 1.5;
     S = std::min({S, sw * 0.95 / W, sh * 0.9 / H});

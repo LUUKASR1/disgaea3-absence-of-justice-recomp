@@ -63,7 +63,7 @@ constexpr int kShotKey = 14, kTurboKey = 15;
 constexpr int kRows = 11;
 constexpr int kMaxHits = 64;
 constexpr int A_KEY0 = 200;
-enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_INTERP, A_PAUSE, A_MOUSE, A_CAM, A_PACK, A_FPSPOS, A_FINGER, A_MOVIE, A_ORIGINAL, A_QUIT, A_TAB0 = 100 };
+enum Act { A_NONE = -1, A_MODE, A_WINSIZE, A_VSYNC, A_LANG, A_API, A_RESET, A_CLOSE, A_KEYS_RESET, A_FPS, A_SHARPEN, A_SCAN, A_MASK, A_VIGNETTE, A_VIVID, A_AA, A_OUTRES, A_SCALE, A_UPSCALER, A_RESTART, A_TEXDUMP, A_HD, A_HDR, A_SPEED, A_ICONS, A_WIDE, A_INTERP, A_PAUSE, A_MOUSE, A_CAM, A_CAM_KEEP, A_PACK, A_FPSPOS, A_FINGER, A_MOVIE, A_ORIGINAL, A_QUIT, A_TAB0 = 100 };
 enum { P_GAME, P_VIDEO, P_FILTERS, P_CONTROLS, P_KEYS, P_TROPHIES, P_CHEATS, P_CHARS, kTabCount };
 constexpr int kTabs = kTabCount;
 /* Cheats / characters tab actions (>= 300 so they never clash with the key-listening range 200..214). */
@@ -101,6 +101,8 @@ struct Config {
     unsigned pack = 1; // redrawn sprites of a texture pack, when there is one
     unsigned mouse = 1; // the mouse plays the game
     unsigned cam = 2, camdead = 24; // turning the camera by dragging: 0 off, 1 low, 2 medium, 3 high; counts of the mouse that are still a click
+    unsigned cam_keep = 0; // battle camera: 0 game default, 1 keep zoom, 2 zoom and angle
+    int cam_dist = 0, cam_incl = 0, cam_giro = 0, cam_nivel = 0;
     unsigned icons = 0; // button icons: 0 follows what is in the hands, 1 PlayStation, 2 Xbox, 3 keyboard
     unsigned hd = 2; // sprites and textures: 0 original, 1 HD, 2 pixel perfect
     unsigned outline = 0; // black outline around the world sprites: 0 off .. 3 thick
@@ -144,7 +146,7 @@ static std::wstring W(const std::string& utf8)
 
 static bool is_known_key(const std::string& key)
 {
-    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "mouse" || key == "camsens" || key == "camdead" || key == "spritepack" || key == "wide" || key == "interp" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "menu_tab" || key == "fpspos" || key == "menufinger" || key == "movie" || key == "sharpen" ||
+    if (key == "fullscreen" || key == "vsync" || key == "width" || key == "height" || key == "lang" || key == "showfps" || key == "texdump" || key == "outline" || key == "hd" || key == "icons" || key == "mouse" || key == "camsens" || key == "camdead" || key == "cam_keep" || key == "cam_dist" || key == "cam_incl" || key == "cam_giro" || key == "cam_nivel" || key == "spritepack" || key == "wide" || key == "interp" || key == "hdr" || key == "pause_focus" || key == "trophy_lock" || key == "menu_page" || key == "menu_tab" || key == "fpspos" || key == "menufinger" || key == "movie" || key == "sharpen" ||
         key == "scanlines" || key == "crtmask" || key == "vignette" || key == "vivid" || key == "aa" || key == "d3_out" || key == "d3_scale" ||
         key == "d3_fsr")
         return true;
@@ -186,6 +188,11 @@ static void load_config()
             else if (key == "mouse" && value >= 0 && value <= 1) cfg.mouse = (unsigned)value;
             else if (key == "camsens" && value >= 0 && value <= 3) cfg.cam = (unsigned)value;
             else if (key == "camdead" && value >= 1 && value <= 400) cfg.camdead = (unsigned)value;
+            else if (key == "cam_keep" && value >= 0 && value <= 2) cfg.cam_keep = (unsigned)value;
+            else if (key == "cam_dist") cfg.cam_dist = (int)value;
+            else if (key == "cam_incl") cfg.cam_incl = (int)value;
+            else if (key == "cam_giro") cfg.cam_giro = (int)value;
+            else if (key == "cam_nivel") cfg.cam_nivel = (int)value;
             else if (key == "icons" && value >= 0 && value <= 3) cfg.icons = (unsigned)value;
             else if (key == "hd" && value >= 0 && value <= 2) cfg.hd = (unsigned)value;
             else if (key == "outline" && value >= 0 && value <= 3) cfg.outline = (unsigned)value;
@@ -233,6 +240,7 @@ static void save_config()
     text += "texdump=" + std::to_string(cfg.texdump ? 1 : 0) + "\n";
     text += "spritepack=" + std::to_string(cfg.pack) + "\n";
     text += "mouse=" + std::to_string(cfg.mouse) + "\ncamsens=" + std::to_string(cfg.cam) + "\ncamdead=" + std::to_string(cfg.camdead) + "\n";
+    text += "cam_keep=" + std::to_string(cfg.cam_keep) + "\ncam_dist=" + std::to_string(cfg.cam_dist) + "\ncam_incl=" + std::to_string(cfg.cam_incl) + "\ncam_giro=" + std::to_string(cfg.cam_giro) + "\ncam_nivel=" + std::to_string(cfg.cam_nivel) + "\n";
     text += "icons=" + std::to_string(cfg.icons) + "\n";
     text += "hd=" + std::to_string(cfg.hd) + "\n";
     text += "interp=" + std::to_string(cfg.interp) + "\n";
@@ -800,6 +808,7 @@ static void activate(int act, int dir)
     case A_PACK: cfg.pack ^= 1u; d3_pack_set((int)cfg.pack); break;
     case A_MOUSE: set_mouse(!cfg.mouse); break;
     case A_CAM: cfg.cam = (cfg.cam + 4u + (unsigned)dir) % 4u; break;
+    case A_CAM_KEEP: cfg.cam_keep = (cfg.cam_keep + 3u + (unsigned)dir) % 3u; break;
     case A_ICONS: cfg.icons = (cfg.icons + 4 + (unsigned)dir) % 4; apply_icons(); break;
     case A_SPEED: speed_pick = (speed_pick + 4 + dir) % 4; apply_speed(); break;
     case A_HD: cfg.hd = (cfg.hd + 3 + (unsigned)dir) % 3; apply_post(); break;
@@ -986,6 +995,8 @@ static void layout_rows(Row* rows, std::string& hint)
         rows[1] = Row{A_FINGER, L("Mouse esconde o dedo dos menus", "Mouse hides the menu finger"), on_off[cfg.finger ? 1 : 0], cfg.mouse != 0, false};
         rows[2] = Row{A_CAM, L("Arrastar gira a câmera", "Drag turns the camera"), std::string("« ") + v[cfg.cam] + " »", cfg.mouse != 0, false};
         rows[3] = Row{A_ICONS, L("Ícones dos botões", "Button icons"), icons[cfg.icons], true, false};
+        const std::string keep[3] = {std::string("« ") + L("Do jogo", "Game default") + " »", std::string("« ") + L("Manter zoom", "Keep zoom") + " »", std::string("« ") + L("Zoom e giro", "Zoom and angle") + " »"};
+        rows[4] = Row{A_CAM_KEEP, L("Câmera na batalha", "Battle camera"), keep[cfg.cam_keep], true, false};
         hint = L("Botão esquerdo confirma, direito volta, roda percorre as listas. No mapa, clique para andar; arraste com o botão direito ou do meio para girar a câmera, e para cima ou para baixo para o zoom.\nO automático mostra as teclas com teclado e mouse, e os botões do controle quando ele é usado.",
                  "Left button confirms, right goes back, the wheel runs through lists. On the map, click to walk; drag with the right or middle button to turn the camera, up or down to zoom.\nAutomatic shows keys with the keyboard and mouse, and the controller's buttons when it is used.");
     }
@@ -1412,7 +1423,11 @@ static void paint_dialog(HDC dc, int W_, int H_)
     sheet(g, dlg_back, POINT{wr.left, wr.top}, W_, H_, s, 22);
     ndhits = 0;
     auto add_hit = [&](int act, RectF r) { if (ndhits < kDlgRows + 4) dhits[ndhits++] = Hit{act, RECT{(LONG)r.X, (LONG)r.Y, (LONG)(r.X + r.Width), (LONG)(r.Y + r.Height)}}; };
-    text(g, W(dlg_tr(sn.title)), RectF(35 * s, 0, W_ - 70 * s, (float)d.head_h + 6 * s), 27 * s, kWhite, StringAlignmentCenter);
+    text(g, W(dlg_tr(sn.title)), RectF(35 * s, 0, W_ - 70 * s, (float)d.head_h + 2 * s), 26 * s, kAccent, StringAlignmentCenter);
+    { LinearGradientBrush div(PointF(42 * s, 0), PointF((float)W_ - 42 * s, 0), Color(0, 217, 166, 72), Color(0, 200, 50, 70));
+      Color cols[4] = {Color(0, 217, 166, 72), Color(225, 240, 195, 94), Color(210, 200, 50, 70), Color(0, 200, 50, 70)};
+      REAL pos[4] = {0.f, 0.35f, 0.7f, 1.f}; div.SetInterpolationColors(cols, pos, 4);
+      Pen dp(&div, std::max(1.2f, 1.8f * s)); g.DrawLine(&dp, 42 * s, (float)d.head_h - 4 * s, (float)W_ - 42 * s, (float)d.head_h - 4 * s); }
     float y = d.head_h + 14 * s;
     if (!d.msg.empty()) { text(g, d.msg, RectF(35 * s, y, W_ - 60 * s, (float)d.msg_h + 10 * s), 20 * s, kWhite, StringAlignmentNear, false, true); y += d.msg_h; }
     if (d.list) {
@@ -1420,21 +1435,22 @@ static void paint_dialog(HDC dc, int W_, int H_)
         for (int i = 0; i < d.rows; i++) {
             const int idx = dlg_top + i; const RectF r(18 * s, y + d.rowh * i + 2 * s, W_ - 36 * s, d.rowh - 5 * s);
             add_hit(D_ROW + i, r);
-            if (idx == sn.selected) active(g, r, s); else if (dlg_hover == D_ROW + i) highlight(g, r, s);
+            if (idx == sn.selected) active(g, r, s); else if (dlg_hover == D_ROW + i) highlight(g, r, s); else { round(g, r, 10 * s, Color(90, 22, 26, 38), Color(75, 14, 17, 26)); edge(g, r, 10 * s, Color(75, 62, 69, 84), Color(55, 62, 69, 84), s); }
             text(g, W(dlg_tr(sn.items[idx].label)), RectF(r.X + 16 * s, r.Y, r.Width - 28 * s, r.Height), 18 * s, idx == sn.selected ? kWhite : kSoft);
         }
         if (sn.count > kDlgRows) text(g, std::to_wstring(sn.selected + 1) + L" / " + std::to_wstring(sn.count), RectF(0, y + d.rowh * d.rows, W_ - 28 * s, 18 * s), 13 * s, kSoft, StringAlignmentFar, false);
         y += d.rowh * d.rows + 16 * s;
     }
     if (d.progress) for (int i = 0; i < std::max(1, sn.progress_count); i++) {
-        const RectF r(40 * s, y + 8 * s, W_ - 80 * s, 12 * s); round(g, r, 6 * s, Color(60, 255, 255, 255), Color(30, 255, 255, 255));
-        const float w = r.Width * std::min(100u, sn.progress[i]) / 100; if (w > 12 * s) round(g, RectF(r.X, r.Y, w, r.Height), 6 * s, Color(255, 255, 104, 176), Color(255, 178, 74, 240));
+        const RectF r(40 * s, y + 8 * s, W_ - 80 * s, 12 * s); round(g, r, 6 * s, Color(140, 20, 24, 34), Color(120, 14, 16, 24));
+        edge(g, r, 6 * s, Color(120, 62, 69, 84), Color(90, 62, 69, 84), s);
+        const float w = r.Width * std::min(100u, sn.progress[i]) / 100; if (w > 12 * s) round(g, RectF(r.X, r.Y, w, r.Height), 6 * s, Color(255, 217, 166, 72), Color(255, 184, 42, 62));
         y += 40 * s;
     }
     auto button = [&](int act, const char* label, float x, float bw, bool selected) {
         const RectF r(x, y + 6 * s, bw, 44 * s); add_hit(act, r);
-        if (selected || dlg_hover == act) active(g, r, s); else { round(g, r, 11 * s, Color(50, 255, 255, 255), Color(26, 255, 255, 255)); edge(g, r, 11 * s, Color(80, 255, 255, 255), Color(24, 255, 255, 255), s); }
-        text(g, W(label), r, 18 * s, kWhite, StringAlignmentCenter);
+        if (selected || dlg_hover == act) active(g, r, s); else { round(g, r, 11 * s, Color(145, 26, 30, 42), Color(130, 16, 19, 28)); edge(g, r, 11 * s, Color(120, 62, 69, 84), Color(90, 62, 69, 84), s); }
+        text(g, W(label), r, 18 * s, selected || dlg_hover == act ? kWhite : kSoft, StringAlignmentCenter);
     };
     if (d.yesno) {
         const float bw = 170 * s, gap = 24 * s, bx = (W_ - bw * 2 - gap) / 2;
@@ -1666,7 +1682,7 @@ static void pad_menu_poll()
     if (buttons || stick) use_device(D_PAD);
     if (combo) {
         if (dlg && IsWindowVisible(dlg)) return;   // a save/load dialog owns the pad
-        if (is_open) close_panel(); else open_panel();
+        if (is_open) close_panel(); else if (d3_nativas_aba() >= 0) d3_nativas_voltar(); else if (!d3_nativas_tem()) open_panel();
         return;
     }
     if (!is_open || listening >= 0) return;
@@ -1773,20 +1789,22 @@ static LRESULT CALLBACK toast_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         if (d2glass::start()) {
             using namespace d2glass;
             Bitmap card(cw, ch, PixelFormat32bppRGB); Graphics g(&card); g.SetSmoothingMode(SmoothingModeAntiAlias); g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
-            const float z = (float)s; LinearGradientBrush back(PointF(0, 0), PointF((float)cw, (float)ch), Color(255, 62, 46, 104), Color(255, 20, 18, 46)); g.FillRectangle(&back, 0, 0, cw, ch);
-            LinearGradientBrush sh(PointF(0, 0), PointF(0, ch * 0.5f), Color(50, 255, 255, 255), Color(0, 255, 255, 255)); g.FillRectangle(&sh, 0.f, 0.f, (float)cw, ch * 0.5f);
-            Pen line(Color(130, 255, 255, 255), std::max(1.f, z)); g.DrawRectangle(&line, 0.5f, 0.5f, cw - 1.5f, ch - 1.5f);
+            const float z = (float)s; LinearGradientBrush back(PointF(0, 0), PointF((float)cw, (float)ch), Color(255, 20, 24, 34), Color(255, 10, 12, 18)); g.FillRectangle(&back, 0, 0, cw, ch);
+            LinearGradientBrush sh(PointF(0, 0), PointF(0, ch * 0.45f), Color(24, 240, 228, 204), Color(0, 240, 228, 204)); g.FillRectangle(&sh, 0.f, 0.f, (float)cw, ch * 0.45f);
+            LinearGradientBrush edgeBr(PointF(0, 0), PointF(0, (float)ch), Color(235, 217, 166, 72), Color(165, 200, 50, 70));
+            Pen line(&edgeBr, std::max(1.2f, 1.4f * z)); g.DrawRectangle(&line, 0.6f, 0.6f, cw - 1.6f, ch - 1.6f);
             Bitmap* art = trophy ? trofeu_bitmap(toast_cur.trophy, (int)(56 * z)) : nullptr;
             if (art) g.DrawImage(art, (INT)(8 * z), (INT)(8 * z), (INT)art->GetWidth(), (INT)art->GetHeight());
             else {
             const RectF dot(bw * 0.24f, ch * 0.24f, ch * 0.52f, ch * 0.52f);
-            LinearGradientBrush ac(PointF(0, dot.Y), PointF(0, dot.Y + dot.Height), toast_cur.kind == 2 ? Color(255, 130, 124, 156) : Color(255, 255, 104, 176), toast_cur.kind == 2 ? Color(255, 84, 80, 110) : Color(255, 150, 70, 236)); g.FillEllipse(&ac, dot);
+            LinearGradientBrush ac(PointF(0, dot.Y), PointF(0, dot.Y + dot.Height), toast_cur.kind == 2 ? Color(255, 92, 98, 114) : Color(255, 200, 50, 70), toast_cur.kind == 2 ? Color(255, 58, 62, 74) : Color(255, 124, 24, 40)); g.FillEllipse(&ac, dot);
+            Pen dr(toast_cur.kind == 2 ? Color(180, 140, 148, 166) : Color(230, 240, 195, 94), std::max(1.f, 1.2f * z)); g.DrawEllipse(&dr, dot);
             Pen w(kWhite, 2 * z); const float mx = dot.X + dot.Width / 2, my = dot.Y + dot.Height / 2;
             if (toast_cur.kind == 2) { g.DrawLine(&w, mx - 5 * z, my - 5 * z, mx + 5 * z, my + 5 * z); g.DrawLine(&w, mx + 5 * z, my - 5 * z, mx - 5 * z, my + 5 * z); }
             else { PointF c[3] = {{mx - 6 * z, my}, {mx - 1.5f * z, my + 5 * z}, {mx + 6.5f * z, my - 5 * z}}; g.DrawLines(&w, c, 3); }
             }
             const float up = trophy ? 8 * z : 0;
-            text(g, W(toast_cur.title), RectF((float)bw, 7 * z + up, cw - bw - 8 * z, 22 * z), 15 * z, kWhite); text(g, W(toast_cur.text), RectF((float)bw, 28 * z + up, cw - bw - 8 * z, 18 * z), 11.5f * z, kSoft, StringAlignmentNear, false);
+            text(g, W(toast_cur.title), RectF((float)bw, 7 * z + up, cw - bw - 8 * z, 22 * z), 15 * z, kAccent); text(g, W(toast_cur.text), RectF((float)bw, 28 * z + up, cw - bw - 8 * z, 18 * z), 11.5f * z, kSoft, StringAlignmentNear, false);
             Graphics o(dc); o.DrawImage(&card, 0, 0);
         }
         EndPaint(h, &ps);
@@ -1965,7 +1983,7 @@ static LRESULT CALLBACK game_hook(HWND h, UINT m, WPARAM w, LPARAM l)
         if (w == VK_F1 || w == VK_ESCAPE) {              /* the SDK window would close the game with Esc: that is Alt+F4, or Quit in the menu */
             if (l & (1 << 30)) return 0;
             if (dlg && IsWindowVisible(dlg)) { if (w == VK_ESCAPE) dlg_activate(D_BACK, -1); return 0; }
-            use_device(D_KEYS); if (is_open) close_panel(); else if (d3_nativas_aba() >= 0) d3_nativas_voltar(); else open_panel();
+            use_device(D_KEYS); if (is_open) close_panel(); else if (d3_nativas_aba() >= 0) d3_nativas_voltar(); else if (!d3_nativas_tem()) open_panel();
             return 0;
         }
         if (w == VK_F11) { set_fullscreen(!cfg.fullscreen); save_config(); return 0; }
@@ -2071,3 +2089,27 @@ extern "C" void d3_mouse_art(const unsigned char* p, unsigned pitch, int w, int 
     if (d2opt::pointer_over_game() && !d2opt::is_open && GetCursor()) SetCursor(d2opt::pointer());
 }
 int d3_menu_english() { return (int)d2opt::cfg.lang; }
+static std::atomic<int> d3_cam_d{0}, d3_cam_i{0}, d3_cam_g{0}, d3_cam_n{0};
+static std::atomic<bool> d3_cam_loaded{false};
+extern "C" int d3_cam_keep_mode(void) { return (int)d2opt::cfg.cam_keep; }
+extern "C" void d3_cam_saved_get(int* dist, int* incl, int* giro, int* nivel)
+{
+    if (!d3_cam_loaded.exchange(true)) {
+        d3_cam_d = d2opt::cfg.cam_dist; d3_cam_i = d2opt::cfg.cam_incl;
+        d3_cam_g = d2opt::cfg.cam_giro; d3_cam_n = d2opt::cfg.cam_nivel;
+    }
+    if (dist) *dist = d3_cam_d.load(); if (incl) *incl = d3_cam_i.load();
+    if (giro) *giro = d3_cam_g.load(); if (nivel) *nivel = d3_cam_n.load();
+}
+extern "C" void d3_cam_saved_set(int dist, int incl, int giro, int nivel)
+{
+    d3_cam_loaded = true;
+    d3_cam_d = dist; d3_cam_i = incl; d3_cam_g = giro; d3_cam_n = nivel;
+}
+extern "C" void d3_cam_flush(void)
+{
+    if (!d3_cam_loaded.load() || d2opt::is_open) return;
+    d2opt::cfg.cam_dist = d3_cam_d.load(); d2opt::cfg.cam_incl = d3_cam_i.load();
+    d2opt::cfg.cam_giro = d3_cam_g.load(); d2opt::cfg.cam_nivel = d3_cam_n.load();
+    d2opt::save_config();
+}

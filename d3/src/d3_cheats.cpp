@@ -19,6 +19,7 @@ extern "C" uint64_t ppu_guest_call_ct(uint32_t, uint32_t, uint64_t, uint64_t, ui
 extern "C" int32_t cellSysutilCheckCallback(void);
 
 int d3_menu_english();   /* d2_d3d12_options.inc */
+void d3_camera_frame(void);   /* d3_camera.cpp */
 
 namespace {
 constexpr uint32_t ROOT = D3_ROOT, FIELD = D3_FIELD;
@@ -95,7 +96,7 @@ void tick(ppu_context* ctx)
     }
 }
 void check_callback(ppu_context* ctx) {
-    d3_sound_install(); tick(ctx); ctx->gpr[3] = (uint64_t)(int64_t)cellSysutilCheckCallback(); }
+    d3_sound_install(); tick(ctx); d3_camera_frame(); ctx->gpr[3] = (uint64_t)(int64_t)cellSysutilCheckCallback(); }
 }
 
 /* Chamado no comeco da rotina que sobe de nivel (func_000796F0), logo depois de o jogo somar a EXP ganha. */

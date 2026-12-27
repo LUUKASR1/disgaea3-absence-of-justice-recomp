@@ -42,6 +42,28 @@
 
 **Você precisa de:** sua cópia europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), em ISO já decifrada ou pasta, mais os arquivos decifrados `EBOOT.elf` e `NisGraphics.spu.elf` ao lado da ISO ou em `PS3_GAME\USRDIR` (eles não existem dentro da ISO; o projeto não decifra nada nem fornece chaves), Windows de 64 bits, placa com DirectX 12, internet para baixar cerca de 300 MB e 5 GB livres (8 GB com a ISO). A preparação acontece uma vez e continua de onde parou se for interrompida. Nas próximas versões, só o que mudou é compilado.
 
+### 🆕 Novo na 1.8.0
+
+🎨 **Visual gótico estilo Disgaea D2.** Launcher redesenhado (obsidiana, prata, ouro e carmesim), com `ICON0.PNG`, selo de edição (`EU • v3.00`), faixa de troféus na Home e **aba Troféus** completa (`0 / 51`, filtros e grade em 2 colunas). Os diálogos in-game de **Salvar / Carregar**, avisos e barras de progresso também herdaram o mesmo tema.
+
+<p align="center"><img alt="Launcher antes e depois" src="docs/images/1.8.0/compare-launcher.gif" width="760"><br><sub>Comparação animada · <a href="https://luukasr1.github.io/disgaea3-absence-of-justice-recomp/compare.html">Abrir slider interativo (mouse e toque) →</a></sub></p>
+
+| Antes | Depois (1.8.0) |
+|:---:|:---:|
+| <img src="docs/images/1.8.0/launcher-before.jpg" width="420"><br><sub>Visual antigo rosa/roxo</sub> | <img src="docs/images/1.8.0/launcher-after.jpg" width="420"><br><sub>Tema D2 + faixa de troféus + `ICON0.PNG`</sub> |
+
+<p align="center"><img alt="Carregar Jogo antes e depois" src="docs/images/1.8.0/compare-load.gif" width="760"></p>
+
+| Antes (diálogo rosa) | Depois (1.8.0) |
+|:---:|:---:|
+| <img src="docs/images/1.8.0/load-before.jpg" width="420"> | <img src="docs/images/1.8.0/load-after.jpg" width="420"> |
+
+<p align="center"><img alt="Logo da tela inicial antes e depois" src="docs/images/1.8.0/compare-title.gif" width="760"></p>
+
+- 🎥 **Câmera na batalha:** em **Opções > Controles > Câmera na batalha**, escolha `Do jogo`, `Manter zoom` ou `Zoom e giro`.
+- 💾 **Importar / Exportar Saves (`.zip`):** na aba `Saves` (ou arrastando o `.zip`), com subpastas, filtro `__MACOSX/`, backup automático e opção **Mesclar / Substituir**.
+- ⚙️ **Menu nativo unificado:** na europeia 3.00 o overlay F1 antigo foi removido e o card de troféus ganhou moldura D2.
+
 ### 🆕 Novo na 1.7
 
 ⚙️ **Opções dentro do jogo.** As opções do port agora são telas do próprio jogo, com as janelas, a letra e a mãozinha dele. Abra "Opções" no título ou no menu e troque de página com L1 e R1: Jogo, Vídeo, Filtros, Controles, Teclas, Troféus, Cheats e Personagens.
@@ -158,6 +180,20 @@ Irmão do [port do Disgaea D2](https://github.com/LUUKASR1/disgaea-d2-recomp-win
 4. The button becomes **PLAY**.
 
 **You need:** your own European (BLES00452 1.00) or American (BLUS30181 1.00) copy, as an already decrypted ISO or a folder, plus the decrypted files `EBOOT.elf` and `NisGraphics.spu.elf` next to the ISO or in `PS3_GAME\USRDIR` (they do not exist inside the ISO; the project decrypts nothing and does not provide keys), 64-bit Windows, a DirectX 12 graphics card, internet for a download of about 300 MB, and 5 GB of free space (8 GB with the ISO). Preparing happens once and resumes if interrupted. Later versions compile only what changed. You can also [build it by hand](docs/COMPILAR.md#english).
+
+**New in 1.8.0**
+
+🎨 **Disgaea D2 gothic theme.** Redesigned Windows launcher (obsidian, silver, gold and crimson) with `ICON0.PNG`, edition badge, Home trophy strip and a full **Trophies tab** (0/51, filters and 2-column grid). In-game **Save / Load** dialogs, toasts and progress bars now share the exact same theme.
+
+<p align="center"><img alt="Launcher Before vs After" src="docs/images/1.8.0/compare-launcher.gif" width="760"><br><sub>Auto-playing wipe comparison · <a href="https://luukasr1.github.io/disgaea3-absence-of-justice-recomp/compare.html">Open interactive draggable slider →</a></sub></p>
+
+<p align="center"><img alt="Save/Load Dialog Before vs After" src="docs/images/1.8.0/compare-load.gif" width="760"></p>
+
+<p align="center"><img alt="Title Screen Logo Before vs After" src="docs/images/1.8.0/compare-title.gif" width="760"></p>
+
+- 🎥 **Battle camera:** choose `Game default`, `Keep zoom` or `Zoom and angle` in **Settings > Controls > Battle camera**.
+- 💾 **Import / Export Saves (`.zip`):** nested subfolders, `__MACOSX/` filter, automatic backup, **Merge / Replace** dialog and drag-and-drop.
+- ⚙️ **Unified native options:** legacy F1 overlay removed on European 3.00, plus a D2-styled trophy preview card.
 
 **New in 1.7**
 

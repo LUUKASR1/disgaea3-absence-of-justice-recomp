@@ -76,17 +76,20 @@ static void sheet(Graphics& g, const Backdrop& bd, POINT win, int w, int h, floa
     g.SetSmoothingMode(SmoothingModeAntiAlias); g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit); g.SetPixelOffsetMode(PixelOffsetModeHalf);
     const float ox = (float)(bd.origin.x - win.x), oy = (float)(bd.origin.y - win.y); const RectF all(0, 0, (float)w, (float)h);
     if (bd.sharp) g.DrawImage(bd.sharp.get(), RectF(ox, oy, (float)bd.shown.cx, (float)bd.shown.cy), 0, 0, (float)bd.sharp->GetWidth(), (float)bd.sharp->GetHeight(), UnitPixel);
-    else g.Clear(Color(255, 14, 10, 28));
+    else g.Clear(Color(255, 10, 12, 18));
     GraphicsPath p; shape(p, all, radius * s);
     if (bd.sharp && bd.blur) {
         g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
         TextureBrush t(bd.blur.get(), WrapModeClamp); const float k = (float)bd.shown.cx / bd.blur->GetWidth(), v = (float)bd.shown.cy / bd.blur->GetHeight();
         Matrix m(k, 0, 0, v, ox, oy); t.SetTransform(&m); g.FillPath(&t, &p);
     }
-    LinearGradientBrush tint(PointF(0, -1), PointF(0, (float)h + 1), Color(120, 46, 34, 84), Color(172, 10, 10, 30)); g.FillPath(&tint, &p);
-    { Region keep; g.GetClip(&keep); g.SetClip(&p, CombineModeIntersect);                   /* light falling on the upper part */
-      LinearGradientBrush sh(PointF(0, 0), PointF(0, h * 0.42f + 1), Color(46, 255, 255, 255), Color(0, 255, 255, 255)); g.FillRectangle(&sh, 0.f, 0.f, (float)w, h * 0.42f); g.SetClip(&keep); }
-    edge(g, all, radius * s, Color(170, 255, 255, 255), Color(46, 255, 255, 255), std::max(1.f, 1.3f * s));
+    LinearGradientBrush tint(PointF(0, -1), PointF(0, (float)h + 1), Color(206, 16, 20, 30), Color(232, 10, 12, 18)); g.FillPath(&tint, &p);
+    { Region keep; g.GetClip(&keep); g.SetClip(&p, CombineModeIntersect);                   /* subtle sheen on upper obsidian edge */
+      LinearGradientBrush sh(PointF(0, 0), PointF(0, h * 0.36f + 1), Color(24, 240, 228, 204), Color(0, 240, 228, 204)); g.FillRectangle(&sh, 0.f, 0.f, (float)w, h * 0.36f); g.SetClip(&keep); }
+    edge(g, all, radius * s, Color(235, 217, 166, 72), Color(135, 200, 50, 70), std::max(1.2f, 1.5f * s));
+    { SolidBrush dm(Color(220, 217, 166, 72)); const float d = 2.6f * s, ins = 11.f * s;
+      const PointF pts[4] = {{ins, ins}, {w - ins, ins}, {ins, h - ins}, {w - ins, h - ins}};
+      for (auto& pt : pts) { PointF q[4] = {{pt.X, pt.Y - d}, {pt.X + d, pt.Y}, {pt.X, pt.Y + d}, {pt.X - d, pt.Y}}; g.FillPolygon(&dm, q, 4); } }
 }
 
 static void text(Graphics& g, const std::wstring& t, RectF r, float px, Color c, StringAlignment al = StringAlignmentNear, bool bold = true, bool wrap = false)
@@ -114,11 +117,11 @@ static void chevron(Graphics& g, float x, float y, float s, int dir, Color c)
 static void toggle(Graphics& g, float right, float cy, float s, bool on, bool enabled)
 {
     const RectF r(right - 46 * s, cy - 12 * s, 46 * s, 24 * s); const BYTE a = enabled ? 255 : 90;
-    if (on) round(g, r, 12 * s, Color(a, 255, 104, 176), Color(a, 178, 74, 240)); else round(g, r, 12 * s, Color(70, 255, 255, 255), Color(40, 255, 255, 255));
-    edge(g, r, 12 * s, Color(90, 255, 255, 255), Color(40, 255, 255, 255), s);
-    SolidBrush k(Color(a, 255, 255, 255)); g.FillEllipse(&k, (on ? r.X + r.Width - 21 * s : r.X + 3 * s), cy - 9 * s, 18 * s, 18 * s);
+    if (on) round(g, r, 12 * s, Color(a, 200, 50, 70), Color(a, 124, 24, 40)); else round(g, r, 12 * s, Color(110, 26, 30, 42), Color(90, 16, 19, 28));
+    edge(g, r, 12 * s, on ? Color(a, 217, 166, 72) : Color(110, 62, 69, 84), on ? Color(a, 160, 40, 58) : Color(70, 62, 69, 84), s);
+    SolidBrush k(Color(a, 242, 238, 228)); g.FillEllipse(&k, (on ? r.X + r.Width - 21 * s : r.X + 3 * s), cy - 9 * s, 18 * s, 18 * s);
 }
-const Color kWhite(255, 255, 255, 255), kSoft(255, 214, 208, 232), kDim(255, 150, 144, 172), kAccent(255, 255, 178, 214);
-static void highlight(Graphics& g, RectF r, float s) { round(g, r, 11 * s, Color(74, 255, 255, 255), Color(40, 255, 255, 255)); edge(g, r, 11 * s, Color(120, 255, 255, 255), Color(30, 255, 255, 255), s); }
-static void active(Graphics& g, RectF r, float s) { round(g, r, 11 * s, Color(225, 255, 104, 176), Color(205, 150, 70, 236)); edge(g, r, 11 * s, Color(170, 255, 255, 255), Color(50, 255, 255, 255), s); }
+const Color kWhite(255, 242, 238, 228), kSoft(255, 181, 189, 203), kDim(255, 126, 134, 150), kAccent(255, 240, 195, 94);
+static void highlight(Graphics& g, RectF r, float s) { round(g, r, 11 * s, Color(175, 42, 48, 66), Color(165, 24, 28, 38)); edge(g, r, 11 * s, Color(195, 217, 166, 72), Color(95, 200, 50, 70), s); }
+static void active(Graphics& g, RectF r, float s) { round(g, r, 11 * s, Color(238, 184, 42, 62), Color(228, 108, 20, 34)); edge(g, r, 11 * s, Color(235, 240, 195, 94), Color(165, 200, 50, 70), std::max(1.f, 1.3f * s)); }
 } // namespace d2glass

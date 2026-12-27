@@ -22,7 +22,7 @@ static const T4
     tVer100{{L"Voltar para a versão 1.00", L"Go back to version 1.00", L"バージョン1.00に戻す", L"Volver a la versión 1.00"}},
     tHd{{L"Retratos e interface em HD", L"HD portraits and interface", L"HDの顔グラフィックとUI", L"Retratos e interfaz en HD"}},
     tHdAdd{{L"Opcional: criar neste PC, a partir do disco", L"Optional: made on this PC, from your disc", L"任意：ディスクからこのPCで作成", L"Opcional: se crean en este PC, desde tu disco"}},
-    tHdDone{{L"Prontos. Troque em F1 > Vídeo", L"Ready. Switch in F1 > Video", L"準備済み（F1 > ビデオで切替）", L"Listos. Cambia en F1 > Vídeo"}},
+    tHdDone{{L"Prontos. Troque em Opções > Vídeo", L"Ready. Switch in Options > Video", L"準備済み（オプション > 映像で切替）", L"Listos. Cambia en Opciones > Vídeo"}},
     tHdWant{{L"Incluir imagens em HD (opcional)", L"Include HD pictures (optional)", L"HD画像も作成する（任意）", L"Incluir imágenes en HD (opcional)"}},
     tHdCost{{L"Mais 45 MB e alguns minutos. Pede placa com Vulkan", L"45 MB more and a few minutes. Needs a Vulkan GPU", L"追加45MBと数分。Vulkan対応GPUが必要", L"45 MB más y unos minutos. Requiere GPU con Vulkan"}},
     tHdFail{{L"Não deu para criar as imagens em HD (a placa precisa de Vulkan). O jogo funciona com as originais.", L"The HD pictures could not be made (the GPU needs Vulkan). The game works with the original ones.",
@@ -30,7 +30,7 @@ static const T4
     tHdPack{{L"Para criar as imagens, use a pasta PORT do pacote do GitHub.", L"To make the pictures, use the PORT folder of the GitHub package.", L"画像の作成にはGitHubパッケージのPORTフォルダーが必要です。", L"Para crear las imágenes, usa la carpeta PORT del paquete de GitHub."}},
     tPack{{L"Pack HD do Vita (Vita3K)", L"Vita HD pack (Vita3K)", L"VitaのHDパック（Vita3K）", L"Pack HD de Vita (Vita3K)"}},
     tPackAdd{{L"Opcional: escolha o .zip ou .rar (PCSB00098)", L"Optional: choose the .zip or .rar (PCSB00098)", L"任意：.zipまたは.rarを選択（PCSB00098）", L"Opcional: elige el .zip o .rar (PCSB00098)"}},
-    tPackDone{{L"Pronto. Ligue ou desligue em F1 > Vídeo", L"Ready. Switch it in F1 > Video", L"準備済み（F1 > ビデオで切替）", L"Listo. Actívalo en F1 > Vídeo"}},
+    tPackDone{{L"Pronto. Ligue ou desligue em Opções > Vídeo", L"Ready. Switch it in Options > Video", L"準備済み（オプション > 映像で切替）", L"Listo. Actívalo en Opciones > Vídeo"}},
     tPackPick{{L"Escolha o pack de texturas do Disgaea 3 para o Vita3K", L"Choose the Disgaea 3 texture pack for Vita3K", L"Vita3K用ディスガイア3テクスチャパックを選択", L"Elige el pack de texturas de Disgaea 3 para Vita3K"}},
     tPackBad{{L"Não consegui abrir esse arquivo. Se for .rar, extraia e compacte a pasta em .zip.", L"That file could not be opened. If it is a .rar, extract it and pack the folder as a .zip.", L"ファイルを開けませんでした。.rarの場合は展開して.zipにしてください。", L"No se pudo abrir ese archivo. Si es un .rar, extráelo y comprime la carpeta en .zip."}},
     tPackNone{{L"Esse pack não tem sprites do Disgaea 3 para o Vita3K (PCSB00098).", L"That pack has no Disgaea 3 sprites for Vita3K (PCSB00098).", L"このパックにはディスガイア3（PCSB00098）のスプライトがありません。", L"Ese pack no tiene sprites de Disgaea 3 para Vita3K (PCSB00098)."}},
@@ -257,7 +257,7 @@ static void paint_hd_choice(Graphics& g)
 {
     if (have_hd()) return;
     const RectF r(CX, H - 176 - 58, 394, 50); const bool on = num("launcher_hd", 0) != 0, h = add(B_HDWANT, r); soft_box(g, r, 14, h);
-    const RectF b(r.X + 14, r.Y + 14, 22, 22); if (on) d2glass::round(g, b, 6, Color(255, 255, 104, 176), Color(255, 158, 66, 236)); d2glass::edge(g, b, 6, Color(200, 255, 255, 255), Color(110, 255, 255, 255), 1.4f);
+    const RectF b(r.X + 14, r.Y + 14, 22, 22); if (on) d2glass::round(g, b, 6, Color(255, 200, 50, 70), Color(255, 124, 24, 40)); d2glass::edge(g, b, 6, on ? Color(235, 240, 195, 94) : Color(140, 90, 98, 114), on ? Color(180, 200, 50, 70) : Color(90, 62, 69, 84), 1.4f);
     if (on) { Pen p(Color(255, 255, 255, 255), 2.6f); p.SetStartCap(LineCapRound); p.SetEndCap(LineCapRound); PointF q[] = {{b.X + 5, b.Y + 11}, {b.X + 9.5f, b.Y + 15.5f}, {b.X + 17, b.Y + 7}}; g.DrawLines(&p, q, 3); }
     text(g, tHdWant.get(), RectF(r.X + 48, r.Y + 5, r.Width - 56, 22), 14, ink()); text(g, tHdCost.get(), RectF(r.X + 48, r.Y + 25, r.Width - 56, 20), 12, ink2(), StringAlignmentNear, FontStyleRegular);
 }
@@ -269,7 +269,7 @@ static bool paint_prepare(Graphics& g)
         text(g, tPrepTitle.get(), RectF(x, y, w, 20), 13, accent());
         text(g, prep_text(kPrepStep, std::size(kPrepStep), prep.step), RectF(x, y + 24, w, 28), 18, ink());
         const RectF bar(x, y + 64, w, 14); d2glass::round(g, bar, 7, Color(light ? 70 : 60, light ? 90 : 255, light ? 60 : 255, light ? 120 : 255), Color(light ? 40 : 30, light ? 90 : 255, light ? 60 : 255, light ? 120 : 255));
-        RectF fill = bar; fill.Width = std::max(14.f, bar.Width * prep.pct / 100); d2glass::round(g, fill, 7, Color(255, 255, 104, 176), Color(255, 158, 66, 236)); d2glass::edge(g, bar, 7, Color(90, 255, 255, 255), Color(40, 255, 255, 255), 1);
+        RectF fill = bar; fill.Width = std::max(14.f, bar.Width * prep.pct / 100); d2glass::round(g, fill, 7, Color(255, 217, 166, 72), Color(255, 184, 42, 62)); d2glass::edge(g, bar, 7, Color(120, 62, 69, 84), Color(80, 62, 69, 84), 1);
         wchar_t b[64]; const ULONGLONG s = (GetTickCount64() - prep.since) / 1000; swprintf(b, 64, L"%d%%   •   %llu:%02llu", (int)prep.pct, s / 60, s % 60);
         text(g, b + (prep.detail.empty() ? std::wstring() : L"   •   " + widen(prep.detail)), RectF(x, y + 84, w, 24), 14, ink2(), StringAlignmentNear, FontStyleRegular);
         pill(g, B_PREPCANCEL, go, tPrepCancel.get(), 18, false); return true;

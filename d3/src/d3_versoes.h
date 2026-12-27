@@ -24,6 +24,7 @@
 #define D3_TOC 0x25EF68u
 #define D3_ROOT 0xDE27B0
 #define D3_FIELD 0xC58A38
+#define D3_CAM 0xAFCFF0
 #define D3_FN_NEED 0x9A214
 #define D3_FN_LEVEL 0x796F0
 #define D3_PTBR "ptbr"
@@ -33,6 +34,7 @@
 #define D3_TOC 0x2B04B8u
 #define D3_ROOT 0xEABB28
 #define D3_FIELD 0xD21DB0
+#define D3_CAM 0xBBA030
 #define D3_FN_NEED 0xAC3B0
 #define D3_FN_LEVEL 0x86CF4
 #define D3_PTBR "ptbr300"
@@ -42,6 +44,7 @@
 #define D3_TOC 0x26EEC0u
 #define D3_ROOT 0xDF4AA0
 #define D3_FIELD 0xC6AD28
+#define D3_CAM 0xB0F2E0
 #define D3_FN_NEED 0x9AC8C
 #define D3_FN_LEVEL 0x7A390
 #define D3_PTBR "ptbrusa"
@@ -51,6 +54,7 @@
 #define D3_TOC 0x2C0420u
 #define D3_ROOT 0xEBDF38
 #define D3_FIELD 0xD341C0
+#define D3_CAM 0xBCC430
 #define D3_FN_NEED 0xACEDC
 #define D3_FN_LEVEL 0x87C00
 #define D3_PTBR "ptbrusa230"

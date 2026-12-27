@@ -6,9 +6,10 @@ import sys
 from pathlib import Path
 
 # rotulos e funcoes que mudam de lugar em cada executavel; os textos abaixo usam os da 1.00
-LUGARES = {"100": {}, "300": {"001EBD94": "0022F210", "001EBE08": "0022F284", "001EBA98": "0022EF14", "000796F0": "00086CF4"},
-           "usa100": {"001EBD94": "001F8B94", "001EBE08": "001F8C08", "001EBA98": "001F8898", "000796F0": "0007A390", "LARGURA": "001071FC"},
-           "usa230": {"001EBD94": "0023CDC0", "001EBE08": "0023CE34", "001EBA98": "0023CAC4", "000796F0": "00087C00", "LARGURA": "00123044"}}
+LUGARES = {"100": {"CAM_ZOOM": "00086288"},
+           "300": {"001EBD94": "0022F210", "001EBE08": "0022F284", "001EBA98": "0022EF14", "000796F0": "00086CF4", "CAM_ZOOM": "000946AC"},
+           "usa100": {"001EBD94": "001F8B94", "001EBE08": "001F8C08", "001EBA98": "001F8898", "000796F0": "0007A390", "LARGURA": "001071FC", "CAM_ZOOM": "00086F68"},
+           "usa230": {"001EBD94": "0023CDC0", "001EBE08": "0023CE34", "001EBA98": "0023CAC4", "000796F0": "00087C00", "LARGURA": "00123044", "CAM_ZOOM": "0009541C"}}
 
 CORRECOES = [
     # func_001EB7AC (envio direto) e func_001EBC20 (fila de tarefas da SPU): o jogo marca status=1 ANTES de copiar os parametros e conta com a
@@ -27,6 +28,11 @@ CORRECOES = [
     ("Cheats: aviso ao subir de nivel", [
         ("void func_000796F0(ppu_context* ctx) {\n",
          "void d3_cheat_exp(uint32_t);\nvoid func_000796F0(ppu_context* ctx) {\n    d3_cheat_exp((uint32_t)ctx->gpr[3]);\n"),
+    ]),
+    # Camera na batalha (Opcoes > Controles): chamada enquanto o mapa pertence ao jogador.
+    ("Camera: manter zoom/giro na batalha", [
+        ("void func_CAM_ZOOM(ppu_context* ctx) {\n",
+         "void d3_camera_tick(void);\nvoid func_CAM_ZOOM(ppu_context* ctx) {\n    d3_camera_tick();\n"),
     ]),
 ]
 # A americana nao conhece as letras acentuadas (F042 a F07E, desenhadas por d3_traducao.cpp): elas ocupam a largura da letra sem o sinal.

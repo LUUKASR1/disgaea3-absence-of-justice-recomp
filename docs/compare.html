@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disgaea 3: Absence of Justice — 1.8.0 Before / After</title>
+<style>
+  :root {
+    --bg: #0b0d14;
+    --panel: #141722;
+    --gold: #d9a648;
+    --gold-bright: #f2c864;
+    --crimson: #c83246;
+    --text: #f2f4f8;
+    --muted: #9ea6b5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    background: radial-gradient(circle at top, #1b1f2f, var(--bg) 60%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: 0.3px; }
+  p.sub { margin: 0 0 28px; color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--panel);
+    border: 1.5px solid #6c7484;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 28px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--gold-bright);
+  }
+  .card .desc { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  .compare {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+    user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+    background: #000;
+  }
+  .compare.launcher { aspect-ratio: 1620 / 990; }
+  .compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    display: block;
+  }
+  .compare .after { clip-path: inset(0 50% 0 0); }
+  .handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: linear-gradient(var(--gold-bright), var(--gold));
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .handle::after {
+    content: "◀  ▶";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #141722;
+    border: 2px solid var(--gold-bright);
+    color: var(--gold-bright);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    letter-spacing: 1px;
+  }
+  .badge {
+    position: absolute;
+    top: 12px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+  }
+  .badge.after-b { left: 12px; background: rgba(163, 38, 56, 0.9); color: #fff; }
+  .badge.before-b { right: 12px; background: rgba(20, 23, 34, 0.9); color: #d8dee9; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .shot {
+    background: #0d1018;
+    border: 1px solid #3c4252;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .shot img { width: 100%; display: block; }
+  .shot span { display: block; padding: 8px 12px; font-size: 12px; color: var(--muted); }
+  a { color: var(--gold-bright); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Disgaea 3: Absence of Justice — 1.8.0 Comparison</h1>
+  <p class="sub">Arraste a barra dourada para comparar antes e depois (mouse e toque). / Drag each gold divider left or right. <a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp">Back to GitHub →</a></p>
+
+  <section class="card">
+    <h2>1. Windows Launcher — Before vs After (1.8.0)</h2>
+    <p class="desc">Old pink/purple glass sidebar vs gothic obsidian/silver/gold/crimson D2 theme with ICON0.PNG, edition badge, live Trophy strip, and full Trophy Gallery tab.</p>
+    <div class="compare launcher" data-start="55">
+      <img src="images/1.8.0/launcher-before.jpg" alt="Before launcher">
+      <img class="after" src="images/1.8.0/launcher-after.jpg" alt="After 1.8.0 launcher">
+      <div class="handle"></div>
+      <span class="badge after-b">AFTER · 1.8.0</span>
+      <span class="badge before-b">BEFORE · Old</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. In-Game Save / Load Dialog — Before vs After</h2>
+    <p class="desc">Old pink/purple dialog with broken encoding vs gothic obsidian/gold/crimson dialog matching the launcher (plus clean text, corner diamonds, and accent divider).</p>
+    <div class="compare" data-start="50">
+      <img src="images/1.8.0/load-before.jpg" alt="Before pink Load dialog">
+      <img class="after" src="images/1.8.0/load-after.jpg" alt="After 1.8.0 obsidian Load dialog">
+      <div class="handle"></div>
+      <span class="badge after-b">AFTER · 1.8.0</span>
+      <span class="badge before-b">BEFORE · Pink</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Title Screen Logo — Before vs After</h2>
+    <p class="desc">Original upscaled title logo with alpha/artifact holes vs clean Absence of Justice logo with solid clock tower and sharp lettering.</p>
+    <div class="compare" data-start="50">
+      <img src="images/1.8.0/title-before.jpg" alt="Before title logo">
+      <img class="after" src="images/1.8.0/title-after.jpg" alt="After fixed title logo">
+      <div class="handle"></div>
+      <span class="badge after-b">AFTER · Fixed</span>
+      <span class="badge before-b">BEFORE · Logo</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>More 1.8.0 Screenshots</h2>
+    <div class="grid">
+      <div class="shot"><img src="images/1.8.0/launcher-trophies.jpg" alt="Trophies tab"><span>Trophies tab · 0/51, P/G/S/B breakdown &amp; filters</span></div>
+      <div class="shot"><img src="images/1.8.0/launcher-saves.jpg" alt="Saves tab"><span>Saves tab · Import/Export (.zip) &amp; auto backups</span></div>
+      <div class="shot"><img src="images/1.8.0/launcher-video.jpg" alt="Video tab"><span>Video tab · D2 obsidian/gold/crimson theme</span></div>
+      <div class="shot"><img src="images/1.8.0/launcher-controls.jpg" alt="Controls tab"><span>Controls tab · keyboard remapping</span></div>
+      <div class="shot"><img src="images/1.8.0/launcher-extras.jpg" alt="Extras tab"><span>Extras tab · Vita3K pack &amp; HD portraits</span></div>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.compare').forEach(box => {
+  const after = box.querySelector('.after');
+  const handle = box.querySelector('.handle');
+  const setPos = pct => {
+    pct = Math.max(2, Math.min(98, pct));
+    after.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    handle.style.left = pct + '%';
+  };
+  setPos(parseFloat(box.dataset.start || '50'));
+  const move = clientX => {
+    const r = box.getBoundingClientRect();
+    setPos(((clientX - r.left) / r.width) * 100);
+  };
+  let dragging = false;
+  box.addEventListener('pointerdown', e => { dragging = true; box.setPointerCapture(e.pointerId); move(e.clientX); });
+  box.addEventListener('pointermove', e => { if (dragging) move(e.clientX); });
+  box.addEventListener('pointerup', () => { dragging = false; });
+  box.addEventListener('pointercancel', () => { dragging = false; });
+});
+</script>
+</body>
+</html>

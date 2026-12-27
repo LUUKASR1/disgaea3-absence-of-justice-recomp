@@ -38,6 +38,7 @@ static const char* nt_ajuda(int act)
     case A_MOUSE: return L("Esquerdo confirma, direito volta, roda percorre as listas.", "Left confirms, right goes back, the wheel runs through lists.");
     case A_FINGER: return L("Com o mouse em uso, só o ponteiro aparece.", "While the mouse is in use only the pointer shows.");
     case A_CAM: return L("Arraste com o botão direito ou do meio para girar o mapa.", "Drag with the right or middle button to turn the map.");
+    case A_CAM_KEEP: return L("Cada batalha começa como você deixou a última.", "Each battle starts the way you left the last one.");
     case A_ICONS: return L("Automático segue o que você está usando.", "Automatic follows what you are using.");
     case A_KEYS_RESET: return L("Troca todas as teclas de uma vez.", "Changes every key at once.");
     case A_CH_EXP: return L("A EXP ganha em batalha.", "The EXP earned in battle.");
@@ -79,7 +80,12 @@ static void nt_monta(D3Pagina& p, int aba)
             nt_letras(p.lado[1], sizeof p.lado[1], std::to_string(feitos) + " / " + std::to_string(trofeus.size()));
             nt_letras(p.lado[2], sizeof p.lado[2], std::to_string(pts * 100 / std::max(1, todos)) + L("% da platina", "% to platinum"));
             const int em = d3_nativas_linha();
-            if (em >= 0 && em < (int)tr_list.size()) { const D3Trofeu& t = trofeus[tr_list[em]]; nt_trofeu = t.id; nt_letras(p.lado[0], sizeof p.lado[0], t.tem ? L("Conquistado", "Earned") : L("Falta conquistar", "Not earned yet")); }
+            if (em >= 0 && em < (int)tr_list.size()) {
+                const D3Trofeu& t = trofeus[tr_list[em]]; nt_trofeu = t.id;
+                const char* gr = t.grau == 'P' ? L("Platina", "Platinum") : t.grau == 'G' ? L("Ouro", "Gold") : t.grau == 'S' ? L("Prata", "Silver") : "Bronze";
+                std::string st = std::string(gr) + "  -  " + (t.tem ? L("Conquistado", "Earned") : L("Bloqueado", "Locked"));
+                nt_letras(p.lado[0], sizeof p.lado[0], st);
+            }
             else nt_letras(p.lado[0], sizeof p.lado[0], " ");
         }
         p.n = nt_n; return;
@@ -95,7 +101,7 @@ static void nt_monta(D3Pagina& p, int aba)
     p.n = nt_n;
 }
 
-/* O icone do trofeu escolhido, por cima do quadro que o jogo desenha a direita. */
+/* O icone do trofeu escolhido, estilo cartao D2: fundo obsidian, borda na cor do grau (ouro/prata/bronze/platina), diamantes nos cantos e escala de cinza se bloqueado. */
 static LRESULT CALLBACK nt_icone_proc(HWND h, UINT m, WPARAM w, LPARAM l)
 {
     if (m == WM_ERASEBKGND) return 1;
@@ -104,10 +110,34 @@ static LRESULT CALLBACK nt_icone_proc(HWND h, UINT m, WPARAM w, LPARAM l)
     PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps); RECT r; GetClientRect(h, &r);
     if (d2glass::start() && r.right > 0) {
         using namespace Gdiplus;
-        Bitmap b(r.right, r.bottom, PixelFormat32bppRGB); Graphics g(&b); g.Clear(Color(255, 16, 14, 34));
-        bool tem = false; for (const D3Trofeu& t : trofeus) if (t.id == nt_trofeu) tem = t.tem;
-        if (Bitmap* a = trofeu_bitmap(nt_trofeu, r.right)) g.DrawImage(a, 0, 0, (INT)r.right, (INT)r.right);
-        if (!tem) { SolidBrush v(Color(150, 16, 14, 34)); g.FillRectangle(&v, 0, 0, (INT)r.right, (INT)r.bottom); }
+        Bitmap b(r.right, r.bottom, PixelFormat32bppRGB); Graphics g(&b);
+        g.SetSmoothingMode(SmoothingModeAntiAlias); g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
+        g.Clear(Color(255, 10, 12, 18));
+        bool tem = false; char grau = 'B';
+        for (const D3Trofeu& t : trofeus) if (t.id == nt_trofeu) { tem = t.tem; grau = t.grau; break; }
+        const Color rim = tem ? (grau == 'P' ? Color(255, 156, 214, 255) : grau == 'G' ? Color(255, 240, 195, 94) : grau == 'S' ? Color(255, 191, 200, 214) : Color(255, 205, 143, 90)) : Color(255, 79, 87, 105);
+        const INT pad = 5, iw = std::max(1, (INT)r.right - pad * 2), ih = std::max(1, (INT)r.bottom - pad * 2);
+        if (Bitmap* a = trofeu_bitmap(nt_trofeu, iw)) {
+            ImageAttributes ia;
+            if (!tem) {
+                const ColorMatrix cm = {{{0.21f, 0.21f, 0.21f, 0, 0}, {0.50f, 0.50f, 0.50f, 0, 0}, {0.08f, 0.08f, 0.08f, 0, 0}, {0, 0, 0, 0.62f, 0}, {0, 0, 0, 0, 1}}};
+                ia.SetColorMatrix(&cm);
+            }
+            g.DrawImage(a, Rect(pad, pad, iw, ih), 0, 0, iw, ih, UnitPixel, &ia);
+        }
+        Pen bp(rim, tem ? 2.4f : 1.5f);
+        g.DrawRectangle(&bp, 1.5f, 1.5f, (REAL)r.right - 3.f, (REAL)r.bottom - 3.f);
+        if (tem) {
+            SolidBrush db(Color(255, 217, 166, 72));
+            const float d = 4.5f, w2 = (float)r.right, h2 = (float)r.bottom;
+            PointF c[4][4] = {
+                {{d, 0}, {d * 2, d}, {d, d * 2}, {0, d}},
+                {{w2 - d, 0}, {w2, d}, {w2 - d, d * 2}, {w2 - d * 2, d}},
+                {{d, h2 - d * 2}, {d * 2, h2 - d}, {d, h2}, {0, h2 - d}},
+                {{w2 - d, h2 - d * 2}, {w2, h2 - d}, {w2 - d, h2}, {w2 - d * 2, h2 - d}}
+            };
+            for (int k = 0; k < 4; k++) g.FillPolygon(&db, c[k], 4);
+        }
         Graphics o(dc); o.DrawImage(&b, 0, 0);
     }
     EndPaint(h, &ps); return 0;

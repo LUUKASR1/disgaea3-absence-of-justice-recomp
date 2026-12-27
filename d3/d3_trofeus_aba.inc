@@ -82,7 +82,7 @@ static void trofeus_paint(Gdiplus::Graphics& g, float s, float cx, float cw)
     text(g, std::to_wstring(feitos) + L" / " + std::to_wstring(trofeus.size()), R(cx + 68, 76, 120, 28), 19 * s, kWhite);
     text(g, platina ? W(L("Platina conquistada", "Platinum earned")) : std::to_wstring(pct) + W(L("% até a platina", "% to the platinum")), R(cx + 160, 77, 220, 28), 14 * s, kSoft, StringAlignmentNear, false);
     for (int i = 0; i < 4; i++) { const float x = cx + cw - 274 + i * 68.f; taca(g, x * s, 82 * s, 1.1f * s, trofeu_cor(ordem[i])); text(g, std::to_wstring(tem[i]) + L"/" + std::to_wstring(total[i]), R(x + 20, 77, 50, 28), 13.5f * s, kWhite); }
-    { const RectF r = R(cx + 68, 111, cw - 84, 12); round(g, r, 6 * s, Color(60, 255, 255, 255), Color(30, 255, 255, 255)); const float w = r.Width * pct / 100; if (w > 12 * s) round(g, RectF(r.X, r.Y, w, r.Height), 6 * s, Color(255, 255, 104, 176), Color(255, 178, 74, 240)); }
+    { const RectF r = R(cx + 68, 111, cw - 84, 12); round(g, r, 6 * s, Color(140, 20, 24, 34), Color(120, 14, 16, 24)); edge(g, r, 6 * s, Color(120, 62, 69, 84), Color(90, 62, 69, 84), s); const float w = r.Width * pct / 100; if (w > 12 * s) round(g, RectF(r.X, r.Y, w, r.Height), 6 * s, Color(255, 217, 166, 72), Color(255, 184, 42, 62)); }
 
     const float colw = (cw - 24) / 2, top = 146, passo = 82; const int px = (int)(58 * s);
     for (int k = tr_top * 2; k < (int)tr_list.size() && k < (tr_top + kTrRows) * 2; k++) {

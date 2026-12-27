@@ -5,14 +5,14 @@
 <a href="#-english">English</a> · <a href="#-português">Português</a></p>
 
 <p align="center">
-<a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/LUUKASR1/disgaea3-absence-of-justice-recomp?style=for-the-badge&color=c83246&label=version&display_name=tag"></a>
-<img alt="Windows" src="https://img.shields.io/badge/Windows-x64%20%C2%B7%20DirectX%2012-0078D4?style=for-the-badge&logo=windows">
+<a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest"><img alt="Version" src="docs/images/badges/version.svg"></a>
+<img alt="Windows" src="docs/images/badges/windows.svg">
 <br>
-<img alt="Europe" src="https://img.shields.io/badge/Europe-BLES00452%201.00%20%2F%203.00-2554C7?style=flat-square">
-<img alt="US" src="https://img.shields.io/badge/US-BLUS30181%201.00%20%2F%202.30-2554C7?style=flat-square">
-<img alt="Launcher" src="https://img.shields.io/badge/launcher-EN%20%C2%B7%20PT%20%C2%B7%20JA%20%C2%B7%20ES-6a3fd6?style=flat-square">
-<img alt="Game" src="https://img.shields.io/badge/game-EN%20%C2%B7%20PT--BR-6a3fd6?style=flat-square">
-<a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues"><img alt="Issues" src="https://img.shields.io/badge/help-welcome-d9a648?style=flat-square"></a>
+<img alt="Europe" src="docs/images/badges/europe.svg">
+<img alt="US" src="docs/images/badges/us.svg">
+<img alt="Launcher" src="docs/images/badges/launcher-langs.svg">
+<img alt="Game" src="docs/images/badges/game-lang.svg">
+<a href="https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues"><img alt="Issues" src="docs/images/badges/help.svg"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-<a href="https://buymeacoffee.com/LUUKASR"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
+<a href="https://buymeacoffee.com/LUUKASR"><img alt="Buy Me a Coffee" src="docs/images/badges/bmc.svg"></a>
 </p>
 
 ---

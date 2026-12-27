@@ -104,6 +104,7 @@
 ### 🤝 Support &amp; Credits
 
 Open an [issue](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues) with the latest log from `dados\logs` and a screenshot if possible.
+🙏 **Thanks &amp; contributions:** huge thanks to everyone reporting bugs, testing, and sharing logs on [GitHub Issues](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues), and special thanks to **`jhonatankiller1987`** (Discord &amp; Reddit) for constantly testing builds and sending logs.
 ☕ Optional support: [Buy Me a Coffee](https://buymeacoffee.com/LUUKASR).
 Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-windows), based on [Sean13128's project](https://github.com/Sean13128/disgaea-d2-recomp) and [ps3recomp](https://github.com/sp00nznet/ps3recomp). [Notices](THIRD_PARTY_NOTICES.md) · [License](LICENSE)
 
@@ -128,5 +129,9 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 2. Coloque a ISO da sua cópia em `PORT` (ou arraste para o launcher). Se já tiver `PS3_GAME`, deixe ao lado de `PORT`.
 3. Abra `Disgaea3.exe`, clique em **PREPARAR** e aguarde.
 4. Clique em **JOGAR**.
+
+### 🤝 Agradecimentos e Contribuições
+
+Muito obrigado a todos que testam, reportam problemas e enviam logs nas [Issues do GitHub](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/issues), e um agradecimento especial ao **`jhonatankiller1987`** (Discord e Reddit) por estar sempre testando as versões e enviando logs.
 
 Veja a galeria e o comparativo interativo acima ([compare.html](https://luukasr1.github.io/disgaea3-absence-of-justice-recomp/compare.html)) e o manual completo em [LEIA-ME.md](LEIA-ME.md).

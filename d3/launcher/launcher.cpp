@@ -567,7 +567,6 @@ static const T4 kButton[kKeys] = {
     {{L"L1", L"L1", L"L1", L"L1"}}, {{L"R1", L"R1", L"R1", L"R1"}}, {{L"L2", L"L2", L"L2", L"L2"}}, {{L"R2", L"R2", L"R2", L"R2"}},
     {{L"Start", L"Start", L"スタート", L"Start"}}, {{L"Select", L"Select", L"セレクト", L"Select"}},
     {{L"Captura de tela", L"Screenshot", L"スクリーンショット", L"Captura"}}, {{L"Acelerar (segurar)", L"Speed up (hold)", L"早送り（長押し）", L"Acelerar (mantener)"}}};
-static const wchar_t* const kXbox[kKeys] = {L"", L"", L"", L"", L"A", L"B", L"X", L"Y", L"LB", L"RB", L"LT", L"RT", L"Menu", L"View", L"", L""};
 static void take_key(int vk)
 {
     const int i = listening; listening = -1;
@@ -674,6 +673,7 @@ static std::wstring stamp_text(const std::wstring& n)              /* saves-YYYY
 
 static void pick_folder();
 static void load_art();
+#include "controle.inc"
 #include "preparo.inc"
 #include "trofeus_launcher.inc"
 static void paint(Graphics& g)
@@ -733,11 +733,13 @@ static void paint(Graphics& g)
         if (!building) save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
         if (!building) pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
         text(g, note ? status : eboot.empty() && !need_prepare() ? tPick.get() : eboot.empty() && iso.empty() ? tPrepDrop.get() : tHint.get(), RectF(CX + 22, H - 54, CW - 44, 30), 14, note || eboot.empty() ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
+        if (!note && !eboot.empty()) pad_legend(g, W - 34.f, H - 39.f);
         return;
     }
     text(g, nav[page]->get(), RectF(CX + 6, 18, 500, 40), 28, light ? ink() : Color(255, 242, 238, 228));
     const RectF body(CX, 66, CW, H - 66 - 16); pane(g, body, 16);
     float bottom = H - 16 - 42; text(g, note ? status : tHint.get(), RectF(CX + 22, bottom, CW - 44, 34), 14, note ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
+    if (!note) pad_legend(g, W - 34.f, bottom + 17);
 
     if (page == 6) { paint_trophies_page(g); return; }
 
@@ -753,7 +755,7 @@ static void paint(Graphics& g)
         const float w = (CW - 24 - 10) / 2;
         for (int i = 0; i < kKeys; i++) { RectF r(CX + 12 + (i / 8) * (w + 10), 112 + (i % 8) * 52.0f, w, 46); const bool h = add(B_KEY + i, r);
             soft_box(g, r, 12, h || listening == i); text(g, kButton[i].get(), RectF(r.X + 16, r.Y, 190, r.Height), 15, ink());
-            if (kXbox[i][0]) text(g, kXbox[i], RectF(r.X + 206, r.Y, 46, r.Height), 13, ink2(), StringAlignmentCenter, FontStyleRegular);
+            if (i >= 4 && i < 14) { const int brand = pad_brand() ? pad_brand() : num("icons", 0) == 1 ? 1 : 2; const float gw = i < 8 ? 23.f : i < 12 ? 32.f : brand == 1 && i == 12 ? 58.f : 46.f; pad_glyph(g, i - 4, brand, r.X + 229 - gw / 2, r.Y + r.Height / 2); }
             text(g, listening == i ? tPress.get() : key_name(key_of(i)), RectF(r.X + 250, r.Y, w - 262, r.Height), 15, accent(), StringAlignmentCenter); }
         pill(g, B_KEYRESET, RectF(CX + CW - 12 - 200, 536, 200, 38), tReset.get(), 14, false, !running);
         pill(g, B_KEYWASD, RectF(CX + CW - 12 - 200 - 10 - 220, 536, 220, 38), tWasd.get(), 14, false, !running);
@@ -987,6 +989,7 @@ static void poll_pad()
     for (DWORD i = 0; i < 4 && !any; i++) if (get(i, &s) == ERROR_SUCCESS) { any = true; b = s.Gamepad.wButtons;
         if (s.Gamepad.sThumbLY > 16000) b |= XINPUT_GAMEPAD_DPAD_UP; if (s.Gamepad.sThumbLY < -16000) b |= XINPUT_GAMEPAD_DPAD_DOWN;
         if (s.Gamepad.sThumbLX > 16000) b |= XINPUT_GAMEPAD_DPAD_RIGHT; if (s.Gamepad.sThumbLX < -16000) b |= XINPUT_GAMEPAD_DPAD_LEFT; }
+    { static int was = -1; if (!getenv("D3_CONTROLE")) pad_on = any; const int is = pad_brand() * 2 + pad_on; if (is != was) { was = is; repaint(); } }
     if (!any) { next = GetTickCount64() + 2000; last = 0xFFFF; return; }
     const WORD down = last == 0xFFFF ? 0 : (WORD)(b & ~last); last = b;
     if (down & XINPUT_GAMEPAD_DPAD_UP) move(0, -1); if (down & XINPUT_GAMEPAD_DPAD_DOWN) move(0, 1);

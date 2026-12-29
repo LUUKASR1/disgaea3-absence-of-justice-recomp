@@ -365,7 +365,9 @@ static int speed_pick = 0;
 static bool turbo = false;
 static void apply_speed() { d2_game_set_speed(turbo ? std::max(3.0, kSpeed[speed_pick]) : kSpeed[speed_pick]); }
 
-static bool xinput_pad = false;   /* an Xbox-style controller is plugged in */
+#include "d3_controle_marca.inc"
+static bool xinput_pad = false;   /* a controller is plugged in */
+static bool sony_pad = false;     /* and it is a PlayStation one, seen through Steam or DS4Windows */
 /* What the player has in the hands: the last thing moved or pressed. The mouse takes the hand of the game's menus away and brings the
  * pointer; the keyboard and the controller do the opposite; the button icons follow. */
 enum { D_PAD, D_KEYS, D_MOUSE };
@@ -373,7 +375,7 @@ static int device = D_KEYS;
 static void fill_caps();
 static void apply_icons()
 {
-    const int style = cfg.icons ? (int)cfg.icons : device != D_PAD ? 3 : xinput_pad ? 2 : 1;
+    const int style = cfg.icons ? (int)cfg.icons : device != D_PAD ? 3 : xinput_pad && !sony_pad ? 2 : 1;
     if (style == 3) fill_caps();
     d2_texture_set_buttons(style == 3 ? d2glass::key_buttons : style == 2 ? d2glass::xbox_buttons : nullptr);
 }
@@ -1641,7 +1643,7 @@ static void poll_controllers()
     unsigned now = 0;
     char state[32];
     for (DWORD i = 0; i < 4; i++) if (get(i, state) == ERROR_SUCCESS) now |= 1u << i;
-    if ((now != 0) != xinput_pad) { xinput_pad = now != 0; apply_icons(); }
+    if (const bool sony = now && d3_sony_pad(); (now != 0) != xinput_pad || sony != sony_pad) { xinput_pad = now != 0; sony_pad = sony; apply_icons(); }
     if (!primed) { primed = true; mask = now; return; }
     if (now == mask) return;
     const unsigned added = now & ~mask, removed = mask & ~now;

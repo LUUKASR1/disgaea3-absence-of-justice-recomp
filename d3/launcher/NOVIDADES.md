@@ -1,4 +1,7 @@
 # Português
+## Novidades da 1.8.1
+- Corrigido: PREPARAR parava com o erro "FSR header drift: ffx_a.h".
+
 ## Novidades da 1.8.0
 - **Câmera na batalha:** em **Opções > Controles > Câmera na batalha**, escolha **Do jogo**, **Manter zoom** ou **Zoom e giro** para começar cada batalha como você deixou a última. Vale depois de fechar o jogo.
 - Importação e exportação de saves em `.zip` direto na aba Saves (ou arrastando o `.zip` para o launcher).
@@ -69,6 +72,9 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## New in 1.8.1
+- Fixed: PREPARE stopped with the error "FSR header drift: ffx_a.h".
+
 ## New in 1.8.0
 - **Battle camera:** in **Settings > Controls > Battle camera**, choose **Game default**, **Keep zoom** or **Zoom and angle** so each battle starts the way you left the last one. Kept after closing the game.
 - Save import and export as `.zip` right from the Saves tab (or by dragging the `.zip` onto the launcher).
@@ -139,6 +145,9 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.8.1の新機能
+- 「準備する」が「FSR header drift: ffx_a.h」エラーで止まる問題を修正しました。
+
 ## 1.8.0の新機能
 - **戦闘カメラ:** **設定 > 操作 > 戦闘カメラ** で **ゲーム標準**・**ズームを維持**・**ズームと角度** を選択可能。前回の戦闘終了時の状態を次の戦闘へ引き継ぎます。
 - セーブタブ（またはランチャーへのドラッグ＆ドロップ）から、セーブデータの `.zip` 読込・書出に対応。
@@ -205,6 +214,9 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.8.1
+- Corregido: PREPARAR se detenía con el error "FSR header drift: ffx_a.h".
+
 ## Novedades de la 1.8.0
 - **Cámara en batalla:** en **Ajustes > Controles > Cámara en batalla**, elige **Del juego**, **Mantener zoom** o **Zoom y ángulo** para empezar cada batalla como dejaste la última. Se conserva al cerrar el juego.
 - Importación y exportación de partidas en `.zip` desde la pestaña Partidas (o arrastrando el `.zip` al launcher).

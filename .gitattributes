@@ -1,4 +1,4 @@
-# O build confere arquivos por SHA-256: sempre LF, tambem no Windows
+# Sempre LF, em qualquer PC: o preparo confere o SHA-256 dos cabecalhos do FSR
 * text=auto eol=lf
-/d3/d2_loop_frame.h -text
-/d3/sdk-disgaea3.diff -text
+# mistura LF e CRLF de proposito, e aplicado byte a byte: nunca converter
+*.diff -text

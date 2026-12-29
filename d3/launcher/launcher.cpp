@@ -27,7 +27,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.8.0"
+#define D3_PORT_VERSION "1.8.1"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;

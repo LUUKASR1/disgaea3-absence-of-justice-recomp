@@ -89,8 +89,8 @@ static void trofeus_paint(Gdiplus::Graphics& g, float s, float cx, float cw)
         const D3Trofeu& t = trofeus[tr_list[k]]; const RectF r = R(cx + (k & 1) * (colw + 10), top + (k / 2 - tr_top) * passo, colw, passo - 7); add_hit(A_TR_CARD + k, r);
         if (hover == A_TR_CARD + k) highlight(g, r, s); else round(g, r, 11 * s, Color(t.tem ? 46 : 24, 255, 255, 255), Color(t.tem ? 26 : 12, 255, 255, 255));
         if (Bitmap* b = trofeu_bitmap(t.id, px)) {
-            ImageAttributes ia; if (!t.tem) { const ColorMatrix m = {{{.21f, .21f, .21f, 0, 0}, {.50f, .50f, .50f, 0, 0}, {.08f, .08f, .08f, 0, 0}, {0, 0, 0, .55f, 0}, {0, 0, 0, 0, 1}}}; ia.SetColorMatrix(&m); }
-            g.DrawImage(b, Rect((INT)(r.X + 8 * s), (INT)(r.Y + (r.Height - px) / 2), px, px), 0, 0, px, px, UnitPixel, &ia);
+            ImageAttributes ia; if (!t.tem) ia.SetColorMatrix(&kFalta);
+            g.DrawImage(b, Rect((INT)(r.X + 8 * s), (INT)(r.Y + (r.Height - px) / 2), px, px), 0, 0, px, px, UnitPixel, &ia); if (!t.tem) cadeado(g, r.X + 8 * s + px - 17 * s, r.Y + (r.Height + px) / 2 - 17 * s, 12 * s);
         }
         const float x = r.X + 76 * s; const Color c = trofeu_cor(t.grau); taca(g, x, r.Y + 9 * s, 0.95f * s, t.tem ? c : Color(150, c.GetR(), c.GetG(), c.GetB()));
         text(g, W(t.nome), RectF(x + 19 * s, r.Y + 5 * s, r.X + r.Width - x - 24 * s, 22 * s), 14.5f * s, t.tem ? kWhite : kSoft);

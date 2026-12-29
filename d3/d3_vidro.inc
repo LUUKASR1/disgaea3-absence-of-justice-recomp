@@ -64,6 +64,13 @@ static void round(Graphics& g, RectF r, float a, Color top, Color bottom)
     GraphicsPath p; shape(p, r, a);
     LinearGradientBrush b(PointF(0, r.Y - 1), PointF(0, r.Y + r.Height + 1), top, bottom); g.FillPath(&b, &p);
 }
+/* Cadeado do trofeu que falta; s = altura. O icone continua com as cores do jogo (bronze, prata, ouro), so mais escuro. */
+static const ColorMatrix kFalta = {{{.50f, 0, 0, 0, 0}, {0, .50f, 0, 0, 0}, {0, 0, .52f, 0, 0}, {0, 0, 0, 1, 0}, {0, 0, 0, 0, 1}}};
+static void cadeado(Graphics& g, float x, float y, float s)
+{
+    SolidBrush fundo(Color(215, 14, 16, 24)), corpo(Color(255, 214, 218, 230)); g.FillEllipse(&fundo, x - s * .32f, y - s * .22f, s * 1.44f, s * 1.44f);
+    Pen arco(Color(255, 214, 218, 230), s * .13f); g.DrawArc(&arco, x + s * .19f, y, s * .42f, s * .62f, 180, 180); g.FillRectangle(&corpo, x + s * .06f, y + s * .36f, s * .68f, s * .52f);
+}
 static void edge(Graphics& g, RectF r, float a, Color top, Color bottom, float w)
 {
     GraphicsPath p; shape(p, RectF(r.X + w / 2, r.Y + w / 2, r.Width - w, r.Height - w), a);

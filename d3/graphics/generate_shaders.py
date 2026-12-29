@@ -8,7 +8,7 @@ vendor = source / 'vendor/fsr1'
 parts = []
 for name, expected in [('ffx_a.h', 'f60e2722fcd13989523b9164d776ab382b3692791767f3bf8bb19967f763f3fb'),
                        ('ffx_fsr1.h', '93c3922362ea7fc99cbcc698ca30c98de4f8c246d1fbb0b09e015ddef38ce3a5')]:
-    data = (vendor / name).read_bytes()
+    data = (vendor / name).read_bytes().replace(b'\r\n', b'\n')     # um checkout ou pacote com CRLF e o mesmo arquivo
     if hashlib.sha256(data).hexdigest() != expected: raise RuntimeError('FSR header drift: ' + name)
     parts.append(data.decode())
 common = '''

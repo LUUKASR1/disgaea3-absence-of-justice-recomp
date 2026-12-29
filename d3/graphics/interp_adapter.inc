@@ -202,8 +202,12 @@ static u32 d3_interp_begin(void)
      * and the slower game kept asking for it (42 fps until something broke the circle). The measure now only shortens our own wait. */
     if (dt > 0.008 && dt < 0.05) s_ip_med += (dt - s_ip_med) * 0.05;
     s_ip_room = s_ip_med > s_ip_T * 1.006 ? (s_ip_room > 0.27 ? s_ip_room - 0.02 : 0.25) : (s_ip_room < 0.996 ? s_ip_room + 0.004 : 1.0);
+    /* With G-Sync or FreeSync the screen shows each frame when it arrives, so what counts is an even step: a whole number of frames for each one
+     * of the game, and two at most, since holding a third one long enough would hold the game too. */
+    extern int d2_display_vrr(void); const double top = d3_ip_hz(); const int vrr = d2_display_vrr();
     /* a little under the monitor's rate: the queue never fills, so showing frames never holds the game */
-    const double hz = d3_ip_hz() * 0.996, r = 1.0 / (hz * s_ip_T);
+    const double hz = vrr ? (top >= 124 ? 120 : 60) : top * 0.996, r = 1.0 / (hz * s_ip_T);
+    if (vrr) { s_ip_room = 1.0; s_ip_phase = r; }
     if (hz * s_ip_T < 1.08 || (dt > 0.1 && !test) || s_snap_n[cur ^ 1] < 2) { s_ip_phase = 0; return 1; }
     d3_ip_match(cur, n, s_snap_n[cur ^ 1]);
     u32 m = 0; if (s_ip_phase <= 0 || s_ip_phase > r + 1) s_ip_phase = r;
@@ -241,11 +245,22 @@ static void d3_interp_draw(u32 d)
     for (int c = 0; c < 4; c++) { f[c] += mx * f[12 + c]; f[4 + c] += my * f[12 + c]; }
     s_d3d.cmd_list->lpVtbl->SetGraphicsRoot32BitConstants(s_d3d.cmd_list, 3, 16, f, 0); s_ip_bound = -1;
 }
-/* Without V-Sync the extra frames are spread over the game's frame here. */
-static void d3_interp_pace(u32 pass, int vsync)
+/* The last frame of a batch may still be waiting for its moment (d2_display_defer): the swap chain only moves on after it. */
+static int s_ip_later;
+static void move_to_next_frame(void);
+static void d3_interp_settle(void)
 {
+    extern int d2_display_join(void); if (!s_ip_later) return;
+    s_ip_later = 0; if (d2_display_join() != 0) { s_d3d.window_closed = 1; return; }
+    move_to_next_frame();
+}
+/* Without V-Sync the extra frames are spread over the game's frame here. */
+static void d3_interp_pace(u32 pass, u32 passes, int vsync)
+{
+    extern int d2_display_vrr(void); extern void d2_display_defer(double seconds);
     if (vsync || !s_ip_active || !pass) return;
     const double at = s_ip_start + (s_ip_t[pass] - s_ip_t[0]) * s_ip_T * s_ip_room;    /* room: what is left after reading the next frame's commands */
+    if (pass + 1 == passes && d2_display_vrr()) { const double left = at - perf_now(); if (left > 0.0002) { s_ip_later = 1; d2_display_defer(left); } return; }
     for (;;) { const double left = at - perf_now(); if (left <= 0) return; if (left > 0.002) Sleep(1); else SwitchToThread(); }
 }
 static void d3_interp_shader(char* hlsl, size_t cap)

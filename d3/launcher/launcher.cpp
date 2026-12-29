@@ -517,7 +517,7 @@ static void row_text(int i, std::wstring& name, std::wstring& value)
     case 7: { name = tFilter.get(); const T4* f[5] = {&tNone, &tSoft, &tScan, &tCrt, &tCustom}; value = f[filter_index()]->get(); break; }
     case 8: { name = tIcons.get(); const int k = num("icons", 0); value = k == 1 ? L"PlayStation" : k == 2 ? L"Xbox" : k == 3 ? tKeyIcons.get() : tAutoIcons.get(); break; }
     case 13: name = tMouse.get(); value = num("mouse", 1) ? tOn.get() : tOff.get(); break;
-    case 9: name = tVsync.get(); value = num("vsync", 1) ? tOn.get() : tOff.get(); break;
+    case 9: name = tVsync.get(); { const int k = num("vsync", 0); value = k == 2 ? L"G-Sync / FreeSync" : k ? tOn.get() : tOff.get(); } break;
     case 10: { name = tShape.get(); const int k = num("wide", 0); value = k == 1 ? L"16:9" : k == 2 ? L"21:9" : k == 3 ? L"32:9" : tAuto.get(); break; }
     case 12: { name = tSmooth.get(); const int k = num("interp", 1); if (k == 0) value = tOff.get(); else if (k == 1) value = tAuto.get(); else { swprintf(b, 64, L"%d fps", k); value = b; } break; }
     default: name = tFps.get(); value = num("showfps", 0) == 2 ? tDetail.get() : num("showfps", 0) ? tOn.get() : tOff.get(); break;
@@ -540,7 +540,7 @@ static void row_change(int i, int d)
               set_num("scanlines", kFilters[k][0]); set_num("crtmask", kFilters[k][1]); set_num("vignette", kFilters[k][2]); break; }
     case 8: set_num("icons", (num("icons", 0) + d + 4) % 4); break;
     case 13: set_num("mouse", !num("mouse", 1)); break;
-    case 9: set_num("vsync", !num("vsync", 1)); break;
+    case 9: set_num("vsync", (num("vsync", 0) + 3 + d) % 3); break;
     case 10: set_num("wide", (num("wide", 0) + d + 4) % 4); break;
     case 12: { static const int rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int j = 0; j < 6; j++) if (rate[j] == num("interp", 1)) k = j; set_num("interp", rate[(k + d + 6) % 6]); break; }
     default: set_num("showfps", (num("showfps", 0) + d + 3) % 3); break;

@@ -301,13 +301,17 @@ extern "C" void d2_display_start(void* handle){
         std::fprintf(stderr,"[D2DISPLAY] apply-requested=%ld refresh=%luHz\n",result,desired);
     }
 }
+/* G-Sync and FreeSync: the screen waits for each Present, which must come without V-Sync and allowed to tear. The option turns it on while playing. */
+static std::atomic<int> vrr_on{0},vrr_ready{0};
+extern "C" int d2_display_vrr_ready(void){return vrr_ready.load();}
+extern "C" int d2_display_vrr(void){return vrr_on.load()&&vrr_ready.load()?1:0;}
 extern "C" UINT d2_display_swap_flags(void* object){
-    if(!flag("D2_VRR")||!object)return 0;
+    if(!object)return 0;
     auto* factory=static_cast<IDXGIFactory4*>(object);Ref<IDXGIFactory5> newer;BOOL supported=FALSE;
     if(SUCCEEDED(factory->QueryInterface(IID_IDXGIFactory5,reinterpret_cast<void**>(newer.put()))))
         newer->CheckFeatureSupport(DXGI_FEATURE_PRESENT_ALLOW_TEARING,&supported,sizeof(supported));
     std::fprintf(stderr,"[D2DISPLAY] tearing-supported=%d\n",supported);
-    return supported?DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING:0;
+    vrr_ready.store(supported?1:0);return supported?DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING:0;
 }
 // ---- On-disk cache for shaders (DXBC) and pipelines (driver blobs) built while playing ----
 // Safe by construction: any miss, damaged file or driver mismatch falls back to compiling exactly as before.
@@ -595,7 +599,31 @@ namespace flog{
         if(at>=next_report){report(at);next_report=at+5.0;}
     }
 }
+/* With G-Sync or FreeSync the last frame of each batch has its moment to appear; another thread waits for it, so the game does not. */
+namespace later{
+    static HANDLE go=nullptr,done=nullptr;static IDXGISwapChain3* swap=nullptr;static UINT flags=0;static LONGLONG at=0;static HRESULT result=S_OK;static bool busy=false;static double delay=-1;
+    static DWORD WINAPI run(void*){
+        LARGE_INTEGER f,q;QueryPerformanceFrequency(&f);HANDLE timer=CreateWaitableTimerExW(nullptr,nullptr,2 /* high resolution */,TIMER_ALL_ACCESS);SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_HIGHEST);
+        for(;;){WaitForSingleObject(go,INFINITE);
+            for(;;){QueryPerformanceCounter(&q);const double left=(double)(at-q.QuadPart)/f.QuadPart;if(left<=0)break;
+                if(left>0.0015&&timer){LARGE_INTEGER due;due.QuadPart=-(LONGLONG)((left-0.001)*1e7);SetWaitableTimer(timer,&due,0,nullptr,nullptr,FALSE);WaitForSingleObject(timer,50);}else if(left>0.0015)Sleep(1);else SwitchToThread();}
+            result=swap->Present(0,flags);SetEvent(done);}
+    }
+    static bool start(IDXGISwapChain3* s,UINT f){
+        if(!go){go=CreateEventW(nullptr,FALSE,FALSE,nullptr);done=CreateEventW(nullptr,FALSE,FALSE,nullptr);HANDLE t=go&&done?CreateThread(nullptr,0,run,nullptr,0,nullptr):nullptr;if(!t)return false;CloseHandle(t);}
+        LARGE_INTEGER hz,q;QueryPerformanceFrequency(&hz);QueryPerformanceCounter(&q);swap=s;flags=f;at=q.QuadPart+(LONGLONG)(delay*hz.QuadPart);busy=true;SetEvent(go);return true;
+    }
+}
+extern "C" void d2_display_defer(double seconds){later::delay=seconds;}
+/* Waits for the frame handed over above; anything that touches the swap chain comes after it. */
+extern "C" int d2_display_join(void){
+    if(!later::busy)return 0;
+    while(MsgWaitForMultipleObjects(1,&later::done,FALSE,INFINITE,QS_SENDMESSAGE)!=WAIT_OBJECT_0){MSG m;PeekMessageW(&m,nullptr,0,0,PM_NOREMOVE);}
+    later::busy=false;if(FAILED(later::result))std::fprintf(stderr,"[D2DISPLAY] present failed HRESULT=%lu\n",static_cast<unsigned long>(later::result));
+    return FAILED(later::result)?-1:0;
+}
 extern "C" int d2_display_present(void* object,UINT interval){
+    if(d2_display_join()!=0)return -1;
     if(!object)return -1;auto* swap=static_cast<IDXGISwapChain3*>(object);
     if(!flog::ready)flog::open(interval);
     LARGE_INTEGER t_enter{};double game_ms=0;
@@ -643,9 +671,10 @@ extern "C" int d2_display_present(void* object,UINT interval){
         }
     }
     UINT flags=0;DXGI_SWAP_CHAIN_DESC1 desc{};BOOL fullscreen=TRUE;
-    if(flag("D2_VRR") && interval==0 && SUCCEEDED(swap->GetDesc1(&desc)) &&
+    if(d2_display_vrr() && interval==0 && SUCCEEDED(swap->GetDesc1(&desc)) &&
        (desc.Flags&DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING) && SUCCEEDED(swap->GetFullscreenState(&fullscreen,nullptr)) && !fullscreen)
         flags=DXGI_PRESENT_ALLOW_TEARING;
+    if(later::delay>=0){const bool ok=flags&&later::start(swap,flags);later::delay=-1;if(ok)return 0;}
     LARGE_INTEGER t_present{};if(flog::file)QueryPerformanceCounter(&t_present);
     HRESULT result=swap->Present(interval,flags);
     if(flog::file){LARGE_INTEGER t_done;QueryPerformanceCounter(&t_done);flog::frame(game_ms,flog::ms(t_present,t_done),t_done);flog::last_exit=t_done;flog::have_last=true;}
@@ -863,7 +892,7 @@ extern "C" void d2_graphics_set_post(const float* values,int enabled){
 }
 extern "C" void* d2_graphics_output(UINT frame){return gpu && frame<BUFFERS?gpu->output[frame].p:nullptr;}
 static std::atomic<int> vsync_choice{-1},reconfigure{0};static decltype(cfg) cfg_before;
-extern "C" void d2_graphics_set_vsync(int on){vsync_choice.store(on?1:0);}
+extern "C" void d2_graphics_set_vsync(int mode){vrr_on.store(mode==2?1:0);vsync_choice.store(mode==1?1:0);}
 extern "C" int d2_graphics_vsync(void){return vsync_choice.load();}
 extern "C" void d2_graphics_request_reconfigure(void){reconfigure.store(1);}
 extern "C" int d2_graphics_reconfigure_wanted(void){return reconfigure.exchange(0);}

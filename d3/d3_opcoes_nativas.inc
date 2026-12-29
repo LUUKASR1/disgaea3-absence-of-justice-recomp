@@ -23,7 +23,7 @@ static const char* nt_ajuda(int act)
     case A_WINSIZE: return L("O tamanho da janela do jogo.", "The size of the game window.");
     case A_OUTRES: case A_SCALE: case A_WIDE: return L("Vale ao sair das opções.", "Applies when you leave the options.");
     case A_UPSCALER: return L("FSR 1.0 com resolução interna até 100%. Vale ao sair.", "FSR 1.0 works up to 100% internal resolution. Applies on leaving.");
-    case A_VSYNC: return L("Evita cortes na imagem.", "Avoids tearing.");
+    case A_VSYNC: return cfg.vsync == 2 ? L("O monitor segue o jogo. Ligue o G-Sync ou FreeSync no Windows.", "The screen follows the game. Turn G-Sync or FreeSync on in Windows.") : L("Evita cortes na imagem.", "Avoids tearing.");
     case A_PACK: return L("Personagens, cenários e fundos em HD do seu pack do Vita.", "HD characters, scenery and backgrounds from your Vita pack.");
     case A_INTERP: return L("Cria quadros entre os do jogo: movimento mais suave.", "Adds frames between the game's own: smoother motion.");
     case A_RESET: return L("Volta esta página ao padrão.", "Sets this page back to its defaults.");

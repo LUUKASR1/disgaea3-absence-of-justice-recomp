@@ -25,7 +25,8 @@ extern "C" void d2_texture_set_dump(int on);
 extern "C" void d2_graphics_set_outline(int level);
 extern "C" void d2_graphics_set_hd(int mode);
 extern "C" void d2_graphics_set_interp(int mode);
-extern "C" void d2_graphics_set_vsync(int on);
+extern "C" void d2_graphics_set_vsync(int mode);          /* 0 off, 1 on, 2 the screen follows the game (G-Sync, FreeSync) */
+extern "C" int d2_display_vrr_ready(void);
 extern "C" void d2_graphics_request_reconfigure(void);
 extern "C" unsigned long long d3_interp_shown(void);
 extern "C" void d2_game_set_speed(double speed);
@@ -85,7 +86,7 @@ constexpr int kScalePct[] = {50, 75, 100, 150, 200};
 constexpr int kScaleCount = 5;
 
 struct Config {
-    bool fullscreen = true, vsync = false;                  /* the same values as padroes.h */
+    bool fullscreen = true; unsigned vsync = 0;                  /* the same values as padroes.h */
     unsigned width = 1280, height = 720, lang = 1;
     unsigned fps = 1, fpspos = 0;                           /* counter: 0 off, 1 simple, 2 detailed; corner: 1 right, 2 bottom */
     int movie = -1;                                         /* opening movie: -1 whatever the launcher asks for */
@@ -171,7 +172,7 @@ static void load_config()
             const std::string key = line.substr(0, eq);
             const long value = atol(line.c_str() + eq + 1);
             if (key == "fullscreen") cfg.fullscreen = value != 0;
-            else if (key == "vsync") cfg.vsync = value != 0;
+            else if (key == "vsync") cfg.vsync = value >= 0 && value <= 2 ? (unsigned)value : 1;   /* 2: G-Sync and FreeSync */
             else if (key == "lang" && value >= 0 && value <= 1) cfg.lang = (unsigned)value;
             else if (key == "showfps" && value >= 0 && value <= 2) cfg.fps = (unsigned)value;
             else if (key == "fpspos" && value >= 0 && value <= 3) cfg.fpspos = (unsigned)value;
@@ -213,7 +214,7 @@ static void load_config()
             }
         }
     }
-    if (const char* vs = getenv("D2_VSYNC"); vs && *vs) cfg.vsync = vs[0] != '0';
+    if (const char* vs = getenv("D2_VSYNC"); vs && *vs) cfg.vsync = vs[0] >= '0' && vs[0] <= '2' ? (unsigned)(vs[0] - '0') : 1u;
 }
 
 static void save_config()
@@ -231,7 +232,7 @@ static void save_config()
         }
     }
     text += "fullscreen=" + std::to_string(cfg.fullscreen ? 1 : 0) + "\n";
-    text += "vsync=" + std::to_string(cfg.vsync ? 1 : 0) + "\n";
+    text += "vsync=" + std::to_string(cfg.vsync) + "\n";
     text += "width=" + std::to_string(cfg.width) + "\n";
     text += "height=" + std::to_string(cfg.height) + "\n";
     text += "lang=" + std::to_string(cfg.lang) + "\n";
@@ -743,7 +744,7 @@ static void activate(int act, int dir)
         if (is_open) place_panel();
         break;
     }
-    case A_VSYNC: cfg.vsync = !cfg.vsync; d2_graphics_set_vsync(cfg.vsync ? 1 : 0); break;
+    case A_VSYNC: do cfg.vsync = (cfg.vsync + 3 + (dir < 0 ? -1 : 1)) % 3; while (cfg.vsync == 2 && !d2_display_vrr_ready()); d2_graphics_set_vsync((int)cfg.vsync); break;
     case A_OUTRES: {
         int cur = 1;
         for (int i = 0; i < kOutCount; i++)
@@ -835,7 +836,7 @@ static void activate(int act, int dir)
             cfg.hdr = 0;
             apply_post();
         } else {
-            cfg.vsync = false;
+            cfg.vsync = 0;
             cfg.wide = 0; cfg.interp = 1; d2_graphics_set_interp(1);
             cfg.out_idx = 2; cfg.scale_pct = 100; cfg.fsr = 0;
             video_dirty = shape_dirty = true;
@@ -954,7 +955,7 @@ static void layout_rows(Row* rows, std::string& hint)
         rows[2] = Row{A_OUTRES, L("Resolução de saída", "Output resolution"), out_text, true, false};
         rows[3] = Row{A_SCALE, L("Resolução interna", "Internal resolution"), scale_text, true, false};
         rows[4] = Row{A_UPSCALER, "Upscaler", effective_fsr() ? "« AMD FSR 1.0 »" : "« Bilinear »", true, false};
-        rows[5] = Row{A_VSYNC, "V-Sync", on_off[cfg.vsync ? 1 : 0], true, false};
+        rows[5] = Row{A_VSYNC, "V-Sync", cfg.vsync == 2 ? "« G-Sync / FreeSync »" : on_off[cfg.vsync], true, false};
         const std::string shapes[4] = {std::string("« ") + L("Do monitor", "Match monitor") + " »", "« 16:9 »", "« 21:9 »", "« 32:9 »"};
         rows[6] = Row{A_WIDE, L("Formato da tela", "Screen shape"), shapes[cfg.wide], true, false};
         rows[7] = Row{A_PACK, L("Pack HD do Vita", "Vita HD pack"), d3_pack_ready() ? on_off[cfg.pack ? 1 : 0] : std::string(L("adicione em Extras, no launcher", "add it in Extras, in the launcher")), d3_pack_ready() != 0, false};
@@ -2055,7 +2056,7 @@ static void attach()
     ensure_fps_window();
     ensure_dialog_window();
     ensure_toast_window();
-    if (const char* e = getenv("D2_VSYNC"); !(e && *e)) d2_graphics_set_vsync(cfg.vsync ? 1 : 0); else d2_graphics_set_vsync(*e != '0');
+    if (const char* e = getenv("D2_VSYNC"); !(e && *e)) d2_graphics_set_vsync((int)cfg.vsync); else d2_graphics_set_vsync(*e == '2' ? 2 : *e != '0');
     game_proc = (WNDPROC)SetWindowLongPtrA(game, GWLP_WNDPROC, (LONG_PTR)game_hook);
     if (!game_proc) { fprintf(stderr, "[d3d12][ui] options panel unavailable: could not hook the window\n"); return; }
     attached = true;
@@ -2070,7 +2071,7 @@ static void attach()
     cfg.fullscreen = false;
     if (const char* ow = getenv("D2_OUTPUT_WIDTH"); !(ow && *ow)) apply_window_size(cfg.width, cfg.height);
     if (fullscreen) set_fullscreen(true);
-    fprintf(stderr, "[d3d12][ui] options menu ready, keyboard map applied, vsync=%d\n", cfg.vsync ? 1 : 0);
+    fprintf(stderr, "[d3d12][ui] options menu ready, keyboard map applied, vsync=%d\n", (int)cfg.vsync);
 }
 
 } // namespace d2opt

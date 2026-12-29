@@ -279,6 +279,7 @@ def generate(source, output):
     # arrived in the middle of a frame took the place of what draws 0 to 16 had just been given: columns and floor vanished for one frame.
     text = replace(text, '#define DRAW_SRV_BASE 32\n', '#define DRAW_SRV_BASE 128\n')
     text = replace(text, '#define VP_TEX_SLOTS 96\n', '#define VP_TEX_SLOTS 96\n_Static_assert(DRAW_SRV_BASE > VP_TEX_SLOTS, "texture views overlap the draws");\n')
+    text = replace(text, '    wc.lpszClassName = "ps3recomp_d3d12";\n', '    wc.lpszClassName = "ps3recomp_d3d12";\n    wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);   /* the empty window was white until the first frame */\n')
     # Disgaea 3: extra frames between the game's (interp_adapter.inc). Four buffers, so a burst of frames never waits for the screen.
     text = replace(text, '#define FRAME_COUNT         2 ', '#define FRAME_COUNT         4 ')
     text = replace(text, '        D3D12_ROOT_PARAMETER rp[3] = {0};\n', '        D3D12_ROOT_PARAMETER rp[4] = {0};\n        rp[3].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;   /* b2 = position correction */\n        rp[3].Constants.ShaderRegister = 2; rp[3].Constants.Num32BitValues = 32;\n        rp[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;\n')

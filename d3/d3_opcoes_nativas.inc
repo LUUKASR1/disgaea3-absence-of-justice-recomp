@@ -12,7 +12,7 @@ static const char* nt_ajuda(int act)
     if (act >= A_CH_GEN0) return L("Segure para mudar mais rápido.", "Hold to change it faster.");
     switch (act) {
     case A_LANG: return L("Vale na próxima vez que o jogo abrir.", "Applies the next time the game opens.");
-    case A_SPEED: return L("Acelera o jogo inteiro.", "Speeds up the whole game.");
+    case A_SPEED: return L("Acelera o jogo; a música continua no ritmo normal.", "Speeds up the game; the music keeps its own pace.");
     case A_FPS: return L("Quadros por segundo, no canto da tela.", "Frames per second, in a corner of the screen.");
     case A_FPSPOS: return L("O canto da tela onde o FPS aparece.", "The corner where the FPS shows.");
     case A_PAUSE: return L("O jogo pausa quando você troca de janela.", "The game pauses when you switch windows.");

@@ -409,6 +409,7 @@ static void apply_post()
 }
 
 #include "d3_fps.inc"
+#include "d3_abertura.inc"
 
 static void apply_window_size(unsigned w, unsigned h)
 {
@@ -2071,11 +2072,14 @@ static void attach()
     cfg.fullscreen = false;
     if (const char* ow = getenv("D2_OUTPUT_WIDTH"); !(ow && *ow)) apply_window_size(cfg.width, cfg.height);
     if (fullscreen) set_fullscreen(true);
+    ab_open();
     fprintf(stderr, "[d3d12][ui] options menu ready, keyboard map applied, vsync=%d\n", (int)cfg.vsync);
 }
 
 } // namespace d2opt
 extern "C" void d3_fps_tick(double now) { d2opt::fps_tick(now); }
+extern "C" void d3_opening_tick(unsigned draws) { d2opt::ab_tick(draws); }
+extern "C" void d3_opening_movie(void) { d2opt::ab_video = 1; }
 extern "C" void d3_input_seen(unsigned buttons) { if (const unsigned own = buttons & ~d2opt::added_buttons.exchange(0)) d2opt::game_buttons = own; }
 extern "C" int d3_mouse_art_wants(void) { return d2opt::hand_art.empty() ? 1 : 0; }
 extern "C" void d3_mouse_art(const unsigned char* p, unsigned pitch, int w, int h)

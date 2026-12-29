@@ -120,8 +120,7 @@ static LRESULT CALLBACK nt_icone_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         if (Bitmap* a = trofeu_bitmap(nt_trofeu, iw)) {
             ImageAttributes ia;
             if (!tem) {
-                const ColorMatrix cm = {{{0.21f, 0.21f, 0.21f, 0, 0}, {0.50f, 0.50f, 0.50f, 0, 0}, {0.08f, 0.08f, 0.08f, 0, 0}, {0, 0, 0, 0.62f, 0}, {0, 0, 0, 0, 1}}};
-                ia.SetColorMatrix(&cm);
+                ia.SetColorMatrix(&d2glass::kFalta);
             }
             g.DrawImage(a, Rect(pad, pad, iw, ih), 0, 0, iw, ih, UnitPixel, &ia);
         }

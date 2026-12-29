@@ -81,6 +81,9 @@ bool d3_atualizacao(std::string& elf)
         if (q > p) for (auto& e : fs::recursive_directory_iterator(fs::path(pastas.substr(p, q - p)), fs::directory_options::skip_permission_denied, ec)) if (e.is_regular_file(ec)) achados.push_back(e.path());
         ec.clear(); p = q + 1;
     }
+    /* So da edicao certa: com as pastas das duas (a BG aberta da europeia serve na americana), os trofeus e o PARAM da outra nao entram. */
+    auto da_edicao = [](const fs::path& p) { std::ifstream f(p, std::ios::binary); const std::string t((std::istreambuf_iterator<char>(f)), {}); return t.find(D3_TITULO) != std::string::npos; };
+    std::erase_if(achados, [&](const fs::path& p) { return p.filename() == "PARAM.SFO" && !da_edicao(p); });
     for (auto& p : achados) if (p.filename() == "PARAM.SFO" && fs::is_directory(p.parent_path() / "USRDIR", ec)) resto(p.parent_path(), destino);
     if (hd && *hd) for (auto& e : fs::directory_iterator(hd, ec)) {
         const fs::path d = fs::path(exe).parent_path() / "texturas" / e.path().filename();

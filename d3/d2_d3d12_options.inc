@@ -47,6 +47,7 @@ extern "C" unsigned d2_screenshot_last(char* path, unsigned size); /* port/graph
 #include <ctime>
 #include "src/d3_trofeus.h"
 #include "sys_overlay.h" /* SDK system dialogs (save/load lists, confirmations) */
+#include "padroes.h"
 #include "d3_vidro.inc"
 #include "d3_botoes.inc"
 extern "C" void d2_texture_buttons_again(void);
@@ -257,8 +258,7 @@ static void save_config()
     text += "sharpen=" + std::to_string(cfg.sharpen) + "\nscanlines=" + std::to_string(cfg.scanlines) + "\ncrtmask=" + std::to_string(cfg.crt_mask) +
             "\nvignette=" + std::to_string(cfg.vignette) + "\nvivid=" + std::to_string(cfg.vivid) + "\naa=" + std::to_string(cfg.aa) + "\n";
     for (int i = 0; i < kKeys; i++) text += "key" + std::to_string(i) + "=" + std::to_string(cfg.keys[i]) + "\n";
-    std::ofstream out(std::filesystem::path(path), std::ios::binary | std::ios::trunc);
-    out << text;
+    d3_replace_file(std::filesystem::path(path), text);
 }
 
 /* ---- resolution / upscaler (applied at start) --------------------------------------------------------------------- */
@@ -1310,6 +1310,10 @@ static HWND dlg = nullptr;
 static std::unique_ptr<SysOverlaySnapshot> dsnap;
 static uint64_t dlg_rev = ~0ull, dlg_token = 0;
 static int dlg_hover = A_NONE, dlg_top = 0;
+static POINT dlg_mouse = {};                              /* where the pointer rested when the dialog came up */
+static bool dlg_over = false, dlg_yes = false;            /* the dialog on screen asks to replace a save; its "Yes" was clicked */
+static uint64_t dlg_over_token = 0; static int dlg_over_sel = 0;
+static void push_notice(const std::string& title, const std::string& text, int kind);
 static Hit dhits[kDlgRows + 4];
 static int ndhits = 0;
 static double dlg_scale = 1.0;
@@ -1453,8 +1457,8 @@ static void paint_dialog(HDC dc, int W_, int H_)
     }
     auto button = [&](int act, const char* label, float x, float bw, bool selected) {
         const RectF r(x, y + 6 * s, bw, 44 * s); add_hit(act, r);
-        if (selected || dlg_hover == act) active(g, r, s); else { round(g, r, 11 * s, Color(145, 26, 30, 42), Color(130, 16, 19, 28)); edge(g, r, 11 * s, Color(120, 62, 69, 84), Color(90, 62, 69, 84), s); }
-        text(g, W(label), r, 18 * s, selected || dlg_hover == act ? kWhite : kSoft, StringAlignmentCenter);
+        if (selected) active(g, r, s); else if (dlg_hover == act) highlight(g, r, s); else { round(g, r, 11 * s, Color(145, 26, 30, 42), Color(130, 16, 19, 28)); edge(g, r, 11 * s, Color(120, 62, 69, 84), Color(90, 62, 69, 84), s); }
+        text(g, W(label), r, 18 * s, selected ? kWhite : kSoft, StringAlignmentCenter);
     };
     if (d.yesno) {
         const float bw = 170 * s, gap = 24 * s, bx = (W_ - bw * 2 - gap) / 2;
@@ -1481,6 +1485,7 @@ static void dlg_activate(int act, int dir)
         if (dir > 0) ps3_overlay_finish(token, SYS_OVERLAY_OK);
         else if (!snap->cancel_disabled) ps3_overlay_finish(token, SYS_OVERLAY_BACK);
     } else if (act == D_OK || act == D_YES) {
+        dlg_yes = act == D_YES;
         ps3_overlay_finish(token, SYS_OVERLAY_OK);
     } else if (act == D_NO) {
         ps3_overlay_finish(token, SYS_OVERLAY_NO);
@@ -1501,6 +1506,11 @@ static void dlg_tick(HWND h)
     if (!dsnap) dsnap = std::make_unique<SysOverlaySnapshot>();
     ps3_overlay_snapshot(dsnap.get());
     const SysOverlaySnapshot& sn = *dsnap;
+    if (dlg_over && sn.token == dlg_over_token) dlg_over_sel = sn.selected;
+    if (dlg_over && (!sn.active || sn.token != dlg_over_token)) {          /* closed on "No": the player hears that nothing was saved */
+        dlg_over = false;
+        if (dlg_over_sel == 1 && !dlg_yes) push_notice(L("O jogo não foi salvo", "The game was not saved"), L("O save antigo não mudou", "The old save is unchanged"), 2);
+    }
     if (!sn.active || !game || IsIconic(game) || !IsWindowVisible(game)) {
         if (IsWindowVisible(h)) ShowWindow(h, SW_HIDE);
         dlg_rev = ~0ull;
@@ -1509,7 +1519,9 @@ static void dlg_tick(HWND h)
     }
     if (sn.revision == dlg_rev && sn.token == dlg_token && sn.kind != SYS_OVERLAY_PROGRESS && IsWindowVisible(h)) return;
     dlg_rev = sn.revision;
+    if (sn.token != dlg_token || !IsWindowVisible(h)) { GetCursorPos(&dlg_mouse); dlg_yes = false; dlg_hover = A_NONE; }
     dlg_token = sn.token;
+    if (sn.kind == SYS_OVERLAY_YESNO && !strcmp(sn.title, "Overwrite saved data")) { dlg_over = true; dlg_over_token = sn.token; dlg_over_sel = sn.selected; }
     if (is_open) close_panel();
     if (!IsWindowVisible(h)) dlg_back.take(game);
     RECT client;
@@ -1555,8 +1567,12 @@ static LRESULT CALLBACK dlg_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         return 0;
     }
     case WM_MOUSEMOVE: {
+        POINT now = {(short)LOWORD(l), (short)HIWORD(l)}; ClientToScreen(h, &now);
+        if (now.x == dlg_mouse.x && now.y == dlg_mouse.y) return 0;          /* the dialog opened under it: the player did not point at anything */
         const int hit = dlg_hit((short)LOWORD(l), (short)HIWORD(l));
         if (hit != dlg_hover) { dlg_hover = hit; InvalidateRect(h, nullptr, FALSE); }
+        /* one lit button only: pointing at Yes or No chooses it, for the controller and the keyboard too */
+        if ((hit == D_YES || hit == D_NO) && dsnap && dsnap->active && dsnap->selected != (hit == D_NO)) { ps3_overlay_input(0); ps3_overlay_input(0x20); ps3_overlay_input(0); dlg_tick(h); }
         return 0;
     }
     case WM_LBUTTONDOWN:

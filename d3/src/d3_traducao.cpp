@@ -267,8 +267,8 @@ extern "C" int d3_traducao_montar(const char* origem, const char* traducao, cons
     while (out.size() & 0x7FF) out.push_back(0);
     const fs::path dst(destino), tmp = dst.string() + ".tmp";
     std::error_code ec; fs::create_directories(dst.parent_path(), ec);
-    { std::ofstream f(tmp, std::ios::binary); f.write((const char*)out.data(), (std::streamsize)out.size()); if (!f) return 0; }
-    fs::remove(dst, ec); fs::rename(tmp, dst, ec);
+    { std::ofstream f(tmp, std::ios::binary); f.write((const char*)out.data(), (std::streamsize)out.size()); f.close(); if (!f) { fs::remove(tmp, ec); return 0; } }
+    fs::rename(tmp, dst, ec);
     return ec ? 0 : 1;
 }
 

@@ -25,6 +25,7 @@ Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
   Q e E giram a camera, C zoom, V = R2, Ctrl acelera. As setas continuam valendo.
 - Segurar Espaco (Ctrl no esquema WASD): acelera o jogo (x3). A tecla muda em F1 > Teclas ou no launcher.
 - Registros de cada partida: `dados\logs`. Saves e opcoes: `dados`.
+- Se o jogo cair, um aviso aparece e o motivo fica em `dados\logs`: no fim do registro da partida e em `queda-*.dmp` (os 3 mais novos).
 - Video de abertura: vem pulado. Para ligar, troque `env.D3_MOVIE_SKIP=1` por `0` no `Disgaea3.ini`.
 
 ## Atualizacao do jogo (opcional)

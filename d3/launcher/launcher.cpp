@@ -17,6 +17,7 @@
 #include <functional>
 #include <iterator>
 #include <map>
+#include <set>
 #include <memory>
 #include <string>
 #include <sstream>
@@ -50,6 +51,10 @@ static const T4
                 L"すでにセーブデータがあります。どう読み込みますか？\n\nはい = 統合（ZIP内のスロットのみ追加・更新）\nいいえ = すべて置換（先にバックアップを作成）\nキャンセル = 中止",
                 L"Ya tienes partidas aquí. ¿Cómo quieres importar?\n\nSí = Combinar (añade/actualiza solo los espacios del ZIP)\nNo = Reemplazar todo (guarda copia antes)\nCancelar = No hacer nada"}},
     tImportNone{{L"Nenhum save (SAVEDATA.DAT) encontrado nesse ZIP.", L"No save (SAVEDATA.DAT) found in that ZIP.", L"そのZIPにセーブ（SAVEDATA.DAT）がありません。", L"No se encontró ninguna partida (SAVEDATA.DAT) en ese ZIP."}},
+    tImportFew{{L"\nO jogo não usa estes, e eles ficaram de fora (são de outra edição ou estão incompletos): ", L"\nThe game cannot use these, so they were left out (another edition, or incomplete): ", L"\n使用できないため除外（別の版、または不完全）：", L"\nEl juego no puede usar estas y quedaron fuera (otra edición o incompletas): "}},
+    tImportOther{{L"Nada foi importado: os saves desse ZIP são de outra edição do jogo ou estão incompletos.", L"Nothing was imported: the saves in that ZIP are from another edition of the game, or incomplete.", L"読み込みませんでした：ZIP内のセーブは別の版のもの、または不完全です。", L"No se importó nada: las partidas de ese ZIP son de otra edición o están incompletas."}},
+    tBackupFail{{L"Não consegui guardar a cópia dos seus saves antes de abrir o jogo:\n", L"Could not back up your saves before starting the game:\n", L"ゲーム開始前のセーブのバックアップに失敗しました：\n", L"No se pudo guardar la copia de tus partidas antes de abrir el juego:\n"}},
+    tPlayAnyway{{L"\n\nAbrir o jogo assim mesmo?", L"\n\nStart the game anyway?", L"\n\nこのまま開始しますか？", L"\n\n¿Abrir el juego de todos modos?"}},
     tImportOk{{L"Saves importados: ", L"Saves imported: ", L"読み込み完了：", L"Partidas importadas: "}},
     tExportOk{{L"Saves exportados em ZIP.", L"Saves exported to ZIP.", L"セーブをZIPに書き出しました。", L"Partidas exportadas en ZIP."}},
     tZipBad{{L"Não consegui abrir esse arquivo .zip.", L"Could not open that .zip file.", L"その.zipファイルを開けませんでした。", L"No se pudo abrir ese archivo .zip."}},
@@ -253,6 +258,7 @@ static bool find_game(const fs::path& base)
         if (fs::exists(p, ec) && fs::is_directory(p.parent_path() / L"Data", ec)) { eboot = fs::absolute(p, ec).lexically_normal(); return true; }
     return false;
 }
+static void heal_saves();
 static void load_paths()
 {
     data_dir = home / L"dados";
@@ -260,6 +266,7 @@ static void load_paths()
     for (auto& l : read_lines(home / L"Disgaea3.ini")) if (l.rfind("eboot=", 0) == 0) eboot = widen(l.substr(6));
     if (eboot.empty() || !fs::exists(eboot, ec)) { eboot.clear(); if (!find_game(home)) find_game(home.parent_path()); }
     if (!eboot.empty()) write_paths();
+    heal_saves();
 }
 
 /* ---- saves ------------------------------------------------------------------------------------------------------ */
@@ -280,19 +287,27 @@ static std::map<std::wstring, std::string> tree(const fs::path& root)
     }
     return m;
 }
+/* A swap of the saves folder cut in the middle (power, crash) leaves the saves under the temporary name: they come back. */
+static void heal_saves()
+{
+    std::error_code ec; if (fs::exists(saves_dir(), ec)) return;
+    for (const wchar_t* n : {L".antigo", L".imp_antigo"}) { const fs::path old = fs::path(saves_dir()).concat(n); if (fs::exists(old, ec)) { fs::rename(old, saves_dir(), ec); if (!ec) return; } }
+}
 /* 0 saved, 1 nothing to save, 2 same as the newest one, 3 error */
 static int backup_saves(std::wstring& text)
 {
-    std::error_code ec; const auto now = tree(saves_dir());
+    heal_saves(); std::error_code ec; const auto now = tree(saves_dir());
     if (now.empty()) return 1;
     const auto old = backups();
     if (!old.empty() && tree(old[0]) == now) return 2;
     SYSTEMTIME t; GetLocalTime(&t); wchar_t n[64];
     swprintf(n, 64, L"saves-%04d%02d%02d-%02d%02d%02d", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond);
-    const fs::path to = data_dir / L"backup" / n;
-    fs::create_directories(to, ec);
-    fs::copy(saves_dir(), to, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
-    if (ec || tree(to) != now) { text = widen(ec.message()); return 3; }
+    const fs::path to = data_dir / L"backup" / n, part = data_dir / L"backup" / L"incompleto";       /* only a whole copy gets the name of a backup */
+    fs::remove_all(part, ec); ec.clear(); fs::create_directories(part, ec);
+    if (!ec) fs::copy(saves_dir(), part, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+    const bool whole = !ec && tree(part) == now;
+    if (whole) fs::rename(part, to, ec);
+    if (!whole || ec) { text = ec ? widen(ec.message()) : to.wstring(); std::error_code e2; fs::remove_all(part, e2); return 3; }
     text = n;
     for (size_t i = 19; i < old.size(); i++) fs::remove_all(old[i], ec);          /* the newest 20 stay */
     return 0;
@@ -366,14 +381,34 @@ static bool extract_zip(const fs::path& zip, const fs::path& dst)
     fs::remove_all(dst, ec); fs::create_directories(dst, ec);
     return run_hidden(L"powershell.exe -NoProfile -NonInteractive -Command \"Expand-Archive -LiteralPath " + ps_quote(zip.wstring()) + L" -DestinationPath " + ps_quote(dst.wstring()) + L" -Force\"") == 0;
 }
-/* 0 ok, 1 cancelled, 2 bad zip, 3 no saves in zip, 4 error */
-static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::wstring& err)
+/* The game lists only folders that start with its own number and have a PARAM.SFO. */
+static std::wstring sfo_text(const std::string& d, const char* key);
+static std::string file_bytes(const fs::path& p);
+static bool is_title(const std::wstring& n) { if (n.size() < 9) return false; for (int i = 0; i < 9; i++) if (i < 4 ? !iswalpha(n[i]) : !iswdigit(n[i])) return false; return true; }
+/* Folder this save must have here, or nothing when this edition of the game cannot use it. */
+static std::wstring slot_name(const fs::path& s, bool root)
+{
+    std::error_code ec; const std::wstring mine = built_kind().rfind("usa", 0) == 0 ? L"BLUS30181" : L"BLES00452";
+    if (!fs::exists(s / L"PARAM.SFO", ec)) return {};
+    for (const std::wstring& n : {sfo_text(file_bytes(s / L"PARAM.SFO"), "SAVEDATA_DIRECTORY"), root ? std::wstring() : s.filename().wstring()})
+        if (is_title(n)) return n.rfind(mine, 0) == 0 && n.size() < 32 && n.find_first_of(L"/\\:*?\"<>|") == std::wstring::npos ? n : std::wstring();
+    return mine + L"_00";
+}
+/* 0 ok, 1 cancelled, 2 bad zip, 3 no saves in zip, 4 error, 5 none for this edition; left: the ones that stay out */
+static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::wstring& err, std::wstring& left)
 {
     count = 0; std::error_code ec;
     const fs::path tmp = fs::temp_directory_path(ec) / (L"d3_ps3_imp_" + std::to_wstring(GetTickCount64()));
     if (!extract_zip(zip, tmp)) { fs::remove_all(tmp, ec); return 2; }
     auto slots = find_save_slots(tmp);
     if (slots.empty()) { fs::remove_all(tmp, ec); return 3; }
+    std::vector<std::pair<fs::path, std::wstring>> good; std::set<std::wstring> taken;
+    for (const auto& s : slots) {
+        std::wstring n = slot_name(s, s == tmp);
+        if (n.empty()) { left += (left.empty() ? L"" : L", ") + (s == tmp ? zip.filename() : s.filename()).wstring(); continue; }
+        good.push_back({s, n}); taken.insert(n);
+    }
+    if (good.empty()) { fs::remove_all(tmp, ec); return 5; }
     bool merge = true;
     if (has_any_save(saves_dir())) {
         const int r = MessageBoxW(parent, tImportAsk.get(), L"Disgaea 3", MB_YESNOCANCEL | MB_ICONQUESTION | MB_DEFBUTTON1);
@@ -386,8 +421,11 @@ static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::w
     fs::create_directories(fresh, ec);
     if (merge && fs::exists(saves_dir(), ec)) fs::copy(saves_dir(), fresh, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
     if (ec) { err = widen(ec.message()); fs::remove_all(fresh, ec); fs::remove_all(tmp, ec); return 4; }
-    for (const auto& s : slots) {
-        fs::path name = s == tmp ? fs::path(L"IMPORTED") : s.filename();
+    std::set<std::wstring> done;
+    for (const auto& [s, want] : good) {
+        std::wstring name = want;                            /* two saves of the ZIP with the same name: the second gets a free number */
+        for (int i = 0; done.count(name) && i < 100; i++) { wchar_t n[16]; swprintf(n, 16, L"%.9ls_%02d", want.c_str(), i); if (!taken.count(n) && !fs::exists(fresh / n, ec)) { name = n; taken.insert(n); } }
+        ec.clear(); if (!done.insert(name).second) { left += (left.empty() ? L"" : L", ") + s.filename().wstring(); continue; }
         fs::path to = fresh / name;
         std::error_code e2; fs::remove_all(to, e2); fs::create_directories(to, e2);
         fs::copy(s, to, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
@@ -403,11 +441,14 @@ static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::w
 static bool export_saves_zip(const fs::path& dst, std::wstring& err)
 {
     if (!has_any_save(saves_dir())) return false;
-    std::error_code ec; fs::remove(dst, ec);
-    if (run_hidden(L"tar.exe -a -cf \"" + dst.wstring() + L"\" -C \"" + saves_dir().wstring() + L"\" .") == 0 && fs::exists(dst, ec)) return true;
-    fs::remove(dst, ec);
-    const std::wstring cmd = L"powershell.exe -NoProfile -NonInteractive -Command \"Compress-Archive -Path " + ps_quote((saves_dir() / L"*").wstring()) + L" -DestinationPath " + ps_quote(dst.wstring()) + L" -Force\"";
-    if (run_hidden(cmd) == 0 && fs::exists(dst, ec)) return true;
+    std::error_code ec; const fs::path part = dst.parent_path() / (dst.stem().wstring() + L".incompleto.zip");       /* the ZIP that was there goes only when the new one is ready */
+    auto ready = [&] { if (!fs::exists(part, ec) || !zip_has_savedata(part)) return false; fs::rename(part, dst, ec); return !ec; };
+    fs::remove(part, ec);
+    if (run_hidden(L"tar.exe -a -cf \"" + part.wstring() + L"\" -C \"" + saves_dir().wstring() + L"\" .") == 0 && ready()) return true;
+    fs::remove(part, ec);
+    const std::wstring cmd = L"powershell.exe -NoProfile -NonInteractive -Command \"Compress-Archive -Path " + ps_quote((saves_dir() / L"*").wstring()) + L" -DestinationPath " + ps_quote(part.wstring()) + L" -Force\"";
+    if (run_hidden(cmd) == 0 && ready()) return true;
+    fs::remove(part, ec);
     err = dst.filename().wstring(); return false;
 }
 
@@ -862,10 +903,12 @@ static void do_import_zip(fs::path p = {})
         if (SUCCEEDED(d->Show(wnd)) && SUCCEEDED(d->GetResult(&it))) { if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &w))) { p = w; CoTaskMemFree(w); } it->Release(); }
         d->Release(); if (p.empty()) return;
     }
-    int count = 0; std::wstring err;
-    const int r = import_saves_zip(p, wnd, count, err);
+    int count = 0; std::wstring err, left;
+    const int r = import_saves_zip(p, wnd, count, err, left);
     refresh_saves();
     if (r == 0) say(std::wstring(tImportOk.get()) + std::to_wstring(count));
+    if (r == 0 && !left.empty()) MessageBoxW(wnd, (tImportOk.get() + std::to_wstring(count) + tImportFew.get() + left).c_str(), L"Disgaea 3", MB_OK | MB_ICONINFORMATION);
+    else if (r == 5) MessageBoxW(wnd, (tImportOther.get() + (L"\n\n" + left)).c_str(), L"Disgaea 3", MB_OK | MB_ICONINFORMATION);
     else if (r == 2) say(tZipBad.get());
     else if (r == 3) say(tImportNone.get());
     else if (r == 4) say(std::wstring(tFail.get()) + err);
@@ -914,7 +957,8 @@ static void play()
     const fs::path exe = home / L"Disgaea3Recomp.exe"; std::error_code ec;
     if (prep.on) return;
     if (!fs::exists(exe, ec)) { if (can_prepare()) prepare(); else say(tNoExe.get()); return; }
-    std::wstring t; backup_saves(t);                                    /* a copy before every session, when something changed */
+    std::wstring t;                                                     /* a copy before every session, when something changed */
+    if (backup_saves(t) == 3 && MessageBoxW(wnd, (tBackupFail.get() + t + tPlayAnyway.get()).c_str(), L"Disgaea 3", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) return;
     STARTUPINFOW si{}; si.cb = sizeof si; PROCESS_INFORMATION pi{};
     if (!CreateProcessW(exe.c_str(), nullptr, nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, home.c_str(), &si, &pi)) { say(std::wstring(tFail.get()) + std::to_wstring(GetLastError())); return; }
     CloseHandle(pi.hThread); CloseHandle(pi.hProcess); running = true; ShowWindow(wnd, SW_MINIMIZE);

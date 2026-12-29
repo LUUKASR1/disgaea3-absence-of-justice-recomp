@@ -1,0 +1,7 @@
+Score Panel|Pontuação
+φ Change Settings|φ Mudar Opção
+□ Default Settings|□ Restaurar Padrão
+Recruiting|Recrutamento
+Beryl Episode|Episódio Beryl
+The King has appeared!|O Rei apareceu!
+Completion Reward|Prêmio Final

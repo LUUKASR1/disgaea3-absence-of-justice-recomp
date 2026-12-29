@@ -1,4 +1,15 @@
 # Português
+## Novidades da 1.9.0
+- Mais leve: menos uso do processador e travadinhas menores ao carregar mapas. A base não pisca mais.
+- V-Sync ganhou a opção **G-Sync / FreeSync**, para monitores que acompanham o jogo.
+- Os botões na tela seguem o controle ligado: PlayStation ou Xbox.
+- Tela de abertura: ponha uma imagem sua em `dados\loading.jpg` e ela aparece enquanto o jogo carrega.
+- Ícone novo e troféus com as cores do jogo.
+- Saves mais seguros: a janela de sobrescrever deixa claro qual botão está escolhido, o ZIP importa com o nome certo e avisa o que ficou de fora, e um backup que falhou não passa mais despercebido.
+- Se o jogo cair, um aviso aparece e o motivo fica em `dados\logs`.
+- O jogo abre em pastas com `;`, acentos ou letras de outros idiomas.
+- Traduzidos os textos que só existem na 3.00 europeia e na 2.30 americana.
+
 ## Novidades da 1.8.1
 - Corrigido: PREPARAR parava com o erro "FSR header drift: ffx_a.h".
 
@@ -72,6 +83,17 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## New in 1.9.0
+- Lighter: less processor use and smaller hitches when maps load. The base no longer flickers.
+- V-Sync has a new **G-Sync / FreeSync** option, for screens that follow the game.
+- On-screen buttons match the connected controller: PlayStation or Xbox.
+- Opening screen: put a picture of yours at `dados\loading.jpg` and it shows while the game loads.
+- New icon, and trophies in the game's own colors.
+- Safer saves: the overwrite window makes the chosen button clear, ZIP import uses the right names and tells you what was left out, and a failed backup no longer goes unnoticed.
+- If the game crashes, a message appears and the reason is kept in `dados\logs`.
+- The game opens from folders with `;`, accents or letters of other languages.
+- Brazilian Portuguese: translated the texts that only exist in the European 3.00 and the American 2.30.
+
 ## New in 1.8.1
 - Fixed: PREPARE stopped with the error "FSR header drift: ffx_a.h".
 
@@ -145,6 +167,17 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.9.0の新機能
+- 動作を軽量化：CPU使用率を下げ、マップ読込時の引っかかりを減らしました。拠点のちらつきも修正しました。
+- 垂直同期に **G-Sync / FreeSync** を追加しました。
+- 画面のボタン表示が、接続中のコントローラー（PlayStation / Xbox）に合わせて変わります。
+- 起動画面：`dados\loading.jpg` に好きな画像を置くと、読込中に表示されます。
+- 新しいアイコン。トロフィーはゲーム本来の色で表示されます。
+- セーブの安全性を向上：上書き確認で選択中のボタンが分かりやすくなり、ZIP読込は正しい名前で取り込み、除外したものを知らせます。バックアップの失敗も通知します。
+- ゲームが異常終了した場合、メッセージを表示し、原因を `dados\logs` に残します。
+- `;` や各国の文字を含むフォルダーからも起動できます。
+- ブラジルポルトガル語：欧州版3.00と米国版2.30にしかない文章を翻訳しました。
+
 ## 1.8.1の新機能
 - 「準備する」が「FSR header drift: ffx_a.h」エラーで止まる問題を修正しました。
 
@@ -214,6 +247,17 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.9.0
+- Más ligero: menos uso del procesador y tirones más pequeños al cargar mapas. La base ya no parpadea.
+- V-Sync tiene la nueva opción **G-Sync / FreeSync**, para monitores que siguen al juego.
+- Los botones en pantalla siguen al mando conectado: PlayStation o Xbox.
+- Pantalla de apertura: pon una imagen tuya en `dados\loading.jpg` y aparecerá mientras carga el juego.
+- Icono nuevo y trofeos con los colores del juego.
+- Partidas más seguras: la ventana de sobrescribir deja claro qué botón está elegido, el ZIP importa con el nombre correcto y avisa de lo que quedó fuera, y una copia de seguridad fallida ya no pasa desapercibida.
+- Si el juego se cierra por un error, aparece un aviso y el motivo queda en `dados\logs`.
+- El juego abre desde carpetas con `;`, acentos o letras de otros idiomas.
+- Portugués de Brasil: traducidos los textos que solo existen en la 3.00 europea y la 2.30 americana.
+
 ## Novedades de la 1.8.1
 - Corregido: PREPARAR se detenía con el error "FSR header drift: ffx_a.h".
 

@@ -761,6 +761,11 @@ extern "C" int d2_graphics_scene(UINT frame,void** resource){
         return 1;
     }catch(const std::exception& e){std::fprintf(stderr,"[D2GRAPHICS] scene: %s\n",e.what());return -1;}
 }
+extern "C" {float d3_probe_t=1;unsigned d3_probe_pass=0,d3_probe_draws=0;}
+namespace{
+#include "flicker_probe.inc"
+FlickerProbe* flicker(){static FlickerProbe* p=[]{const char* e=std::getenv("D3_PISCA");auto* q=e&&*e?new FlickerProbe:nullptr;if(q)q->dir=e;return q;}();return p;}
+}
 extern "C" int d2_graphics_present(UINT frame,void* scene){
     if(!cfg.active)return 0;
     try{if(!gpu||frame>=BUFFERS)throw std::runtime_error("Invalid graphics present");
@@ -808,6 +813,7 @@ extern "C" int d2_graphics_present(UINT frame,void* scene){
             transition(gpu->final.p,D3D12_RESOURCE_STATE_COPY_SOURCE,D3D12_RESOURCE_STATE_COMMON);
             }
         }
+        const bool watched=flicker()&&flicker()->copy(output);
         const bool grab=shot_request.exchange(0)!=0;
         Ref<ID3D12Resource> readback;D3D12_PLACED_SUBRESOURCE_FOOTPRINT footprint{};UINT shot_rows=0;UINT64 shot_row_bytes=0;bool shot_bgra=false,shot_f16=false;UINT shot_w=0,shot_h=0;
         if(grab){
@@ -825,6 +831,7 @@ extern "C" int d2_graphics_present(UINT frame,void* scene){
             }catch(const std::exception& e){std::fprintf(stderr,"[D2SHOT] %s\n",e.what());if(readback.p){readback.p->Release();readback.p=nullptr;}transition(output,out_state,D3D12_RESOURCE_STATE_PRESENT);}
         }else transition(output,out_state,D3D12_RESOURCE_STATE_PRESENT);
         checked(gpu->commands->Close(),"Graphics close");ID3D12CommandList* lists[]={gpu->commands.p};if(!d3_no_gpu())gpu->queue->ExecuteCommandLists(1,lists);
+        if(watched)flicker()->sent_now();
         if(readback.p){
             try{
                 if(!shot_fence.p)checked(gpu->device->CreateFence(0,D3D12_FENCE_FLAG_NONE,IID_ID3D12Fence,reinterpret_cast<void**>(shot_fence.put())),"Screenshot fence");

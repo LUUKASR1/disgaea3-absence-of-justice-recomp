@@ -4,8 +4,25 @@
  * in the texture pack, the slot's resource is swapped for an RGBA8 copy of that PNG (any size). The draw path reads
  * s_d3d.vp_tex[slot].res, so the swap is visible to it. Before every upload the swap is undone, because the SDK reuses
  * t->res and assumes it still has the guest texture's size and format. */
+static u32 s_d3_pack_frame;                      /* one more at each game frame */
+/* A new map brings dozens of redrawn pictures at once: about 12 MB of them reach the card per frame, the others on the next ones. */
+static u32 s_d3_rep_frame, s_d3_rep_bytes;
+static int d3_rep_room(void)
+{
+    if (s_d3_rep_frame != s_d3_pack_frame) { s_d3_rep_frame = s_d3_pack_frame; s_d3_rep_bytes = 0; }
+    return s_d3_rep_bytes < (12u << 20);
+}
+/* Hash of what the slot holds, the same one the packs use. 0: still being worked out, ask again on the next frame. */
+extern int d3_content_fnv(const uint8_t* p, uint32_t row, uint32_t rows, uint32_t pitch, uint64_t* tag, uint64_t* raw);
+static int d3_slot_raw(VPTexSlot* t, const u8* p, u32 row, u32 rows, u32 pitch)
+{
+    if (!t->d3_tag || t->d3_raw_csum != t->csum || t->d3_raw_key != t->key) { t->d3_tag = 0; t->d3_raw_ok = 0; t->d3_raw_csum = t->csum; t->d3_raw_key = t->key; }
+    if (!t->d3_raw_ok) t->d3_raw_ok = d3_content_fnv(p, row, rows, pitch, &t->d3_tag, &t->d3_raw);
+    return t->d3_raw_ok;
+}
 static int d2_rep_make(VPTexSlot* t, const uint8_t* px, u32 rw, u32 rh)
 {
+    s_d3_rep_bytes += rw * rh * 4u;
     D3D12_HEAP_PROPERTIES hp = {0}; hp.Type = D3D12_HEAP_TYPE_DEFAULT;
     D3D12_RESOURCE_DESC td = {0};
     td.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
@@ -70,15 +87,14 @@ static void d2_rep_free(VPTexSlot* t)
 static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 src_pitch)
 {
     extern uint8_t* vm_base;
-    if (!d2_texture_pack_enabled())
-        return vp_upload_tex_slot_orig(off, w, h, fmt, cube, mips, src_pitch);
     for (int i = 0; i < VP_TEX_SLOTS; i++) {          /* undo the swap before the SDK looks at the slot */
         VPTexSlot* s = &s_d3d.vp_tex[i];
         if (s->d2_swapped) { s->res = s->d2_orig; s->d2_orig = NULL; s->d2_swapped = 0; }
     }
     int slot = vp_upload_tex_slot_orig(off, w, h, fmt, cube, mips, src_pitch);
-    if (slot < 0 || cube || !vm_base) return slot;
-    VPTexSlot* t = &s_d3d.vp_tex[slot];
+    if (slot < 0) return slot;
+    VPTexSlot* t = &s_d3d.vp_tex[slot]; t->d3_at = s_d3_pack_frame;
+    if (cube || !vm_base) return slot;
     if (!t->res) return slot;
     if (t->d2_valid && t->d2_key == t->key && t->d2_w == w && t->d2_h == h && t->d2_fmt == fmt &&
         t->d2_csum == (t->csum ^ d2_texture_epoch() ^ d2_texture_button_epoch(w, h))) {
@@ -93,8 +109,9 @@ static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips
     int rgba = (tl.fmt == RSX_TEXFMT_R8G8B8A8);
     int bc = tl.compressed;
     if (basef == 0x81 || basef == 0x8B || (!rgba && !bc)) return slot;   /* palette index / 2-channel: left alone */
+    if (!d3_slot_raw(t, vm_base + t->off, tl.face_bytes, 1, tl.face_bytes) || !d3_rep_room()) { t->d2_valid = 0; return slot; }
     u32 rw = 0, rh = 0;
-    uint8_t* px = d2_texture_replacement(vm_base + t->off, tl.face_bytes, w, h, fmt & 0xFFu, &rw, &rh);
+    uint8_t* px = d2_texture_replacement(vm_base + t->off, t->d3_raw, w, h, fmt & 0xFFu, &rw, &rh);
     if (!px) { if (rw == 1) t->d2_valid = 0; return slot; }      /* being opened: ask again next time */
     int ok = d2_rep_make(t, px, rw, rh);
     d2_texture_free(px);

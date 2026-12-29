@@ -17,6 +17,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <deque>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -76,19 +77,76 @@ inline bool dump_enabled() {
 
 inline void set_dump(bool on) { dump_flag().store(on ? 1 : 0); }
 
-inline uint64_t hash_bytes(const uint8_t *data, size_t n, uint32_t w, uint32_t h, uint32_t format) {
-  uint64_t x = 1469598103934665603ull;
+inline uint64_t fnv(uint64_t x, const uint8_t *data, size_t n) {
   for (size_t i = 0; i < n; i++) {
     x ^= data[i];
     x *= 1099511628211ull;
   }
-  const uint32_t extra[3] = {w, h, format};
-  const uint8_t *e = reinterpret_cast<const uint8_t *>(extra);
-  for (size_t i = 0; i < sizeof extra; i++) {
-    x ^= e[i];
-    x *= 1099511628211ull;
-  }
   return x;
+}
+// The key of a texture in the packs: the FNV of its bytes (`raw`) followed by its size and format.
+inline uint64_t texture_key(uint64_t raw, uint32_t w, uint32_t h, uint32_t format) {
+  const uint32_t extra[3] = {w, h, format};
+  return fnv(raw, reinterpret_cast<const uint8_t *>(extra), sizeof extra);
+}
+inline uint64_t hash_bytes(const uint8_t *data, size_t n, uint32_t w, uint32_t h, uint32_t format) {
+  return texture_key(fnv(1469598103934665603ull, data, n), w, h, format);
+}
+
+// FNV reads one byte at a time: about 4 ms for a 1024x1024 sheet, and a new map brings dozens. A quick 64-bit tag (32 bytes at a time)
+// names the contents, a background thread works out the FNV of a copy, and each content is worked out once per session.
+inline uint64_t quick_tag(uint64_t seed, const uint8_t *p, size_t n) {
+  constexpr uint64_t A = 0x9E3779B185EBCA87ull, B = 0xC2B2AE3D27D4EB4Full;
+  uint64_t v[4] = {seed + A + B, seed + B, seed, seed - A}, w[4];
+  const auto turn = [](uint64_t x, int r) { return (x << r) | (x >> (64 - r)); };
+  size_t i = 0;
+  for (; i + 32 <= n; i += 32) {
+    std::memcpy(w, p + i, 32);
+    for (int k = 0; k < 4; k++) v[k] = turn(v[k] + w[k] * B, 31) * A;
+  }
+  uint64_t x = turn(v[0], 1) + turn(v[1], 7) + turn(v[2], 12) + turn(v[3], 18) + n;
+  for (; i < n; i++) x = turn(x ^ (p[i] * A), 11) * B;
+  x ^= x >> 33; x *= B; x ^= x >> 29; x *= A; x ^= x >> 32;
+  return x ? x : 1;
+}
+// FNV of `rows` rows of `row` bytes. False while the thread works on it: ask again later with the same *tag (0 the first time).
+inline bool content_fnv(const uint8_t *p, size_t row, size_t rows, size_t pitch, uint64_t *tag, uint64_t *raw) {
+  constexpr uint64_t START = 1469598103934665603ull;
+  if (row * rows <= 16384) {
+    uint64_t x = START;
+    for (size_t y = 0; y < rows; y++) x = fnv(x, p + y * pitch, row);
+    *tag = 1; *raw = x;
+    return true;
+  }
+  if (!*tag) {
+    uint64_t x = row * 31 + rows;
+    for (size_t y = 0; y < rows; y++) x = quick_tag(x, p + y * pitch, row);
+    *tag = x;
+  }
+  struct Job { uint64_t tag; std::vector<uint8_t> bytes; };
+  struct Desk { std::mutex m; std::condition_variable cv; std::unordered_map<uint64_t, uint64_t> known; std::deque<Job> queue; bool started = false; };
+  static Desk &d = *new Desk;                                                    // never destroyed, like the loader below
+  {
+    std::lock_guard<std::mutex> g(d.m);
+    if (const auto it = d.known.find(*tag); it != d.known.end()) { *raw = it->second; return it->second != 0; }     // 0: in the queue
+    d.known[*tag] = 0;
+    if (!d.started) {
+      d.started = true;
+      std::thread([] {
+        for (;;) {
+          Job j;
+          { std::unique_lock<std::mutex> l(d.m); d.cv.wait(l, [] { return !d.queue.empty(); }); j = std::move(d.queue.front()); d.queue.pop_front(); }
+          const uint64_t x = fnv(START, j.bytes.data(), j.bytes.size());
+          std::lock_guard<std::mutex> l(d.m); d.known[j.tag] = x ? x : 1;
+        }
+      }).detach();
+    }
+  }
+  Job j{*tag, std::vector<uint8_t>(row * rows)};
+  for (size_t y = 0; y < rows; y++) std::memcpy(j.bytes.data() + y * row, p + y * pitch, row);
+  { std::lock_guard<std::mutex> g(d.m); d.queue.push_back(std::move(j)); }
+  d.cv.notify_one();
+  return false;
 }
 
 inline void make_dirs(const std::string &path) {

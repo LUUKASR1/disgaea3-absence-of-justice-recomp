@@ -67,6 +67,9 @@ static void d2_loop_complete(unsigned long long vblank)
         d2_loop_stage=(edges&1u)?1u:(edges&2u)?2u:3u;
         d2_loop_previous=0;fprintf(stderr,"[D2LOOP] stage=%s\n",d2_loop_names[d2_loop_stage]);
     }
+    if(d2_loop_previous>0 && now-d2_loop_previous>25.0) /* the log around this line says what the game was doing */
+        fprintf(stderr,"[LENTO] %.1fms espera=%.1f desenho=%.1f comandos=%.1f janela=%.1f resto=%.1f vblank=%llu\n",now-d2_loop_previous,
+            d2_loop_sections[0],d2_loop_sections[2],d2_loop_sections[3],d2_loop_sections[4],d2_loop_sections[1]+d2_loop_sections[5],vblank);
     if(d2_loop_stage && d2_loop_previous>0 && d2_loop_n<D2_LOOP_FRAME_MAX){
         D2LoopFrame& r=d2_loop_samples[d2_loop_n++];r.interval=now-d2_loop_previous;
         memcpy(r.section,d2_loop_sections,sizeof r.section);r.stage=d2_loop_stage;

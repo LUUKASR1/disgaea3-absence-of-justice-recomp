@@ -1,0 +1,4 @@
+# O build confere arquivos por SHA-256: sempre LF, tambem no Windows
+* text=auto eol=lf
+/d3/d2_loop_frame.h -text
+/d3/sdk-disgaea3.diff -text

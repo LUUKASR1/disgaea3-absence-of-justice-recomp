@@ -94,6 +94,63 @@ static void gcm_rsx_process_fifo_unlocked_d2_time_impl(void)
     if (!copy) return;
 """)
     text=replace(text,'static void nv0039_copy(void)\n{','int cellGcmOffsetIsDisplay(u32 offset);\nstatic void nv0039_copy(void)\n{')
+    # Disgaea 3, Windows: the wait for the next vblank was rounded up to whole milliseconds and then to the scheduler's tick, so the game got its
+    # flip up to 2 ms late and some 60 Hz frames took two vblanks. The exact wait the SDK already had for POSIX, on a high resolution timer.
+    text=replace(text,'''#ifndef _WIN32
+    /* The POSIX waitable timer has a nanosecond deadline.''','''    /* The waitable timer has an exact deadline.''')
+    text=replace(text,'''    if (!timer) timer = CreateWaitableTimerA(NULL, FALSE, NULL);
+    u64 remaining = gcm_vblank_remaining_ns();''','''    if (!timer) timer = d3_exact_timer();
+    u64 remaining = (u64)((double)gcm_vblank_remaining_ns() / d2_game_speed());''')
+    text=replace(text,'''            WaitForMultipleObjects(2, events, FALSE, ms);
+            return;
+        }
+    }
+#endif
+''','''            WaitForMultipleObjects(2, events, FALSE, ms);
+            return;
+        }
+    }
+''')
+    # The PUT watcher sleeps on a notification under POSIX; on Windows it only yielded, and kept a whole core busy. It is the fallback for
+    # stores that do not notify: it stays alert for a moment after each submission and then looks every half millisecond.
+    text=replace(text,'static DWORD WINAPI gcm_put_watch(LPVOID unused)\n{','''static HANDLE d3_exact_timer(void)
+{
+#ifdef _WIN32
+    HANDLE timer = CreateWaitableTimerExW(NULL, NULL, 2 /* CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, Windows 10 1803 */, TIMER_ALL_ACCESS);
+    if (timer) return timer;
+#endif
+    return CreateWaitableTimerA(NULL, FALSE, NULL);
+}
+#ifdef _WIN32
+static void d3_watch_rest(int active)
+{
+    static HANDLE timer; static u64 alert;            /* one watcher thread */
+    const u64 now = get_timestamp_ns();
+    if (active) alert = now + 200000u;
+    if (!timer) timer = d3_exact_timer();
+    LARGE_INTEGER due; due.QuadPart = -5000;
+    if (now < alert || !timer || !SetWaitableTimer(timer, &due, 0, NULL, NULL, FALSE)) { SwitchToThread(); return; }
+    WaitForSingleObject(timer, 2);
+}
+#endif
+static DWORD WINAPI gcm_put_watch(LPVOID unused)
+{''')
+    text=replace(text,'''        if (put != last_put) {
+            last_put = put;
+            cellGcm_fifo_kick();
+        }
+        u32 wait_ea''','''        const int d3_active = put != last_put;
+        if (put != last_put) {
+            last_put = put;
+            cellGcm_fifo_kick();
+        }
+        u32 wait_ea''')
+    text=replace(text,'''        if (ps3_poll_enabled) {
+            /* Label''','''#ifdef _WIN32
+        d3_watch_rest(d3_active); continue;
+#endif
+        if (ps3_poll_enabled) {
+            /* Label''')
     def include(match):
         path=source.parent/match[1]
         return '#include "'+path.resolve().as_posix()+'"' if path.is_file() else match[0]

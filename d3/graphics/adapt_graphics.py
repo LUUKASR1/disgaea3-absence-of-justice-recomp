@@ -134,11 +134,15 @@ def generate(source, output):
         '    off = _off0; mapped = _map0;\n    t->up->lpVtbl->Unmap(t->up, 0, NULL);')
     text = replace(text, 'static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 src_pitch)\n{',
         'static int vp_upload_tex_slot_orig(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 src_pitch)\n{')
+    # A new texture took the first slot not used yet in this frame, often one that a later draw still needed: that one was made again over
+    # another, and so on. It takes the slot unused for longest (an empty one has never been used).
+    text = replace(text, '        if (!c->used && freeslot < 0) freeslot = i;\n',
+        '        if (!c->used && (freeslot < 0 || c->d3_at < s_d3d.vp_tex[freeslot].d3_at)) freeslot = i;\n')
     text = replace(text, '    int used;           /* referenced this frame */\n} VPTexSlot;',
         '    int used;           /* referenced this frame */\n'
         '    ID3D12Resource *d2_rep, *d2_rep_up, *d2_orig; /* texture pack replacement (see texture_replace_adapter.inc) */\n'
         '    u32 d2_key, d2_w, d2_h, d2_fmt, d2_csum; int d2_valid, d2_swapped, d2_rgba;\n'
-        '    unsigned long long d3_sheet; u32 d3_sheet_csum, d3_sheet_key;  /* hash of a sprite sheet (sprite_pack_adapter.inc) */\n'
+        '    uint64_t d3_tag, d3_raw; u32 d3_raw_csum, d3_raw_key; int d3_raw_ok; u32 d3_at;  /* hash of the contents (texture_replace_adapter.inc) */\n'
         '} VPTexSlot;')
     text = replace(text, '/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.',
         '#include "texture_replace_adapter.inc"\n#include "sprite_pack_adapter.inc"\n/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.')

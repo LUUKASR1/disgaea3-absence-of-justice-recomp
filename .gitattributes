@@ -1,0 +1,4 @@
+# Sempre LF, em qualquer PC: o preparo confere o SHA-256 dos cabecalhos do FSR
+* text=auto eol=lf
+# mistura LF e CRLF de proposito, e aplicado byte a byte: nunca converter
+*.diff -text

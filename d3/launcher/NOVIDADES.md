@@ -1,4 +1,11 @@
 # Português
+## Novidades da 1.9.0
+- **ISO cifrada:** o launcher abre a ISO cifrada do seu disco com a chave dela (`.dkey` ou `.key`). Deixe a chave ao lado da ISO, arraste as duas juntas ou escolha quando ele pedir. A chave só é lida: não é copiada nem vai para os registros.
+- **Não precisa mais do `EBOOT.elf`:** o launcher cria o `EBOOT.elf` e o `NisGraphics.spu.elf` a partir do seu disco, usando o RPCS3 oficial, que ele baixa e apaga em seguida. Quem já tem os dois arquivos pode continuar usando os seus.
+- Também aceita a pasta do jogo já extraída, só com o `EBOOT.BIN`.
+- **RecompLauncher:** preparação sem abrir janela, botão Jogar que vai direto para o jogo, 27 opções na página do jogo, e backup e nuvem para saves e troféus.
+- Se você já jogava pelo RecompLauncher: os saves agora ficam em `recompdata`. Para trazer os antigos, copie `hdd0`, `hdd0-300` e `gamedata` de `dados` para `recompdata`. Nada é apagado.
+
 ## Novidades da 1.8.1
 - Corrigido: PREPARAR parava com o erro "FSR header drift: ffx_a.h".
 
@@ -72,6 +79,13 @@
 - Launcher e menu F1 em vidro, cheats, 367 retratos em HD, ultrawide e velocidade do jogo.
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
+## New in 1.9.0
+- **Encrypted ISO:** the launcher opens your disc's encrypted ISO with its key (`.dkey` or `.key`). Keep the key next to the ISO, drag both together, or choose it when asked. The key is only read: it is not copied and never goes into the logs.
+- **`EBOOT.elf` is no longer needed:** the launcher makes `EBOOT.elf` and `NisGraphics.spu.elf` from your disc with the official RPCS3, which it downloads and then deletes. If you already have both files, yours still work.
+- An already extracted game folder with only `EBOOT.BIN` works too.
+- **RecompLauncher:** setup without opening a window, a Play button that goes straight to the game, 27 settings on the game's page, and backup and cloud for saves and trophies.
+- If you already played through RecompLauncher: saves are now kept in `recompdata`. To bring the old ones, copy `hdd0`, `hdd0-300` and `gamedata` from `dados` to `recompdata`. Nothing is deleted.
+
 ## New in 1.8.1
 - Fixed: PREPARE stopped with the error "FSR header drift: ffx_a.h".
 
@@ -145,6 +159,13 @@
 - Glass launcher and F1 menu, cheats, 367 HD portraits, ultrawide and game speed.
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
+## 1.9.0の新機能
+- **暗号化されたISO：** ディスクのキー（`.dkey`または`.key`）があれば、暗号化されたISOを開けます。キーをISOの隣に置くか、一緒にドラッグするか、求められたときに選択してください。キーは読み取るだけで、コピーもログへの記録もしません。
+- **`EBOOT.elf`は不要になりました：** 公式のRPCS3をダウンロードして、ディスクから`EBOOT.elf`と`NisGraphics.spu.elf`を作成します。使用後は削除されます。すでにお持ちのファイルもそのまま使えます。
+- `EBOOT.BIN`だけの展開済みゲームフォルダーにも対応しました。
+- **RecompLauncher：** ウィンドウを開かない準備、ゲームを直接起動するプレイボタン、ゲームページの27項目の設定、セーブとトロフィーのバックアップとクラウドに対応しました。
+- RecompLauncherですでに遊んでいた方へ：セーブの場所は`recompdata`になりました。以前のセーブを使うには、`dados`の`hdd0`、`hdd0-300`、`gamedata`を`recompdata`にコピーしてください。何も削除されません。
+
 ## 1.8.1の新機能
 - 「準備する」が「FSR header drift: ffx_a.h」エラーで止まる問題を修正しました。
 
@@ -214,6 +235,13 @@
 - ガラス調のランチャーとF1メニュー、チート、HD顔グラフィック367枚、ウルトラワイド、ゲーム速度。
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
+## Novedades de la 1.9.0
+- **ISO cifrada:** el launcher abre la ISO cifrada de tu disco con su clave (`.dkey` o `.key`). Deja la clave junto a la ISO, arrastra las dos a la vez o elígela cuando la pida. La clave solo se lee: no se copia ni aparece en los registros.
+- **Ya no hace falta el `EBOOT.elf`:** el launcher crea `EBOOT.elf` y `NisGraphics.spu.elf` a partir de tu disco con el RPCS3 oficial, que descarga y luego borra. Si ya tienes los dos archivos, los tuyos siguen sirviendo.
+- También acepta la carpeta del juego ya extraída, solo con el `EBOOT.BIN`.
+- **RecompLauncher:** preparación sin abrir ventana, botón Jugar directo al juego, 27 opciones en la página del juego, y copias de seguridad y nube para partidas y trofeos.
+- Si ya jugabas con RecompLauncher: las partidas ahora están en `recompdata`. Para traer las antiguas, copia `hdd0`, `hdd0-300` y `gamedata` de `dados` a `recompdata`. No se borra nada.
+
 ## Novedades de la 1.8.1
 - Corregido: PREPARAR se detenía con el error "FSR header drift: ffx_a.h".
 

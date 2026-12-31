@@ -1,13 +1,22 @@
-# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.7.0
+# Disgaea 3 (BLES00452 e BLUS30181) - port nativo para Windows - versao 1.9.0
 
 ## Primeira vez (pacote do GitHub)
 1. Use a ISO ou a pasta `PS3_GAME` da sua copia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00). O launcher reconhece sozinho qual e:
    - ISO: ponha ao lado do launcher, ou escolha/arraste para a janela. Ele extrai o jogo para `PORT\PS3_GAME` (cerca de 3 GB). Depois a ISO nao e mais usada.
    - Pasta: ponha esta pasta `PORT` ao lado de `PS3_GAME`.
-   Nos dois casos, os arquivos ja decifrados `EBOOT.elf` e `NisGraphics.spu.elf` precisam estar em `PS3_GAME\USRDIR` (ou ao lado da ISO). Eles nao existem dentro da ISO, e o launcher nao decifra arquivos nem ISOs cifradas.
-2. Abra `Disgaea3.exe` e clique em PREPARAR. Precisa de internet (cerca de 300 MB) e 5 GB livres durante o processo (8 GB com a ISO); no fim ficam cerca de 1 GB na pasta `preparo`.
+   ISO cifrada tambem serve, com a chave do seu disco (`.dkey` ou `.key`): deixe a chave ao lado da ISO, arraste as duas juntas ou escolha quando o launcher pedir. O projeto nao fornece chaves.
+   O `EBOOT.elf` e o `NisGraphics.spu.elf` sao criados a partir do seu disco com o RPCS3 oficial, que o launcher baixa (39 MB) e apaga em seguida. Se voce ja tem os dois, deixe em `PS3_GAME\USRDIR` ou ao lado da ISO, e ele nao baixa o RPCS3.
+   Se essa etapa falhar, instale o Microsoft Visual C++ 2015-2022 (x64), que o RPCS3 usa, e tente de novo.
+2. Abra `Disgaea3.exe` e clique em PREPARAR. Precisa de internet (cerca de 340 MB) e 5 GB livres durante o processo (8 GB com a ISO); no fim ficam cerca de 1 GB na pasta `preparo`.
 3. Quando terminar, o botao vira JOGAR.
 Pode cancelar ou fechar: na proxima vez continua de onde parou. Se falhar, o motivo esta em `dados\logs\preparo-*.log`.
+
+## Pelo RecompLauncher
+O [RecompLauncher](https://recomplauncher.com) prepara e abre o jogo sem mostrar este launcher: escolha a ISO (ou a pasta) e, se ela for cifrada, a chave.
+- As opcoes do jogo ficam na pagina dele. Valem na proxima vez que o jogo abrir.
+- Saves das duas versoes e trofeus entram no backup e na nuvem do RecompLauncher. As opcoes nao, porque mudam de um PC para outro.
+- La, tudo fica em `recompdata` em vez de `dados`. Se voce ja jogava por ele antes da 1.9.0, copie as pastas `hdd0`, `hdd0-300` e `gamedata` de `dados` para `recompdata`.
+- Trocar de disco (europeu ou americano) guarda o outro em `PS3_GAME-BLES00452` ou `PS3_GAME-BLUS30181`. Nada e apagado.
 
 ## Jogar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
@@ -56,6 +65,9 @@ O que a versao de PS3 nao tem, ou tem com outro recorte ou outra cor, fica de fo
 - Com o portugues ligado, as letras dos textos nao entram nas imagens HD.
 
 ## Mudancas
+1.9.0
+- ISO cifrada com a chave do disco, `EBOOT.elf` criado a partir do disco e suporte ao RecompLauncher (preparacao, opcoes, backup e nuvem dos saves).
+
 1.4.0
 - Disco americano (BLUS30181 1.00) e atualizacao americana 2.30, com traducao, cheats, editor e imagens HD.
 - O que muda entre as quatro versoes fica em `d3/src/d3_versoes.h`.

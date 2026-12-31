@@ -2,6 +2,8 @@
 """Monta a pasta que vai para o GitHub: launcher, codigo-fonte e Python portatil. Sem nada do jogo.
 Uso: montar_lancamento.py <Disgaea3.exe> <pasta com ptbr.d3t, ptbr300.d3t, ptbrusa.d3t e ptbrusa230.d3t> <LEIA-ME.md> <python-embed-amd64.zip> <saida>"""
 import hashlib
+import json
+import re
 import shutil
 import sys
 import zipfile
@@ -14,13 +16,18 @@ NAO_MUDA_O_JOGO = {"launcher", "traducao", "sdk"}                               
 exe, d3t, leia, py, saida = map(Path, sys.argv[1:])
 if hashlib.sha256(py.read_bytes()).hexdigest() != PYTHON:
     sys.exit("python diferente do esperado")
+rl = json.loads((leia.parent / "recomplauncher.json").read_text(encoding="utf-8"))
+corpo = re.sub(r"/\*.*?\*/", "", (D3 / "padroes.h").read_text(encoding="utf-8")).split("kD3Defaults[] =")[1].split(";")[0]
+padroes = dict(l.split("=") for l in "".join(re.findall(r'"(.*?)"', corpo)).split("\\n") if l)
+if rl["config"][0]["new"] != padroes:                                              # o jogo comeca igual por qualquer um dos dois launchers
+    sys.exit("recomplauncher.json e padroes.h comecam com opcoes diferentes")
 saida.mkdir(parents=True)
 fonte = saida / "preparo/fonte"
 shutil.copytree(D3, fonte / "d3", ignore=shutil.ignore_patterns("__pycache__"))
 h = hashlib.sha256()
 for f in sorted((p for p in (fonte / "d3").rglob("*") if p.is_file()), key=lambda p: p.as_posix()):
     r = f.relative_to(fonte / "d3")
-    if r.parts[0] not in NAO_MUDA_O_JOGO and f.name not in ("preparar.py", "iso.py", "hd.py", "ferramentas_hd.json", "montar_lancamento.py", "empacotar_texturas.py"):
+    if r.parts[0] not in NAO_MUDA_O_JOGO and f.name not in ("preparar.py", "iso.py", "hd.py", "ferramentas_hd.json", "ferramentas_disco.json", "testes_disco.py", "montar_lancamento.py", "empacotar_texturas.py"):
         h.update(r.as_posix().encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
 (fonte / "ID").write_text(h.hexdigest()[:16])
 with zipfile.ZipFile(py) as z:
@@ -41,6 +48,6 @@ American one (BLUS30181). Put its whole folder here and use the button in the la
 It needs EBOOT.elf, PARAM.SFO, START, ANM, BG and BU (START_en, ANM_en and BG_en for the European one; they start with
 NISPACK; if they start with NPD they are still protected) and SndPak_3 to SndPak_10. None of it is included.
 """, encoding="utf-8")
-for n in (leia.name, "LICENSE", "THIRD_PARTY_NOTICES.md"):                             # os tres ficam juntos na raiz do repositorio
+for n in (leia.name, "LICENSE", "THIRD_PARTY_NOTICES.md", "recomplauncher.json"):      # os quatro ficam juntos na raiz do repositorio
     shutil.copyfile(leia.parent / n, saida / n)
 print("ok", (fonte / "ID").read_text())

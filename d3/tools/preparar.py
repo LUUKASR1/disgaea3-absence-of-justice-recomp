@@ -2,8 +2,9 @@
 """Prepara o jogo no PC do jogador: baixa o compilador e o SDK, gera o codigo a partir do disco dele e compila. O launcher chama este
 arquivo e le a saida: "@@ porcento etapa detalhe" a cada avanco e "@! codigo detalhe" se algo falhar. O resto vai para o registro.
 Nada do jogo e baixado e nada e enviado. Interrompido, continua de onde parou.
-Uso: preparar.py <pasta PORT> <EBOOT.elf> [copia do disco.iso] [--hd | --so-hd]
-Com a ISO, a pasta PS3_GAME e extraida antes. --hd cria tambem as imagens em HD (hd.py); --so-hd cria so elas, num jogo ja pronto"""
+Uso: preparar.py <pasta PORT> <EBOOT.elf> [copia do disco: .iso ou pasta com PS3_GAME] [--chave=<.dkey>] [--hd | --so-hd]
+Com a copia, a pasta PS3_GAME e extraida antes; a ISO cifrada abre com a chave do proprio disco, dada ou ao lado dela. --hd cria tambem as
+imagens em HD (hd.py); --so-hd cria so elas, num jogo ja pronto"""
 import ctypes
 import hashlib
 import json
@@ -20,12 +21,13 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-from iso import Iso, IsoInvalida
+from iso import Iso, IsoInvalida, chaves_perto, ler_chave
 
 FONTE = Path(__file__).resolve().parents[2]            # preparo/fonte, com d3/ e ID
 PINOS = json.loads((Path(__file__).parent / "ferramentas.json").read_text())
 MB = 1 << 20
 PINOS |= json.loads((Path(__file__).parent / "ferramentas_hd.json").read_text())
+PINOS |= json.loads((Path(__file__).parent / "ferramentas_disco.json").read_text())
 EXTRAS = ("numpy", "pillow", "opencv-python-headless")
 WIN = os.name == "nt"
 registro = None
@@ -280,19 +282,47 @@ def trocar(novo, destino):
             time.sleep(0.5)
     raise Falha("aberto", destino.name)
 
-def da_iso(arquivo, usrdir):
-    """extrai PS3_GAME ao lado do launcher. Os dois .elf decifrados nao existem no disco: vem da pessoa, em USRDIR ou ao lado da ISO"""
-    global inicio
+def ligar(de, para):
+    """sem gastar espaco quando as duas pastas estao no mesmo disco"""
+    para.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        os.link(de, para)
+    except OSError:
+        tmp = para.with_name(para.name + ".parte")
+        shutil.copyfile(de, tmp)
+        os.replace(tmp, para)
+
+def da_pasta(origem, usrdir):
+    """o jogo ja extraido em outro lugar. A pasta da pessoa fica como esta: aqui so entram ligacoes ou copias"""
+    fonte = next((p for p in (origem / "PS3_GAME", origem, origem.parent) if (p / "USRDIR").is_dir()), None)
+    if not fonte:
+        raise Falha("disco", "PS3_GAME")
+    arqs = [f for f in fonte.rglob("*") if f.is_file()]
+    faltam = [f for f in arqs if not (a := usrdir.parent / f.relative_to(fonte)).exists() or a.stat().st_size != f.stat().st_size]
+    if fonte.stat().st_dev != usrdir.parent.parent.stat().st_dev and shutil.disk_usage(usrdir.parent.parent).free < sum(f.stat().st_size for f in faltam) + (1 << 28):
+        raise Falha("espaco", f"{(sum(f.stat().st_size for f in faltam) >> 30) + 1} GB")
+    for i, f in enumerate(faltam):
+        alvo = usrdir.parent / f.relative_to(fonte)
+        if alvo.exists():
+            alvo.unlink()
+        ligar(f, alvo)
+        avanco(20 * (i + 1) / len(faltam), "copiar", f"{i + 1} / {len(faltam)}")
+
+def da_iso(arquivo, usrdir, chave=None):
+    """extrai PS3_GAME ao lado do launcher"""
     jogo, parte = usrdir.parent, usrdir.parent.with_name("PS3_GAME.parte")
-    if not (usrdir / "Data").is_dir():
+    if not (usrdir / "Data").is_dir() or parte.exists():   # parte: uma extracao que foi cortada antes de terminar
         avanco(0, "iso")
         try:
             with Iso(arquivo) as iso:
                 arqs = iso.jogo()
-                sfo = next((iso.comeco(p) for n, p in arqs.items() if n.upper() == "PARAM.SFO"), b"")
                 anotar("ISO", arquivo, iso.tamanho, len(arqs), "arquivos")
                 if iso.cifrada(arqs):
-                    raise Falha("isocifrada")
+                    chaves = [c for k in ([chave] if chave else []) + chaves_perto(arquivo) if (c := ler_chave(k))]
+                    if not any(iso.usar_chave(c, arqs) for c in chaves):
+                        raise Falha("chave" if chave else "isocifrada")
+                    anotar("ISO cifrada: aberta com a chave do disco")      # a chave nunca vai para o registro
+                sfo = next((iso.comeco(p) for n, p in arqs.items() if n.upper() == "PARAM.SFO"), b"")
                 if not any(t in sfo for t in (b"BLES00452", b"BLUS30181")):
                     raise Falha("isoversao")
                 tem = sum(f.stat().st_size for f in parte.rglob("*") if f.is_file()) if parte.exists() else 0
@@ -314,14 +344,69 @@ def da_iso(arquivo, usrdir):
                 alvo.parent.mkdir(parents=True, exist_ok=True)
                 os.replace(f, alvo)
         shutil.rmtree(parte)
-    for nome in ("EBOOT.elf", "NisGraphics.spu.elf"):
+    for nome, _ in PROGRAMAS:                            # quem ja tem os arquivos abertos pode deixa-los ao lado da ISO
         for perto in (arquivo.parent, jogo.parent):
             if not (usrdir / nome).exists() and (perto / nome).is_file():
                 shutil.copyfile(perto / nome, usrdir / nome)
-    falta = [n for n in ("EBOOT.elf", "NisGraphics.spu.elf") if not (usrdir / n).is_file()]
-    if falta:
-        raise Falha("elf", ", ".join(falta))
-    inicio = 20.0
+
+# os dois programas do jogo que o disco traz protegidos, e o nome deles la
+PROGRAMAS = (("EBOOT.elf", "EBOOT.BIN"), ("NisGraphics.spu.elf", "NisGraphics.spu.self"))
+
+def abrir_programas(port, usrdir):
+    """EBOOT.BIN -> EBOOT.elf e NisGraphics.spu.self -> NisGraphics.spu.elf. Quem abre e o RPCS3 oficial, baixado so para isto e apagado em
+    seguida (rpcs3 --decrypt). Nenhuma chave passa por aqui, e um EBOOT que nao seja o esperado nao entra na pasta do jogo"""
+    global inicio
+    falta = [(n, usrdir / o) for n, o in PROGRAMAS if not (usrdir / n).is_file()]
+    if not falta:
+        return
+    sem = [o.name for _, o in falta if not o.is_file()]
+    if sem:
+        raise Falha("disco", ", ".join(sem))
+    base = pasta_de_trabalho(port)
+    dl, ajuda, mesa = base / "downloads", base / "ferramentas/rpcs3", base / "abrir"
+    dl.mkdir(exist_ok=True)
+    ajuda.parent.mkdir(exist_ok=True)
+    shutil.rmtree(mesa, ignore_errors=True)
+    mesa.mkdir()
+    def comeca(p, n):
+        if not p.is_file():
+            return b""
+        with open(p, "rb") as f:
+            return f.read(n)
+    cifrados = []
+    for nome, origem in falta:
+        shutil.copyfile(origem, mesa / (nome if comeca(origem, 4) == b"\x7fELF" else origem.name))      # algumas copias ja trazem o programa aberto
+        if not (mesa / nome).exists():
+            cifrados.append(origem.name)
+    rc = 0
+    if cifrados:
+        avanco(0, "abrir")
+        total = PINOS["rpcs3"]["tamanho"] + PINOS["7zr"]["tamanho"]
+        if not ajuda.exists():
+            baixar("7zr", dl / "7zr.exe", 0, total, (0, 4))
+            baixar("rpcs3", dl / "rpcs3.7z", PINOS["7zr"]["tamanho"], total, (0, 4))
+            avanco(4, "abrir")
+            tmp = ajuda.with_name("rpcs3.tmp")
+            shutil.rmtree(tmp, ignore_errors=True)
+            if rodar([dl / "7zr.exe", "x", dl / "rpcs3.7z", "-o" + str(tmp), "-y"], base, dict(os.environ), limite=600):
+                raise Falha("abrir", "7zr")
+            os.replace(tmp, ajuda)
+        avanco(5, "abrir")
+        (ajuda / "log").mkdir(exist_ok=True)             # sem janela, ele abre o registro antes de criar as proprias pastas
+        rc = rodar([ajuda / "rpcs3.exe", *(a for n in cifrados for a in ("--decrypt", mesa / n))], ajuda, dict(os.environ), limite=300)
+    ruins = [n for n, _ in falta if comeca(mesa / n, 5) != b"\x7fELF" + (b"\2" if n == "EBOOT.elf" else b"\1")]
+    if ruins:
+        anotar("abrir programas: saida", f"{rc & 0xFFFFFFFF:#x}", "faltou", ruins)
+        raise Falha("abrir", ", ".join(ruins))
+    if (mesa / "EBOOT.elf").exists() and codigo_do_elf(mesa / "EBOOT.elf") not in [PINOS["jogo"]["carregado" + d] for d in DISCOS]:
+        raise Falha("versao")
+    for nome, _ in falta:
+        trocar(mesa / nome, usrdir / nome)
+    for p in (mesa, ajuda):
+        shutil.rmtree(p, ignore_errors=True)
+    for n in ("rpcs3.7z", "7zr.exe"):
+        (dl / n).unlink(missing_ok=True)
+    inicio += 5 * (fim - inicio) / 100
 
 # cada disco: final do nome dos arquivos de dados, versao da atualizacao, ponto de entrada do EBOOT.elf dela e como ela aparece em ferramentas.json.
 # "" e "300" sao as pastas e marcas da europeia desde a 1.1.0; a americana usa "usa" e "usa230".
@@ -361,14 +446,17 @@ def criar_hd(port, usrdir, base, ferr, env):
         anotar("imagens em HD: nao foi possivel; o jogo segue com as originais")
         print("@! hd", flush=True)
 
-def principal(port, elf, iso, hd, so_hd):
+def principal(port, elf, iso, hd, so_hd, chave=None):
     global inicio, fim
     usrdir = elf.parent
     hd = hd and any(not (port / "texturas" / (n + ".d3p")).exists() for n in ("retratos", "hud", "bustos"))
     if so_hd and not hd:
         return
     if iso:
-        da_iso(iso, usrdir)
+        da_pasta(iso, usrdir) if iso.is_dir() else da_iso(iso, usrdir, chave)
+        inicio = 20.0
+    if not so_hd:
+        abrir_programas(port, usrdir)
     for f in (elf, usrdir / "NisGraphics.spu.elf"):
         if not f.is_file():
             raise Falha("disco", f.name)
@@ -528,13 +616,14 @@ def principal(port, elf, iso, hd, so_hd):
 if __name__ == "__main__":
     opcoes = [a for a in sys.argv[1:] if a.startswith("--")]
     port, elf, *isos = [Path(os.path.abspath(a)) for a in sys.argv[1:] if not a.startswith("--")]
-    logs = port / "dados/logs"
+    logs = Path(os.environ.get("RECOMPLAUNCHER_DATA") or port / "dados") / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     if WIN:
         ctypes.windll.kernel32.SetErrorMode(0x8003)      # um programa que quebra termina, sem janela esperando um clique
     registro = open(logs / time.strftime("preparo-%Y%m%d-%H%M%S.log"), "w", encoding="utf-8")
     try:
-        principal(port, elf, isos[0] if isos else None, bool(opcoes), "--so-hd" in opcoes)
+        chave = next((Path(o[8:]) for o in opcoes if o.startswith("--chave=")), None)
+        principal(port, elf, isos[0] if isos else None, "--hd" in opcoes or "--so-hd" in opcoes, "--so-hd" in opcoes, chave)
     except Falha as e:
         anotar("FALHA", e)
         print("@!", e.codigo, e.detalhe, flush=True)

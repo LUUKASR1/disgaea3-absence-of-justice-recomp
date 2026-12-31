@@ -26,7 +26,7 @@
 #include "../d3_vidro.inc"
 #include "../padroes.h"
 #ifndef D3_PORT_VERSION
-#define D3_PORT_VERSION "1.8.1"
+#define D3_PORT_VERSION "1.9.0"
 #endif
 namespace fs = std::filesystem;
 using namespace Gdiplus;
@@ -160,6 +160,9 @@ static const T4
 
 /* ---- files ------------------------------------------------------------------------------------------------------ */
 static fs::path home, data_dir, eboot;                /* launcher folder, dados, EBOOT.elf */
+static bool hosted = false;                           /* data_dir is the folder RecompLauncher keeps for this game, not "dados" */
+static fs::path shader_dir() { return hosted ? data_dir / L"cache" / L"shaders" : data_dir / L"shaders"; }      /* its save copies leave "cache" out */
+static bool in_recomplauncher() { wchar_t v[4]; return GetEnvironmentVariableW(L"RECOMPLAUNCHER", v, 4) != 0; }
 static std::map<std::string, std::string> opt;        /* settings.ini */
 static std::vector<std::string> opt_order;
 
@@ -230,7 +233,7 @@ static bool write_paths()
     if (lines.empty()) for (auto l : kDefaultIni) lines.push_back(l);
     const std::pair<const char*, fs::path> want[] = {
         {"eboot", eboot}, {"cwd", data_dir}, {"env.PS3_HDD0_ROOT", data_dir / hdd()}, {"env.PS3_HDD1_ROOT", data_dir / L"hdd1"},
-        {"env.D2_SETTINGS_DIR", data_dir}, {"env.D2_SHADER_CACHE_DIR", data_dir / L"shaders"}};
+        {"env.D2_SETTINGS_DIR", data_dir}, {"env.D2_SHADER_CACHE_DIR", shader_dir()}};
     bool changed = !fs::exists(ini);
     for (auto& w : want) {
         const std::string line = std::string(w.first) + "=" + narrow(w.second.wstring()); bool found = false;
@@ -238,7 +241,8 @@ static bool write_paths()
         if (!found) { lines.push_back(line); changed = true; }
     }
     std::error_code ec;
-    for (auto d : {hdd(), L"hdd1", L"shaders", L"logs"}) fs::create_directories(data_dir / d, ec);
+    for (auto d : {hdd(), L"hdd1", L"logs"}) fs::create_directories(data_dir / d, ec);
+    fs::create_directories(shader_dir(), ec);
     return !changed || write_lines(ini, lines);
 }
 static bool has_translation()
@@ -255,8 +259,11 @@ static bool find_game(const fs::path& base)
 }
 static void load_paths()
 {
-    data_dir = home / L"dados";
-    std::error_code ec;
+    std::error_code ec; wchar_t given[MAX_PATH * 2] = L"";
+    const DWORD n = GetEnvironmentVariableW(L"RECOMPLAUNCHER_DATA", given, MAX_PATH * 2);
+    if (n && n < MAX_PATH * 2) data_dir = fs::path(given).make_preferred();                       /* opened on its own later, a game set up there still finds its saves */
+    else data_dir = home / (fs::exists(home / L"recompdata" / L"settings.ini", ec) && !fs::exists(home / L"dados", ec) ? L"recompdata" : L"dados");
+    hosted = data_dir != home / L"dados";
     for (auto& l : read_lines(home / L"Disgaea3.ini")) if (l.rfind("eboot=", 0) == 0) eboot = widen(l.substr(6));
     if (eboot.empty() || !fs::exists(eboot, ec)) { eboot.clear(); if (!find_game(home)) find_game(home.parent_path()); }
     if (!eboot.empty()) write_paths();
@@ -826,7 +833,7 @@ static void pick_folder()
         PWSTR p = nullptr;
         if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &p))) {
             const fs::path before = eboot;
-            if (!find_game(p)) say(fs::exists(fs::path(p) / L"PS3_GAME" / L"USRDIR" / L"EBOOT.BIN") ? tPrepElf.get() : tNoGame.get());
+            if (!find_game(p)) { if (can_prepare() && find_disc(p)) { eboot.clear(); iso.clear(); prepare(); } else say(tNoGame.get()); }
             else if (!write_paths()) { eboot = before; say(std::wstring(tFail.get()) + L"Disgaea3.ini"); }
             else { load_art(); back.reset(); refresh_saves(); say(tFolderOk.get()); }
             CoTaskMemFree(p);
@@ -889,10 +896,10 @@ static void open_shots()
 {
     PWSTR p = nullptr; fs::path to = data_dir;
     const std::string own = opt.count("shots_dir") ? opt["shots_dir"] : "";
-    if (!own.empty()) to = widen(own); else if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Profile, 0, nullptr, &p))) { to = fs::path(p) / L"Pictures" / L"Disgaea 3"; CoTaskMemFree(p); }
+    if (hosted) to = data_dir / L"screenshots"; else if (!own.empty()) to = widen(own); else if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Profile, 0, nullptr, &p))) { to = fs::path(p) / L"Pictures" / L"Disgaea 3"; CoTaskMemFree(p); }
     open_folder(to);
 }
-static void clear_shaders() { std::error_code ec; fs::remove_all(data_dir / L"shaders", ec); if (ec) { say(tFail.get() + widen(ec.message())); return; } fs::create_directories(data_dir / L"shaders", ec); say(tShaderOk.get()); }
+static void clear_shaders() { std::error_code ec; fs::remove_all(shader_dir(), ec); if (ec) { say(tFail.get() + widen(ec.message())); return; } fs::create_directories(shader_dir(), ec); say(tShaderOk.get()); }
 static void do_shortcut()
 {
     IShellLinkW* l = nullptr; IPersistFile* f = nullptr; bool ok = false; wchar_t desk[MAX_PATH] = L"", me[MAX_PATH * 2] = L"";
@@ -905,6 +912,15 @@ static void do_shortcut()
     }
     say(ok ? tShortcutOk.get() : tFail.get());
 }
+/* 0, or the Windows error. Pictures go to RecompLauncher's folder too when it is the one that started us. */
+static DWORD start_game(HANDLE& process)
+{
+    const fs::path exe = home / L"Disgaea3Recomp.exe"; STARTUPINFOW si{}; si.cb = sizeof si; PROCESS_INFORMATION pi{}; std::error_code ec;
+    if (hosted) { const fs::path shots = data_dir / L"screenshots"; fs::create_directories(shots, ec); SetEnvironmentVariableW(L"D2_SCREENSHOT_DIR", shots.c_str()); }
+    if (!CreateProcessW(exe.c_str(), nullptr, nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, home.c_str(), &si, &pi)) return GetLastError();
+    CloseHandle(pi.hThread); process = pi.hProcess; return 0;
+}
+#include "recomplauncher.inc"
 static void play()
 {
     if (running) return;
@@ -913,9 +929,8 @@ static void play()
     if (prep.on) return;
     if (!fs::exists(exe, ec)) { if (can_prepare()) prepare(); else say(tNoExe.get()); return; }
     std::wstring t; backup_saves(t);                                    /* a copy before every session, when something changed */
-    STARTUPINFOW si{}; si.cb = sizeof si; PROCESS_INFORMATION pi{};
-    if (!CreateProcessW(exe.c_str(), nullptr, nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, home.c_str(), &si, &pi)) { say(std::wstring(tFail.get()) + std::to_wstring(GetLastError())); return; }
-    CloseHandle(pi.hThread); CloseHandle(pi.hProcess); running = true; ShowWindow(wnd, SW_MINIMIZE);
+    HANDLE game = nullptr; if (const DWORD e = start_game(game)) { say(std::wstring(tFail.get()) + std::to_wstring(e)); return; }
+    CloseHandle(game); running = true; ShowWindow(wnd, SW_MINIMIZE);
 }
 static void go(int p);
 static void act(int id, int dir)
@@ -933,7 +948,7 @@ static void act(int id, int dir)
     case B_PACK: make_pack(); break;
     case B_HDWANT: if (!running) { load_options(); set_num("launcher_hd", !num("launcher_hd", 0)); save_options(); } break;
     case B_PREPCANCEL: stop_prepare(); break;
-    case B_CHECK: check_updates(); break;
+    case B_CHECK: if (!in_recomplauncher()) check_updates(); break;
     case B_GET: if (update_ready()) ShellExecuteW(wnd, L"open", (kReleasePage + release.tag).c_str(), nullptr, nullptr, SW_SHOW); break;
     case B_ONSTART: if (!running) { load_options(); set_num("launcher_check", !num("launcher_check", 1)); save_options(); } break;
     case B_BANNER: go(5); return;
@@ -1031,7 +1046,14 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
             if (status_until && GetTickCount64() > status_until) { status_until = 0; repaint(); } }
         else poll_pad();
         return 0;
-    case WM_DROPFILES: { wchar_t f[1024] = L""; DragQueryFileW((HDROP)wp, 0, f, 1024); DragFinish((HDROP)wp); if (is_pack(f)) { if (game_built()) make_pack(f); } else if (!_wcsicmp(fs::path(f).extension().c_str(), L".zip") && zip_has_savedata(f)) { do_import_zip(f); } else if (need_prepare() && !prep.on && !use_file(f)) say(tNoFile.get()); repaint(); return 0; }
+    case WM_DROPFILES: { std::vector<fs::path> all(DragQueryFileW((HDROP)wp, 0xFFFFFFFF, nullptr, 0)); wchar_t f[1024];
+        for (UINT i = 0; i < all.size(); i++) { f[0] = 0; DragQueryFileW((HDROP)wp, i, f, 1024); all[i] = f; }
+        DragFinish((HDROP)wp); std::stable_partition(all.begin(), all.end(), [](const fs::path& p) { return !is_key(p); });      /* the key belongs to the ISO dropped with it */
+        for (auto& p : all) {
+            if (is_pack(p)) { if (game_built()) make_pack(p); }
+            else if (!_wcsicmp(p.extension().c_str(), L".zip") && zip_has_savedata(p)) do_import_zip(p);
+            else if (need_prepare() && !prep.on && !use_file(p)) say(tNoFile.get()); }
+        repaint(); return 0; }
     case WM_CLOSE: if (prep.on && MessageBoxW(w, tPrepQuit.get(), L"Disgaea 3", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return 0; DestroyWindow(w); return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
     }
@@ -1040,10 +1062,10 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
 
 int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
 {
+    if (DWORD code = 0; without_window(code)) ExitProcess(code);
     if (HWND other = FindWindowW(L"Disgaea3Launcher", nullptr)) { ShowWindow(other, SW_RESTORE); SetForegroundWindow(other); return 0; }
     if (auto f = (BOOL(WINAPI*)(DPI_AWARENESS_CONTEXT))(void*)GetProcAddress(GetModuleHandleW(L"user32"), "SetProcessDpiAwarenessContext")) f(DPI_AWARENESS_CONTEXT_SYSTEM_AWARE);
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED); d2glass::start();
-    wchar_t me[MAX_PATH * 2] = L""; GetModuleFileNameW(nullptr, me, MAX_PATH * 2); home = fs::path(me).parent_path();
     load_paths(); if (need_prepare() && eboot.empty()) find_iso(); d3_write_defaults(data_dir / L"settings.ini"); load_options();
     lang = num("launcher_lang", EN); if (lang < 0 || lang > 3) lang = EN;
     light = num("launcher_light", 0) != 0; load_art(); running = game_running(); refresh_saves(); refresh_trophies();
@@ -1056,7 +1078,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int)
     DragAcceptFiles(wnd, TRUE);
     if (HMODULE d = LoadLibraryW(L"dwmapi.dll")) if (auto f = (HRESULT(WINAPI*)(HWND, DWORD, LPCVOID, DWORD))(void*)GetProcAddress(d, "DwmSetWindowAttribute")) { const int round = 2; f(wnd, 33, &round, sizeof round); }
     ShowWindow(wnd, SW_SHOW); SetTimer(wnd, 1, 1000, nullptr); SetTimer(wnd, 2, 50, nullptr);
-    if (num("launcher_check", 1)) check_updates();
+    if (num("launcher_check", 1) && !in_recomplauncher()) check_updates();                 /* there, RecompLauncher brings the new versions */
     MSG m; while (GetMessageW(&m, nullptr, 0, 0) > 0) { TranslateMessage(&m); DispatchMessageW(&m); }
     CoUninitialize(); ExitProcess(0);
 }

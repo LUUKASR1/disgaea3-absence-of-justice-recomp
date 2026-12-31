@@ -1,0 +1,12 @@
+{
+ "rpcs3": {
+  "url": "https://github.com/RPCS3/rpcs3-binaries-win/releases/download/build-2ba2f75bcea7ef6bdd687046c7fcfb790faf9853/rpcs3-v0.0.43-20284-2ba2f75b_win64_msvc.7z",
+  "tamanho": 38942008,
+  "sha256": "8914810c74508b0e53c6b6cb39d4ed334ecee99639973062d259b1481bfa1720"
+ },
+ "7zr": {
+  "url": "https://github.com/ip7z/7zip/releases/download/26.04/7zr.exe",
+  "tamanho": 602624,
+  "sha256": "256feca8e274e5da655e2a284fabafd9f554365eb164862089dacd4e8276d282"
+ }
+}

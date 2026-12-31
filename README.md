@@ -25,6 +25,8 @@
 </p>
 
 <p align="center">
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<br>
 <a href="https://buymeacoffee.com/LUUKASR"><img alt="Buy Me a Coffee" src="docs/images/badges/bmc.svg"></a>
 </p>
 
@@ -33,6 +35,12 @@
 ## 🇺🇸 English
 
 > **Nothing from the game is included:** no disc files, firmware, keys, saves, or compiled game code. The launcher builds the game on your PC from your own copy. Independent project, not affiliated with the rights holders.
+
+### 🆕 New in 1.9.0
+
+- 🔐 **Encrypted ISOs:** pick your disc's encrypted `.iso` and its key (`.dkey` / `.key`). No need to decrypt it first.
+- 🧰 **No more `EBOOT.elf` by hand:** the launcher makes `EBOOT.elf` and `NisGraphics.spu.elf` from your disc, using the official RPCS3 (downloaded, then deleted).
+- 🚀 **[RecompLauncher](https://recomplauncher.com) support:** Easy Setup, straight to the game, 27 game settings, save backups and cloud saves (trophies too).
 
 ### 🆕 New in 1.8.0
 
@@ -75,11 +83,11 @@
 ### ⬇️ Install
 
 1. Download the package from [Releases](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest) and extract it.
-2. Put your game ISO inside the `PORT` folder (or drag it onto the launcher). If you already have `PS3_GAME`, keep it next to `PORT`.
+2. Put your game ISO inside the `PORT` folder (or drag it onto the launcher). If it is encrypted, bring its `.dkey` along the same way. If you already have `PS3_GAME`, keep it next to `PORT`.
 3. Open `Disgaea3.exe`, click **PREPARE**, and wait. The launcher extracts the ISO, downloads the compiler, converts your disc code, and builds the executable.
 4. Click **PLAY**.
 
-**Requirements:** your own European (`BLES00452 1.00`) or US (`BLUS30181 1.00`) decrypted ISO/folder plus decrypted `EBOOT.elf` and `NisGraphics.spu.elf` beside the ISO or in `PS3_GAME\USRDIR` (this project decrypts nothing and provides no keys), 64-bit Windows, DirectX 12 GPU, ~300 MB download, and 5 GB free (8 GB with ISO).
+**Requirements:** your own European (`BLES00452 1.00`) or US (`BLUS30181 1.00`) ISO or folder. An encrypted ISO needs the key of your own disc (this project provides no keys). 64-bit Windows, DirectX 12 GPU, ~340 MB download, and 5 GB free (8 GB with ISO).
 
 ### ✨ Highlights
 
@@ -114,6 +122,12 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 
 > **Nada do jogo vem aqui:** nenhum arquivo do disco, firmware, chave, save ou código compilado do jogo. O launcher monta o jogo no seu PC a partir da sua própria cópia.
 
+### 🆕 Novo na 1.9.0
+
+- 🔐 **ISO cifrada:** escolha a `.iso` cifrada do seu disco e a chave dela (`.dkey` / `.key`). Não precisa abrir a ISO antes.
+- 🧰 **Sem `EBOOT.elf` na mão:** o launcher cria o `EBOOT.elf` e o `NisGraphics.spu.elf` a partir do seu disco, com o RPCS3 oficial (baixado e apagado em seguida).
+- 🚀 **Suporte ao [RecompLauncher](https://recomplauncher.com):** Easy Setup, direto para o jogo, 27 opções, backup e nuvem dos saves (e dos troféus).
+
 ### 🆕 Novo na 1.8.0
 
 - 🎨 **Visual gótico estilo Disgaea D2:** launcher redesenhado (obsidiana, prata, ouro e carmesim) com `ICON0.PNG`, selo de edição (`EU • v3.00`), faixa de troféus na Home e **aba Troféus** completa (`0 / 51`, filtros e grade em 2 colunas).
@@ -126,7 +140,7 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 ### ⬇️ Instalação
 
 1. Baixe em [Releases](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest) e extraia.
-2. Coloque a ISO da sua cópia em `PORT` (ou arraste para o launcher). Se já tiver `PS3_GAME`, deixe ao lado de `PORT`.
+2. Coloque a ISO da sua cópia em `PORT` (ou arraste para o launcher). Se ela for cifrada, traga a `.dkey` junto. O projeto não fornece chaves. Se já tiver `PS3_GAME`, deixe ao lado de `PORT`.
 3. Abra `Disgaea3.exe`, clique em **PREPARAR** e aguarde.
 4. Clique em **JOGAR**.
 

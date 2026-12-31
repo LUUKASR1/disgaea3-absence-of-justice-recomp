@@ -4,7 +4,7 @@
 
 > Para jogar, use o [pacote pronto](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest): o launcher faz estes passos sozinho. Este guia é para quem quer mexer no código.
 
-Você precisa da sua cópia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME/USRDIR`. O projeto não decifra arquivos do disco nem fornece chaves.
+Você precisa da sua cópia do jogo, europeia (BLES00452 1.00) ou americana (BLUS30181 1.00), com `EBOOT.elf` e `NisGraphics.spu.elf` em `PS3_GAME/USRDIR`. O projeto não fornece chaves; o launcher cria esses dois arquivos com o `--decrypt` do RPCS3 oficial, e você pode fazer o mesmo.
 
 **Ferramentas:** Git, Python 3.10 ou mais novo, CMake 3.20 ou mais novo, Ninja e [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases) 20260616 (UCRT, x86_64) no `PATH`. Os comandos abaixo são para um terminal bash, no Linux ou no Git Bash. O executável oficial é compilado no Linux.
 
@@ -53,7 +53,11 @@ Crie uma pasta `PORT` ao lado de `PS3_GAME`, copie `Disgaea3.exe` e `Disgaea3Rec
 
 Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
 
-**Montar o pacote do GitHub** (sem nada do jogo): `python3 d3/tools/montar_lancamento.py Disgaea3.exe <pasta com os quatro .d3t> LEIA-ME.md python-3.13.17-embed-amd64.zip PORT`. As versões e os SHA-256 de tudo o que o launcher baixa estão em [`ferramentas.json`](../d3/tools/ferramentas.json).
+**Montar o pacote do GitHub** (sem nada do jogo): `python3 d3/tools/montar_lancamento.py Disgaea3.exe <pasta com os quatro .d3t> LEIA-ME.md python-3.13.17-embed-amd64.zip PORT`. As versões e os SHA-256 de tudo o que o launcher baixa estão em [`ferramentas.json`](../d3/tools/ferramentas.json), [`ferramentas_disco.json`](../d3/tools/ferramentas_disco.json) e [`ferramentas_hd.json`](../d3/tools/ferramentas_hd.json).
+
+**RecompLauncher:** o [`recomplauncher.json`](../recomplauncher.json) vai na raiz do pacote. `Disgaea3.exe --prepare` prepara e `Disgaea3.exe --play` joga, sem janela. O que ele diz em `config.new` tem de ser igual a `d3/padroes.h`, e o empacotador confere. A ordem de `saves` não pode mudar.
+
+**Testes da leitura do disco:** `python3 d3/tools/testes_disco.py` (precisa do `pycryptodome`; usa uma ISO inventada).
 
 ---
 
@@ -61,7 +65,7 @@ Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
 
 > To play, use the [ready package](https://github.com/LUUKASR1/disgaea3-absence-of-justice-recomp/releases/latest): the launcher runs these steps for you. This guide is for working on the code.
 
-You need your own copy of the game, European (BLES00452 1.00) or American (BLUS30181 1.00), with `EBOOT.elf` and `NisGraphics.spu.elf` in `PS3_GAME/USRDIR`. The project does not decrypt disc files and does not provide keys.
+You need your own copy of the game, European (BLES00452 1.00) or American (BLUS30181 1.00), with `EBOOT.elf` and `NisGraphics.spu.elf` in `PS3_GAME/USRDIR`. The project does not provide keys; the launcher makes these two files with the `--decrypt` option of the official RPCS3, and you can do the same.
 
 **Tools:** Git, Python 3.10+, CMake 3.20+, Ninja and [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases) 20260616 (UCRT, x86_64) on your `PATH`. The commands are for a bash terminal, on Linux or Git Bash. The official executable is built on Linux.
 

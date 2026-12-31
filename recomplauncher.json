@@ -1,0 +1,396 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Disgaea 3: Absence of Justice",
+  "repo": "LUUKASR1/disgaea3-absence-of-justice-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your copy of Disgaea 3: Absence of Justice for PS3: its disc image (.iso), or its folder with PS3_GAME.",
+      "help": "European disc (BLES00452) or American disc (BLUS30181). An encrypted disc image also needs its key.",
+      "formats": [{"type": "file", "extensions": ["iso"], "requires": ["key"]}, {"type": "folder"}],
+      "check": {"ids": ["BLES00452", "BLUS30181"]}
+    },
+    {
+      "id": "key",
+      "role": "key",
+      "optional": true,
+      "label": "The key of your disc (.dkey or .key)",
+      "help": "Only for an encrypted disc image. It is made together with the image, from your own disc.",
+      "formats": [{"type": "file", "extensions": ["dkey", "key"]}]
+    },
+    {
+      "id": "update",
+      "role": "update",
+      "optional": true,
+      "label": "The update of your disc, already decrypted (folder with its EBOOT.elf)",
+      "help": "Version 3.00 for the European disc, 2.30 for the American one. Without it the game runs as version 1.00.",
+      "formats": [{"type": "folder"}]
+    }
+  ],
+  "start": {"program": ["Disgaea3.exe"], "args": ["--play"], "opens": "game"},
+  "prepare": {
+    "program": ["Disgaea3.exe"],
+    "args": ["--prepare", "--game={input:game}", "--key={input:key}", "--update={input:update}"],
+    "label": "Builds the game on this PC from your copy. It downloads the tools it needs (about 340 MB) and takes a while.",
+    "done": ["{install}/Disgaea3Recomp.exe", "{install}/preparo/pronto.txt"],
+    "keeps_copy": true,
+    "options": [
+      {
+        "id": "hd",
+        "label": "Also make the HD images",
+        "note": "Redraws the portraits and interface in HD. Takes longer. You can turn it on later.",
+        "args": ["--hd"],
+        "default": false
+      }
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [{"path": "{data}/settings.ini"}],
+      "new": {
+        "lang": "1",
+        "launcher_lang": "1",
+        "fullscreen": "1",
+        "vsync": "0",
+        "width": "1280",
+        "height": "720",
+        "d3_out": "2",
+        "d3_scale": "100",
+        "d3_fsr": "0",
+        "wide": "0",
+        "hdr": "0",
+        "interp": "1",
+        "showfps": "1",
+        "hd": "2",
+        "outline": "0",
+        "sharpen": "1",
+        "scanlines": "1",
+        "crtmask": "0",
+        "vignette": "0",
+        "vivid": "0",
+        "aa": "0",
+        "icons": "0",
+        "pause_focus": "1",
+        "trophy_lock": "0",
+        "texdump": "0"
+      }
+    }
+  ],
+  "folders": {
+    "game": [{"path": "{install}/PS3_GAME"}],
+    "logs": [{"path": "{data}/logs"}],
+    "screenshots": [{"path": "{data}/screenshots"}],
+    "cache": [{"path": "{data}/cache"}],
+    "textures": [{"path": "{install}/texturas"}]
+  },
+  "saves": ["{data}/hdd0/home/00000001/savedata", "{data}/hdd0-300/home/00000001/savedata", "{data}/gamedata/trophies"],
+  "settings": [
+    {
+      "id": "language",
+      "group": "Game",
+      "label": "Language",
+      "help": "The language of the game's text.",
+      "defaults": {"lang": "1"},
+      "choices": [{"label": "English", "set": {"lang": "1"}}, {"label": "Português (Brasil)", "set": {"lang": "0"}}]
+    },
+    {
+      "id": "opening",
+      "group": "Game",
+      "label": "Opening movie",
+      "help": "Plays the game's opening movie before the title screen.",
+      "defaults": {"movie": "0"},
+      "choices": [{"label": "Off", "set": {"movie": "0"}}, {"label": "On", "set": {"movie": "1"}}]
+    },
+    {
+      "id": "pause",
+      "group": "Game",
+      "label": "Pause in the background",
+      "help": "Pauses the game while another window is in front.",
+      "defaults": {"pause_focus": "1"},
+      "choices": [{"label": "Off", "set": {"pause_focus": "0"}}, {"label": "On", "set": {"pause_focus": "1"}}]
+    },
+    {
+      "id": "fps_counter",
+      "group": "Game",
+      "label": "FPS counter",
+      "defaults": {"showfps": "1"},
+      "choices": [{"label": "Off", "set": {"showfps": "0"}}, {"label": "Simple", "set": {"showfps": "1"}}, {"label": "Detailed", "set": {"showfps": "2"}}]
+    },
+    {
+      "id": "fps_corner",
+      "group": "Game",
+      "label": "FPS counter corner",
+      "advanced": true,
+      "defaults": {"fpspos": "0"},
+      "choices": [
+        {"label": "Top left", "set": {"fpspos": "0"}},
+        {"label": "Top right", "set": {"fpspos": "1"}},
+        {"label": "Bottom left", "set": {"fpspos": "2"}},
+        {"label": "Bottom right", "set": {"fpspos": "3"}}
+      ]
+    },
+    {
+      "id": "fullscreen",
+      "group": "Display",
+      "label": "Window",
+      "defaults": {"fullscreen": "1"},
+      "choices": [{"label": "Full screen", "set": {"fullscreen": "1"}}, {"label": "Windowed", "set": {"fullscreen": "0"}}]
+    },
+    {
+      "id": "window_size",
+      "group": "Display",
+      "label": "Window size",
+      "when": {"fullscreen": "0"},
+      "defaults": {"width": "1280", "height": "720"},
+      "choices": [
+        {"label": "1280 x 720", "set": {"width": "1280", "height": "720"}},
+        {"label": "1600 x 900", "set": {"width": "1600", "height": "900"}},
+        {"label": "1920 x 1080", "set": {"width": "1920", "height": "1080"}},
+        {"label": "2560 x 1440", "set": {"width": "2560", "height": "1440"}},
+        {"label": "3840 x 2160", "set": {"width": "3840", "height": "2160"}}
+      ]
+    },
+    {
+      "id": "resolution",
+      "group": "Display",
+      "label": "Output resolution",
+      "help": "The size of the finished picture.",
+      "defaults": {"d3_out": "2"},
+      "choices": [
+        {"label": "1280 x 720", "set": {"d3_out": "0"}},
+        {"label": "1600 x 900", "set": {"d3_out": "1"}},
+        {"label": "1920 x 1080", "set": {"d3_out": "2"}},
+        {"label": "2560 x 1440", "set": {"d3_out": "3"}},
+        {"label": "3840 x 2160 (4K)", "set": {"d3_out": "4"}}
+      ]
+    },
+    {
+      "id": "aspect",
+      "group": "Display",
+      "label": "Screen shape",
+      "help": "The battlefield and base fill a wider screen.",
+      "defaults": {"wide": "0"},
+      "choices": [
+        {"label": "Same as the monitor", "set": {"wide": "0"}},
+        {"label": "16:9", "set": {"wide": "1"}},
+        {"label": "21:9", "set": {"wide": "2"}},
+        {"label": "32:9", "set": {"wide": "3"}}
+      ]
+    },
+    {
+      "id": "smooth",
+      "group": "Display",
+      "label": "Extra frames",
+      "help": "Draws frames in between for smoother movement. The game's speed stays the same.",
+      "defaults": {"interp": "1"},
+      "choices": [
+        {"label": "Off (60 fps)", "set": {"interp": "0"}},
+        {"label": "Same as the monitor", "set": {"interp": "1"}},
+        {"label": "120 fps", "set": {"interp": "120"}},
+        {"label": "144 fps", "set": {"interp": "144"}},
+        {"label": "180 fps", "set": {"interp": "180"}},
+        {"label": "240 fps", "set": {"interp": "240"}}
+      ]
+    },
+    {
+      "id": "vsync",
+      "group": "Display",
+      "label": "VSync",
+      "defaults": {"vsync": "0"},
+      "choices": [{"label": "Off", "set": {"vsync": "0"}}, {"label": "On", "set": {"vsync": "1"}}]
+    },
+    {
+      "id": "hdr",
+      "group": "Display",
+      "label": "HDR",
+      "help": "Needs a monitor with HDR turned on in Windows.",
+      "defaults": {"hdr": "0"},
+      "choices": [
+        {"label": "Off", "set": {"hdr": "0"}},
+        {"label": "Low", "set": {"hdr": "1"}},
+        {"label": "Medium", "set": {"hdr": "2"}},
+        {"label": "Strong", "set": {"hdr": "3"}}
+      ]
+    },
+    {
+      "id": "scale",
+      "group": "Graphics",
+      "label": "Internal resolution",
+      "help": "How much detail is drawn, compared with the output resolution. Higher needs a faster graphics card.",
+      "defaults": {"d3_scale": "100"},
+      "choices": [
+        {"label": "50%", "set": {"d3_scale": "50"}},
+        {"label": "75%", "set": {"d3_scale": "75"}},
+        {"label": "100%", "set": {"d3_scale": "100"}},
+        {"label": "150%", "set": {"d3_scale": "150"}},
+        {"label": "200%", "set": {"d3_scale": "200"}}
+      ]
+    },
+    {
+      "id": "fsr",
+      "group": "Graphics",
+      "label": "FSR upscaling",
+      "help": "Sharper picture when the internal resolution is 100% or lower.",
+      "defaults": {"d3_fsr": "0"},
+      "choices": [{"label": "Off", "set": {"d3_fsr": "0"}}, {"label": "On", "set": {"d3_fsr": "1"}}]
+    },
+    {
+      "id": "sprites",
+      "group": "Graphics",
+      "label": "Sprites and textures",
+      "help": "HD needs the HD images, an option when the game is set up.",
+      "defaults": {"hd": "2"},
+      "choices": [{"label": "Original", "set": {"hd": "0"}}, {"label": "HD", "set": {"hd": "1"}}, {"label": "Pixel perfect", "set": {"hd": "2"}}]
+    },
+    {
+      "id": "pack",
+      "group": "Graphics",
+      "label": "Sprites of the texture pack",
+      "help": "Uses the redrawn sprites of a texture pack, when you have added one.",
+      "advanced": true,
+      "defaults": {"spritepack": "1"},
+      "choices": [{"label": "Off", "set": {"spritepack": "0"}}, {"label": "On", "set": {"spritepack": "1"}}]
+    },
+    {
+      "id": "outline",
+      "group": "Graphics",
+      "label": "Outline around characters",
+      "defaults": {"outline": "0"},
+      "choices": [
+        {"label": "Off", "set": {"outline": "0"}},
+        {"label": "Thin", "set": {"outline": "1"}},
+        {"label": "Medium", "set": {"outline": "2"}},
+        {"label": "Thick", "set": {"outline": "3"}}
+      ]
+    },
+    {
+      "id": "aa",
+      "group": "Graphics",
+      "label": "Smooth edges",
+      "defaults": {"aa": "0"},
+      "choices": [{"label": "Off", "set": {"aa": "0"}}, {"label": "On", "set": {"aa": "1"}}]
+    },
+    {
+      "id": "sharpen",
+      "group": "Filters",
+      "label": "Sharpness",
+      "defaults": {"sharpen": "1"},
+      "choices": [
+        {"label": "Off", "set": {"sharpen": "0"}},
+        {"label": "Low", "set": {"sharpen": "1"}},
+        {"label": "Medium", "set": {"sharpen": "2"}},
+        {"label": "Strong", "set": {"sharpen": "3"}}
+      ]
+    },
+    {
+      "id": "scanlines",
+      "group": "Filters",
+      "label": "Scanlines",
+      "defaults": {"scanlines": "1"},
+      "choices": [
+        {"label": "Off", "set": {"scanlines": "0"}},
+        {"label": "Low", "set": {"scanlines": "1"}},
+        {"label": "Medium", "set": {"scanlines": "2"}},
+        {"label": "Strong", "set": {"scanlines": "3"}}
+      ]
+    },
+    {
+      "id": "crt",
+      "group": "Filters",
+      "label": "CRT mask",
+      "defaults": {"crtmask": "0"},
+      "choices": [
+        {"label": "Off", "set": {"crtmask": "0"}},
+        {"label": "Low", "set": {"crtmask": "1"}},
+        {"label": "Medium", "set": {"crtmask": "2"}},
+        {"label": "Strong", "set": {"crtmask": "3"}}
+      ]
+    },
+    {
+      "id": "vignette",
+      "group": "Filters",
+      "label": "Vignette",
+      "defaults": {"vignette": "0"},
+      "choices": [
+        {"label": "Off", "set": {"vignette": "0"}},
+        {"label": "Low", "set": {"vignette": "1"}},
+        {"label": "Medium", "set": {"vignette": "2"}},
+        {"label": "Strong", "set": {"vignette": "3"}}
+      ]
+    },
+    {
+      "id": "vivid",
+      "group": "Filters",
+      "label": "Vivid colors",
+      "defaults": {"vivid": "0"},
+      "choices": [
+        {"label": "Off", "set": {"vivid": "0"}},
+        {"label": "Low", "set": {"vivid": "1"}},
+        {"label": "Medium", "set": {"vivid": "2"}},
+        {"label": "Strong", "set": {"vivid": "3"}}
+      ]
+    },
+    {
+      "id": "icons",
+      "group": "Controls",
+      "label": "Button icons",
+      "defaults": {"icons": "0"},
+      "choices": [
+        {"label": "Whatever you are using", "set": {"icons": "0"}},
+        {"label": "PlayStation", "set": {"icons": "1"}},
+        {"label": "Xbox", "set": {"icons": "2"}},
+        {"label": "Keyboard", "set": {"icons": "3"}}
+      ]
+    },
+    {
+      "id": "mouse",
+      "group": "Controls",
+      "label": "Play with the mouse",
+      "defaults": {"mouse": "1"},
+      "choices": [{"label": "Off", "set": {"mouse": "0"}}, {"label": "On", "set": {"mouse": "1"}}]
+    },
+    {
+      "id": "camera",
+      "group": "Controls",
+      "label": "Camera speed with the mouse",
+      "help": "How fast dragging turns the camera.",
+      "defaults": {"camsens": "2"},
+      "choices": [
+        {"label": "Off", "set": {"camsens": "0"}},
+        {"label": "Low", "set": {"camsens": "1"}},
+        {"label": "Medium", "set": {"camsens": "2"}},
+        {"label": "High", "set": {"camsens": "3"}}
+      ]
+    },
+    {
+      "id": "battle_camera",
+      "group": "Controls",
+      "label": "Battle camera",
+      "help": "Starts each battle with the camera as you left it.",
+      "defaults": {"cam_keep": "0"},
+      "choices": [
+        {"label": "As the game does it", "set": {"cam_keep": "0"}},
+        {"label": "Keep the zoom", "set": {"cam_keep": "1"}},
+        {"label": "Keep zoom and angle", "set": {"cam_keep": "2"}}
+      ]
+    }
+  ],
+  "actions": [
+    {"id": "screenshots", "label": "Open Screenshots", "open": "screenshots"},
+    {"id": "logs", "label": "Open Logs", "open": "logs"},
+    {
+      "id": "clear_shaders",
+      "label": "Clear the Shader Cache",
+      "help": "Try this if graphics look wrong after a driver update. The game makes it again.",
+      "clear": "cache/shaders"
+    }
+  ],
+  "exit_codes": {"20": "The game has not been set up on this PC yet. Run Easy Setup again."},
+  "system": {
+    "windows": {"version": "10", "graphics": {"d3d12": "12"}},
+    "minimum": {"os": "Windows 10, 64-bit", "gpu": "A graphics card with DirectX 12", "storage": "9 GB free while the game is set up"}
+  }
+}

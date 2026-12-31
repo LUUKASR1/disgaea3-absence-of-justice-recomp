@@ -16,8 +16,7 @@ static const T4
     tNoRelease{{L"Ainda não há versão publicada no GitHub.", L"No version has been published on GitHub yet.", L"GitHubにはまだ公開版がありません。", L"Aún no hay ninguna versión publicada en GitHub."}},
     tNoNet{{L"Não consegui verificar. Confira a internet.", L"Could not check. Is the internet working?", L"確認できませんでした。接続を確認してください。", L"No se pudo comprobar. Revisa la conexión."}},
     tNewer{{L"Nova versão disponível: ", L"New version available: ", L"新しいバージョン：", L"Nueva versión disponible: "}},
-    tGet{{L"Abrir no GitHub", L"Open on GitHub", L"GitHubで開く", L"Abrir en GitHub"}},
-    tSeeNews{{L"Veja o que mudou na ", L"See what changed in ", L"変更点を見る：", L"Mira qué cambió en la "}};
+    tGet{{L"Abrir no GitHub", L"Open on GitHub", L"GitHubで開く", L"Abrir en GitHub"}};
 enum { B_CHECK = 50, B_GET, B_ONSTART, B_BANNER };
 
 struct Release { int state = 0; int version = 0; std::wstring tag; std::string notes; };   /* state: 0 not asked, 1 asking, 2 answered, 3 none published, 4 failed */
@@ -88,7 +87,7 @@ static void check_updates()
 }
 
 /* Notes: one part for each language, each opened by a "# " title (Portuguese, English, then optional Japanese and Spanish). */
-struct NewsLine { bool title; std::wstring text; };
+struct NewsLine { bool title; std::wstring text; size_t bold = 0; };     /* bold: how much of the start of an item was written in bold */
 static std::vector<NewsLine> news_lines(const std::string& md, int newer_than)
 {
     std::vector<std::vector<std::string>> parts; std::string l; std::vector<std::string> all;
@@ -101,9 +100,9 @@ static std::vector<NewsLine> news_lines(const std::string& md, int newer_than)
         if (s.rfind("## ", 0) == 0) { s = s.substr(3); size_t a = s.find_first_of("0123456789"); std::string v; while (a != std::string::npos && a < s.size() && (isdigit((unsigned char)s[a]) || s[a] == '.')) v += s[a++];
             on = newer_than <= 0 || version_number(v) > newer_than; if (on) out.push_back({true, widen(s)}); continue; }
         if (!on || s.empty() || s.rfind("![", 0) == 0) continue;
-        std::string t; for (size_t i = 0; i < s.size(); i++) { if (s[i] == '*' && i + 1 < s.size() && s[i + 1] == '*') { i++; continue; } if (s[i] != '`') t += s[i]; }
+        std::string t; size_t bold = 0; for (size_t i = 0; i < s.size(); i++) { if (s[i] == '*' && i + 1 < s.size() && s[i + 1] == '*') { if (!bold && t.size() > 2 && s.rfind("- **", 0) == 0) bold = widen(t.substr(2)).size(); i++; continue; } if (s[i] != '`') t += s[i]; }
         if (t.rfind("- ", 0) == 0 || t.rfind("* ", 0) == 0) t = "\xE2\x80\xA2  " + t.substr(2); else if (t.rfind("### ", 0) == 0) t = t.substr(4);
-        out.push_back({false, widen(t)}); }
+        out.push_back({false, widen(t), bold}); }
     return out;
 }
 static std::string bundled_news()

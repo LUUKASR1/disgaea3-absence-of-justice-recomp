@@ -59,6 +59,8 @@ Não distribua `Disgaea3Recomp.exe`: ele contém código convertido do jogo.
 
 **Testes da leitura do disco:** `python3 d3/tools/testes_disco.py` (precisa do `pycryptodome`; usa uma ISO inventada).
 
+**Opções nativas em outra versão do jogo:** `python3 d3/tools/achar_opcoes.py relatorio.txt <pastas>` compara o `EBOOT.elf` da europeia 3.00 com os das outras versões e lista os endereços que `d3/src/d3_opcoes_nativas.cpp` usa. O relatório não leva código do jogo.
+
 ---
 
 ## English

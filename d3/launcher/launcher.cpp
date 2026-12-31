@@ -1,6 +1,6 @@
 /* Disgaea 3 launcher (Windows): one small native window. It edits the same settings.ini as the menu of the game, keeps the
  * paths in Disgaea3.ini right when the folder moves, backs the saves up and starts Disgaea3Recomp.exe.
- * The artwork comes from the player's own disc files (PIC1.PNG); nothing from the game is stored here. */
+ * The picture of Home is promotional art of the game (home.jpg, see THIRD_PARTY_NOTICES.md); the icon comes from the player's own disc (ICON0.PNG). */
 #define UNICODE
 #define NOMINMAX
 #include <windows.h>
@@ -473,7 +473,7 @@ constexpr int W = 1080, H = 660, NAV = 236, CX = 268, CW = W - CX - 16;
 static HWND wnd; static double S = 1; static int hot = -1, page = 0, listening = -1, scroll = 0; static bool running = false, light = false;
 static std::wstring status; static ULONGLONG status_until = 0;
 static std::unique_ptr<Image> art, game_icon;
-static std::unique_ptr<Bitmap> back, veil;            /* the disc art at window size: sharp and blurred */
+static std::unique_ptr<Bitmap> back, veil;            /* the picture at window size: sharp and blurred */
 static SaveInfo now_save; static std::vector<std::pair<fs::path, SaveInfo>> list;
 constexpr int kPages = 7; static const int kNav[kPages] = {0, 6, 5, 1, 2, 3, 4};      /* 6 = trophies, 5 = what's new */
 static int next_page(int step) { for (int i = 0; i < kPages; i++) if (kNav[i] == page) return kNav[(i + step + kPages) % kPages]; return 0; }
@@ -586,7 +586,7 @@ static void take_key(int vk)
     repaint();
 }
 
-/* ---- drawing: gothic obsidian, brushed silver, antique gold & crimson (Disgaea D2 style) over the disc art */
+/* ---- drawing: gothic obsidian, brushed silver, antique gold & crimson (Disgaea D2 style) over the picture */
 static Color ink() { return light ? Color(255, 34, 24, 52) : Color(255, 242, 238, 228); }
 static Color ink2() { return light ? Color(255, 88, 74, 112) : Color(255, 197, 204, 217); }
 static Color accent() { return light ? Color(255, 168, 34, 54) : Color(255, 240, 195, 94); }
@@ -607,12 +607,10 @@ static void make_back()
     d2glass::Backdrop d; d.sharp = std::make_unique<Bitmap>(w, h, PixelFormat32bppRGB);
     { Graphics g(d.sharp.get()); LinearGradientBrush bg(Point(0, 0), Point(w, h), Color(255, 20, 24, 36), Color(255, 10, 12, 18)); g.FillRectangle(&bg, 0, 0, w, h);
       g.SetInterpolationMode(InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf);
-      if (art) {       /* 1920x1080 with the group portrait in a middle column; that column fills the area right of the menu */
-        const float aw = (float)art->GetWidth(), ah = (float)art->GetHeight(), sw = aw * 0.4040f, sh = sw * H / W;
-        const float x = (float)(NAV * 0.55 * S); g.DrawImage(art.get(), RectF(x, 0, (float)w, (float)h), aw * 0.3640f, ah * 0.185f, sw, sh, UnitPixel);
-        const GraphicsState st = g.Save(); g.SetClip(RectF(0, 0, x + 1, (float)h)); g.TranslateTransform(2 * x, 0); g.ScaleTransform(-1, 1);   /* mirrored under the menu */
-        g.DrawImage(art.get(), RectF(x, 0, (float)w, (float)h), aw * 0.3640f, ah * 0.185f, sw, sh, UnitPixel); g.Restore(st); }
-      LinearGradientBrush vg(Point(0, 0), Point(w, h), Color(130, 10, 12, 18), Color(165, 14, 8, 18)); g.FillRectangle(&vg, 0, 0, w, h); }
+      if (art) {       /* home.jpg fades to this color on its left and at the bottom; half its size keeps Mao right of the news */
+        SolidBrush dark(Color(255, 6, 6, 10)); g.FillRectangle(&dark, 0, 0, w, h);
+        const float aw = (float)art->GetWidth(), ah = (float)art->GetHeight(), k = (float)S / 2; ImageAttributes ia; ia.SetWrapMode(WrapModeTileFlipXY);
+        g.DrawImage(art.get(), RectF(w - aw * k, 0, aw * k, ah * k), 0, 0, aw, ah, UnitPixel, &ia); } }
     d.soften(); back = std::move(d.sharp); veil = std::make_unique<Bitmap>(w, h, PixelFormat32bppRGB);
     Graphics g(veil.get()); g.SetInterpolationMode(InterpolationModeHighQualityBicubic); g.SetPixelOffsetMode(PixelOffsetModeHalf);
     ImageAttributes ia; ia.SetWrapMode(WrapModeTileFlipXY); g.DrawImage(d.blur.get(), Rect(0, 0, w, h), 0, 0, (INT)d.blur->GetWidth(), (INT)d.blur->GetHeight(), UnitPixel, &ia);
@@ -682,6 +680,7 @@ static std::wstring stamp_text(const std::wstring& n)              /* saves-YYYY
 static void pick_folder();
 static void load_art();
 #include "preparo.inc"
+#include "home_novidades.inc"
 #include "trofeus_launcher.inc"
 static void paint(Graphics& g)
 {
@@ -733,7 +732,8 @@ static void paint(Graphics& g)
             text(g, ed, eb, 11.5f, Color(255, 240, 195, 94), StringAlignmentCenter);
         }
         if (game_outdated() && !prep.on) pill(g, B_PREP, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_label(), 15, true, !running);
-        else if (update_ready() || news_unseen()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_ready() ? tNewer.get() + release.tag : tSeeNews.get() + widen(D3_PORT_VERSION), 15, true);
+        else if (update_ready()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), tNewer.get() + release.tag, 15, true);
+        paint_home_news(g);
         if (!prep.on) paint_trophy_strip(g, CX, H - 176 - 62);
         pane(g, RectF(CX, H - 176, CW, 160), 16);
         const bool building = paint_prepare(g); if (need_prepare() && !prep.on) paint_hd_choice(g);
@@ -817,10 +817,9 @@ static bool game_running()
 }
 static void load_art()
 {
-    art.reset(); game_icon.reset(); std::error_code ec;
-    const fs::path p = eboot.parent_path().parent_path() / L"PIC1.PNG";
-    const fs::path ic = eboot.parent_path().parent_path() / L"ICON0.PNG";
-    if (!eboot.empty() && fs::exists(p, ec)) { auto i = std::make_unique<Image>(p.c_str()); if (i->GetLastStatus() == Ok) art = std::move(i); }
+    if (!art) { HRSRC r = FindResourceW(nullptr, MAKEINTRESOURCEW(3), RT_RCDATA); HGLOBAL m = r ? LoadResource(nullptr, r) : nullptr; const void* p = m ? LockResource(m) : nullptr;
+        if (IStream* in = p ? SHCreateMemStream((const BYTE*)p, SizeofResource(nullptr, r)) : nullptr) { auto i = std::make_unique<Image>(in); if (i->GetLastStatus() == Ok) art = std::move(i); in->Release(); } }
+    game_icon.reset(); std::error_code ec; const fs::path ic = eboot.parent_path().parent_path() / L"ICON0.PNG";
     if (!eboot.empty() && fs::exists(ic, ec)) { auto i = std::make_unique<Image>(ic.c_str()); if (i->GetLastStatus() == Ok) game_icon = std::move(i); }
 }
 static void pick_folder()
@@ -951,7 +950,7 @@ static void act(int id, int dir)
     case B_CHECK: if (!in_recomplauncher()) check_updates(); break;
     case B_GET: if (update_ready()) ShellExecuteW(wnd, L"open", (kReleasePage + release.tag).c_str(), nullptr, nullptr, SW_SHOW); break;
     case B_ONSTART: if (!running) { load_options(); set_num("launcher_check", !num("launcher_check", 1)); save_options(); } break;
-    case B_BANNER: go(5); return;
+    case B_BANNER: case B_HOMENEWS: go(5); return;
     case B_TR_STRIP: go(6); return;
     case B_BACKUP: if (!running) do_backup(); break;
     case B_SAVES: open_folder(saves_dir()); break;
@@ -1027,7 +1026,8 @@ static LRESULT CALLBACK proc(HWND w, UINT m, WPARAM wp, LPARAM lp)
     case WM_MOUSELEAVE: hot = -1; repaint(); return 0;
     case WM_APP + 2: { std::unique_ptr<PrepLine> l((PrepLine*)lp); prep_event(*l); return 0; }
     case WM_APP + 1: { std::unique_ptr<Release> r((Release*)lp); release = *r; repaint(); return 0; }
-    case WM_MOUSEWHEEL: if (page == 5) { news_scroll = std::clamp(news_scroll - (short)HIWORD(wp) * 60.f / WHEEL_DELTA, 0.f, news_max); repaint(); return 0; }
+    case WM_MOUSEWHEEL: if (page == 0) { const int to = std::clamp(home_first - (short)HIWORD(wp) / WHEEL_DELTA, 0, home_last); if (to != home_first) { home_first = to; repaint(); } return 0; }
+        if (page == 5) { news_scroll = std::clamp(news_scroll - (short)HIWORD(wp) * 60.f / WHEEL_DELTA, 0.f, news_max); repaint(); return 0; }
         if (page == 6) { const int rows = ((int)g_tr_view.size() + 1) / 2; g_tr_scroll = std::clamp(g_tr_scroll - (short)HIWORD(wp) / WHEEL_DELTA, 0, std::max(0, rows - 5)); repaint(); return 0; }
         if (page == 3) { scroll = std::clamp(scroll - (short)HIWORD(wp) / WHEEL_DELTA, 0, std::max(0, (int)list.size() - 5)); repaint(); } return 0;
     case WM_LBUTTONDOWN: { const int h = hit(lp); if (listening >= 0) { listening = -1; repaint(); }

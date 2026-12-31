@@ -23,7 +23,7 @@ The launcher downloads these from their official sources, at fixed versions chec
 | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) and its [ncnn Vulkan build](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan) | Optional HD pictures | BSD-3-Clause, MIT |
 | [NumPy](https://numpy.org), [Pillow](https://python-pillow.org), [OpenCV](https://opencv.org) | Drawing the translated and HD pictures | BSD-3-Clause, MIT-CMU, Apache-2.0 |
 
-Disgaea 3 and its characters belong to Nippon Ichi Software. The screenshots and the icon only illustrate the project. No game files are included.
+Disgaea 3 and its characters belong to Nippon Ichi Software. The screenshots, the icon and the picture on the launcher's Home (`d3/launcher/home.jpg`, official promotional art, © Nippon Ichi Software) only illustrate the project and are not covered by its license. No game files are included.
 
 ps3recomp license:
 

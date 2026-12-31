@@ -5,6 +5,8 @@
 - Também aceita a pasta do jogo já extraída, só com o `EBOOT.BIN`.
 - **RecompLauncher:** preparação sem abrir janela, botão Jogar que vai direto para o jogo, 27 opções na página do jogo, e backup e nuvem para saves e troféus.
 - Se você já jogava pelo RecompLauncher: os saves agora ficam em `recompdata`. Para trazer os antigos, copie `hdd0`, `hdd0-300` e `gamedata` de `dados` para `recompdata`. Nada é apagado.
+- **Tela inicial nova:** com imagem do jogo e as novidades da versão. Clique no quadro para ver todas.
+- **Personagens com cores erradas ou pedaços faltando:** corrigido um caso em que a placa de vídeo ficava com a imagem antiga depois de o jogo trocar os desenhos.
 
 ## Novidades da 1.8.1
 - Corrigido: PREPARAR parava com o erro "FSR header drift: ffx_a.h".
@@ -85,6 +87,8 @@
 - An already extracted game folder with only `EBOOT.BIN` works too.
 - **RecompLauncher:** setup without opening a window, a Play button that goes straight to the game, 27 settings on the game's page, and backup and cloud for saves and trophies.
 - If you already played through RecompLauncher: saves are now kept in `recompdata`. To bring the old ones, copy `hdd0`, `hdd0-300` and `gamedata` from `dados` to `recompdata`. Nothing is deleted.
+- **New Home screen:** with a picture of the game and what's new in this version. Click the panel to see everything.
+- **Characters with wrong colours or missing pieces:** fixed a case where the video card kept the old image after the game changed the drawings.
 
 ## New in 1.8.1
 - Fixed: PREPARE stopped with the error "FSR header drift: ffx_a.h".
@@ -165,6 +169,8 @@
 - `EBOOT.BIN`だけの展開済みゲームフォルダーにも対応しました。
 - **RecompLauncher：** ウィンドウを開かない準備、ゲームを直接起動するプレイボタン、ゲームページの27項目の設定、セーブとトロフィーのバックアップとクラウドに対応しました。
 - RecompLauncherですでに遊んでいた方へ：セーブの場所は`recompdata`になりました。以前のセーブを使うには、`dados`の`hdd0`、`hdd0-300`、`gamedata`を`recompdata`にコピーしてください。何も削除されません。
+- **新しいホーム画面：** ゲームの画像と、このバージョンの新機能を表示します。パネルをクリックするとすべて見られます。
+- **キャラクターの色がおかしい、一部が欠ける問題：** ゲームが絵を切り替えた後も、古い画像がビデオカードに残る場合がある問題を修正しました。
 
 ## 1.8.1の新機能
 - 「準備する」が「FSR header drift: ffx_a.h」エラーで止まる問題を修正しました。
@@ -241,6 +247,8 @@
 - También acepta la carpeta del juego ya extraída, solo con el `EBOOT.BIN`.
 - **RecompLauncher:** preparación sin abrir ventana, botón Jugar directo al juego, 27 opciones en la página del juego, y copias de seguridad y nube para partidas y trofeos.
 - Si ya jugabas con RecompLauncher: las partidas ahora están en `recompdata`. Para traer las antiguas, copia `hdd0`, `hdd0-300` y `gamedata` de `dados` a `recompdata`. No se borra nada.
+- **Nueva pantalla de inicio:** con una imagen del juego y las novedades de la versión. Haz clic en el panel para verlas todas.
+- **Personajes con colores erróneos o partes que faltan:** corregido un caso en que la tarjeta gráfica conservaba la imagen antigua después de que el juego cambiara los dibujos.
 
 ## Novedades de la 1.8.1
 - Corregido: PREPARAR se detenía con el error "FSR header drift: ffx_a.h".

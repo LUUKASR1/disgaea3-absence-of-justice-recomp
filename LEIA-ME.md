@@ -67,6 +67,8 @@ O que a versao de PS3 nao tem, ou tem com outro recorte ou outra cor, fica de fo
 ## Mudancas
 1.9.0
 - ISO cifrada com a chave do disco, `EBOOT.elf` criado a partir do disco e suporte ao RecompLauncher (preparacao, opcoes, backup e nuvem dos saves).
+- Tela inicial do launcher com imagem e as novidades da versao.
+- Texturas: folhas e paletas sao conferidas inteiras, e antes da copia (`d3/graphics/texture_watch.h`). Antes, uma troca podia passar despercebida e o personagem sair com cores erradas ou pedacos faltando. Falta confirmar no jogo.
 
 1.4.0
 - Disco americano (BLUS30181 1.00) e atualizacao americana 2.30, com traducao, cheats, editor e imagens HD.

@@ -34,7 +34,7 @@
 
 ## 🇺🇸 English
 
-> **Nothing from the game is included:** no disc files, firmware, keys, saves, or compiled game code. The launcher builds the game on your PC from your own copy. Independent project, not affiliated with the rights holders.
+> **Nothing from the game is included:** no disc files, firmware, keys, saves, or compiled game code. The launcher's Home picture is official promotional art, © Nippon Ichi Software. The launcher builds the game on your PC from your own copy. Independent project, not affiliated with the rights holders.
 
 ### 🆕 New in 1.9.0
 
@@ -120,7 +120,7 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 
 ## 🇧🇷 Português
 
-> **Nada do jogo vem aqui:** nenhum arquivo do disco, firmware, chave, save ou código compilado do jogo. O launcher monta o jogo no seu PC a partir da sua própria cópia.
+> **Nada do jogo vem aqui:** nenhum arquivo do disco, firmware, chave, save ou código compilado do jogo. A imagem da tela inicial do launcher é arte oficial de divulgação, © Nippon Ichi Software. O launcher monta o jogo no seu PC a partir da sua própria cópia.
 
 ### 🆕 Novo na 1.9.0
 

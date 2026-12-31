@@ -250,6 +250,12 @@ def generate(source, output):
     text = replace(text, 'RSX_FP_CTRL_AUTO, cube_mask, hlsl, sizeof(hlsl), &d2_nconst);', 'RSX_FP_CTRL_AUTO, cube_mask & 0xFu, hlsl, sizeof(hlsl), &d2_nconst);')
     text = replace(text, '    if (cube_mask) {\n', '    if (cube_mask & 0xFu) {\n')
     text = replace(text, 'uhash,d2_nconst,cube_mask);\n', 'uhash,d2_nconst,cube_mask);\n        d3_apply_samplers(hlsl,sizeof hlsl,cube_mask);\n')
+    # Disgaea 3: notice every change of a sheet or palette, and never keep one copied while the game was writing it (texture_watch.h).
+    text = replace(text, 'static u32 tex_csum(const u8* base, u32 nbytes)\n{', '#include "texture_watch.h"\nstatic int d3_slow(void);\nstatic u32 tex_csum(const u8* base, u32 nbytes)\n{')
+    text = replace(text, '    #define TEX_CSUM(base, nbytes) tex_csum((base), (nbytes))\n',
+        '    #define TEX_CSUM(base, nbytes) (d3_slow() ? tex_csum((base), (nbytes)) : d3_tex_sum((base), (nbytes), basef == 0x81))\n')
+    text = replace(text, '    int swz = tl.swizzled;\n', '    int swz = tl.swizzled;\n    const u32 d3_sum = TEX_CSUM(vm_base + off, tl.face_bytes);      /* before the copy */\n')
+    text = replace(text, '    { u32 nb = tl.face_bytes;\n      t->csum = TEX_CSUM(vm_base + off, nb); }\n', '    t->csum = d3_sum;\n')
     # Disgaea 3: redrawn sprites of a texture pack (sprite_pack_adapter.inc).
     text = replace(text, '                    if (ts >= 0) {\n                        DXGI_FORMAT sf =',
         '                    if (ts >= 0) {\n'

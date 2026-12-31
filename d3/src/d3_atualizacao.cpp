@@ -63,6 +63,25 @@ static void resto(const fs::path& raiz, const fs::path& destino)
         }
     if (n) printf("[d3] atualizacao: mais %u arquivos\n", n);
 }
+/* Primeira vez na 3.00: comeca com uma copia dos saves da 1.00. Os originais ficam onde estao. A copia e feita em "home.copiando" e so entao
+ * muda de nome; se essa pasta ainda existe, a copia parou no meio e e feita de novo, sem mexer no que o jogo ja gravou aqui. */
+static void saves_da_1(const fs::path& hdd)
+{
+    const fs::path novo = hdd / "home", velho = hdd.parent_path() / "hdd0" / "home", copia = hdd / "home.copiando"; std::error_code ec;
+    if (novo == velho || !fs::exists(velho, ec) || (fs::exists(novo, ec) && !fs::exists(copia, ec))) return;
+    fs::remove_all(copia, ec); ec.clear(); fs::create_directories(copia, ec);
+    if (!ec) fs::copy(velho, copia, fs::copy_options::recursive, ec);
+    if (!ec && !fs::exists(novo, ec)) { ec.clear(); fs::rename(copia, novo, ec); }
+    else if (!ec) {
+        const fs::path sv = fs::path("00000001") / "savedata"; std::error_code e2; fs::create_directories(novo / sv, e2);
+        for (auto& e : fs::directory_iterator(copia / sv, e2)) if (!fs::exists(novo / sv / e.path().filename(), e2)) { fs::rename(e.path(), novo / sv / e.path().filename(), ec); if (ec) break; }
+        if (!ec) fs::remove_all(copia, ec);
+    }
+    printf("[d3] saves da 1.00 copiados%s\n", ec ? ": falhou" : ""); if (!ec) return;
+    fs::create_directories(copia, ec);                      /* fica a marca: tenta de novo na proxima vez */
+    MessageBoxW(nullptr, L"N\u00E3o consegui copiar os seus saves da vers\u00E3o 1.00 (falta espa\u00E7o no disco?). Eles continuam guardados, e o jogo tenta de novo na pr\u00F3xima vez que abrir.\n\n"
+        L"Your saves from version 1.00 could not be copied (is the disk full?). They are still there, and the game tries again the next time it starts.", L"Disgaea 3", MB_OK | MB_ICONWARNING | MB_SETFOREGROUND);
+}
 /* elf: recebe o EBOOT.elf da atualizacao. false: falta algo (a pessoa ja foi avisada). */
 bool d3_atualizacao(std::string& elf)
 {
@@ -70,17 +89,17 @@ bool d3_atualizacao(std::string& elf)
     char exe[MAX_PATH * 2] = {}; GetModuleFileNameA(nullptr, exe, sizeof exe);
     const char* onde = getenv("D3_ATUALIZACAO"); const char* hd = getenv("D3_TEXTURAS");      /* pastas de outra instalacao */
     const fs::path origem = onde && *onde ? fs::path(onde) : fs::path(exe).parent_path() / "atualizacao", destino = fs::path(h) / "game" / D3_TITULO; std::error_code ec;
-    /* Primeira vez na 3.00: comeca com uma copia dos saves da 1.00. Os originais ficam onde estao. */
-    if (const fs::path novo = fs::path(h) / "home", velho = fs::path(h).parent_path() / "hdd0" / "home"; novo != velho && !fs::exists(novo, ec) && fs::exists(velho, ec)) {
-        fs::copy(velho, novo, fs::copy_options::recursive, ec); printf("[d3] saves da 1.00 copiados%s\n", ec ? ": falhou" : ""); ec.clear();
-    }
+    saves_da_1(h);
     std::vector<fs::path> achados;                          /* D3_ATUALIZACAO aceita mais de uma pasta, separadas por ; */
     const std::string pastas = origem.string();
     for (size_t p = 0; p <= pastas.size();) {
-        const size_t q = std::min(pastas.find(';', p), pastas.size());
+        const size_t q = onde && *onde ? std::min(pastas.find(';', p), pastas.size()) : pastas.size();      /* a pasta de sempre pode ter ; no caminho */
         if (q > p) for (auto& e : fs::recursive_directory_iterator(fs::path(pastas.substr(p, q - p)), fs::directory_options::skip_permission_denied, ec)) if (e.is_regular_file(ec)) achados.push_back(e.path());
         ec.clear(); p = q + 1;
     }
+    /* So da edicao certa: com as pastas das duas (a BG aberta da europeia serve na americana), os trofeus e o PARAM da outra nao entram. */
+    auto da_edicao = [](const fs::path& p) { std::ifstream f(p, std::ios::binary); const std::string t((std::istreambuf_iterator<char>(f)), {}); return t.find(D3_TITULO) != std::string::npos; };
+    std::erase_if(achados, [&](const fs::path& p) { return p.filename() == "PARAM.SFO" && !da_edicao(p); });
     for (auto& p : achados) if (p.filename() == "PARAM.SFO" && fs::is_directory(p.parent_path() / "USRDIR", ec)) resto(p.parent_path(), destino);
     if (hd && *hd) for (auto& e : fs::directory_iterator(hd, ec)) {
         const fs::path d = fs::path(exe).parent_path() / "texturas" / e.path().filename();

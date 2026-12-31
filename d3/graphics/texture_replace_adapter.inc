@@ -18,8 +18,27 @@ static void d2_rep_later(ID3D12Resource* r)
     bin[(first + n) & 4095u].r = r; bin[(first + n) & 4095u].at = s_d3_frame; n++;
 }
 
+/* A new map brings dozens of redrawn pictures at once: about 24 MB of them reach the card per frame, the others on the next ones. */
+static u32 s_d3_rep_bytes;
+static int d3_rep_room(void) { return s_d3_rep_bytes < (24u << 20); }
+
+/* Hash of what the slot holds, the same one the packs use. Reading 4 MB for it takes about 4 ms: each frame works out up to 2 MB itself, so
+ * a new character has its picture at once, and a background thread does the rest. 0: not known yet, ask again on the next frame. */
+extern int d3_content_fnv(const uint8_t* p, uint32_t row, uint32_t rows, uint32_t pitch, int now, uint64_t* tag, uint64_t* raw);
+static u32 s_d3_hash_bytes;
+static int d3_slot_raw(VPTexSlot* t, const u8* p, u32 row, u32 rows, u32 pitch)
+{
+    if (!t->d3_tag || t->d3_raw_csum != t->csum || t->d3_raw_key != t->key) { t->d3_tag = 0; t->d3_raw_ok = 0; t->d3_raw_csum = t->csum; t->d3_raw_key = t->key; }
+    if (t->d3_raw_ok) return 1;
+    const u32 bytes = row * rows; const int now = s_d3_hash_bytes + bytes <= (2u << 20);
+    const int got = d3_content_fnv(p, row, rows, pitch, now, &t->d3_tag, &t->d3_raw);
+    if (got == 2) s_d3_hash_bytes += bytes;                   /* read here, not remembered */
+    return t->d3_raw_ok = got != 0;
+}
+
 static int d2_rep_make(VPTexSlot* t, const uint8_t* px, u32 rw, u32 rh)
 {
+    s_d3_rep_bytes += rw * rh * 4u;
     D3D12_HEAP_PROPERTIES hp = {0}; hp.Type = D3D12_HEAP_TYPE_DEFAULT;
     D3D12_RESOURCE_DESC td = {0};
     td.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
@@ -74,8 +93,6 @@ static void d2_rep_free(VPTexSlot* t)
 static int d3_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 src_pitch)
 {
     extern uint8_t* vm_base;
-    if (!d2_texture_pack_enabled())
-        return vp_upload_tex_slot_orig(off, w, h, fmt, cube, mips, src_pitch);
     for (int i = 0; i < VP_TEX_SLOTS; i++) {          /* undo the swap before the SDK looks at the slot */
         VPTexSlot* s = &s_d3d.vp_tex[i];
         if (s->d2_swapped && !s->used) { s->res = s->d2_orig; s->d2_orig = NULL; s->d2_swapped = 0; }
@@ -90,7 +107,6 @@ static int d3_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 s
         return slot;
     }
     d2_rep_free(t);
-    if (t->d3_hash_csum != t->csum || t->d3_hash_key != t->key) t->d3_hash = 0;
     t->d2_valid = 1; t->d2_key = t->key; t->d2_w = w; t->d2_h = h; t->d2_fmt = fmt; t->d2_csum = t->csum ^ d2_texture_epoch() ^ d2_texture_button_epoch(w, h);
     rsx_tex_layout tl;
     rsx_texture_layout_pitched(fmt, w, h, src_pitch, &tl);
@@ -99,12 +115,11 @@ static int d3_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 s
     int bc = tl.compressed;
     if (basef == 0x81 || basef == 0x8B || (!rgba && !bc)) return slot;   /* palette index / 2-channel: left alone */
     u32 rw = 0, rh = 0;
-    /* The signature reads the whole texture: it is kept while the picture is being opened, instead of being made again every frame. */
-    if (!t->d3_hash) { t->d3_hash = d2_texture_signature(vm_base + t->off, tl.face_bytes, w, h, fmt & 0xFFu); t->d3_hash_csum = t->csum; t->d3_hash_key = t->key; }
+    if (!d3_slot_raw(t, vm_base + t->off, tl.face_bytes, 1, tl.face_bytes)) { t->d2_valid = 0; return slot; }
     static u32 frame; static double spent; if (frame != s_d3_frame) { frame = s_d3_frame; spent = 0.0; }
-    if (spent > 0.006) { t->d2_valid = 0; return slot; }         /* a new map brings dozens of pictures: some per frame, so the game does not stop */
+    if (spent > 0.006 || !d3_rep_room()) { t->d2_valid = 0; return slot; }         /* a new map brings dozens of pictures: some per frame, so the game does not stop */
     const double t0 = perf_now();
-    uint8_t* px = d2_texture_replacement(t->d3_hash, vm_base + t->off, w, h, &rw, &rh);
+    uint8_t* px = d2_texture_replacement(vm_base + t->off, t->d3_raw, w, h, fmt & 0xFFu, &rw, &rh);
     if (!px) { if (rw == 1) t->d2_valid = 0; return slot; }      /* being opened: ask again next time */
     int ok = d2_rep_make(t, px, rw, rh);
     d2_texture_free(px); spent += perf_now() - t0;
@@ -157,5 +172,5 @@ static void d3_tex_frame(void)
         }
     }
     if (n > d3_tex_most) d3_tex_most = n;
-    s_d3_frame++; s_d3_pack_spent = 0.0; d2_rep_later(NULL);
+    s_d3_frame++; s_d3_pack_spent = 0.0; s_d3_rep_bytes = s_d3_hash_bytes = 0; d2_rep_later(NULL);
 }

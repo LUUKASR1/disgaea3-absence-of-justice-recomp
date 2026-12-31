@@ -301,13 +301,17 @@ extern "C" void d2_display_start(void* handle){
         std::fprintf(stderr,"[D2DISPLAY] apply-requested=%ld refresh=%luHz\n",result,desired);
     }
 }
+/* G-Sync and FreeSync: the screen waits for each Present, which must come without V-Sync and allowed to tear. The option turns it on while playing. */
+static std::atomic<int> vrr_on{0},vrr_ready{0};
+extern "C" int d2_display_vrr_ready(void){return vrr_ready.load();}
+extern "C" int d2_display_vrr(void){return vrr_on.load()&&vrr_ready.load()?1:0;}
 extern "C" UINT d2_display_swap_flags(void* object){
-    if(!flag("D2_VRR")||!object)return 0;
+    if(!object)return 0;
     auto* factory=static_cast<IDXGIFactory4*>(object);Ref<IDXGIFactory5> newer;BOOL supported=FALSE;
     if(SUCCEEDED(factory->QueryInterface(IID_IDXGIFactory5,reinterpret_cast<void**>(newer.put()))))
         newer->CheckFeatureSupport(DXGI_FEATURE_PRESENT_ALLOW_TEARING,&supported,sizeof(supported));
     std::fprintf(stderr,"[D2DISPLAY] tearing-supported=%d\n",supported);
-    return supported?DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING:0;
+    vrr_ready.store(supported?1:0);return supported?DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING:0;
 }
 // ---- On-disk cache for shaders (DXBC) and pipelines (driver blobs) built while playing ----
 // Safe by construction: any miss, damaged file or driver mismatch falls back to compiling exactly as before.
@@ -595,7 +599,31 @@ namespace flog{
         if(at>=next_report){report(at);next_report=at+5.0;}
     }
 }
+/* With G-Sync or FreeSync the last frame of each batch has its moment to appear; another thread waits for it, so the game does not. */
+namespace later{
+    static HANDLE go=nullptr,done=nullptr;static IDXGISwapChain3* swap=nullptr;static UINT flags=0;static LONGLONG at=0;static HRESULT result=S_OK;static bool busy=false;static double delay=-1;
+    static DWORD WINAPI run(void*){
+        LARGE_INTEGER f,q;QueryPerformanceFrequency(&f);HANDLE timer=CreateWaitableTimerExW(nullptr,nullptr,2 /* high resolution */,TIMER_ALL_ACCESS);SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_HIGHEST);
+        for(;;){WaitForSingleObject(go,INFINITE);
+            for(;;){QueryPerformanceCounter(&q);const double left=(double)(at-q.QuadPart)/f.QuadPart;if(left<=0)break;
+                if(left>0.0015&&timer){LARGE_INTEGER due;due.QuadPart=-(LONGLONG)((left-0.001)*1e7);SetWaitableTimer(timer,&due,0,nullptr,nullptr,FALSE);WaitForSingleObject(timer,50);}else if(left>0.0015)Sleep(1);else SwitchToThread();}
+            result=swap->Present(0,flags);SetEvent(done);}
+    }
+    static bool start(IDXGISwapChain3* s,UINT f){
+        if(!go){go=CreateEventW(nullptr,FALSE,FALSE,nullptr);done=CreateEventW(nullptr,FALSE,FALSE,nullptr);HANDLE t=go&&done?CreateThread(nullptr,0,run,nullptr,0,nullptr):nullptr;if(!t)return false;CloseHandle(t);}
+        LARGE_INTEGER hz,q;QueryPerformanceFrequency(&hz);QueryPerformanceCounter(&q);swap=s;flags=f;at=q.QuadPart+(LONGLONG)(delay*hz.QuadPart);busy=true;SetEvent(go);return true;
+    }
+}
+extern "C" void d2_display_defer(double seconds){later::delay=seconds;}
+/* Waits for the frame handed over above; anything that touches the swap chain comes after it. */
+extern "C" int d2_display_join(void){
+    if(!later::busy)return 0;
+    while(MsgWaitForMultipleObjects(1,&later::done,FALSE,INFINITE,QS_SENDMESSAGE)!=WAIT_OBJECT_0){MSG m;PeekMessageW(&m,nullptr,0,0,PM_NOREMOVE);}
+    later::busy=false;if(FAILED(later::result))std::fprintf(stderr,"[D2DISPLAY] present failed HRESULT=%lu\n",static_cast<unsigned long>(later::result));
+    return FAILED(later::result)?-1:0;
+}
 extern "C" int d2_display_present(void* object,UINT interval){
+    if(d2_display_join()!=0)return -1;
     if(!object)return -1;auto* swap=static_cast<IDXGISwapChain3*>(object);
     if(!flog::ready)flog::open(interval);
     LARGE_INTEGER t_enter{};double game_ms=0;
@@ -643,9 +671,10 @@ extern "C" int d2_display_present(void* object,UINT interval){
         }
     }
     UINT flags=0;DXGI_SWAP_CHAIN_DESC1 desc{};BOOL fullscreen=TRUE;
-    if(flag("D2_VRR") && interval==0 && SUCCEEDED(swap->GetDesc1(&desc)) &&
+    if(d2_display_vrr() && interval==0 && SUCCEEDED(swap->GetDesc1(&desc)) &&
        (desc.Flags&DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING) && SUCCEEDED(swap->GetFullscreenState(&fullscreen,nullptr)) && !fullscreen)
         flags=DXGI_PRESENT_ALLOW_TEARING;
+    if(later::delay>=0){const bool ok=flags&&later::start(swap,flags);later::delay=-1;if(ok)return 0;}
     LARGE_INTEGER t_present{};if(flog::file)QueryPerformanceCounter(&t_present);
     HRESULT result=swap->Present(interval,flags);
     if(flog::file){LARGE_INTEGER t_done;QueryPerformanceCounter(&t_done);flog::frame(game_ms,flog::ms(t_present,t_done),t_done);flog::last_exit=t_done;flog::have_last=true;}
@@ -761,6 +790,11 @@ extern "C" int d2_graphics_scene(UINT frame,void** resource){
         return 1;
     }catch(const std::exception& e){std::fprintf(stderr,"[D2GRAPHICS] scene: %s\n",e.what());return -1;}
 }
+extern "C" {float d3_probe_t=1;unsigned d3_probe_pass=0,d3_probe_draws=0;}
+namespace{
+#include "flicker_probe.inc"
+FlickerProbe* flicker(){static FlickerProbe* p=[]{const char* e=std::getenv("D3_PISCA");auto* q=e&&*e?new FlickerProbe:nullptr;if(q)q->dir=e;return q;}();return p;}
+}
 extern "C" int d2_graphics_present(UINT frame,void* scene){
     if(!cfg.active)return 0;
     try{if(!gpu||frame>=BUFFERS)throw std::runtime_error("Invalid graphics present");
@@ -808,6 +842,7 @@ extern "C" int d2_graphics_present(UINT frame,void* scene){
             transition(gpu->final.p,D3D12_RESOURCE_STATE_COPY_SOURCE,D3D12_RESOURCE_STATE_COMMON);
             }
         }
+        const bool watched=flicker()&&flicker()->copy(output);
         const bool grab=shot_request.exchange(0)!=0;
         Ref<ID3D12Resource> readback;D3D12_PLACED_SUBRESOURCE_FOOTPRINT footprint{};UINT shot_rows=0;UINT64 shot_row_bytes=0;bool shot_bgra=false,shot_f16=false;UINT shot_w=0,shot_h=0;
         if(grab){
@@ -825,6 +860,7 @@ extern "C" int d2_graphics_present(UINT frame,void* scene){
             }catch(const std::exception& e){std::fprintf(stderr,"[D2SHOT] %s\n",e.what());if(readback.p){readback.p->Release();readback.p=nullptr;}transition(output,out_state,D3D12_RESOURCE_STATE_PRESENT);}
         }else transition(output,out_state,D3D12_RESOURCE_STATE_PRESENT);
         checked(gpu->commands->Close(),"Graphics close");ID3D12CommandList* lists[]={gpu->commands.p};if(!d3_no_gpu())gpu->queue->ExecuteCommandLists(1,lists);
+        if(watched)flicker()->sent_now();
         if(readback.p){
             try{
                 if(!shot_fence.p)checked(gpu->device->CreateFence(0,D3D12_FENCE_FLAG_NONE,IID_ID3D12Fence,reinterpret_cast<void**>(shot_fence.put())),"Screenshot fence");
@@ -856,7 +892,7 @@ extern "C" void d2_graphics_set_post(const float* values,int enabled){
 }
 extern "C" void* d2_graphics_output(UINT frame){return gpu && frame<BUFFERS?gpu->output[frame].p:nullptr;}
 static std::atomic<int> vsync_choice{-1},reconfigure{0};static decltype(cfg) cfg_before;
-extern "C" void d2_graphics_set_vsync(int on){vsync_choice.store(on?1:0);}
+extern "C" void d2_graphics_set_vsync(int mode){vrr_on.store(mode==2?1:0);vsync_choice.store(mode==1?1:0);}
 extern "C" int d2_graphics_vsync(void){return vsync_choice.load();}
 extern "C" void d2_graphics_request_reconfigure(void){reconfigure.store(1);}
 extern "C" int d2_graphics_reconfigure_wanted(void){return reconfigure.exchange(0);}
@@ -881,10 +917,10 @@ extern "C" void d2_texture_set_buttons(uint8_t*(*paint)(const uint8_t*,uint32_t,
 extern "C" void d2_texture_buttons_again(void){button_epoch.fetch_add(1);}
 extern "C" uint32_t d2_texture_button_epoch(uint32_t w,uint32_t h){return w==256&&h==256?button_epoch.load()*0x9E3779B1u:0u;}
 extern "C" uint32_t d2_texture_epoch(void){return texture_epoch.load();}
-extern "C" int d2_texture_pack_enabled(void) { return 1; }
-extern "C" uint64_t d2_texture_signature(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format){return d2tex::hash_bytes(source,source_bytes,w,h,format);}
-extern "C" uint8_t* d2_texture_replacement(uint64_t key,const uint8_t* source,uint32_t w,uint32_t h,uint32_t* out_w,uint32_t* out_h)
+extern "C" int d3_content_fnv(const uint8_t* p,uint32_t row,uint32_t rows,uint32_t pitch,int now,uint64_t* tag,uint64_t* raw){return d2tex::content_fnv(p,row,rows,pitch,now!=0,tag,raw);}
+extern "C" uint8_t* d2_texture_replacement(const uint8_t* source,uint64_t raw,uint32_t w,uint32_t h,uint32_t format,uint32_t* out_w,uint32_t* out_h)
 {
+    const uint64_t key=d2tex::texture_key(raw,w,h,format);
     if(key==0x7b4c0b04fa5e31f4ull)if(auto* paint=button_painter.load())return paint(source,w,h,out_w,out_h);
     return d2_graphics_hd()!=0?d2tex::replacement(key,out_w,out_h):nullptr;     // pixel perfect keeps its sharp sprites; interface and portraits come redrawn in both
 }

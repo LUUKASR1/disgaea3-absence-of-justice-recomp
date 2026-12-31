@@ -40,6 +40,7 @@ static void d3_live_release(void)
 static void d3_live_apply(void)
 {
     if (!d2_graphics_reconfigure_wanted()) return;
+    d3_interp_settle();
     wait_for_gpu(); const u64 last = s_d3d.fence_values[s_d3d.frame_index];
     d3_live_release(); d2_graphics_reconfigure(0);
     if (d3_live_build() != 0) {

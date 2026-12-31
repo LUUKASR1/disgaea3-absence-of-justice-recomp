@@ -17,6 +17,7 @@
 #include <functional>
 #include <iterator>
 #include <map>
+#include <set>
 #include <memory>
 #include <string>
 #include <sstream>
@@ -50,6 +51,10 @@ static const T4
                 L"すでにセーブデータがあります。どう読み込みますか？\n\nはい = 統合（ZIP内のスロットのみ追加・更新）\nいいえ = すべて置換（先にバックアップを作成）\nキャンセル = 中止",
                 L"Ya tienes partidas aquí. ¿Cómo quieres importar?\n\nSí = Combinar (añade/actualiza solo los espacios del ZIP)\nNo = Reemplazar todo (guarda copia antes)\nCancelar = No hacer nada"}},
     tImportNone{{L"Nenhum save (SAVEDATA.DAT) encontrado nesse ZIP.", L"No save (SAVEDATA.DAT) found in that ZIP.", L"そのZIPにセーブ（SAVEDATA.DAT）がありません。", L"No se encontró ninguna partida (SAVEDATA.DAT) en ese ZIP."}},
+    tImportFew{{L"\nO jogo não usa estes, e eles ficaram de fora (são de outra edição ou estão incompletos): ", L"\nThe game cannot use these, so they were left out (another edition, or incomplete): ", L"\n使用できないため除外（別の版、または不完全）：", L"\nEl juego no puede usar estas y quedaron fuera (otra edición o incompletas): "}},
+    tImportOther{{L"Nada foi importado: os saves desse ZIP são de outra edição do jogo ou estão incompletos.", L"Nothing was imported: the saves in that ZIP are from another edition of the game, or incomplete.", L"読み込みませんでした：ZIP内のセーブは別の版のもの、または不完全です。", L"No se importó nada: las partidas de ese ZIP son de otra edición o están incompletas."}},
+    tBackupFail{{L"Não consegui guardar a cópia dos seus saves antes de abrir o jogo:\n", L"Could not back up your saves before starting the game:\n", L"ゲーム開始前のセーブのバックアップに失敗しました：\n", L"No se pudo guardar la copia de tus partidas antes de abrir el juego:\n"}},
+    tPlayAnyway{{L"\n\nAbrir o jogo assim mesmo?", L"\n\nStart the game anyway?", L"\n\nこのまま開始しますか？", L"\n\n¿Abrir el juego de todos modos?"}},
     tImportOk{{L"Saves importados: ", L"Saves imported: ", L"読み込み完了：", L"Partidas importadas: "}},
     tExportOk{{L"Saves exportados em ZIP.", L"Saves exported to ZIP.", L"セーブをZIPに書き出しました。", L"Partidas exportadas en ZIP."}},
     tZipBad{{L"Não consegui abrir esse arquivo .zip.", L"Could not open that .zip file.", L"その.zipファイルを開けませんでした。", L"No se pudo abrir ese archivo .zip."}},
@@ -255,6 +260,7 @@ static bool find_game(const fs::path& base)
         if (fs::exists(p, ec) && fs::is_directory(p.parent_path() / L"Data", ec)) { eboot = fs::absolute(p, ec).lexically_normal(); return true; }
     return false;
 }
+static void heal_saves();
 static void load_paths()
 {
     std::error_code ec; wchar_t given[MAX_PATH * 2] = L"";
@@ -265,6 +271,7 @@ static void load_paths()
     for (auto& l : read_lines(home / L"Disgaea3.ini")) if (l.rfind("eboot=", 0) == 0) eboot = widen(l.substr(6));
     if (eboot.empty() || !fs::exists(eboot, ec)) { eboot.clear(); if (!find_game(home)) find_game(home.parent_path()); }
     if (!eboot.empty()) write_paths();
+    heal_saves();
 }
 
 /* ---- saves ------------------------------------------------------------------------------------------------------ */
@@ -285,19 +292,27 @@ static std::map<std::wstring, std::string> tree(const fs::path& root)
     }
     return m;
 }
+/* A swap of the saves folder cut in the middle (power, crash) leaves the saves under the temporary name: they come back. */
+static void heal_saves()
+{
+    std::error_code ec; if (fs::exists(saves_dir(), ec)) return;
+    for (const wchar_t* n : {L".antigo", L".imp_antigo"}) { const fs::path old = fs::path(saves_dir()).concat(n); if (fs::exists(old, ec)) { fs::rename(old, saves_dir(), ec); if (!ec) return; } }
+}
 /* 0 saved, 1 nothing to save, 2 same as the newest one, 3 error */
 static int backup_saves(std::wstring& text)
 {
-    std::error_code ec; const auto now = tree(saves_dir());
+    heal_saves(); std::error_code ec; const auto now = tree(saves_dir());
     if (now.empty()) return 1;
     const auto old = backups();
     if (!old.empty() && tree(old[0]) == now) return 2;
     SYSTEMTIME t; GetLocalTime(&t); wchar_t n[64];
     swprintf(n, 64, L"saves-%04d%02d%02d-%02d%02d%02d", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond);
-    const fs::path to = data_dir / L"backup" / n;
-    fs::create_directories(to, ec);
-    fs::copy(saves_dir(), to, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
-    if (ec || tree(to) != now) { text = widen(ec.message()); return 3; }
+    const fs::path to = data_dir / L"backup" / n, part = data_dir / L"backup" / L"incompleto";       /* only a whole copy gets the name of a backup */
+    fs::remove_all(part, ec); ec.clear(); fs::create_directories(part, ec);
+    if (!ec) fs::copy(saves_dir(), part, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
+    const bool whole = !ec && tree(part) == now;
+    if (whole) fs::rename(part, to, ec);
+    if (!whole || ec) { text = ec ? widen(ec.message()) : to.wstring(); std::error_code e2; fs::remove_all(part, e2); return 3; }
     text = n;
     for (size_t i = 19; i < old.size(); i++) fs::remove_all(old[i], ec);          /* the newest 20 stay */
     return 0;
@@ -371,14 +386,34 @@ static bool extract_zip(const fs::path& zip, const fs::path& dst)
     fs::remove_all(dst, ec); fs::create_directories(dst, ec);
     return run_hidden(L"powershell.exe -NoProfile -NonInteractive -Command \"Expand-Archive -LiteralPath " + ps_quote(zip.wstring()) + L" -DestinationPath " + ps_quote(dst.wstring()) + L" -Force\"") == 0;
 }
-/* 0 ok, 1 cancelled, 2 bad zip, 3 no saves in zip, 4 error */
-static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::wstring& err)
+/* The game lists only folders that start with its own number and have a PARAM.SFO. */
+static std::wstring sfo_text(const std::string& d, const char* key);
+static std::string file_bytes(const fs::path& p);
+static bool is_title(const std::wstring& n) { if (n.size() < 9) return false; for (int i = 0; i < 9; i++) if (i < 4 ? !iswalpha(n[i]) : !iswdigit(n[i])) return false; return true; }
+/* Folder this save must have here, or nothing when this edition of the game cannot use it. */
+static std::wstring slot_name(const fs::path& s, bool root)
+{
+    std::error_code ec; const std::wstring mine = built_kind().rfind("usa", 0) == 0 ? L"BLUS30181" : L"BLES00452";
+    if (!fs::exists(s / L"PARAM.SFO", ec)) return {};
+    for (const std::wstring& n : {sfo_text(file_bytes(s / L"PARAM.SFO"), "SAVEDATA_DIRECTORY"), root ? std::wstring() : s.filename().wstring()})
+        if (is_title(n)) return n.rfind(mine, 0) == 0 && n.size() < 32 && n.find_first_of(L"/\\:*?\"<>|") == std::wstring::npos ? n : std::wstring();
+    return mine + L"_00";
+}
+/* 0 ok, 1 cancelled, 2 bad zip, 3 no saves in zip, 4 error, 5 none for this edition; left: the ones that stay out */
+static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::wstring& err, std::wstring& left)
 {
     count = 0; std::error_code ec;
     const fs::path tmp = fs::temp_directory_path(ec) / (L"d3_ps3_imp_" + std::to_wstring(GetTickCount64()));
     if (!extract_zip(zip, tmp)) { fs::remove_all(tmp, ec); return 2; }
     auto slots = find_save_slots(tmp);
     if (slots.empty()) { fs::remove_all(tmp, ec); return 3; }
+    std::vector<std::pair<fs::path, std::wstring>> good; std::set<std::wstring> taken;
+    for (const auto& s : slots) {
+        std::wstring n = slot_name(s, s == tmp);
+        if (n.empty()) { left += (left.empty() ? L"" : L", ") + (s == tmp ? zip.filename() : s.filename()).wstring(); continue; }
+        good.push_back({s, n}); taken.insert(n);
+    }
+    if (good.empty()) { fs::remove_all(tmp, ec); return 5; }
     bool merge = true;
     if (has_any_save(saves_dir())) {
         const int r = MessageBoxW(parent, tImportAsk.get(), L"Disgaea 3", MB_YESNOCANCEL | MB_ICONQUESTION | MB_DEFBUTTON1);
@@ -391,8 +426,11 @@ static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::w
     fs::create_directories(fresh, ec);
     if (merge && fs::exists(saves_dir(), ec)) fs::copy(saves_dir(), fresh, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
     if (ec) { err = widen(ec.message()); fs::remove_all(fresh, ec); fs::remove_all(tmp, ec); return 4; }
-    for (const auto& s : slots) {
-        fs::path name = s == tmp ? fs::path(L"IMPORTED") : s.filename();
+    std::set<std::wstring> done;
+    for (const auto& [s, want] : good) {
+        std::wstring name = want;                            /* two saves of the ZIP with the same name: the second gets a free number */
+        for (int i = 0; done.count(name) && i < 100; i++) { wchar_t n[16]; swprintf(n, 16, L"%.9ls_%02d", want.c_str(), i); if (!taken.count(n) && !fs::exists(fresh / n, ec)) { name = n; taken.insert(n); } }
+        ec.clear(); if (!done.insert(name).second) { left += (left.empty() ? L"" : L", ") + s.filename().wstring(); continue; }
         fs::path to = fresh / name;
         std::error_code e2; fs::remove_all(to, e2); fs::create_directories(to, e2);
         fs::copy(s, to, fs::copy_options::recursive | fs::copy_options::overwrite_existing, ec);
@@ -408,11 +446,14 @@ static int import_saves_zip(const fs::path& zip, HWND parent, int& count, std::w
 static bool export_saves_zip(const fs::path& dst, std::wstring& err)
 {
     if (!has_any_save(saves_dir())) return false;
-    std::error_code ec; fs::remove(dst, ec);
-    if (run_hidden(L"tar.exe -a -cf \"" + dst.wstring() + L"\" -C \"" + saves_dir().wstring() + L"\" .") == 0 && fs::exists(dst, ec)) return true;
-    fs::remove(dst, ec);
-    const std::wstring cmd = L"powershell.exe -NoProfile -NonInteractive -Command \"Compress-Archive -Path " + ps_quote((saves_dir() / L"*").wstring()) + L" -DestinationPath " + ps_quote(dst.wstring()) + L" -Force\"";
-    if (run_hidden(cmd) == 0 && fs::exists(dst, ec)) return true;
+    std::error_code ec; const fs::path part = dst.parent_path() / (dst.stem().wstring() + L".incompleto.zip");       /* the ZIP that was there goes only when the new one is ready */
+    auto ready = [&] { if (!fs::exists(part, ec) || !zip_has_savedata(part)) return false; fs::rename(part, dst, ec); return !ec; };
+    fs::remove(part, ec);
+    if (run_hidden(L"tar.exe -a -cf \"" + part.wstring() + L"\" -C \"" + saves_dir().wstring() + L"\" .") == 0 && ready()) return true;
+    fs::remove(part, ec);
+    const std::wstring cmd = L"powershell.exe -NoProfile -NonInteractive -Command \"Compress-Archive -Path " + ps_quote((saves_dir() / L"*").wstring()) + L" -DestinationPath " + ps_quote(part.wstring()) + L" -Force\"";
+    if (run_hidden(cmd) == 0 && ready()) return true;
+    fs::remove(part, ec);
     err = dst.filename().wstring(); return false;
 }
 
@@ -522,7 +563,7 @@ static void row_text(int i, std::wstring& name, std::wstring& value)
     case 7: { name = tFilter.get(); const T4* f[5] = {&tNone, &tSoft, &tScan, &tCrt, &tCustom}; value = f[filter_index()]->get(); break; }
     case 8: { name = tIcons.get(); const int k = num("icons", 0); value = k == 1 ? L"PlayStation" : k == 2 ? L"Xbox" : k == 3 ? tKeyIcons.get() : tAutoIcons.get(); break; }
     case 13: name = tMouse.get(); value = num("mouse", 1) ? tOn.get() : tOff.get(); break;
-    case 9: name = tVsync.get(); value = num("vsync", 1) ? tOn.get() : tOff.get(); break;
+    case 9: name = tVsync.get(); { const int k = num("vsync", 0); value = k == 2 ? L"G-Sync / FreeSync" : k ? tOn.get() : tOff.get(); } break;
     case 10: { name = tShape.get(); const int k = num("wide", 0); value = k == 1 ? L"16:9" : k == 2 ? L"21:9" : k == 3 ? L"32:9" : tAuto.get(); break; }
     case 12: { name = tSmooth.get(); const int k = num("interp", 1); if (k == 0) value = tOff.get(); else if (k == 1) value = tAuto.get(); else { swprintf(b, 64, L"%d fps", k); value = b; } break; }
     default: name = tFps.get(); value = num("showfps", 0) == 2 ? tDetail.get() : num("showfps", 0) ? tOn.get() : tOff.get(); break;
@@ -545,7 +586,7 @@ static void row_change(int i, int d)
               set_num("scanlines", kFilters[k][0]); set_num("crtmask", kFilters[k][1]); set_num("vignette", kFilters[k][2]); break; }
     case 8: set_num("icons", (num("icons", 0) + d + 4) % 4); break;
     case 13: set_num("mouse", !num("mouse", 1)); break;
-    case 9: set_num("vsync", !num("vsync", 1)); break;
+    case 9: set_num("vsync", (num("vsync", 0) + 3 + d) % 3); break;
     case 10: set_num("wide", (num("wide", 0) + d + 4) % 4); break;
     case 12: { static const int rate[6] = {0, 1, 120, 144, 180, 240}; int k = 1; for (int j = 0; j < 6; j++) if (rate[j] == num("interp", 1)) k = j; set_num("interp", rate[(k + d + 6) % 6]); break; }
     default: set_num("showfps", (num("showfps", 0) + d + 3) % 3); break;
@@ -572,7 +613,6 @@ static const T4 kButton[kKeys] = {
     {{L"L1", L"L1", L"L1", L"L1"}}, {{L"R1", L"R1", L"R1", L"R1"}}, {{L"L2", L"L2", L"L2", L"L2"}}, {{L"R2", L"R2", L"R2", L"R2"}},
     {{L"Start", L"Start", L"スタート", L"Start"}}, {{L"Select", L"Select", L"セレクト", L"Select"}},
     {{L"Captura de tela", L"Screenshot", L"スクリーンショット", L"Captura"}}, {{L"Acelerar (segurar)", L"Speed up (hold)", L"早送り（長押し）", L"Acelerar (mantener)"}}};
-static const wchar_t* const kXbox[kKeys] = {L"", L"", L"", L"", L"A", L"B", L"X", L"Y", L"LB", L"RB", L"LT", L"RT", L"Menu", L"View", L"", L""};
 static void take_key(int vk)
 {
     const int i = listening; listening = -1;
@@ -677,6 +717,7 @@ static std::wstring stamp_text(const std::wstring& n)              /* saves-YYYY
 
 static void pick_folder();
 static void load_art();
+#include "controle.inc"
 #include "preparo.inc"
 #include "home_novidades.inc"
 #include "trofeus_launcher.inc"
@@ -738,11 +779,13 @@ static void paint(Graphics& g)
         if (!building) save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");
         if (!building) pill(g, B_PLAY, RectF(W - 16 - 22 - 236, H - 146, 236, 66), running ? tRunning.get() : tPlay.get(), 25, true, !running && !eboot.empty());
         text(g, note ? status : eboot.empty() && !need_prepare() ? tPick.get() : eboot.empty() && iso.empty() ? tPrepDrop.get() : tHint.get(), RectF(CX + 22, H - 54, CW - 44, 30), 14, note || eboot.empty() ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
+        if (!note && !eboot.empty()) pad_legend(g, W - 34.f, H - 39.f);
         return;
     }
     text(g, nav[page]->get(), RectF(CX + 6, 18, 500, 40), 28, light ? ink() : Color(255, 242, 238, 228));
     const RectF body(CX, 66, CW, H - 66 - 16); pane(g, body, 16);
     float bottom = H - 16 - 42; text(g, note ? status : tHint.get(), RectF(CX + 22, bottom, CW - 44, 34), 14, note ? accent() : ink2(), StringAlignmentNear, FontStyleRegular);
+    if (!note) pad_legend(g, W - 34.f, bottom + 17);
 
     if (page == 6) { paint_trophies_page(g); return; }
 
@@ -758,7 +801,7 @@ static void paint(Graphics& g)
         const float w = (CW - 24 - 10) / 2;
         for (int i = 0; i < kKeys; i++) { RectF r(CX + 12 + (i / 8) * (w + 10), 112 + (i % 8) * 52.0f, w, 46); const bool h = add(B_KEY + i, r);
             soft_box(g, r, 12, h || listening == i); text(g, kButton[i].get(), RectF(r.X + 16, r.Y, 190, r.Height), 15, ink());
-            if (kXbox[i][0]) text(g, kXbox[i], RectF(r.X + 206, r.Y, 46, r.Height), 13, ink2(), StringAlignmentCenter, FontStyleRegular);
+            if (i >= 4 && i < 14) { const int brand = pad_brand() ? pad_brand() : num("icons", 0) == 1 ? 1 : 2; const float gw = i < 8 ? 23.f : i < 12 ? 32.f : brand == 1 && i == 12 ? 58.f : 46.f; pad_glyph(g, i - 4, brand, r.X + 229 - gw / 2, r.Y + r.Height / 2); }
             text(g, listening == i ? tPress.get() : key_name(key_of(i)), RectF(r.X + 250, r.Y, w - 262, r.Height), 15, accent(), StringAlignmentCenter); }
         pill(g, B_KEYRESET, RectF(CX + CW - 12 - 200, 536, 200, 38), tReset.get(), 14, false, !running);
         pill(g, B_KEYWASD, RectF(CX + CW - 12 - 200 - 10 - 220, 536, 220, 38), tWasd.get(), 14, false, !running);
@@ -864,10 +907,12 @@ static void do_import_zip(fs::path p = {})
         if (SUCCEEDED(d->Show(wnd)) && SUCCEEDED(d->GetResult(&it))) { if (SUCCEEDED(it->GetDisplayName(SIGDN_FILESYSPATH, &w))) { p = w; CoTaskMemFree(w); } it->Release(); }
         d->Release(); if (p.empty()) return;
     }
-    int count = 0; std::wstring err;
-    const int r = import_saves_zip(p, wnd, count, err);
+    int count = 0; std::wstring err, left;
+    const int r = import_saves_zip(p, wnd, count, err, left);
     refresh_saves();
     if (r == 0) say(std::wstring(tImportOk.get()) + std::to_wstring(count));
+    if (r == 0 && !left.empty()) MessageBoxW(wnd, (tImportOk.get() + std::to_wstring(count) + tImportFew.get() + left).c_str(), L"Disgaea 3", MB_OK | MB_ICONINFORMATION);
+    else if (r == 5) MessageBoxW(wnd, (tImportOther.get() + (L"\n\n" + left)).c_str(), L"Disgaea 3", MB_OK | MB_ICONINFORMATION);
     else if (r == 2) say(tZipBad.get());
     else if (r == 3) say(tImportNone.get());
     else if (r == 4) say(std::wstring(tFail.get()) + err);
@@ -925,7 +970,8 @@ static void play()
     const fs::path exe = home / L"Disgaea3Recomp.exe"; std::error_code ec;
     if (prep.on) return;
     if (!fs::exists(exe, ec)) { if (can_prepare()) prepare(); else say(tNoExe.get()); return; }
-    std::wstring t; backup_saves(t);                                    /* a copy before every session, when something changed */
+    std::wstring t;                                                     /* a copy before every session, when something changed */
+    if (backup_saves(t) == 3 && MessageBoxW(wnd, (tBackupFail.get() + t + tPlayAnyway.get()).c_str(), L"Disgaea 3", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) return;
     HANDLE game = nullptr; if (const DWORD e = start_game(game)) { say(std::wstring(tFail.get()) + std::to_wstring(e)); return; }
     CloseHandle(game); running = true; ShowWindow(wnd, SW_MINIMIZE);
 }
@@ -999,6 +1045,7 @@ static void poll_pad()
     for (DWORD i = 0; i < 4 && !any; i++) if (get(i, &s) == ERROR_SUCCESS) { any = true; b = s.Gamepad.wButtons;
         if (s.Gamepad.sThumbLY > 16000) b |= XINPUT_GAMEPAD_DPAD_UP; if (s.Gamepad.sThumbLY < -16000) b |= XINPUT_GAMEPAD_DPAD_DOWN;
         if (s.Gamepad.sThumbLX > 16000) b |= XINPUT_GAMEPAD_DPAD_RIGHT; if (s.Gamepad.sThumbLX < -16000) b |= XINPUT_GAMEPAD_DPAD_LEFT; }
+    { static int was = -1; if (!getenv("D3_CONTROLE")) pad_on = any; const int is = pad_brand() * 2 + pad_on; if (is != was) { was = is; repaint(); } }
     if (!any) { next = GetTickCount64() + 2000; last = 0xFFFF; return; }
     const WORD down = last == 0xFFFF ? 0 : (WORD)(b & ~last); last = b;
     if (down & XINPUT_GAMEPAD_DPAD_UP) move(0, -1); if (down & XINPUT_GAMEPAD_DPAD_DOWN) move(0, 1);

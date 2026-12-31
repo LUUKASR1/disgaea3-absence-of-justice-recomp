@@ -138,8 +138,7 @@ def generate(source, output):
         '    int used;           /* referenced this frame */\n'
         '    ID3D12Resource *d2_rep, *d2_rep_up, *d2_orig; /* texture pack replacement (see texture_replace_adapter.inc) */\n'
         '    u32 d2_key, d2_w, d2_h, d2_fmt, d2_csum; int d2_valid, d2_swapped, d2_rgba;\n'
-        '    unsigned long long d3_sheet; u32 d3_sheet_csum, d3_sheet_key;  /* hash of a sprite sheet (sprite_pack_adapter.inc) */\n'
-        '    unsigned long long d3_hash; u32 d3_hash_csum, d3_hash_key, d3_seen;  /* signature for the texture pack; last frame that used the slot */\n'
+        '    uint64_t d3_tag, d3_raw; u32 d3_raw_csum, d3_raw_key, d3_seen; int d3_raw_ok;  /* hash of the contents, last frame that used it (texture_replace_adapter.inc) */\n'
         '} VPTexSlot;')
     text = replace(text, '/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.',
         '#include "texture_replace_adapter.inc"\n#include "sprite_pack_adapter.inc"\n/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.')
@@ -278,6 +277,7 @@ def generate(source, output):
     text = replace(text, '/* Which of a draw\'s texture units are cube textures, as a 4-bit mask. */\n', '#include "sampler_adapter.inc"\n/* Which of a draw\'s texture units are cube textures, as a 4-bit mask. */\n')
     # Disgaea 3: 3D maps submit ~2400 draws a frame; the 2048 ceiling silently dropped the last ones (HUD, dialogue).
     text = replace(text, '#define MAX_DRAWS         2048 ', '#define MAX_DRAWS         8192 ')
+    text = replace(text, '    wc.lpszClassName = "ps3recomp_d3d12";\n', '    wc.lpszClassName = "ps3recomp_d3d12";\n    wc.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);   /* the empty window was white until the first frame */\n')
     # Disgaea 3: extra frames between the game's (interp_adapter.inc). Four buffers, so a burst of frames never waits for the screen.
     text = replace(text, '#define FRAME_COUNT         2 ', '#define FRAME_COUNT         4 ')
     text = replace(text, '        D3D12_ROOT_PARAMETER rp[3] = {0};\n', '        D3D12_ROOT_PARAMETER rp[4] = {0};\n        rp[3].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;   /* b2 = position correction */\n        rp[3].Constants.ShaderRegister = 2; rp[3].Constants.Num32BitValues = 32;\n        rp[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;\n')
@@ -310,8 +310,8 @@ def generate(source, output):
     text = replace(text, '''        static int d2_interval = -1;
         if (d2_interval < 0) {''', '''        int d2_interval = d2_graphics_vsync();   /* F1 > Video changes it while playing */
         if (d2_interval < 0) {''')
-    text = replace(text, '        if(d2_display_present(s_d3d.swap_chain,', '        d3_interp_pace(d3_pass, d2_interval);\n        if(d2_display_present(s_d3d.swap_chain,')
-    text = replace(text, '    move_to_next_frame();\n\n', '    move_to_next_frame();\n    }\n    d3_ip_ms += (perf_now() - s_ip_start) * 1000.0;\n    d3_live_apply();\n\n')
+    text = replace(text, '        if(d2_display_present(s_d3d.swap_chain,', '        d3_interp_pace(d3_pass, d3_passes, d2_interval);\n        if(d2_display_present(s_d3d.swap_chain,')
+    text = replace(text, '    move_to_next_frame();\n\n', '    if (!s_ip_later) move_to_next_frame();\n    }\n    d3_ip_ms += (perf_now() - s_ip_start) * 1000.0;\n    d3_live_apply();\n\n')
     text = replace(text, '\nstatic void render_frame(void)\n{', '\n#include "live_adapter.inc"\nstatic void render_frame(void)\n{')
     text = replace(text, '    s_d3d.cmd_queue->lpVtbl->ExecuteCommandLists(s_d3d.cmd_queue, 1, cmd_lists);', '    { static int off = -1; if (off < 0) off = getenv("D3_SEM_GPU") != NULL;   /* tests only: what the processor alone costs */\n      if (!off) s_d3d.cmd_queue->lpVtbl->ExecuteCommandLists(s_d3d.cmd_queue, 1, cmd_lists); }')
     # Disgaea 3: less work per draw (fast_adapter.inc).
@@ -345,7 +345,7 @@ def generate(source, output):
     text = replace(text, '                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,', '                    if (cur_rt < 0) { d3_wide_viewport(dr, &dvp); d3_wide_sides(dr, rtv_handle); }\n                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,')
     # Disgaea 3: the SDK had room for 96 textures per frame, and a draw past that came out WITHOUT texture: a full battle lost characters.
     # Its descriptors (1 + slot) also ran over the ones of the first draws (from 32 on), which then showed the texture of another draw.
-    text = replace(text, '#define VP_TEX_SLOTS 96\n', '#define VP_TEX_SLOTS 512\n')
+    text = replace(text, '#define VP_TEX_SLOTS 96\n', '#define VP_TEX_SLOTS 512\n_Static_assert(DRAW_SRV_BASE > VP_TEX_SLOTS, "texture views overlap the draws");\n')
     text = replace(text, '#define DRAW_SRV_BASE 32\n', '#define DRAW_SRV_BASE 1024     /* above 1 + VP_TEX_SLOTS */\n')
     text = replace(text, '        if (!c->used && freeslot < 0) freeslot = i;\n',
         '        /* an empty slot, or else the one unused for longest: throwing away textures of a moment ago meant creating them again */\n'
@@ -361,7 +361,7 @@ def generate(source, output):
                  '    hr = d2_create_pso_cached(s_d3d.device, &pd, (void**)&pso);'):
         text = replace(text, name, '    const double d3_c%d = perf_now();\n' % len(name) + name + ' d3_cost[D3_COST_PSO] += perf_now() - d3_c%d;' % len(name))
     text = replace(text, '#include "hud_adapter.inc"\n', '#include "frame_stats_adapter.inc"\n#include "mouse_adapter.inc"\n#include "hud_adapter.inc"\n')
-    text = replace(text, 'static void render_frame(void)\n{', 'static void render_frame(void)\n{\n    d3_frame_stats();\n    d3_mouse_scan();')
+    text = replace(text, 'static void render_frame(void)\n{', 'static void render_frame(void)\n{\n    d3_interp_settle(); if (s_d3d.window_closed) return;\n    d3_frame_stats();\n    d3_mouse_scan();')
     text = replace(text, 'static void d3d12_draw_arrays(void* ud, u32 primitive, u32 first, u32 count)\n{\n',
         'static void d3d12_draw_arrays(void* ud, u32 primitive, u32 first, u32 count)\n{\n    if (s_d3d.draw_count >= MAX_DRAWS) d3_dropped_draws++;\n')
     text = replace(text, 'if (s_total < 20 || (s_total % 1000) == 0) {', 'if (s_total < 20) {')

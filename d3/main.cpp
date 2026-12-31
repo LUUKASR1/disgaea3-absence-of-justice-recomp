@@ -702,6 +702,7 @@ static void d2_prune_logs(const std::filesystem::path& dir)
     for (size_t i = 0; i + 20 < logs.size(); i++) std::filesystem::remove(logs[i], ec);
 }
 
+#include "d3_queda.inc"
 /* Applies Disgaea3.ini and silences the console. Returns false (after telling the player) when it cannot start. */
 static bool d2_standalone_start(std::string& eboot_ansi)
 {
@@ -750,6 +751,7 @@ static bool d2_standalone_start(std::string& eboot_ansi)
             swprintf(name, sizeof name / sizeof name[0], L"jogo-%04d%02d%02d-%02d%02d%02d.log", t.wYear, t.wMonth,
                      t.wDay, t.wHour, t.wMinute, t.wSecond);
             d2_prune_logs(logs);
+            d3queda::liga(logs);
             /* FreeConsole closes the console handles by value, and a file opened after stdout was closed can be
              * given one of those values: the log then goes silent. So the log opens while the console handles are
              * still taken, the console goes, and only then do both streams move onto it. */
@@ -825,8 +827,7 @@ static void d2_write_saved_api(int api)
         }
     }
     text += "api=" + std::to_string(api) + "\n";
-    std::ofstream out(std::filesystem::path(path), std::ios::binary | std::ios::trunc);
-    out << text;
+    d3_replace_file(std::filesystem::path(path), text);
 }
 
 #ifdef D2_VULKAN_GAME_BACKEND

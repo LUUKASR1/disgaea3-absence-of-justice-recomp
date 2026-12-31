@@ -200,7 +200,7 @@
       "group": "Display",
       "label": "VSync",
       "defaults": {"vsync": "0"},
-      "choices": [{"label": "Off", "set": {"vsync": "0"}}, {"label": "On", "set": {"vsync": "1"}}]
+      "choices": [{"label": "Off", "set": {"vsync": "0"}}, {"label": "On", "set": {"vsync": "1"}}, {"label": "G-Sync / FreeSync", "set": {"vsync": "2"}}]
     },
     {
       "id": "hdr",

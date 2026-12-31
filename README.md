@@ -45,6 +45,13 @@
 - 🏆 **Trophy list on 1.00:** all 51 with a picture. The 1.00 discs have no trophies, so the port itself recognizes 4 of them (damage and play time); the rest need your own 2.30 / 3.00 update.
 - 🧩 **Vita pack fix:** a bug that could make characters vanish or show strange colours.
 - ⚡ **Characters and performance:** room for 512 textures per frame (it was 96, and the rest came out without texture), pack pictures ready before they are needed, and a more precise clock for a steady 60.
+- ⚡ **Lighter:** less processor use, smaller hitches when maps load, and the base no longer flickers.
+- 🖥️ **G-Sync / FreeSync:** new V-Sync option for screens that follow the game.
+- 🎮 **Buttons that match your controller:** PlayStation or Xbox, chosen by what is connected.
+- 💾 **Safer saves:** clearer overwrite window, ZIP import with the right names and a list of what was left out, and a warning when a backup fails.
+- 🧯 **Crash report:** if the game crashes, a message appears and the reason is kept in `dados\logs`.
+- 📁 **Any folder:** the game opens from paths with `;`, accents or letters of other languages.
+- 🖼️ **Your opening picture:** put it at `dados\loading.jpg`. Plus a new icon and trophies in the game's own colors.
 
 ### 🆕 New in 1.8.0
 
@@ -135,6 +142,14 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 - 🏆 **Lista de troféus na 1.00:** os 51, com imagem. Os discos 1.00 não têm troféus, então o port reconhece sozinho 4 deles (dano e tempo de jogo); os outros precisam da sua atualização 2.30 / 3.00.
 - 🧩 **Pack do Vita corrigido:** um erro que podia fazer personagens sumirem ou saírem com cores estranhas.
 - ⚡ **Personagens e desempenho:** lugar para 512 texturas por quadro (eram 96, e o resto saía sem textura), imagens do pack prontas antes de aparecerem e um relógio mais preciso para manter os 60.
+- ⚡ **Mais leve:** menos uso do processador, travadinhas menores ao carregar mapas, e a base não pisca mais.
+- 🖥️ **G-Sync / FreeSync:** nova opção de V-Sync para monitores que acompanham o jogo.
+- 🎮 **Botões do seu controle:** PlayStation ou Xbox, conforme o que estiver ligado.
+- 💾 **Saves mais seguros:** janela de sobrescrever mais clara, ZIP importado com o nome certo e a lista do que ficou de fora, e aviso quando um backup falha.
+- 🧯 **Registro de quedas:** se o jogo cair, um aviso aparece e o motivo fica em `dados\logs`.
+- 📁 **Qualquer pasta:** o jogo abre em caminhos com `;`, acentos ou letras de outros idiomas.
+- 🖼️ **Sua imagem de abertura:** ponha em `dados\loading.jpg`. E mais: ícone novo e troféus com as cores do jogo.
+- 🇧🇷 **Tradução:** textos que só existem na 3.00 europeia e na 2.30 americana.
 
 ### 🆕 Novo na 1.8.0
 

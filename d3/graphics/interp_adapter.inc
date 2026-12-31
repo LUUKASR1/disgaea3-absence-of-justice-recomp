@@ -15,11 +15,11 @@ typedef struct {
     float p[12];                                /* its first corners */
     u32 tex, n; u8 turned; u8 kind;                        /* 0 other, 1 world, 2 sprite in the world, 3 interface */
 } D3Snap;
-typedef struct { float dx, dy; int mat; u8 on; } D3Move;      /* mat: index in s_ip_cam, -1 none */
+typedef struct { float dx, dy, ex, ey, px, py; int mat; u8 on; } D3Move;      /* mat: index in s_ip_cam, -1 none; e, p: see d3_ip_hold */
 #define D3_IP_CAMS 32
 #define D3_IP_PASSES 8
 static D3Snap* s_snap[2]; static u32 s_snap_n[2]; static double s_snap_at[2];
-static D3Move* s_move;
+static D3Move* s_move; static float* s_hold[2];     /* what d3_ip_hold gave each draw of the two frames */
 static struct { float cur[16], prev[16]; double inv[16]; float fix[16]; u32 draws, first, order; u8 ok; } s_ip_cam[D3_IP_CAMS];
 static u32 s_ip_cams, s_ip_main, s_ip_world_n;
 static float s_ip_t[D3_IP_PASSES]; static double s_ip_phase, s_ip_start, s_ip_med = 1.0 / 60.0, s_ip_room = 1.0; static const double s_ip_T = 1.0 / 60.0; static float s_ip_now = 1.0f; static int s_ip_active;
@@ -47,9 +47,9 @@ static void d3_interp_record(u32 slot, int vs_idx, const rsx_state* st, const D3
     if (!d2_graphics_interp()) return;
     if (!s_move) {
         s_move = (D3Move*)calloc(MAX_DRAWS, sizeof *s_move);
-        for (int i = 0; i < 2; i++) s_snap[i] = (D3Snap*)calloc(MAX_DRAWS, sizeof **s_snap);
+        for (int i = 0; i < 2; i++) { s_snap[i] = (D3Snap*)calloc(MAX_DRAWS, sizeof **s_snap); s_hold[i] = (float*)calloc(MAX_DRAWS, 2 * sizeof(float)); }
     }
-    if (!s_move || !s_snap[0] || !s_snap[1]) return;
+    if (!s_move || !s_hold[0] || !s_hold[1] || !s_snap[0] || !s_snap[1]) return;
     D3Snap* s = &s_snap[s_d3d.vp_parity & 1][slot]; s->kind = 0; s->tex = dr->tex[0].raw; s->n = dr->vertex_count; s->turned = 0;
     if (dr->rt_off || vs_idx < 0 || vs_idx >= s_d3d.vp_vs_n || !dr->vertex_count) return;
     if (!s_d3d.vp_vs[vs_idx].d3_screen) { memcpy(s->m, &st->vertex_constants[256][0], sizeof s->m);
@@ -119,6 +119,22 @@ static int d3_ip_only(const D3Snap* l, u32 n, const D3Snap* c)
     return k == 1;
 }
 
+/* The game puts its sprites on whole pixels of its 1280x720 picture, while the map moves by fractions: with the camera moving, everybody
+ * trembles against the floor. A sprite that only moved by such a rounding stays where the map carries it, never more than one of those
+ * pixels away from where the game put it; one that walks goes back to the game's place. */
+static void d3_ip_hold(u32 cur_i, u32 i, u32 j, int cam)
+{
+    D3Move* m = &s_move[i]; const float* p = &s_hold[cur_i ^ 1][j * 2]; float* e = &s_hold[cur_i][i * 2];
+    const float ux = 2.0f / 1280.0f, uy = 2.0f / 720.0f;
+    m->px = p[0]; m->py = p[1];
+    if (cam >= 0 && fabsf(m->dx) < ux * 1.5f && fabsf(m->dy) < uy * 1.5f) {
+        e[0] = p[0] + m->dx; e[1] = p[1] + m->dy;
+        e[0] = e[0] > ux ? ux : e[0] < -ux ? -ux : e[0]; e[1] = e[1] > uy ? uy : e[1] < -uy ? -uy : e[1];
+    } else if (cam < 0 && m->dx == 0.0f && m->dy == 0.0f) { e[0] = p[0]; e[1] = p[1]; }
+    else { e[0] = p[0] * 0.75f; e[1] = p[1] * 0.75f; }
+    m->ex = e[0]; m->ey = e[1];
+}
+
 /* Pairs this frame's draws with the previous frame's. */
 static void d3_ip_match(u32 cur_i, u32 n, u32 pn)
 {
@@ -127,7 +143,7 @@ static void d3_ip_match(u32 cur_i, u32 n, u32 pn)
     static int pair[MAX_DRAWS]; static u32 pw[MAX_DRAWS]; u32 npw = 0, at_w = 0; int skew_w = 0;
     s_ip_cams = 0; s_ip_main = 0; s_ip_world_n = 0;
     for (u32 i = 0; i < pn; i++) if (P[i].kind == 1) pw[npw++] = i;
-    for (u32 i = 0; i < n; i++) { s_move[i].on = 0; s_move[i].mat = -1; pair[i] = -1;
+    for (u32 i = 0; i < n; i++) { s_move[i].on = 0; s_move[i].mat = -1; s_move[i].ex = s_move[i].ey = s_move[i].px = s_move[i].py = 0; pair[i] = -1;
         if (C[i].kind != 1) continue;
         for (int k = 0; k < 33; k++) { const int j = (int)at_w + skew_w + ((k & 1) ? (k + 1) / 2 : -(k / 2)); if (j < 0 || j >= (int)npw || P[pw[j]].tex != C[i].tex || P[pw[j]].n != C[i].n) continue; pair[i] = (int)pw[j]; skew_w = j - (int)at_w; break; }
         at_w++; }
@@ -170,7 +186,7 @@ static void d3_ip_match(u32 cur_i, u32 n, u32 pn)
             const float tol = 0.15f * (fabsf(mx) + fabsf(my)) + 0.0004f;
             for (int q = 0; q < 6; q++) if (fabsf(rx[q] - mx) + fabsf(ry[q] - my) > tol) alike = 0;
             if (!alike) b = -1; }
-        if (b >= 0) { used[b] = 1; s_move[i].on = 1; s_move[i].dx = (P[b].x0 + P[b].x1) * 0.5f - qx; s_move[i].dy = P[b].y0 - qy; } }
+        if (b >= 0) { used[b] = 1; s_move[i].on = 1; s_move[i].dx = (P[b].x0 + P[b].x1) * 0.5f - qx; s_move[i].dy = P[b].y0 - qy; d3_ip_hold(cur_i, i, (u32)b, cam); } }
     /* The interface stays where the game put it: windows are made of corners, edges and a middle that only stretches, and moving some
      * of the pieces opens the frame for an instant whenever a window grows. */
 }
@@ -180,14 +196,18 @@ static u32 d3_interp_begin(void)
 {
     static int test = -1; if (test < 0) test = getenv("D3_INTERP_TESTE") ? 1 : 0;        /* slow test machines: judge the picture, not the rate */
     const double now = perf_now(); const u32 cur = (u32)(s_d3d.vp_parity & 1), n = s_d3d.draw_count; const double dt = now - s_snap_at[cur ^ 1];
-    s_ip_start = now; s_ip_active = 0; s_ip_t[0] = 1.0f; s_snap_n[cur] = n; s_snap_at[cur] = now;
+    s_ip_start = now; s_ip_active = 0; s_ip_t[0] = 1.0f; s_snap_n[cur] = n; s_snap_at[cur] = now; if (s_hold[cur]) memset(s_hold[cur], 0, n * 2 * sizeof(float));
     if (!d2_graphics_interp() || !s_move || !s_present_this_frame || n < 2 || d2_game_speed() > 1.0) { s_ip_phase = 0; return 1; }
     /* The game always runs at 60. Measuring its rate here closed a circle: one slow moment asked for a 4th frame, showing it held the game,
      * and the slower game kept asking for it (42 fps until something broke the circle). The measure now only shortens our own wait. */
     if (dt > 0.008 && dt < 0.05) s_ip_med += (dt - s_ip_med) * 0.05;
     s_ip_room = s_ip_med > s_ip_T * 1.006 ? (s_ip_room > 0.27 ? s_ip_room - 0.02 : 0.25) : (s_ip_room < 0.996 ? s_ip_room + 0.004 : 1.0);
+    /* With G-Sync or FreeSync the screen shows each frame when it arrives, so what counts is an even step: a whole number of frames for each one
+     * of the game, and two at most, since holding a third one long enough would hold the game too. */
+    extern int d2_display_vrr(void); const double top = d3_ip_hz(); const int vrr = d2_display_vrr();
     /* a little under the monitor's rate: the queue never fills, so showing frames never holds the game */
-    const double hz = d3_ip_hz() * 0.996, r = 1.0 / (hz * s_ip_T);
+    const double hz = vrr ? (top >= 124 ? 120 : 60) : top * 0.996, r = 1.0 / (hz * s_ip_T);
+    if (vrr) { s_ip_room = 1.0; s_ip_phase = r; }
     if (hz * s_ip_T < 1.08 || (dt > 0.1 && !test) || s_snap_n[cur ^ 1] < 2) { s_ip_phase = 0; return 1; }
     d3_ip_match(cur, n, s_snap_n[cur ^ 1]);
     u32 m = 0; if (s_ip_phase <= 0 || s_ip_phase > r + 1) s_ip_phase = r;
@@ -198,6 +218,7 @@ static u32 d3_interp_begin(void)
 static void d3_interp_pass(u32 pass)
 {
     s_ip_now = s_ip_t[pass]; d3_ip_out++;
+    { extern float d3_probe_t; extern unsigned d3_probe_pass, d3_probe_draws; d3_probe_t = s_ip_now; d3_probe_pass = pass; d3_probe_draws = s_d3d.draw_count; }      /* flicker_probe.inc */
     /* tests only: D3_FOTOS=n in the environment, then a file called ip.on takes n pictures in a row, one for each frame shown */
     { static int max = -1, left; if (max < 0) { const char* e = getenv("D3_FOTOS"); max = e ? atoi(e) : 0; }
       if (max && GetFileAttributesA("ip.180") != INVALID_FILE_ATTRIBUTES) { extern void d2_graphics_set_interp(int); d2_graphics_set_interp(180); remove("ip.180"); }
@@ -214,20 +235,32 @@ static void d3_interp_reset(void)
 }
 static void d3_interp_draw(u32 d)
 {
-    const D3Move* v = s_ip_active && s_ip_now < 0.9999f && d < s_snap_n[s_d3d.vp_parity & 1] ? &s_move[d] : NULL;
-    const int cam = v && v->mat >= 0 && s_ip_cam[v->mat].ok ? v->mat : -1;
+    const D3Move* v = s_ip_active && d < s_snap_n[s_d3d.vp_parity & 1] ? &s_move[d] : NULL;
+    const int cam = v && s_ip_now < 0.9999f && v->mat >= 0 && s_ip_cam[v->mat].ok ? v->mat : -1;
     if (!v || (cam < 0 && !v->on)) { if (s_ip_bound != -1000) d3_interp_reset(); return; }
     if (!v->on) { if (s_ip_bound != cam) { s_d3d.cmd_list->lpVtbl->SetGraphicsRoot32BitConstants(s_d3d.cmd_list, 3, 16, s_ip_cam[cam].fix, 0); s_ip_bound = cam; } return; }
     float f[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}; const float k = 1.0f - s_ip_now;
     if (cam >= 0) memcpy(f, s_ip_cam[cam].fix, sizeof f);
-    for (int c = 0; c < 4; c++) { f[c] += v->dx * k * f[12 + c]; f[4 + c] += v->dy * k * f[12 + c]; }
+    const float mx = v->dx * k + v->px * k + v->ex * s_ip_now, my = v->dy * k + v->py * k + v->ey * s_ip_now;
+    for (int c = 0; c < 4; c++) { f[c] += mx * f[12 + c]; f[4 + c] += my * f[12 + c]; }
     s_d3d.cmd_list->lpVtbl->SetGraphicsRoot32BitConstants(s_d3d.cmd_list, 3, 16, f, 0); s_ip_bound = -1;
 }
-/* Without V-Sync the extra frames are spread over the game's frame here. */
-static void d3_interp_pace(u32 pass, int vsync)
+/* The last frame of a batch may still be waiting for its moment (d2_display_defer): the swap chain only moves on after it. */
+static int s_ip_later;
+static void move_to_next_frame(void);
+static void d3_interp_settle(void)
 {
+    extern int d2_display_join(void); if (!s_ip_later) return;
+    s_ip_later = 0; if (d2_display_join() != 0) { s_d3d.window_closed = 1; return; }
+    move_to_next_frame();
+}
+/* Without V-Sync the extra frames are spread over the game's frame here. */
+static void d3_interp_pace(u32 pass, u32 passes, int vsync)
+{
+    extern int d2_display_vrr(void); extern void d2_display_defer(double seconds);
     if (vsync || !s_ip_active || !pass) return;
     const double at = s_ip_start + (s_ip_t[pass] - s_ip_t[0]) * s_ip_T * s_ip_room;    /* room: what is left after reading the next frame's commands */
+    if (pass + 1 == passes && d2_display_vrr()) { const double left = at - perf_now(); if (left > 0.0002) { s_ip_later = 1; d2_display_defer(left); } return; }
     for (;;) { const double left = at - perf_now(); if (left <= 0) return; if (left > 0.002) Sleep(1); else SwitchToThread(); }
 }
 static void d3_interp_shader(char* hlsl, size_t cap)

@@ -51,26 +51,6 @@ int cellGcm_take_flip_pending(void)''')
     text=replace(text,'    return now >= epoch ? now - epoch : 0;\n','    return d2_game_clock(now >= epoch ? now - epoch : 0);\n')
     text=replace(text,'    return (unsigned)((gcm_vblank_remaining_ns() + 999999) / 1000000);','    return (unsigned)(((u64)((double)gcm_vblank_remaining_ns() / d2_game_speed()) + 999999) / 1000000);')
     text=replace(text,'static u64 gcm_vblank_elapsed_ns(void)\n','unsigned long long d2_game_clock(unsigned long long elapsed_ns);\ndouble d2_game_speed(void);\nstatic u64 gcm_vblank_elapsed_ns(void)\n')
-    # Disgaea 3: on Windows the wait for the next refresh was rounded up to whole milliseconds and used the ordinary timer, one or two
-    # late. The high resolution timer ends it on time; the command event still interrupts it. The time left is host time, also at x2.
-    text=replace(text,'''#ifndef _WIN32
-    /* The POSIX waitable timer has a nanosecond deadline.''','''#ifdef _WIN32
-    {
-        static HANDLE d3_timer; static int d3_tried;
-        if (!d3_tried) { d3_tried = 1; if (!getenv("D3_TEMPO_ANTIGO")) d3_timer = CreateWaitableTimerExW(NULL, NULL, 0x00000002 /* high resolution */, TIMER_ALL_ACCESS); }
-        const u64 d3_left = (u64)((double)gcm_vblank_remaining_ns() / d2_game_speed());
-        if (d3_timer && ms != INFINITE && d3_left <= (u64)ms * 1000000u) {
-            LARGE_INTEGER due; due.QuadPart = -(LONGLONG)((d3_left + 99u) / 100u);
-            if (SetWaitableTimer(d3_timer, &due, 0, NULL, NULL, FALSE)) {
-                HANDLE events[2] = {kick, d3_timer};
-                WaitForMultipleObjects(2, events, FALSE, ms + 1u);
-                return;
-            }
-        }
-    }
-#endif
-#ifndef _WIN32
-    /* The POSIX waitable timer has a nanosecond deadline.''')
     # Refreshes that passed without a new frame, by who was late: the game had not finished it, or it was waiting to be shown.
     text=replace(text,'        s_last_present_vblank = vblank;\n','''        if (s_last_present_vblank && vblank > s_last_present_vblank + 1 && vblank - s_last_present_vblank < 600) {
             const u64 asked = s_flip_queue[slot].earliest_vblank - 1, lost = vblank - s_last_present_vblank - 1;
@@ -124,6 +104,63 @@ static void gcm_rsx_process_fifo_unlocked_d2_time_impl(void)
     if (!copy) return;
 """)
     text=replace(text,'static void nv0039_copy(void)\n{','int cellGcmOffsetIsDisplay(u32 offset);\nstatic void nv0039_copy(void)\n{')
+    # Disgaea 3, Windows: the wait for the next vblank was rounded up to whole milliseconds and then to the scheduler's tick, so the game got its
+    # flip up to 2 ms late and some 60 Hz frames took two vblanks. The exact wait the SDK already had for POSIX, on a high resolution timer.
+    text=replace(text,'''#ifndef _WIN32
+    /* The POSIX waitable timer has a nanosecond deadline.''','''    /* The waitable timer has an exact deadline.''')
+    text=replace(text,'''    if (!timer) timer = CreateWaitableTimerA(NULL, FALSE, NULL);
+    u64 remaining = gcm_vblank_remaining_ns();''','''    if (!timer) timer = d3_exact_timer();
+    u64 remaining = (u64)((double)gcm_vblank_remaining_ns() / d2_game_speed());''')
+    text=replace(text,'''            WaitForMultipleObjects(2, events, FALSE, ms);
+            return;
+        }
+    }
+#endif
+''','''            WaitForMultipleObjects(2, events, FALSE, ms);
+            return;
+        }
+    }
+''')
+    # The PUT watcher sleeps on a notification under POSIX; on Windows it only yielded, and kept a whole core busy. It is the fallback for
+    # stores that do not notify: it stays alert for a moment after each submission and then looks every half millisecond.
+    text=replace(text,'static DWORD WINAPI gcm_put_watch(LPVOID unused)\n{','''static HANDLE d3_exact_timer(void)
+{
+#ifdef _WIN32
+    HANDLE timer = getenv("D3_TEMPO_ANTIGO") ? NULL : CreateWaitableTimerExW(NULL, NULL, 2 /* CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, Windows 10 1803 */, TIMER_ALL_ACCESS);
+    if (timer) return timer;
+#endif
+    return CreateWaitableTimerA(NULL, FALSE, NULL);
+}
+#ifdef _WIN32
+static void d3_watch_rest(int active)
+{
+    static HANDLE timer; static u64 alert;            /* one watcher thread */
+    const u64 now = get_timestamp_ns();
+    if (active) alert = now + 200000u;
+    if (!timer) timer = d3_exact_timer();
+    LARGE_INTEGER due; due.QuadPart = -5000;
+    if (now < alert || !timer || !SetWaitableTimer(timer, &due, 0, NULL, NULL, FALSE)) { SwitchToThread(); return; }
+    WaitForSingleObject(timer, 2);
+}
+#endif
+static DWORD WINAPI gcm_put_watch(LPVOID unused)
+{''')
+    text=replace(text,'''        if (put != last_put) {
+            last_put = put;
+            cellGcm_fifo_kick();
+        }
+        u32 wait_ea''','''        const int d3_active = put != last_put;
+        if (put != last_put) {
+            last_put = put;
+            cellGcm_fifo_kick();
+        }
+        u32 wait_ea''')
+    text=replace(text,'''        if (ps3_poll_enabled) {
+            /* Label''','''#ifdef _WIN32
+        d3_watch_rest(d3_active); continue;
+#endif
+        if (ps3_poll_enabled) {
+            /* Label''')
     def include(match):
         path=source.parent/match[1]
         return '#include "'+path.resolve().as_posix()+'"' if path.is_file() else match[0]

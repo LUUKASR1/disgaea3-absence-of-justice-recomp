@@ -44,9 +44,9 @@ static std::unique_ptr<Bitmap> tr_load_png(int id)
     IStream* st = SHCreateMemStream(p, (UINT)n); if (!st) return nullptr;
     std::unique_ptr<Bitmap> out;
     { Bitmap full(st); if (full.GetLastStatus() == Ok && full.GetWidth() <= 512 && full.GetHeight() <= 512) {
-        out = std::make_unique<Bitmap>(64, 64, PixelFormat32bppPARGB);
+        out = std::make_unique<Bitmap>(144, 144, PixelFormat32bppPARGB);
         Graphics g(out.get()); g.SetInterpolationMode(InterpolationModeHighQualityBicubic);
-        g.DrawImage(&full, Rect(0, 0, 64, 64), 0, 0, (INT)full.GetWidth(), (INT)full.GetHeight(), UnitPixel); } }
+        g.DrawImage(&full, Rect(0, 0, 144, 144), 0, 0, (INT)full.GetWidth(), (INT)full.GetHeight(), UnitPixel); } }
     st->Release(); return out;
 }
 static void filter_trophies()
@@ -59,14 +59,14 @@ static void filter_trophies()
 }
 static void refresh_trophies()
 {
-    std::error_code ec; static bool of_update = false;
-    if (of_update != built_update()) { of_update = built_update(); g_tr.clear(); g_tr_trp.clear(); g_tr_comm.clear(); }
+    std::error_code ec; static int de = -1;
+    /* a lista e os icones sao os da edicao em uso (europeia NPWR00827, americana NPWR00416); a outra so serve se ela nao tiver os seus */
+    const int us = american(); if (const int now = us * 2 + built_update(); now != de) { de = now; g_tr.clear(); g_tr_view.clear(); g_tr_trp.clear(); g_tr_comm.clear(); }
     if (g_tr.empty()) {
         std::vector<fs::path> roots, files;
-        for (const wchar_t* sub : {hdd(), L"hdd0-300", L"hdd0"})
-            for (const wchar_t* id : {L"BLES00452", L"BLUS30181"})
-                roots.push_back(data_dir / sub / L"game" / id / L"TROPDIR");
-        if (!eboot.empty()) roots.push_back(eboot.parent_path().parent_path() / L"TROPDIR");
+        for (const wchar_t* id : {us ? L"BLUS30181" : L"BLES00452", us ? L"BLES00452" : L"BLUS30181"}) {
+            for (const wchar_t* sub : {hdd(), L"hdd0-300", L"hdd0"}) roots.push_back(data_dir / sub / L"game" / id / L"TROPDIR");
+            if (roots.size() == 3 && !eboot.empty()) roots.push_back(eboot.parent_path().parent_path() / L"TROPDIR"); }
         for (const auto& root : roots) {
             if (!fs::is_directory(root, ec)) continue;
             for (auto& e : fs::directory_iterator(root, ec)) files.push_back(e.path() / L"TROPHY.TRP");
@@ -92,7 +92,7 @@ static void refresh_trophies()
                     }
                     t.nome = widen(nome); t.texto_en = widen(en);
                     t.texto_pt = t.id >= 0 && t.id < 51 ? widen(kD3Trofeus[t.id].pt) : t.texto_en;
-                    t.icon = tr_load_png(t.id); if (!t.icon) t.icon = d3_trofeu_desenho(t.id, 64);
+                    t.icon = tr_load_png(t.id); if (!t.icon) t.icon = d3_trofeu_desenho(t.id, 144);
                     g_tr.push_back(std::move(t));
                 }
                 if (!g_tr.empty()) break;
@@ -102,7 +102,7 @@ static void refresh_trophies()
             g_tr_comm.clear();
             for (int i = 0; i < 51; i++) {
                 const D3TrofeuFixo& x = kD3Trofeus[i]; LTr t; t.id = i; t.grau = x.grau; t.nome = widen(x.nome); t.texto_en = widen(x.en); t.texto_pt = widen(x.pt);
-                t.icon = d3_trofeu_desenho(i, 64); g_tr.push_back(std::move(t));
+                t.icon = d3_trofeu_desenho(i, 144); g_tr.push_back(std::move(t));
             }
         }
         if (!built_update()) g_tr_comm = D3_TROFEUS_100;                                  /* what the disc version earned is kept apart */
@@ -132,13 +132,13 @@ static void draw_tr_icon(Graphics& g, const LTr& t, RectF r)
     if (t.icon) {
         ImageAttributes ia;
         if (!t.tem) {
-            const ColorMatrix cm = {{{0.21f, 0.21f, 0.21f, 0, 0}, {0.50f, 0.50f, 0.50f, 0, 0}, {0.08f, 0.08f, 0.08f, 0, 0}, {0, 0, 0, 0.55f, 0}, {0, 0, 0, 0, 1}}};
-            ia.SetColorMatrix(&cm);
+            ia.SetColorMatrix(&d2glass::kFalta);
         }
         GraphicsPath p; d2glass::shape(p, RectF(r.X + 2, r.Y + 2, r.Width - 4, r.Height - 4), 4);
         Region k; g.GetClip(&k); g.SetClip(&p, CombineModeIntersect);
         g.DrawImage(t.icon.get(), RectF(r.X + 2, r.Y + 2, r.Width - 4, r.Height - 4), 0, 0, (REAL)t.icon->GetWidth(), (REAL)t.icon->GetHeight(), UnitPixel, &ia);
         g.SetClip(&k);
+        if (!t.tem) d2glass::cadeado(g, r.X + r.Width - 14, r.Y + r.Height - 14, 10);
     }
     Pen bp(rim, t.tem ? 1.8f : 1.1f); GraphicsPath ep; d2glass::shape(ep, r, 6); g.DrawPath(&bp, &ep);
 }

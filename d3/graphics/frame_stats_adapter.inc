@@ -4,12 +4,13 @@
 extern double d3_time_wait, d3_time_fifo;      /* main.cpp */
 extern unsigned d3_lost_game, d3_lost_screen;  /* refreshes without a new frame: the game was late / the picture was (adapt_pacing.py) */
 extern void d3_fps_tick(double now);           /* d3_fps.inc: the counter on the screen */
+extern void d3_opening_tick(u32 draws);         /* d3_abertura.inc: the picture shown while the game opens */
 static u32 d3_dropped_draws;
 static void d3_frame_stats(void)
 {
     static double t0, last; static u32 n, md, mv; static double worst; static unsigned long long out0;
     double now = perf_now();
-    d3_fps_tick(now);
+    d3_fps_tick(now); d3_opening_tick(s_d3d.draw_count);
     u32 v = s_d3d.vp_vb_offset / 256u;
     if (last > 0.0 && now - last > worst) worst = now - last;
     {

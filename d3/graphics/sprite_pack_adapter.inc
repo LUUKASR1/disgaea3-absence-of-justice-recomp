@@ -148,26 +148,22 @@ static ID3D12Resource* d3_pack_sprite(D3D12DrawRecord* dr, VPTexSlot* t)
     if (!d3_pack_sprites() || !dr->d3_pal || !dr->tex[1].set || !dr->tex[1].off || !vm_base) return NULL;
     const u32 w = dr->tex[0].w, h = dr->tex[0].h;
     if (w < 16u || h < 16u || w > 1024u || h > 1024u) return NULL;
-    if (!t->d3_sheet || t->d3_sheet_csum != t->csum || t->d3_sheet_key != t->key) {
-        const u32 pitch = dr->tex[0].src_pitch > w ? dr->tex[0].src_pitch : w; const u8* p = vm_base + t->off; u64 x = 1469598103934665603ull;
-        for (u32 y = 0; y < h; y++) x = d3_pack_fnv(x, p + (u64)y * pitch, w);
-        t->d3_sheet = x; t->d3_sheet_csum = t->csum; t->d3_sheet_key = t->key;
-    }
+    if (!d3_slot_raw(t, vm_base + t->off, w, h, dr->tex[0].src_pitch > w ? dr->tex[0].src_pitch : w)) { s_d3_pack_log.wait++; return NULL; }
     u8 rgba[64]; const u8* p = vm_base + dr->tex[1].off + (dr->d3_pal - 1u);
     for (int i = 0; i < 16; i++) { rgba[i * 4] = p[i * 4 + 1]; rgba[i * 4 + 1] = p[i * 4 + 2]; rgba[i * 4 + 2] = p[i * 4 + 3]; rgba[i * 4 + 3] = p[i * 4]; }
-    const u64 key = d3_pack_fnv(t->d3_sheet, rgba, 64);
+    const u64 key = d3_pack_fnv(t->d3_raw, rgba, 64);
     { static int say = -1; static u64 told[512]; static int n = 0; if (say < 0) say = getenv("D3_PACK_LOG") ? 1 : 0;
-      if (say && n < 512) { int k = 0; while (k < n && told[k] != key) k++; if (k == n) { told[n++] = key; printf("[pack] %016llx sheet %016llx %ux%u %s\n", (unsigned long long)key, (unsigned long long)t->d3_sheet, w, h, d3_pack_has(key) ? "yes" : "no"); } } }
+      if (say && n < 512) { int k = 0; while (k < n && told[k] != key) k++; if (k == n) { told[n++] = key; printf("[pack] %016llx sheet %016llx %ux%u %s\n", (unsigned long long)key, (unsigned long long)t->d3_raw, w, h, d3_pack_has(key) ? "yes" : "no"); } } }
     memcpy(s_d3_pack_tint, same, sizeof same);
     if (!d3_pack_has(key)) {
-        ID3D12Resource* const art = d3_pack_tinted(t->d3_sheet, rgba);
+        ID3D12Resource* const art = d3_pack_tinted(t->d3_raw, rgba);
         if (art) s_d3_pack_log.tint++; else s_d3_pack_log.none++;
         return art;
     }
-    d3_pack_learn(t->d3_sheet, key, rgba);
+    d3_pack_learn(t->d3_raw, key, rgba);
     int at = d3_pack_find(key);
     if (at < 0) {
-        uint32_t pw = 0, ph = 0; uint8_t* px = s_d3_pack_spent < 0.006 ? d3_pack_get(key, &pw, &ph) : NULL;     /* a frame gives 6 ms at most */
+        uint32_t pw = 0, ph = 0; uint8_t* px = s_d3_pack_spent < 0.006 && d3_rep_room() ? d3_pack_get(key, &pw, &ph) : NULL;     /* a frame gives 6 ms and 24 MB at most */
         if (px) { at = d3_pack_put(key, px, pw, ph); d2_texture_free(px); }
         if (at < 0) { s_d3_pack_log.wait++; return NULL; }                                       /* being opened by the other threads */
     }

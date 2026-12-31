@@ -25,7 +25,8 @@ extern "C" void d2_texture_set_dump(int on);
 extern "C" void d2_graphics_set_outline(int level);
 extern "C" void d2_graphics_set_hd(int mode);
 extern "C" void d2_graphics_set_interp(int mode);
-extern "C" void d2_graphics_set_vsync(int on);
+extern "C" void d2_graphics_set_vsync(int mode);          /* 0 off, 1 on, 2 the screen follows the game (G-Sync, FreeSync) */
+extern "C" int d2_display_vrr_ready(void);
 extern "C" void d2_graphics_request_reconfigure(void);
 extern "C" unsigned long long d3_interp_shown(void);
 extern "C" void d2_game_set_speed(double speed);
@@ -46,6 +47,7 @@ extern "C" unsigned d2_screenshot_last(char* path, unsigned size); /* port/graph
 #include <ctime>
 #include "src/d3_trofeus.h"
 #include "sys_overlay.h" /* SDK system dialogs (save/load lists, confirmations) */
+#include "padroes.h"
 #include "d3_vidro.inc"
 #include "d3_botoes.inc"
 extern "C" void d2_texture_buttons_again(void);
@@ -85,7 +87,7 @@ constexpr int kScalePct[] = {50, 75, 100, 150, 200};
 constexpr int kScaleCount = 5;
 
 struct Config {
-    bool fullscreen = true, vsync = false;                  /* the same values as padroes.h */
+    bool fullscreen = true; unsigned vsync = 0;                  /* the same values as padroes.h */
     unsigned width = 1280, height = 720, lang = 1;
     unsigned fps = 1, fpspos = 0;                           /* counter: 0 off, 1 simple, 2 detailed; corner: 1 right, 2 bottom */
     int movie = -1;                                         /* opening movie: -1 whatever the launcher asks for */
@@ -171,7 +173,7 @@ static void load_config()
             const std::string key = line.substr(0, eq);
             const long value = atol(line.c_str() + eq + 1);
             if (key == "fullscreen") cfg.fullscreen = value != 0;
-            else if (key == "vsync") cfg.vsync = value != 0;
+            else if (key == "vsync") cfg.vsync = value >= 0 && value <= 2 ? (unsigned)value : 1;   /* 2: G-Sync and FreeSync */
             else if (key == "lang" && value >= 0 && value <= 1) cfg.lang = (unsigned)value;
             else if (key == "showfps" && value >= 0 && value <= 2) cfg.fps = (unsigned)value;
             else if (key == "fpspos" && value >= 0 && value <= 3) cfg.fpspos = (unsigned)value;
@@ -213,7 +215,7 @@ static void load_config()
             }
         }
     }
-    if (const char* vs = getenv("D2_VSYNC"); vs && *vs) cfg.vsync = vs[0] != '0';
+    if (const char* vs = getenv("D2_VSYNC"); vs && *vs) cfg.vsync = vs[0] >= '0' && vs[0] <= '2' ? (unsigned)(vs[0] - '0') : 1u;
 }
 
 static void save_config()
@@ -231,7 +233,7 @@ static void save_config()
         }
     }
     text += "fullscreen=" + std::to_string(cfg.fullscreen ? 1 : 0) + "\n";
-    text += "vsync=" + std::to_string(cfg.vsync ? 1 : 0) + "\n";
+    text += "vsync=" + std::to_string(cfg.vsync) + "\n";
     text += "width=" + std::to_string(cfg.width) + "\n";
     text += "height=" + std::to_string(cfg.height) + "\n";
     text += "lang=" + std::to_string(cfg.lang) + "\n";
@@ -256,8 +258,7 @@ static void save_config()
     text += "sharpen=" + std::to_string(cfg.sharpen) + "\nscanlines=" + std::to_string(cfg.scanlines) + "\ncrtmask=" + std::to_string(cfg.crt_mask) +
             "\nvignette=" + std::to_string(cfg.vignette) + "\nvivid=" + std::to_string(cfg.vivid) + "\naa=" + std::to_string(cfg.aa) + "\n";
     for (int i = 0; i < kKeys; i++) text += "key" + std::to_string(i) + "=" + std::to_string(cfg.keys[i]) + "\n";
-    std::ofstream out(std::filesystem::path(path), std::ios::binary | std::ios::trunc);
-    out << text;
+    d3_replace_file(std::filesystem::path(path), text);
 }
 
 /* ---- resolution / upscaler (applied at start) --------------------------------------------------------------------- */
@@ -365,7 +366,9 @@ static int speed_pick = 0;
 static bool turbo = false;
 static void apply_speed() { d2_game_set_speed(turbo ? std::max(3.0, kSpeed[speed_pick]) : kSpeed[speed_pick]); }
 
-static bool xinput_pad = false;   /* an Xbox-style controller is plugged in */
+#include "d3_controle_marca.inc"
+static bool xinput_pad = false;   /* a controller is plugged in */
+static bool sony_pad = false;     /* and it is a PlayStation one, seen through Steam or DS4Windows */
 /* What the player has in the hands: the last thing moved or pressed. The mouse takes the hand of the game's menus away and brings the
  * pointer; the keyboard and the controller do the opposite; the button icons follow. */
 enum { D_PAD, D_KEYS, D_MOUSE };
@@ -373,7 +376,7 @@ static int device = D_KEYS;
 static void fill_caps();
 static void apply_icons()
 {
-    const int style = cfg.icons ? (int)cfg.icons : device != D_PAD ? 3 : xinput_pad ? 2 : 1;
+    const int style = cfg.icons ? (int)cfg.icons : device != D_PAD ? 3 : xinput_pad && !sony_pad ? 2 : 1;
     if (style == 3) fill_caps();
     d2_texture_set_buttons(style == 3 ? d2glass::key_buttons : style == 2 ? d2glass::xbox_buttons : nullptr);
 }
@@ -406,6 +409,7 @@ static void apply_post()
 }
 
 #include "d3_fps.inc"
+#include "d3_abertura.inc"
 
 static void apply_window_size(unsigned w, unsigned h)
 {
@@ -741,7 +745,7 @@ static void activate(int act, int dir)
         if (is_open) place_panel();
         break;
     }
-    case A_VSYNC: cfg.vsync = !cfg.vsync; d2_graphics_set_vsync(cfg.vsync ? 1 : 0); break;
+    case A_VSYNC: do cfg.vsync = (cfg.vsync + 3 + (dir < 0 ? -1 : 1)) % 3; while (cfg.vsync == 2 && !d2_display_vrr_ready()); d2_graphics_set_vsync((int)cfg.vsync); break;
     case A_OUTRES: {
         int cur = 1;
         for (int i = 0; i < kOutCount; i++)
@@ -833,7 +837,7 @@ static void activate(int act, int dir)
             cfg.hdr = 0;
             apply_post();
         } else {
-            cfg.vsync = false;
+            cfg.vsync = 0;
             cfg.wide = 0; cfg.interp = 1; d2_graphics_set_interp(1);
             cfg.out_idx = 2; cfg.scale_pct = 100; cfg.fsr = 0;
             video_dirty = shape_dirty = true;
@@ -952,7 +956,7 @@ static void layout_rows(Row* rows, std::string& hint)
         rows[2] = Row{A_OUTRES, L("Resolução de saída", "Output resolution"), out_text, true, false};
         rows[3] = Row{A_SCALE, L("Resolução interna", "Internal resolution"), scale_text, true, false};
         rows[4] = Row{A_UPSCALER, "Upscaler", effective_fsr() ? "« AMD FSR 1.0 »" : "« Bilinear »", true, false};
-        rows[5] = Row{A_VSYNC, "V-Sync", on_off[cfg.vsync ? 1 : 0], true, false};
+        rows[5] = Row{A_VSYNC, "V-Sync", cfg.vsync == 2 ? "« G-Sync / FreeSync »" : on_off[cfg.vsync], true, false};
         const std::string shapes[4] = {std::string("« ") + L("Do monitor", "Match monitor") + " »", "« 16:9 »", "« 21:9 »", "« 32:9 »"};
         rows[6] = Row{A_WIDE, L("Formato da tela", "Screen shape"), shapes[cfg.wide], true, false};
         rows[7] = Row{A_PACK, L("Pack HD do Vita", "Vita HD pack"), d3_pack_ready() ? on_off[cfg.pack ? 1 : 0] : std::string(L("adicione em Extras, no launcher", "add it in Extras, in the launcher")), d3_pack_ready() != 0, false};
@@ -1306,6 +1310,10 @@ static HWND dlg = nullptr;
 static std::unique_ptr<SysOverlaySnapshot> dsnap;
 static uint64_t dlg_rev = ~0ull, dlg_token = 0;
 static int dlg_hover = A_NONE, dlg_top = 0;
+static POINT dlg_mouse = {};                              /* where the pointer rested when the dialog came up */
+static bool dlg_over = false, dlg_yes = false;            /* the dialog on screen asks to replace a save; its "Yes" was clicked */
+static uint64_t dlg_over_token = 0; static int dlg_over_sel = 0;
+static void push_notice(const std::string& title, const std::string& text, int kind);
 static Hit dhits[kDlgRows + 4];
 static int ndhits = 0;
 static double dlg_scale = 1.0;
@@ -1449,8 +1457,8 @@ static void paint_dialog(HDC dc, int W_, int H_)
     }
     auto button = [&](int act, const char* label, float x, float bw, bool selected) {
         const RectF r(x, y + 6 * s, bw, 44 * s); add_hit(act, r);
-        if (selected || dlg_hover == act) active(g, r, s); else { round(g, r, 11 * s, Color(145, 26, 30, 42), Color(130, 16, 19, 28)); edge(g, r, 11 * s, Color(120, 62, 69, 84), Color(90, 62, 69, 84), s); }
-        text(g, W(label), r, 18 * s, selected || dlg_hover == act ? kWhite : kSoft, StringAlignmentCenter);
+        if (selected) active(g, r, s); else if (dlg_hover == act) highlight(g, r, s); else { round(g, r, 11 * s, Color(145, 26, 30, 42), Color(130, 16, 19, 28)); edge(g, r, 11 * s, Color(120, 62, 69, 84), Color(90, 62, 69, 84), s); }
+        text(g, W(label), r, 18 * s, selected ? kWhite : kSoft, StringAlignmentCenter);
     };
     if (d.yesno) {
         const float bw = 170 * s, gap = 24 * s, bx = (W_ - bw * 2 - gap) / 2;
@@ -1477,6 +1485,7 @@ static void dlg_activate(int act, int dir)
         if (dir > 0) ps3_overlay_finish(token, SYS_OVERLAY_OK);
         else if (!snap->cancel_disabled) ps3_overlay_finish(token, SYS_OVERLAY_BACK);
     } else if (act == D_OK || act == D_YES) {
+        dlg_yes = act == D_YES;
         ps3_overlay_finish(token, SYS_OVERLAY_OK);
     } else if (act == D_NO) {
         ps3_overlay_finish(token, SYS_OVERLAY_NO);
@@ -1497,6 +1506,11 @@ static void dlg_tick(HWND h)
     if (!dsnap) dsnap = std::make_unique<SysOverlaySnapshot>();
     ps3_overlay_snapshot(dsnap.get());
     const SysOverlaySnapshot& sn = *dsnap;
+    if (dlg_over && sn.token == dlg_over_token) dlg_over_sel = sn.selected;
+    if (dlg_over && (!sn.active || sn.token != dlg_over_token)) {          /* closed on "No": the player hears that nothing was saved */
+        dlg_over = false;
+        if (dlg_over_sel == 1 && !dlg_yes) push_notice(L("O jogo não foi salvo", "The game was not saved"), L("O save antigo não mudou", "The old save is unchanged"), 2);
+    }
     if (!sn.active || !game || IsIconic(game) || !IsWindowVisible(game)) {
         if (IsWindowVisible(h)) ShowWindow(h, SW_HIDE);
         dlg_rev = ~0ull;
@@ -1505,7 +1519,9 @@ static void dlg_tick(HWND h)
     }
     if (sn.revision == dlg_rev && sn.token == dlg_token && sn.kind != SYS_OVERLAY_PROGRESS && IsWindowVisible(h)) return;
     dlg_rev = sn.revision;
+    if (sn.token != dlg_token || !IsWindowVisible(h)) { GetCursorPos(&dlg_mouse); dlg_yes = false; dlg_hover = A_NONE; }
     dlg_token = sn.token;
+    if (sn.kind == SYS_OVERLAY_YESNO && !strcmp(sn.title, "Overwrite saved data")) { dlg_over = true; dlg_over_token = sn.token; dlg_over_sel = sn.selected; }
     if (is_open) close_panel();
     if (!IsWindowVisible(h)) dlg_back.take(game);
     RECT client;
@@ -1551,8 +1567,12 @@ static LRESULT CALLBACK dlg_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         return 0;
     }
     case WM_MOUSEMOVE: {
+        POINT now = {(short)LOWORD(l), (short)HIWORD(l)}; ClientToScreen(h, &now);
+        if (now.x == dlg_mouse.x && now.y == dlg_mouse.y) return 0;          /* the dialog opened under it: the player did not point at anything */
         const int hit = dlg_hit((short)LOWORD(l), (short)HIWORD(l));
         if (hit != dlg_hover) { dlg_hover = hit; InvalidateRect(h, nullptr, FALSE); }
+        /* one lit button only: pointing at Yes or No chooses it, for the controller and the keyboard too */
+        if ((hit == D_YES || hit == D_NO) && dsnap && dsnap->active && dsnap->selected != (hit == D_NO)) { ps3_overlay_input(0); ps3_overlay_input(0x20); ps3_overlay_input(0); dlg_tick(h); }
         return 0;
     }
     case WM_LBUTTONDOWN:
@@ -1641,7 +1661,7 @@ static void poll_controllers()
     unsigned now = 0;
     char state[32];
     for (DWORD i = 0; i < 4; i++) if (get(i, state) == ERROR_SUCCESS) now |= 1u << i;
-    if ((now != 0) != xinput_pad) { xinput_pad = now != 0; apply_icons(); }
+    if (const bool sony = now && d3_sony_pad(); (now != 0) != xinput_pad || sony != sony_pad) { xinput_pad = now != 0; sony_pad = sony; apply_icons(); }
     if (!primed) { primed = true; mask = now; return; }
     if (now == mask) return;
     const unsigned added = now & ~mask, removed = mask & ~now;
@@ -2053,7 +2073,7 @@ static void attach()
     ensure_fps_window();
     ensure_dialog_window();
     ensure_toast_window();
-    if (const char* e = getenv("D2_VSYNC"); !(e && *e)) d2_graphics_set_vsync(cfg.vsync ? 1 : 0); else d2_graphics_set_vsync(*e != '0');
+    if (const char* e = getenv("D2_VSYNC"); !(e && *e)) d2_graphics_set_vsync((int)cfg.vsync); else d2_graphics_set_vsync(*e == '2' ? 2 : *e != '0');
     game_proc = (WNDPROC)SetWindowLongPtrA(game, GWLP_WNDPROC, (LONG_PTR)game_hook);
     if (!game_proc) { fprintf(stderr, "[d3d12][ui] options panel unavailable: could not hook the window\n"); return; }
     attached = true;
@@ -2068,11 +2088,14 @@ static void attach()
     cfg.fullscreen = false;
     if (const char* ow = getenv("D2_OUTPUT_WIDTH"); !(ow && *ow)) apply_window_size(cfg.width, cfg.height);
     if (fullscreen) set_fullscreen(true);
-    fprintf(stderr, "[d3d12][ui] options menu ready, keyboard map applied, vsync=%d\n", cfg.vsync ? 1 : 0);
+    ab_open();
+    fprintf(stderr, "[d3d12][ui] options menu ready, keyboard map applied, vsync=%d\n", (int)cfg.vsync);
 }
 
 } // namespace d2opt
 extern "C" void d3_fps_tick(double now) { d2opt::fps_tick(now); }
+extern "C" void d3_opening_tick(unsigned draws) { d2opt::ab_tick(draws); }
+extern "C" void d3_opening_movie(void) { d2opt::ab_video = 1; }
 extern "C" void d3_input_seen(unsigned buttons) { if (const unsigned own = buttons & ~d2opt::added_buttons.exchange(0)) d2opt::game_buttons = own; }
 extern "C" int d3_mouse_art_wants(void) { return d2opt::hand_art.empty() ? 1 : 0; }
 extern "C" void d3_mouse_art(const unsigned char* p, unsigned pitch, int w, int h)

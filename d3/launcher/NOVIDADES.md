@@ -8,13 +8,22 @@
 - Se você já jogava pelo RecompLauncher: os saves agora ficam em `recompdata`. Para trazer os antigos, copie `hdd0`, `hdd0-300` e `gamedata` de `dados` para `recompdata`. Nada é apagado.
 - **Tela inicial nova:** com imagem do jogo e as novidades da versão. Clique no quadro para ver todas.
 - **Personagens com cores erradas ou pedaços faltando:** corrigido um caso em que a placa de vídeo ficava com a imagem antiga depois de o jogo trocar os desenhos.
-
 - **Pack de texturas do Vita:** corrigido um erro que podia fazer personagens sumirem ou saírem com cores estranhas.
 - **Troféus na 1.00:** a lista dos 51 aparece com imagem ao lado e aviso ao ganhar. O disco 1.00 não tem troféus, então ali o port só reconhece 4: os três de dano e o de 10 horas de jogo. Os outros precisam da sua atualização 2.30 ou 3.00.
 - **Imagens originais dos troféus:** copie a pasta "TROPDIR" da sua atualização para a pasta "atualizacao". Sem ela, o port usa desenhos próprios.
 - **Personagens sem textura ou piscando:** o port só tinha lugar para 96 texturas por quadro, e o que passava disso saía sem textura. Agora são 512. O jogo também podia trocar um desenho enquanto ele ainda estava sendo lido; agora ele espera.
 - **Pack do Vita sem troca à vista:** as imagens dos personagens vão para a placa de vídeo antes de aparecerem. O personagem que clareia, escurece ou muda de tom continua com a imagem do pack.
 - **Desempenho:** relógio mais preciso para manter os 60 quadros do jogo sem os quadros extras, e menos paradas ao entrar em mapas.
+- Mais leve: menos uso do processador e travadinhas menores ao carregar mapas. A base não pisca mais.
+- V-Sync ganhou a opção **G-Sync / FreeSync**, para monitores que acompanham o jogo.
+- Os botões na tela seguem o controle ligado: PlayStation ou Xbox.
+- Tela de abertura: ponha uma imagem sua em `dados\loading.jpg` e ela aparece enquanto o jogo carrega.
+- Ícone novo e troféus com as cores do jogo.
+- Saves mais seguros: a janela de sobrescrever deixa claro qual botão está escolhido, o ZIP importa com o nome certo e avisa o que ficou de fora, e um backup que falhou não passa mais despercebido.
+- Se o jogo cair, um aviso aparece e o motivo fica em `dados\logs`.
+- O jogo abre em pastas com `;`, acentos ou letras de outros idiomas.
+- Traduzidos os textos que só existem na 2.30 americana.
+
 ## Novidades da 1.8.1
 - Corrigido: PREPARAR parava com o erro "FSR header drift: ffx_a.h".
 
@@ -97,13 +106,22 @@
 - If you already played through RecompLauncher: saves are now kept in `recompdata`. To bring the old ones, copy `hdd0`, `hdd0-300` and `gamedata` from `dados` to `recompdata`. Nothing is deleted.
 - **New Home screen:** with a picture of the game and what's new in this version. Click the panel to see everything.
 - **Characters with wrong colours or missing pieces:** fixed a case where the video card kept the old image after the game changed the drawings.
-
 - **Vita texture pack:** fixed a bug that could make characters vanish or show strange colours.
 - **Trophies on 1.00:** all 51 are listed with a picture, and a notice shows when you earn one. The 1.00 disc has no trophies, so there the port only recognizes 4: the three damage ones and the 10 hours of play. The others need your 2.30 or 3.00 update.
 - **Original trophy pictures:** copy the "TROPDIR" folder of your update into the "atualizacao" folder. Without it, the port uses its own drawings.
 - **Characters without texture or flickering:** the port only had room for 96 textures per frame, and anything past that was drawn without one. There is now room for 512. The game could also change a picture while it was still being read; now it waits.
 - **Vita pack without visible swaps:** character pictures go to the video card before they are needed. A character that brightens, darkens or is tinted keeps the pack picture.
 - **Performance:** a more precise clock to hold the game's 60 frames when extra frames are off, and fewer stops when entering maps.
+- Lighter: less processor use and smaller hitches when maps load. The base no longer flickers.
+- V-Sync has a new **G-Sync / FreeSync** option, for screens that follow the game.
+- On-screen buttons match the connected controller: PlayStation or Xbox.
+- Opening screen: put a picture of yours at `dados\loading.jpg` and it shows while the game loads.
+- New icon, and trophies in the game's own colors.
+- Safer saves: the overwrite window makes the chosen button clear, ZIP import uses the right names and tells you what was left out, and a failed backup no longer goes unnoticed.
+- If the game crashes, a message appears and the reason is kept in `dados\logs`.
+- The game opens from folders with `;`, accents or letters of other languages.
+- Brazilian Portuguese: translated the texts that only exist in the American 2.30.
+
 ## New in 1.8.1
 - Fixed: PREPARE stopped with the error "FSR header drift: ffx_a.h".
 
@@ -186,13 +204,22 @@
 - RecompLauncherですでに遊んでいた方へ：セーブの場所は`recompdata`になりました。以前のセーブを使うには、`dados`の`hdd0`、`hdd0-300`、`gamedata`を`recompdata`にコピーしてください。何も削除されません。
 - **新しいホーム画面：** ゲームの画像と、このバージョンの新機能を表示します。パネルをクリックするとすべて見られます。
 - **キャラクターの色がおかしい、一部が欠ける問題：** ゲームが絵を切り替えた後も、古い画像がビデオカードに残る場合がある問題を修正しました。
-
 - **Vitaテクスチャパック：** キャラクターが消えたり、色がおかしくなることがある不具合を修正しました。
 - **1.00のトロフィー：** 全51個を画像付きで表示し、獲得時に通知します。1.00のディスクにはトロフィー機能がないため、判定できるのはダメージ3種と10時間プレイの4個だけです。残りは更新版2.30または3.00が必要です。
 - **元のトロフィー画像：** お持ちの更新版の「TROPDIR」フォルダーを「atualizacao」フォルダーにコピーしてください。ない場合は、この移植版の絵を使います。
 - **キャラクターのテクスチャ欠けやちらつき:** 1フレームに使えるテクスチャは96枚までで、それを超えた分はテクスチャなしで描かれていました。512枚に増やしました。読み込み中の画像をゲームが書き換えることもありましたが、読み終わるまで待つようにしました。
 - **Vitaパックの切り替わりが見えないように:** キャラクターの画像を、表示する前にビデオカードへ送ります。明るさや色合いが変わったキャラクターも、パックの画像のままです。
 - **動作:** フレーム補間がオフのときも60フレームを保てるよう、時計をより正確にしました。マップに入るときの引っかかりも減らしました。
+- 動作を軽量化：CPU使用率を下げ、マップ読込時の引っかかりを減らしました。拠点のちらつきも修正しました。
+- 垂直同期に **G-Sync / FreeSync** を追加しました。
+- 画面のボタン表示が、接続中のコントローラー（PlayStation / Xbox）に合わせて変わります。
+- 起動画面：`dados\loading.jpg` に好きな画像を置くと、読込中に表示されます。
+- 新しいアイコン。トロフィーはゲーム本来の色で表示されます。
+- セーブの安全性を向上：上書き確認で選択中のボタンが分かりやすくなり、ZIP読込は正しい名前で取り込み、除外したものを知らせます。バックアップの失敗も通知します。
+- ゲームが異常終了した場合、メッセージを表示し、原因を `dados\logs` に残します。
+- `;` や各国の文字を含むフォルダーからも起動できます。
+- ブラジルポルトガル語：米国版2.30にしかない文章を翻訳しました。
+
 ## 1.8.1の新機能
 - 「準備する」が「FSR header drift: ffx_a.h」エラーで止まる問題を修正しました。
 
@@ -271,13 +298,22 @@
 - Si ya jugabas con RecompLauncher: las partidas ahora están en `recompdata`. Para traer las antiguas, copia `hdd0`, `hdd0-300` y `gamedata` de `dados` a `recompdata`. No se borra nada.
 - **Nueva pantalla de inicio:** con una imagen del juego y las novedades de la versión. Haz clic en el panel para verlas todas.
 - **Personajes con colores erróneos o partes que faltan:** corregido un caso en que la tarjeta gráfica conservaba la imagen antigua después de que el juego cambiara los dibujos.
-
 - **Pack de texturas de Vita:** corregido un error que podía hacer desaparecer personajes o mostrarlos con colores extraños.
 - **Trofeos en la 1.00:** la lista de los 51 aparece con imagen y un aviso al ganarlos. El disco 1.00 no tiene trofeos, así que ahí el port solo reconoce 4: los tres de daño y el de 10 horas de juego. Los demás necesitan tu actualización 2.30 o 3.00.
 - **Imágenes originales de los trofeos:** copia la carpeta "TROPDIR" de tu actualización en la carpeta "atualizacao". Sin ella, el port usa dibujos propios.
 - **Personajes sin textura o que parpadean:** el port solo tenía sitio para 96 texturas por fotograma, y lo que pasaba de ahí salía sin textura. Ahora son 512. El juego también podía cambiar un dibujo mientras aún se estaba leyendo; ahora espera.
 - **Pack de Vita sin cambios a la vista:** las imágenes de los personajes van a la tarjeta gráfica antes de aparecer. El personaje que se aclara, se oscurece o cambia de tono conserva la imagen del pack.
 - **Rendimiento:** un reloj más preciso para mantener los 60 fotogramas del juego sin los fotogramas extra, y menos parones al entrar en los mapas.
+- Más ligero: menos uso del procesador y tirones más pequeños al cargar mapas. La base ya no parpadea.
+- V-Sync tiene la nueva opción **G-Sync / FreeSync**, para monitores que siguen al juego.
+- Los botones en pantalla siguen al mando conectado: PlayStation o Xbox.
+- Pantalla de apertura: pon una imagen tuya en `dados\loading.jpg` y aparecerá mientras carga el juego.
+- Icono nuevo y trofeos con los colores del juego.
+- Partidas más seguras: la ventana de sobrescribir deja claro qué botón está elegido, el ZIP importa con el nombre correcto y avisa de lo que quedó fuera, y una copia de seguridad fallida ya no pasa desapercibida.
+- Si el juego se cierra por un error, aparece un aviso y el motivo queda en `dados\logs`.
+- El juego abre desde carpetas con `;`, acentos o letras de otros idiomas.
+- Portugués de Brasil: traducidos los textos que solo existen en la 2.30 americana.
+
 ## Novedades de la 1.8.1
 - Corregido: PREPARAR se detenía con el error "FSR header drift: ffx_a.h".
 

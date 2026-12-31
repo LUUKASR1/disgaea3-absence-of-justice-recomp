@@ -30,13 +30,15 @@ extern "C" void (*g_ps3_fs_after_read)(const char*, uint64_t, uint8_t*, size_t);
 extern "C" void d3_traducao_imagens(const char*, uint64_t, uint8_t*, size_t);
 /* Video de abertura: sem decodificador H.264 (ou com D3_MOVIE_SKIP=1) o jogo ve o arquivo como ausente e segue
  * direto para o titulo, pelo caminho de erro dele mesmo. D3_MOVIE_SKIP=0 obriga a tentar. */
+extern "C" void d3_opening_movie(void);
 static int hidden_file(const char* path)
 {
     static const bool skip = [] {
         const char* v = std::getenv("D3_MOVIE_SKIP");
         return v && *v ? std::strcmp(v, "0") != 0 : !avc_decoder_available();
     }();
-    if (!skip || !std::strstr(path, "/Data/dis3_0")) return 0;
+    if (!std::strstr(path, "/Data/dis3_0")) return 0;
+    if (!skip) { d3_opening_movie(); return 0; }
     std::printf("[d3] video de abertura pulado\n");
     return 1;
 }

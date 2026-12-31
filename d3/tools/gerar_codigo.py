@@ -28,7 +28,8 @@ def main(usrdir, GEN=GEN):
     rodar(SDK / "ppu_lifter.py", elf, "--functions", GEN / "out/EBOOT.functions.json", "--hle-stubs", GEN / "out/EBOOT.imports.json",
           "--chunk-lines", 50000, "-o", GEN / "recomp")
     rodar(RAIZ / "d3/tools/corrigir_lift.py", GEN / "recomp", versao)
-    (GEN / "recomp/d3_versao.h").write_text(f"#define D3_VERSAO {versao[-3:]}\n" + ("#define D3_EUA 1\n" if versao.startswith("usa") else ""))
+    nativas = any("void d3_opcoes_original(ppu_context* ctx) {" in f.read_text(encoding="utf-8") for f in (GEN / "recomp").glob("ppu_recomp_*.cpp"))
+    (GEN / "recomp/d3_versao.h").write_text(f"#define D3_VERSAO {versao[-3:]}\n" + ("#define D3_EUA 1\n" if versao.startswith("usa") else "") + ("#define D3_NATIVAS 1\n" if nativas else ""))
     pesados = [f.stem for f in sorted((GEN / "recomp").glob("ppu_recomp_*.cpp"))
                if any(len(c) > 2_000_000 and c.count("goto ") > 2000 for c in f.read_text(encoding="utf-8").split("\nvoid func_"))]
     (GEN / "recomp/pesados.txt").write_text("\n".join(pesados) + "\n")

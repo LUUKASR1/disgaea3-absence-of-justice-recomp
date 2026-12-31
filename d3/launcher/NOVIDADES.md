@@ -1,5 +1,6 @@
 # Português
 ## Novidades da 1.9.0
+- **Opções do port dentro do jogo, em todas as versões:** abra "Settings" (Opções) no título ou no menu e troque de página com L1 e R1. Antes, só a europeia 3.00 tinha essas páginas. Agora a europeia 1.00 e as americanas 1.00 e 2.30 também têm, no lugar do painel do F1.
 - **ISO cifrada:** o launcher abre a ISO cifrada do seu disco com a chave dela (`.dkey` ou `.key`). Deixe a chave ao lado da ISO, arraste as duas juntas ou escolha quando ele pedir. A chave só é lida: não é copiada nem vai para os registros.
 - **Não precisa mais do `EBOOT.elf`:** o launcher cria o `EBOOT.elf` e o `NisGraphics.spu.elf` a partir do seu disco, usando o RPCS3 oficial, que ele baixa e apaga em seguida. Quem já tem os dois arquivos pode continuar usando os seus.
 - Também aceita a pasta do jogo já extraída, só com o `EBOOT.BIN`.
@@ -82,6 +83,7 @@
 - Corrigida a tela preta que podia aparecer depois de pular uma cena.
 # English
 ## New in 1.9.0
+- **The port's options inside the game, in every version:** open "Settings" in the title or the menu and change page with L1 and R1. Only European 3.00 had these pages; now European 1.00 and American 1.00 and 2.30 have them too, in place of the F1 panel.
 - **Encrypted ISO:** the launcher opens your disc's encrypted ISO with its key (`.dkey` or `.key`). Keep the key next to the ISO, drag both together, or choose it when asked. The key is only read: it is not copied and never goes into the logs.
 - **`EBOOT.elf` is no longer needed:** the launcher makes `EBOOT.elf` and `NisGraphics.spu.elf` from your disc with the official RPCS3, which it downloads and then deletes. If you already have both files, yours still work.
 - An already extracted game folder with only `EBOOT.BIN` works too.
@@ -164,6 +166,7 @@
 - Fixed the black screen that could follow a skipped scene.
 # 日本語
 ## 1.9.0の新機能
+- **すべてのバージョンで、移植版の設定がゲーム内のメニューに：** タイトルかメニューの「Settings」を開き、L1とR1でページを切り替えます。これまでは欧州版3.00だけでしたが、欧州版1.00と北米版1.00・2.30でも使えます（F1パネルの代わりです）。
 - **暗号化されたISO：** ディスクのキー（`.dkey`または`.key`）があれば、暗号化されたISOを開けます。キーをISOの隣に置くか、一緒にドラッグするか、求められたときに選択してください。キーは読み取るだけで、コピーもログへの記録もしません。
 - **`EBOOT.elf`は不要になりました：** 公式のRPCS3をダウンロードして、ディスクから`EBOOT.elf`と`NisGraphics.spu.elf`を作成します。使用後は削除されます。すでにお持ちのファイルもそのまま使えます。
 - `EBOOT.BIN`だけの展開済みゲームフォルダーにも対応しました。
@@ -242,6 +245,7 @@
 - シーンをスキップした後に画面が真っ暗になる問題を修正しました。
 # Español
 ## Novedades de la 1.9.0
+- **Las opciones del port dentro del juego, en todas las versiones:** abre "Settings" en el título o en el menú y cambia de página con L1 y R1. Antes solo las tenía la europea 3.00; ahora también la europea 1.00 y las americanas 1.00 y 2.30, en lugar del panel de F1.
 - **ISO cifrada:** el launcher abre la ISO cifrada de tu disco con su clave (`.dkey` o `.key`). Deja la clave junto a la ISO, arrastra las dos a la vez o elígela cuando la pida. La clave solo se lee: no se copia ni aparece en los registros.
 - **Ya no hace falta el `EBOOT.elf`:** el launcher crea `EBOOT.elf` y `NisGraphics.spu.elf` a partir de tu disco con el RPCS3 oficial, que descarga y luego borra. Si ya tienes los dos archivos, los tuyos siguen sirviendo.
 - También acepta la carpeta del juego ya extraída, solo con el `EBOOT.BIN`.

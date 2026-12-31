@@ -38,6 +38,7 @@
 
 ### 🆕 New in 1.9.0
 
+- ⚙️ **In-game options in every version:** the port's pages inside the game's own Settings screen (L1 / R1), now also on European 1.00 and American 1.00 and 2.30.
 - 🔐 **Encrypted ISOs:** pick your disc's encrypted `.iso` and its key (`.dkey` / `.key`). No need to decrypt it first.
 - 🧰 **No more `EBOOT.elf` by hand:** the launcher makes `EBOOT.elf` and `NisGraphics.spu.elf` from your disc, using the official RPCS3 (downloaded, then deleted).
 - 🚀 **[RecompLauncher](https://recomplauncher.com) support:** Easy Setup, straight to the game, 27 game settings, save backups and cloud saves (trophies too).
@@ -124,6 +125,7 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 
 ### 🆕 Novo na 1.9.0
 
+- ⚙️ **Opções dentro do jogo em todas as versões:** as páginas do port na própria tela de opções do jogo (L1 / R1), agora também na europeia 1.00 e nas americanas 1.00 e 2.30.
 - 🔐 **ISO cifrada:** escolha a `.iso` cifrada do seu disco e a chave dela (`.dkey` / `.key`). Não precisa abrir a ISO antes.
 - 🧰 **Sem `EBOOT.elf` na mão:** o launcher cria o `EBOOT.elf` e o `NisGraphics.spu.elf` a partir do seu disco, com o RPCS3 oficial (baixado e apagado em seguida).
 - 🚀 **Suporte ao [RecompLauncher](https://recomplauncher.com):** Easy Setup, direto para o jogo, 27 opções, backup e nuvem dos saves (e dos troféus).

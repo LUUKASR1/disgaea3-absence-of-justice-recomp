@@ -526,7 +526,7 @@ def principal(port, elf, iso, hd, so_hd, chave=None):
     # 2. codigo do jogo
     espelhar(FONTE / "d3", base / "d3")
     marca, gen = base / f"gen{v}.ok", base / f"gen{v}"
-    quero = hashlib.sha256(b"".join((base / "d3/tools" / f).read_bytes() for f in ("gerar_codigo.py", "corrigir_lift.py")) + (base / "ps3recomp.ok").read_bytes()).hexdigest()
+    quero = hashlib.sha256(b"".join((base / "d3/tools" / f).read_bytes() for f in ("gerar_codigo.py", "corrigir_lift.py", "../src/d3_versoes.h")) + (base / "ps3recomp.ok").read_bytes()).hexdigest()
     if not (gen.exists() and marca.exists() and marca.read_text() == quero):
         avanco(24, "gerar")
         feito = base / (gen.name + "-novo")

@@ -22,8 +22,8 @@ O [RecompLauncher](https://recomplauncher.com) prepara e abre o jogo sem mostrar
 Abra `Disgaea3.exe` (launcher) e clique em JOGAR. `Disgaea3Recomp.exe` continua abrindo direto.
 Se a pasta mudar de lugar, abra o launcher uma vez: ele corrige os caminhos.
 
-- "Opcoes", no titulo ou no menu: na europeia 3.00, o proprio jogo desenha as paginas do port (Jogo, Video, Filtros, Controles, Teclas, Trofeus,
-  Cheats e Personagens; L1 e R1 trocam de pagina). Nas outras versoes abre um painel por cima do jogo. F1, Esc ou Start+Select tambem abrem.
+- "Opcoes" (Settings), no titulo ou no menu: o proprio jogo desenha as paginas do port (Jogo, Video, Filtros, Controles, Teclas, Trofeus,
+  Cheats e Personagens; L1 e R1 trocam de pagina). Vale nas quatro versoes. F1, Esc ou Start+Select voltam. Onde este texto diz "F1 >", e nessas paginas.
 - Mouse: aponta e clica nos menus; no mapa, clique leva o cursor ate a casa ou o personagem e um segundo clique confirma; na base, segure
   para andar, clique num lugar para ir ate la ou num personagem para conversar. Direito = voltar (na base, menu), meio = triangulo,
   laterais = quadrado e R2, roda = rolar listas ou girar o mapa. Os botoes desenhados na tela tambem sao clicaveis. O ponteiro e a maozinha do jogo.
@@ -67,6 +67,7 @@ O que a versao de PS3 nao tem, ou tem com outro recorte ou outra cor, fica de fo
 ## Mudancas
 1.9.0
 - ISO cifrada com a chave do disco, `EBOOT.elf` criado a partir do disco e suporte ao RecompLauncher (preparacao, opcoes, backup e nuvem dos saves).
+- As paginas do port na tela de opcoes do jogo valem tambem na europeia 1.00 e nas americanas 1.00 e 2.30, no lugar do painel do F1. A tela foi executada em teste com o codigo dela nas quatro versoes; falta ver no jogo aberto nas tres novas.
 - Tela inicial do launcher com imagem e as novidades da versao.
 - Texturas: folhas e paletas sao conferidas inteiras, e antes da copia (`d3/graphics/texture_watch.h`). Antes, uma troca podia passar despercebida e o personagem sair com cores erradas ou pedacos faltando. Falta confirmar no jogo.
 

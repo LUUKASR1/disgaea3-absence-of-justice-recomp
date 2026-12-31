@@ -1,9 +1,10 @@
-/* As opcoes do port dentro da tela de opcoes do Disgaea 3 (europeia 3.00), com as janelas, a letra, a maozinha e os sons do jogo.
+/* As opcoes do port dentro da tela de opcoes do Disgaea 3, com as janelas, a letra, a maozinha e os sons do jogo.
  *
- * func_000F6458 e a tela inteira: le o controle, muda as opcoes e desenha, uma vez por quadro, e devolve 1 para sair. O titulo e o menu
+ * D3_F_TELA e a tela inteira: le o controle, muda as opcoes e desenha, uma vez por quadro, e devolve 1 para sair. O titulo e o menu
  * principal usam a mesma. L1 e R1 passam das opcoes do jogo para as paginas do port, desenhadas aqui com as mesmas funcoes. O que cada
  * linha e e faz fica em d2_d3d12_options.inc. O mouse le a maozinha e as linhas da imagem, entao vale aqui como nos outros menus.
- * Os enderecos sao da 3.00; as outras versoes compilam sem as paginas e usam o painel. */
+ * Os enderecos de cada versao ficam em d3_versoes.h. Sem D3_NATIVAS (corrigir_lift.py nao achou a tela) o port compila sem as paginas e usa
+ * o painel. */
 #include "ppu_recomp.h"
 #include "d3_versoes.h"
 #include "d3_opcoes_nativas.h"
@@ -43,18 +44,18 @@ void d3_letras(const char* s, char* para, unsigned cabe, bool acentos)
     para[o] = 0;
 }
 
-#if !D3_EUA && D3_VERSAO == 300
+#if D3_NATIVAS
 void d3_opcoes_original(ppu_context*);
-void func_000F6458(ppu_context*);
-void func_0002A29C(ppu_context*);   /* janela: x, y, z, largura, altura, 5 */
-void func_00120058(ppu_context*);   /* linha: x, y, z, largura, cor, nome, valor a direita */
-void func_0002C5FC(ppu_context*);   /* texto: x, y, z, cor, texto */
-void func_0011F864(ppu_context*);   /* largura de um texto */
-void func_00029958(ppu_context*);   /* maozinha */
-void func_000C59B0(ppu_context*);   /* barra de ajuda */
-void func_0011D958(ppu_context*);   /* botao: 2 apertado agora, 1 repetindo */
-void func_0011D424(ppu_context*);   /* o toque foi usado */
-void func_000A4818(ppu_context*);   /* som */
+void D3_F_TELA(ppu_context*);
+void D3_F_JANELA(ppu_context*);     /* janela: x, y, z, largura, altura, 5 */
+void D3_F_LINHA(ppu_context*);      /* linha: x, y, z, largura, cor, nome, valor a direita */
+void D3_F_TEXTO(ppu_context*);      /* texto: x, y, z, cor, texto */
+void D3_F_LARGURA(ppu_context*);    /* largura de um texto */
+void D3_F_MAOZINHA(ppu_context*);
+void D3_F_AJUDA(ppu_context*);      /* barra de ajuda */
+void D3_F_BOTAO(ppu_context*);      /* botao: 2 apertado agora, 1 repetindo */
+void D3_F_USADO(ppu_context*);      /* o toque foi usado */
+void D3_F_SOM(ppu_context*);
 extern "C" PPU_THREAD_LOCAL void (*g_trampoline_fn)(void*);
 
 namespace {
@@ -85,18 +86,18 @@ struct Quadro {                                                /* pilha do jogo 
         uint32_t i = 0; for (; i < 0x1FE && s[i]; i++) vm_write8(em + i, (uint8_t)s[i]);
         vm_write8(em + i, 0); return em;
     }
-    int64_t chama(void (*f)(ppu_context*), std::initializer_list<int64_t> a) { int i = 3; for (int64_t v : a) c->gpr[i++] = (uint64_t)v; c->lr = 0xF7DFC; roda(f, c); return (int32_t)c->gpr[3]; }
+    int64_t chama(void (*f)(ppu_context*), std::initializer_list<int64_t> a) { int i = 3; for (int64_t v : a) c->gpr[i++] = (uint64_t)v; c->lr = D3_OPC_LR; roda(f, c); return (int32_t)c->gpr[3]; }
     uint32_t toc(int32_t d) { return vm_read32((uint32_t)c->gpr[2] + (uint32_t)d); }
-    int64_t cor(bool ligada) { return (int64_t)toc(ligada ? -0x5968 : -0x589C); }
-    void janela(int x, int y, int w, int h) { chama(func_0002A29C, {x, y, 0x23, w, h, 5}); }
+    int64_t cor(bool ligada) { return (int64_t)toc(ligada ? D3_OPC_COR : D3_OPC_COR_APAGADA); }
+    void janela(int x, int y, int w, int h) { chama(D3_F_JANELA, {x, y, 0x23, w, h, 5}); }
     void escreve(int x, int y, const char* s, bool ligada = true)
     {
         const int64_t t = texto(s); vm_write64(c->gpr[1] + 0x70, 0); c->fpr[1] = c->fpr[2] = 1.0; c->gpr[10] = 5;
-        chama(func_0002C5FC, {x, y, 0x14, cor(ligada), t});
+        chama(D3_F_TEXTO, {x, y, 0x14, cor(ligada), t});
     }
-    int largura(const char* s) { return (int)chama(func_0011F864, {texto(s)}); }
-    int botao(int b) { return (int)chama(func_0011D958, {b, 0}); }
-    void usou(int som) { chama(func_0011D424, {}); chama(func_000A4818, {som}); }
+    int largura(const char* s) { return (int)chama(D3_F_LARGURA, {texto(s)}); }
+    int botao(int b) { return (int)chama(D3_F_BOTAO, {b, 0}); }
+    void usou(int som) { chama(D3_F_USADO, {}); chama(D3_F_SOM, {som}); }
 };
 
 void escolhe(int linha, int sentido)
@@ -119,10 +120,20 @@ void guia(Quadro& q, int fim, const char* const* t, int n)
     const int h = n * PASSO + 0xE, y = fim - h;
     q.janela(GX, y, GW, h); for (int i = 0; i < n; i++) q.escreve(GX + 0xA, y + 7 + i * PASSO, t[i]);
 }
-void troca(Quadro& q, int d) { q.usou(MUDA); aba = (aba + d + ABAS) % ABAS; mostrada = -1; }
-int deixa(Quadro& q)                                            /* o mesmo que a tela faz ao sair */
+bool escolhendo([[maybe_unused]] Quadro& q)                     /* uma musica ou um valor numa janela: o controle e dela; so existe com a atualizacao */
 {
-    vm_write32(q.toc(-0x58C8), 0); vm_write32(q.toc(-0x58B0), 0); vm_write32(q.toc(-0x58AC), 0);
+#if D3_ATUALIZADO
+    return vm_read32(q.toc(D3_OPC_ESCOLHENDO)) != 0;
+#else
+    return false;
+#endif
+}
+void troca(Quadro& q, int d) { q.usou(MUDA); aba = (aba + d + ABAS) % ABAS; mostrada = -1; }
+int deixa([[maybe_unused]] Quadro& q)                                            /* o mesmo que a tela faz ao sair */
+{
+#if D3_ATUALIZADO
+    vm_write32(q.toc(D3_OPC_ESCOLHENDO), 0); vm_write32(q.toc(D3_OPC_ESTADO2), 0); vm_write32(q.toc(D3_OPC_ESTADO3), 0);
+#endif
     aba = 0; vista = 0; return 1;
 }
 char g_ant[64], g_prox[64], g_voltar[64]; std::atomic<bool> textos{false};
@@ -138,7 +149,7 @@ int pagina(Quadro& q)
     auto valor = [&](const D3Linha& l, char* t, size_t k) { std::snprintf(t, k, l.muda && l.ligada && l.valor[0] ? "\x81\x83%s\x81\x84" : "%s", l.valor); };
     char v[160];
     if (agora >= quieto) {
-        if (sair.exchange(false) || q.botao((int32_t)vm_read32(q.toc(-0x5998))) == 2) { q.usou(VOLTA); return deixa(q); }
+        if (sair.exchange(false) || q.botao((int32_t)vm_read32(q.toc(D3_OPC_VOLTA))) == 2) { q.usou(VOLTA); return deixa(q); }
         if (q.botao(L1) == 2) { troca(q, -1); return 0; }
         if (q.botao(R1) == 2) { troca(q, 1); return 0; }
         if (p.extra[0] && q.botao(QUADRADO) == 2) { q.usou(MUDA); escolhe(-1, 1); }
@@ -148,7 +159,7 @@ int pagina(Quadro& q)
             const D3Linha& l = p.linha[cursor]; const int minimo = l.repete ? 1 : 2; int d = 0; float mx, my;
             if (l.muda && q.botao(ESQUERDA) >= minimo) d = -1;
             else if (l.muda && q.botao(DIREITA) >= minimo) d = 1;
-            else if (q.botao((int32_t)vm_read32(q.toc(-0x4B90))) == 2) {
+            else if (q.botao((int32_t)vm_read32(q.toc(D3_OPC_CONFIRMA))) == 2) {
                 d = 1; valor(l, v, sizeof v); const int w = q.largura(v), fim = X + LARGO - 0xA;       /* clique na metade esquerda do valor: volta um */
                 if (l.muda && d3_mouse_onde(&mx, &my) && mx > fim - w - 12 && mx < fim - w / 2) d = -1;
             }
@@ -165,22 +176,22 @@ int pagina(Quadro& q)
     for (int i = 0; i < linhas; i++) {
         const D3Linha& l = p.linha[topo + i]; valor(l, v, sizeof v);
         const int64_t a = q.texto(l.nome), b = q.texto(v);
-        q.chama(func_00120058, {X + 0xA, Y + 7 + i * PASSO, 0x14, LARGO - 0x14, q.cor(l.ligada), a, b});
+        q.chama(D3_F_LINHA, {X + 0xA, Y + 7 + i * PASSO, 0x14, LARGO - 0x14, q.cor(l.ligada), a, b});
     }
-    if (n) q.chama(func_00029958, {X + 0xA, Y + 7 + (cursor - topo) * PASSO, 0xA, 1});
+    if (n) q.chama(D3_F_MAOZINHA, {X + 0xA, Y + 7 + (cursor - topo) * PASSO, 0xA, 1});
     if (p.lado[0][0]) { q.janela(GX, Y, GW, 0x126); for (int i = 0; i < 3; i++) if (p.lado[i][0]) q.escreve(GX + (GW - q.largura(p.lado[i])) / 2, Y + 0xBA + i * PASSO, p.lado[i]); }
     char conta[64], pt[32]; const char* t[5]; int k = 0;
     if (n > linhas) { std::snprintf(pt, sizeof pt, "%d / %d", cursor + 1, n); d3_letras(pt, conta, sizeof conta, false); t[k++] = conta; }
     if (p.extra[0]) t[k++] = p.extra;
     t[k++] = g_ant; t[k++] = g_prox; t[k++] = g_voltar;
     guia(q, GB, t, k);
-    q.chama(func_000C59B0, {q.texto(n ? p.linha[cursor].ajuda : ""), q.cor(true)});
+    q.chama(D3_F_AJUDA, {q.texto(n ? p.linha[cursor].ajuda : ""), q.cor(true)});
     return 0;
 }
 
 } // namespace
 
-void func_000F6458(ppu_context* c)
+void D3_F_TELA(ppu_context* c)
 {
     const uint64_t agora = GetTickCount64();
     if (agora - vista.load() > 400) { aba = 0; mostrada = -1; sair = false; }
@@ -188,7 +199,7 @@ void func_000F6458(ppu_context* c)
     if (aba) { int r; { Quadro q(c); r = pagina(q); } c->gpr[3] = (uint64_t)r; return; }
     {
         Quadro q(c);
-        if (!vm_read32(q.toc(-0x58C8))) {                      /* escolhendo uma musica ou um valor numa janela: o controle e dela */
+        if (!escolhendo(q)) {
             if (sair.exchange(false)) { q.usou(VOLTA); const int r = deixa(q); c->gpr[3] = (uint64_t)r; return; }
             if (q.botao(L1) == 2) troca(q, -1); else if (q.botao(R1) == 2) troca(q, 1);
         } else sair = false;
@@ -199,7 +210,7 @@ void func_000F6458(ppu_context* c)
     if ((uint32_t)r) { vista = 0; aba = 0; }
     else if (textos) {
         Quadro q(c); D3Pagina* p = &recebida; char t[96]; { std::lock_guard<std::mutex> l(tranca); std::memcpy(t, p->titulo, sizeof t); if (p->id) t[0] = 0; }
-        titulo(q, t); const char* const g[2] = {g_ant, g_prox}; if (!vm_read32(q.toc(-0x58C8))) guia(q, 0x21E, g, 2);
+        titulo(q, t); const char* const g[2] = {g_ant, g_prox}; if (!escolhendo(q)) guia(q, 0x21E, g, 2);
     }
     c->gpr[3] = r;
 }

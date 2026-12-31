@@ -43,12 +43,24 @@ CORRECOES_USA = [
     ]),
 ]
 
-# A tela de opcoes da europeia 3.00 ganha as paginas do port (src/d3_opcoes_nativas.cpp).
-CORRECOES_300 = [
-    ("Opcoes: paginas do port na tela do jogo", [
-        ("void func_000F6458(ppu_context* ctx) {\n", "void d3_opcoes_original(ppu_context* ctx) {\n"),
-    ]),
-]
+def opcoes(arquivos, versao, mudou):
+    """A tela de opcoes do jogo ganha as paginas do port (src/d3_opcoes_nativas.cpp). Se uma das funcoes que elas usam nao estiver no codigo
+    gerado, o port fica com o painel: d3_versao.h so recebe D3_NATIVAS quando a troca foi feita."""
+    condicao = {"100": "!D3_EUA && D3_VERSAO == 100", "300": "!D3_EUA && D3_VERSAO == 300", "usa100": "D3_EUA && D3_VERSAO == 100", "usa230": "D3_EUA && D3_VERSAO == 230"}[versao]
+    h = (Path(__file__).resolve().parents[1] / "src/d3_versoes.h").read_text(encoding="utf-8")
+    trecho = re.split(r"\n#(?:elif|else)", h.split("if " + condicao + "\n", 1)[1], maxsplit=1)[0]
+    usa = dict(re.findall(r"#define D3_F_(\w+) (func_[0-9A-F]{8})\b", trecho))
+    if any("void d3_opcoes_original(ppu_context* ctx) {\n" in t for t in arquivos.values()):
+        return                                            # ja aplicada
+    donos = {n: [p for p, t in arquivos.items() if f"void {f}(ppu_context* ctx) {{\n" in t] for n, f in usa.items()}
+    faltam = [n for n, d in donos.items() if len(d) != 1]
+    if "TELA" not in usa or faltam:
+        print("aviso: opcoes do port ficam no painel; nao achei", " ".join(faltam) or "a tela")
+        return
+    p = donos["TELA"][0]
+    arquivos[p] = arquivos[p].replace(f"void {usa['TELA']}(ppu_context* ctx) {{\n", "void d3_opcoes_original(ppu_context* ctx) {\n")
+    mudou.add(p)
+    print("ok: Opcoes: paginas do port na tela do jogo")
 
 def cabecalho(pasta):
     """ppu_recomp.h: leituras e escritas embutidas de verdade. A area de controle e os rotulos do GCM ficam no caminho completo, que acorda
@@ -73,7 +85,7 @@ def main(pasta, versao="100"):
         return t
     arquivos = {p: p.read_text(encoding="utf-8") for p in sorted(Path(pasta).glob("ppu_recomp_*.cpp"))}
     mudou = set()
-    for nome, trocas in CORRECOES + (CORRECOES_USA if versao.startswith("usa") else CORRECOES_300 if versao == "300" else []):
+    for nome, trocas in CORRECOES + (CORRECOES_USA if versao.startswith("usa") else []):
         for antes, depois in trocas:
             antes, depois = lugar(antes), lugar(depois)
             if sum(t.count(depois) for t in arquivos.values()) == 1:
@@ -84,6 +96,7 @@ def main(pasta, versao="100"):
             arquivos[donos[0]] = arquivos[donos[0]].replace(antes, depois)
             mudou.add(donos[0])
         print("ok:", nome)
+    opcoes(arquivos, versao, mudou)
     for p in mudou:
         p.write_text(arquivos[p], encoding="utf-8")
 

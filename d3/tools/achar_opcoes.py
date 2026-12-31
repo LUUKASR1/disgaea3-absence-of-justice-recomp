@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acha nas outras versoes do jogo as funcoes que as opcoes nativas usam (src/d3_opcoes_nativas.cpp), que hoje so conhecem os enderecos da europeia 3.00.
+"""Acha nas outras versoes do jogo as funcoes que as opcoes nativas usam (src/d3_opcoes_nativas.cpp), a partir da europeia 3.00. Os enderecos conhecidos ficam em src/d3_versoes.h.
 
 Compara dois EBOOT.elf do proprio usuario: duas funcoes sao a mesma quando as instrucoes sao iguais fora os enderecos. A partir das iguais, segue
 as chamadas na mesma ordem. O que nao for igual sai como "parecida", com a medida, e tem de ser conferido por uma pessoa: nada aqui muda o jogo.

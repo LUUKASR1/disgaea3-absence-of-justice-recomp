@@ -1,5 +1,6 @@
-/* Galeria de Trofeus no launcher (lida em tempo de execucao do TROPHY.TRP da copia do jogador + gamedata/trophies).
+/* Galeria de Trofeus no launcher (lida em tempo de execucao do TROPHY.TRP da copia do jogador + gamedata/trophies; sem ele, a lista e o desenho do port).
  * Nada do jogo vai dentro do Disgaea3.exe. Estilo obsidian/prata/ouro/carmesim inspirado no launcher do D2. */
+#include "../d3_trofeus_desenho.inc"
 struct LTr {
     int id = 0; char grau = 'B'; bool tem = false; uint64_t quando = 0;
     std::wstring nome, texto_en, texto_pt;
@@ -58,41 +59,26 @@ static void filter_trophies()
 }
 static void refresh_trophies()
 {
-    static const char* const kPt[51] = {
-        "Conquiste todos os outros troféus.", "Passe pelos níveis 1 a 100 de um Mundo dos Itens sem sair.",
-        "Consiga um troféu na Loja de Troféus do 90º nível.", "Passe pelos níveis 1 a 100 de um Mundo dos Itens da Terra da Carnificina sem sair.",
-        "Derrote os Inocentes Sábios no Mundo dos Itens.", "Derrote o UFO? no Mundo dos Itens.",
-        "Derrote os Eryngi Pirates no Mundo dos Itens.", "Derrote os Donnax2 Pirates no Mundo dos Itens.", "Derrote os Lucky Pirates no Mundo dos Itens.",
-        "Derrote os Cheerates no Mundo dos Itens.", "Derrote os Cowboy Pirates no Mundo dos Itens.", "Derrote os Asian Pirates no Mundo dos Itens.",
-        "Derrote os Sports Pirates no Mundo dos Itens.", "Derrote os Pirate Cleaners no Mundo dos Itens.", "Derrote os Ghost Pirates no Mundo dos Itens.",
-        "Derrote os Z Pirates no Mundo dos Itens.", "Derrote os Horizon Pirates no Mundo dos Itens.", "Derrote os UFO Pirates(?) no Mundo dos Itens.",
-        "Derrote o Pirate Club no Mundo dos Itens.", "Derrote os Garden Pirates no Mundo dos Itens.", "Derrote os Boney Pirates no Mundo dos Itens.",
-        "Derrote os Kit Cat Pirates no Mundo dos Itens.", "Derrote os Element Pirates no Mundo dos Itens.", "Derrote os Shinsengumi no Mundo dos Itens.",
-        "Derrote os Red Pirates no Mundo dos Itens.", "Derrote os Prinny Pirates no Mundo dos Itens.", "Derrote os 10 Gents Pirates no Mundo dos Itens.",
-        "Derrote os Baal Pirates no Mundo dos Itens.", "Pegue todos os baús da Sala do Tesouro no Mundo dos Itens.",
-        "Fale com o Deus Gato no topo da Torre do Tesouro.", "Pegue todos os baús da Pirataria Reversa.",
-        "Roube de todos os Inocentes durante a Pirataria Reversa.", "Roube de todos os Inocentes e pegue todos os baús na Pirataria Reversa.",
-        "Cause mais de 1.000.000 de dano.", "Cause mais de 100.000.000 de dano.", "Cause mais de 10.000.000.000 de dano.",
-        "Contra-ataque mais de 10 vezes.", "Limpe Painéis Geo com 5 trocas de cor seguidas.", "Limpe Blocos Geo com 10 trocas de cor seguidas.",
-        "Jogue por mais de 10 horas sem parar.", "Seja atingido pelo ABC Gum.", "Derrote um inimigo com 10 combos ou mais.",
-        "Pule 100 vezes dentro da Academia do Mal.", "Derrote um inimigo com uma torre de 10 andares.", "Encontre Axel no Mundo dos Itens.",
-        "Force a Assembleia a aprovar o seu pedido.", "Passe de 255 combos em batalha.", "Capture um inimigo durante a batalha.",
-        "Use Magichange 5 vezes em uma batalha.", "Receba 4 vezes e ande mais de 20 painéis.", "Receba 9 vezes e ande mais de 60 painéis."};
-    std::error_code ec;
+    std::error_code ec; static bool of_update = false;
+    if (of_update != built_update()) { of_update = built_update(); g_tr.clear(); g_tr_trp.clear(); g_tr_comm.clear(); }
     if (g_tr.empty()) {
-        std::vector<fs::path> roots;
+        std::vector<fs::path> roots, files;
         for (const wchar_t* sub : {hdd(), L"hdd0-300", L"hdd0"})
             for (const wchar_t* id : {L"BLES00452", L"BLUS30181"})
                 roots.push_back(data_dir / sub / L"game" / id / L"TROPDIR");
         if (!eboot.empty()) roots.push_back(eboot.parent_path().parent_path() / L"TROPDIR");
         for (const auto& root : roots) {
             if (!fs::is_directory(root, ec)) continue;
-            for (auto& e : fs::directory_iterator(root, ec)) {
-                const fs::path trp = e.path() / L"TROPHY.TRP";
-                if (!fs::exists(trp, ec)) continue;
+            for (auto& e : fs::directory_iterator(root, ec)) files.push_back(e.path() / L"TROPHY.TRP");
+        }
+        for (auto it = fs::recursive_directory_iterator(home / L"atualizacao", fs::directory_options::skip_permission_denied, ec); !ec && it != fs::recursive_directory_iterator(); it.increment(ec))
+            if (!_wcsicmp(it->path().filename().c_str(), L"TROPHY.TRP")) files.push_back(it->path());
+        {
+            for (const auto& trp : files) {
+                if (!fs::exists(trp, ec) || fs::file_size(trp, ec) > (64u << 20)) continue;
                 std::ifstream f(trp, std::ios::binary); if (!f) continue;
                 g_tr_trp.assign(std::istreambuf_iterator<char>(f), {});
-                g_tr_comm = e.path().filename().string().substr(0, 9);
+                g_tr_comm = trp.parent_path().filename().string().substr(0, 9);
                 const uint8_t* p; size_t n; if (!tr_peca("TROPCONF.SFM", &p, &n)) { g_tr_trp.clear(); continue; }
                 const std::string conf((const char*)p, n); std::string sfm; if (tr_peca("TROP.SFM", &p, &n)) sfm.assign((const char*)p, n);
                 for (size_t a = 0; (a = conf.find("<trophy id=\"", a)) != std::string::npos; a++) {
@@ -105,14 +91,24 @@ static void refresh_trophies()
                         en = tr_tag(sfm, s, fim, "<detail>", "</detail>");
                     }
                     t.nome = widen(nome); t.texto_en = widen(en);
-                    t.texto_pt = t.id >= 0 && t.id < 51 ? widen(kPt[t.id]) : t.texto_en;
-                    t.icon = tr_load_png(t.id);
+                    t.texto_pt = t.id >= 0 && t.id < 51 ? widen(kD3Trofeus[t.id].pt) : t.texto_en;
+                    t.icon = tr_load_png(t.id); if (!t.icon) t.icon = d3_trofeu_desenho(t.id, 64);
                     g_tr.push_back(std::move(t));
                 }
                 if (!g_tr.empty()) break;
             }
-            if (!g_tr.empty()) break;
         }
+        if (g_tr.empty()) {
+            g_tr_comm.clear();
+            for (int i = 0; i < 51; i++) {
+                const D3TrofeuFixo& x = kD3Trofeus[i]; LTr t; t.id = i; t.grau = x.grau; t.nome = widen(x.nome); t.texto_en = widen(x.en); t.texto_pt = widen(x.pt);
+                t.icon = d3_trofeu_desenho(i, 64); g_tr.push_back(std::move(t));
+            }
+        }
+        if (!built_update()) g_tr_comm = D3_TROFEUS_100;                                  /* what the disc version earned is kept apart */
+        else if (g_tr_comm.empty())
+            for (auto& e : fs::directory_iterator(data_dir / L"gamedata" / L"trophies", ec))
+                if (e.path().extension() == L".json" && e.path().stem() != D3_TROFEUS_100) { g_tr_comm = e.path().stem().string(); break; }
     }
     if (!g_tr.empty() && !g_tr_comm.empty()) {
         for (auto& t : g_tr) { t.tem = false; t.quando = 0; }
@@ -156,7 +152,7 @@ static void paint_trophy_strip(Graphics& g, float x, float y)
     Pen bp(h ? Color(255, 217, 166, 72) : Color(255, 62, 69, 84), h ? 1.6f : 1.1f);
     GraphicsPath ep; d2glass::shape(ep, box, 12); g.DrawPath(&bp, &ep);
     text(g, std::to_wstring(got) + L" / " + std::to_wstring(g_tr.size()), RectF(x + 14, y + 6, 108, 22), 16, Color(255, 240, 195, 94));
-    text(g, tTrophies.get(), RectF(x + 14, y + 27, 108, 20), 11.5f, ink2(), StringAlignmentNear, FontStyleRegular);
+    text(g, tTrophies.get(), RectF(x + 14, y + 27, 108, 20), 11.5f, Color(255, 197, 204, 217), StringAlignmentNear, FontStyleRegular);
     int shown = 0;
     for (int pass = 0; pass < 2 && shown < 5; pass++)
         for (const auto& t : g_tr) if (shown < 5 && (pass == 0 ? t.tem : !t.tem)) {
@@ -178,11 +174,11 @@ static void paint_trophies_page(Graphics& g)
     d2glass::round(g, card, 12, Color(255, 20, 24, 36), Color(255, 11, 13, 20));
     Pen cp(Color(255, 62, 69, 84), 1.1f); GraphicsPath cpa; d2glass::shape(cpa, card, 12); g.DrawPath(&cp, &cpa);
     text(g, std::to_wstring(feitos) + L" / " + std::to_wstring(g_tr.size()), RectF(card.X + 18, card.Y + 8, 110, 26), 20, Color(255, 240, 195, 94));
-    text(g, std::to_wstring(pct) + L"% " + tToPlat.get(), RectF(card.X + 122, card.Y + 11, 190, 22), 13, ink2(), StringAlignmentNear, FontStyleRegular);
+    text(g, std::to_wstring(pct) + L"% " + tToPlat.get(), RectF(card.X + 122, card.Y + 11, 190, 22), 13, Color(255, 197, 204, 217), StringAlignmentNear, FontStyleRegular);
     for (int i = 0; i < 4; i++) {
         const float gx = card.X + card.Width - 290 + i * 70.f;
         SolidBrush gb(tr_grade_col(ord[i])); g.FillEllipse(&gb, gx, card.Y + 15, 11.f, 11.f);
-        text(g, std::to_wstring(tem[i]) + L"/" + std::to_wstring(tot[i]), RectF(gx + 15, card.Y + 8, 52, 24), 12.5f, ink());
+        text(g, std::to_wstring(tem[i]) + L"/" + std::to_wstring(tot[i]), RectF(gx + 15, card.Y + 8, 52, 24), 12.5f, Color(255, 242, 238, 228));
     }
     RectF bar(card.X + 18, card.Y + 44, card.Width - 36, 10);
     d2glass::round(g, bar, 5, Color(255, 10, 12, 18), Color(255, 18, 21, 30));
@@ -212,8 +208,9 @@ static void paint_trophies_page(Graphics& g)
         GraphicsPath rpa; d2glass::shape(rpa, r, 10); g.DrawPath(&rp, &rpa);
         draw_tr_icon(g, t, RectF(r.X + 7, r.Y + 7, 48, 48));
         const float tx = r.X + 63, tw = r.Width - 70;
-        text(g, t.nome, RectF(tx, r.Y + 6, tw, 20), 13.5f, t.tem ? Color(255, 245, 238, 222) : ink2());
-        text(g, lang == PT ? t.texto_pt : t.texto_en, RectF(tx, r.Y + 26, tw, 30), 11.2f, Color(255, 170, 178, 194), StringAlignmentNear, FontStyleRegular, true);
+        text(g, t.nome, RectF(tx, r.Y + 6, tw, 20), 13.5f, t.tem ? Color(255, 245, 238, 222) : Color(255, 197, 204, 217));
+        if (!t.tem && !built_update() && !d3_trofeu_na_100(t.id)) text(g, tTrUpd.get(), RectF(tx, r.Y + 45, tw, 15), 9.6f, Color(255, 205, 143, 90), StringAlignmentFar, FontStyleRegular);
+        text(g, lang == PT ? t.texto_pt : t.texto_en, RectF(tx, r.Y + 24, tw, 30), 11.2f, Color(255, 170, 178, 194), StringAlignmentNear, FontStyleRegular, true);
     }
     const int rows = ((int)g_tr_view.size() + 1) / 2;
     if (rows > 5) {

@@ -70,6 +70,9 @@ O que a versao de PS3 nao tem, ou tem com outro recorte ou outra cor, fica de fo
 - As paginas do port na tela de opcoes do jogo valem tambem na europeia 1.00 e nas americanas 1.00 e 2.30, no lugar do painel do F1. A tela foi executada em teste com o codigo dela nas quatro versoes; falta ver no jogo aberto nas tres novas.
 - Tela inicial do launcher com imagem e as novidades da versao.
 - Texturas: folhas e paletas sao conferidas inteiras, e antes da copia (`d3/graphics/texture_watch.h`). Antes, uma troca podia passar despercebida e o personagem sair com cores erradas ou pedacos faltando. Falta confirmar no jogo.
+- Pack do Vita: personagens que podiam sumir ou sair com cores estranhas. Desenhos seguidos dividem as mesmas constantes, e a marca "ja e uma figura pronta" de um valia para os vizinhos que nao tinham figura no pack (`d3/graphics/fast_adapter.inc`). Falta confirmar no jogo.
+- Trofeus nos discos 1.00: lista dos 51 com imagem e aviso. O disco nao tem codigo de trofeus; o port reconhece 4 pela memoria (dano acima de 1 milhao, 100 milhoes e 10 bilhoes, e 10 horas de jogo sem fechar). O dano e contado pela vida que o inimigo perde: o que passa da vida que restava nao conta. Os outros 47, e a platina, so com a atualizacao 2.30 / 3.00. Ficam em `gamedata/trophies/D3-DISCO-100.json`, separados dos da atualizacao. Falta confirmar no jogo.
+- Imagens e nomes originais dos trofeus na 1.00: copie a pasta `TROPDIR` da sua atualizacao para `atualizacao`. So ela nao muda a versao do jogo.
 
 1.4.0
 - Disco americano (BLUS30181 1.00) e atualizacao americana 2.30, com traducao, cheats, editor e imagens HD.

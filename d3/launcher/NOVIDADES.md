@@ -9,6 +9,9 @@
 - **Tela inicial nova:** com imagem do jogo e as novidades da versão. Clique no quadro para ver todas.
 - **Personagens com cores erradas ou pedaços faltando:** corrigido um caso em que a placa de vídeo ficava com a imagem antiga depois de o jogo trocar os desenhos.
 
+- **Pack de texturas do Vita:** corrigido um erro que podia fazer personagens sumirem ou saírem com cores estranhas.
+- **Troféus na 1.00:** a lista dos 51 aparece com imagem ao lado e aviso ao ganhar. O disco 1.00 não tem troféus, então ali o port só reconhece 4: os três de dano e o de 10 horas de jogo. Os outros precisam da sua atualização 2.30 ou 3.00.
+- **Imagens originais dos troféus:** copie a pasta "TROPDIR" da sua atualização para a pasta "atualizacao". Sem ela, o port usa desenhos próprios.
 ## Novidades da 1.8.1
 - Corrigido: PREPARAR parava com o erro "FSR header drift: ffx_a.h".
 
@@ -92,6 +95,9 @@
 - **New Home screen:** with a picture of the game and what's new in this version. Click the panel to see everything.
 - **Characters with wrong colours or missing pieces:** fixed a case where the video card kept the old image after the game changed the drawings.
 
+- **Vita texture pack:** fixed a bug that could make characters vanish or show strange colours.
+- **Trophies on 1.00:** all 51 are listed with a picture, and a notice shows when you earn one. The 1.00 disc has no trophies, so there the port only recognizes 4: the three damage ones and the 10 hours of play. The others need your 2.30 or 3.00 update.
+- **Original trophy pictures:** copy the "TROPDIR" folder of your update into the "atualizacao" folder. Without it, the port uses its own drawings.
 ## New in 1.8.1
 - Fixed: PREPARE stopped with the error "FSR header drift: ffx_a.h".
 
@@ -175,6 +181,9 @@
 - **新しいホーム画面：** ゲームの画像と、このバージョンの新機能を表示します。パネルをクリックするとすべて見られます。
 - **キャラクターの色がおかしい、一部が欠ける問題：** ゲームが絵を切り替えた後も、古い画像がビデオカードに残る場合がある問題を修正しました。
 
+- **Vitaテクスチャパック：** キャラクターが消えたり、色がおかしくなることがある不具合を修正しました。
+- **1.00のトロフィー：** 全51個を画像付きで表示し、獲得時に通知します。1.00のディスクにはトロフィー機能がないため、判定できるのはダメージ3種と10時間プレイの4個だけです。残りは更新版2.30または3.00が必要です。
+- **元のトロフィー画像：** お持ちの更新版の「TROPDIR」フォルダーを「atualizacao」フォルダーにコピーしてください。ない場合は、この移植版の絵を使います。
 ## 1.8.1の新機能
 - 「準備する」が「FSR header drift: ffx_a.h」エラーで止まる問題を修正しました。
 
@@ -254,6 +263,9 @@
 - **Nueva pantalla de inicio:** con una imagen del juego y las novedades de la versión. Haz clic en el panel para verlas todas.
 - **Personajes con colores erróneos o partes que faltan:** corregido un caso en que la tarjeta gráfica conservaba la imagen antigua después de que el juego cambiara los dibujos.
 
+- **Pack de texturas de Vita:** corregido un error que podía hacer desaparecer personajes o mostrarlos con colores extraños.
+- **Trofeos en la 1.00:** la lista de los 51 aparece con imagen y un aviso al ganarlos. El disco 1.00 no tiene trofeos, así que ahí el port solo reconoce 4: los tres de daño y el de 10 horas de juego. Los demás necesitan tu actualización 2.30 o 3.00.
+- **Imágenes originales de los trofeos:** copia la carpeta "TROPDIR" de tu actualización en la carpeta "atualizacao". Sin ella, el port usa dibujos propios.
 ## Novedades de la 1.8.1
 - Corregido: PREPARAR se detenía con el error "FSR header drift: ffx_a.h".
 

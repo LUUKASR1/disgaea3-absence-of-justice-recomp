@@ -185,8 +185,8 @@ static float d3_hd_mode(const rsx_state* st, const D3D12DrawRecord* dr, const fl
     const u32 f = dr->tex[0].fmt & 0x9Fu, w = dr->tex[0].w, h = dr->tex[0].h;
     if (f == 0x81u) {
         const float first = floorf(fabsf(k[2] * k[3 * 4] * (1.0f - k[4 * 4]) * k[6 * 4])) * k[10 * 4] * 256.0f, row = floorf(k[11 * 4] * (float)dr->tex[1].h);
-        ((D3D12DrawRecord*)dr)->d3_pal = first >= 0.0f && first <= 240.0f && row >= 0.0f && row < 64.0f ? 1u + 4u * ((u32)(first + 0.5f) + 256u * (u32)row) : 0u;
-        const int mode = d2_graphics_hd();
+        ((D3D12DrawRecord*)dr)->d3_pal = k[10 * 4] != 0.0f && first >= 0.0f && first <= 240.0f && row >= 0.0f && row < 64.0f ? 1u + 4u * ((u32)(first + 0.5f) + 256u * (u32)row) : 0u;
+        const int mode = d2_graphics_hd();                    /* d3_pal: only the program of the sprites has constant 10, and only it knows a picture */
         if (!dr->tex[1].set || dr->tex[1].w != 256u) return 0.0f;
         return mode == 1 && d3_soft_palette(dr, k) ? 3.0f : (float)mode;
     }

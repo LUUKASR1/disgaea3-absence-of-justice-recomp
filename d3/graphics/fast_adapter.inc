@@ -5,6 +5,7 @@
  * D3_LENTO=1 volta ao caminho antigo, para comparar. */
 #include <immintrin.h>
 static int d3_slow(void) { static int v = -1; if (v < 0) v = getenv("D3_LENTO") != NULL; return v; }
+extern int d3_pack_sprites(void);
 static u32 s_d3_frame;                                               /* grows when the halves of the per-frame buffers swap */
 static float (*s_d3_mats)[16]; static u8* s_d3_own;                  /* [2 halves][MAX_DRAWS] */
 
@@ -26,12 +27,16 @@ static void d3_upload_constants(u32 slot, int vs_idx, const rsx_state* st, const
     s_d3_own[at] = (u8)own; if (own) memcpy(s_d3_mats[at], vp[256], 64);
     if (st->vertex_constants_dirty) { if (st->vertex_constants_lo < lo) lo = st->vertex_constants_lo; if (st->vertex_constants_hi > hi) hi = st->vertex_constants_hi;
         ((rsx_state*)st)->vertex_constants_dirty = 0; }
-    int same = frame == s_d3_frame && slot > last && owner < slot && !memcmp(vp_copy + BANK, tail, 32) && !memcmp(fp_copy, fp, FP);
+    /* A sprite may get the picture of a texture pack when the frame is built, and that is written in its constants (d3_pack_mode). Shared, the
+     * neighbours without a picture took theirs for one: characters vanished or came out in wrong colours. With a pack, each sprite has its own. */
+    const int solo = (s_d3d.draws[slot].tex[0].fmt & 0x9Fu) == 0x81u && d3_pack_sprites();
+    int same = !solo && frame == s_d3_frame && slot > last && owner < slot && !memcmp(vp_copy + BANK, tail, 32) && !memcmp(fp_copy, fp, FP);
     if (same && lo <= hi) for (u32 i = lo; same && i <= hi; i++) { if (own && i == 256) { i = 259; continue; }
         same = _mm_movemask_epi8(_mm_cmpeq_epi32(_mm_loadu_si128((const __m128i*)(vp_copy + i * 16)), _mm_loadu_si128((const __m128i*)vp[i]))) == 0xFFFF; }
     if (same) { s_d3d.draws[slot].cb_slot = owner; last = slot; if (own && lo <= 259 && hi >= 256) { lo = 256; hi = 259; } else { lo = RSX_MAX_VERTEX_CONSTANTS; hi = 0; } return; }
     s_d3d.draws[slot].cb_slot = slot; owner = last = slot; frame = s_d3_frame; lo = RSX_MAX_VERTEX_CONSTANTS; hi = 0;
     memcpy(vp_copy, vp, BANK); memcpy(vp_copy + BANK, tail, 32); memcpy(fp_copy, fp, FP);
+    if (solo) frame = ~0u;                                            /* and nobody after it uses these */
     if (s_d3d.vp_fpcb_mapped) memcpy((char*)s_d3d.vp_fpcb_mapped + (u64)at * VP_FPCB_STRIDE, fp, FP);
     memcpy((char*)s_d3d.vp_cb_mapped + (u64)at * VP_CB_STRIDE, vp_copy, BANK + 32);
 }

@@ -42,6 +42,8 @@
 - 🔐 **Encrypted ISOs:** pick your disc's encrypted `.iso` and its key (`.dkey` / `.key`). No need to decrypt it first.
 - 🧰 **No more `EBOOT.elf` by hand:** the launcher makes `EBOOT.elf` and `NisGraphics.spu.elf` from your disc, using the official RPCS3 (downloaded, then deleted).
 - 🚀 **[RecompLauncher](https://recomplauncher.com) support:** Easy Setup, straight to the game, 27 game settings, save backups and cloud saves (trophies too).
+- 🏆 **Trophy list on 1.00:** all 51 with a picture. The 1.00 discs have no trophies, so the port itself recognizes 4 of them (damage and play time); the rest need your own 2.30 / 3.00 update.
+- 🧩 **Vita pack fix:** a bug that could make characters vanish or show strange colours.
 
 ### 🆕 New in 1.8.0
 
@@ -129,6 +131,8 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 - 🔐 **ISO cifrada:** escolha a `.iso` cifrada do seu disco e a chave dela (`.dkey` / `.key`). Não precisa abrir a ISO antes.
 - 🧰 **Sem `EBOOT.elf` na mão:** o launcher cria o `EBOOT.elf` e o `NisGraphics.spu.elf` a partir do seu disco, com o RPCS3 oficial (baixado e apagado em seguida).
 - 🚀 **Suporte ao [RecompLauncher](https://recomplauncher.com):** Easy Setup, direto para o jogo, 27 opções, backup e nuvem dos saves (e dos troféus).
+- 🏆 **Lista de troféus na 1.00:** os 51, com imagem. Os discos 1.00 não têm troféus, então o port reconhece sozinho 4 deles (dano e tempo de jogo); os outros precisam da sua atualização 2.30 / 3.00.
+- 🧩 **Pack do Vita corrigido:** um erro que podia fazer personagens sumirem ou saírem com cores estranhas.
 
 ### 🆕 Novo na 1.8.0
 

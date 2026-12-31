@@ -7,6 +7,7 @@
 #include "d3_versoes.h"
 extern "C" void d3_sound_install(void);   /* d3_som.c */
 #include "d2_cheats.h"
+#include "d3_trofeus.h"
 #include <windows.h>
 #include <algorithm>
 #include <atomic>
@@ -96,7 +97,7 @@ void tick(ppu_context* ctx)
     }
 }
 void check_callback(ppu_context* ctx) {
-    d3_sound_install(); tick(ctx); d3_camera_frame(); ctx->gpr[3] = (uint64_t)(int64_t)cellSysutilCheckCallback(); }
+    d3_sound_install(); tick(ctx); d3_trofeus_quadro(ready(), one_hit != 0); d3_camera_frame(); ctx->gpr[3] = (uint64_t)(int64_t)cellSysutilCheckCallback(); }
 }
 
 /* Chamado no comeco da rotina que sobe de nivel (func_000796F0), logo depois de o jogo somar a EXP ganha. */

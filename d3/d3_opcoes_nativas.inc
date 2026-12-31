@@ -83,7 +83,7 @@ static void nt_monta(D3Pagina& p, int aba)
             if (em >= 0 && em < (int)tr_list.size()) {
                 const D3Trofeu& t = trofeus[tr_list[em]]; nt_trofeu = t.id;
                 const char* gr = t.grau == 'P' ? L("Platina", "Platinum") : t.grau == 'G' ? L("Ouro", "Gold") : t.grau == 'S' ? L("Prata", "Silver") : "Bronze";
-                std::string st = std::string(gr) + "  -  " + (t.tem ? L("Conquistado", "Earned") : L("Bloqueado", "Locked"));
+                std::string st = std::string(gr) + "  -  " + (t.tem ? L("Conquistado", "Earned") : t.aqui ? L("Bloqueado", "Locked") : L("Só na 2.30 / 3.00", "Only in 2.30 / 3.00"));
                 nt_letras(p.lado[0], sizeof p.lado[0], st);
             }
             else nt_letras(p.lado[0], sizeof p.lado[0], " ");

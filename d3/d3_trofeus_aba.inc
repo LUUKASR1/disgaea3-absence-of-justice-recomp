@@ -1,8 +1,11 @@
-/* Aba Trofeus: progresso, filtro e a lista com os icones do proprio jogo (src/d3_trofeus.cpp le tudo do disco da pessoa).
+/* Aba Trofeus: progresso, filtro e a lista com os icones do proprio jogo (src/d3_trofeus.cpp le tudo da copia da pessoa) ou, sem eles, os do port.
  * Incluido por d2_d3d12_options.inc, dentro de d2opt. */
+#include "d3_trofeus_desenho.inc"
 constexpr int kTrRows = 5;
 static std::vector<D3Trofeu> trofeus; static std::vector<int> tr_list; static int tr_filter = 0, tr_top = 0;
 
+/* a 1.00 nao tem codigo de trofeus: o port so reconhece alguns */
+static const char* so_na_atualizacao() { return L("Só com a atualização 2.30 / 3.00", "Needs update 2.30 / 3.00"); }
 static void trofeus_filtrar()
 {
     tr_list.clear();
@@ -30,6 +33,7 @@ static Gdiplus::Bitmap* trofeu_bitmap(int id, int px)
             st->Release();
         } else GlobalFree(m);
     }
+    if (!feito && d2glass::start()) feito = d3_trofeu_desenho(id, px);
     if (guardados.size() > 220) guardados.clear();
     guardados.emplace_back(id * 4096 + px, std::move(feito));
     return guardados.back().second.get();
@@ -64,8 +68,7 @@ static void trofeus_paint(Gdiplus::Graphics& g, float s, float cx, float cw)
     using namespace d2glass;
     auto R = [&](float x, float y, float w, float h) { return RectF(x * s, y * s, w * s, h * s); };
     if (trofeus.empty()) {
-        text(g, W(L("Esta versão do jogo não tem troféus. Eles chegaram na atualização: 3.00 na europeia, 2.30 na americana.",
-                    "This version of the game has no trophies. They came with the update: 3.00 in Europe, 2.30 in America.")), R(cx + 10, 80, cw - 20, 80), 17 * s, kSoft, StringAlignmentNear, false, true);
+        text(g, W(L("Não deu para ler a lista de troféus.", "The trophy list could not be read.")), R(cx + 10, 80, cw - 20, 80), 17 * s, kSoft, StringAlignmentNear, false, true);
         return;
     }
     static const char ordem[4] = {'P', 'G', 'S', 'B'}; int tem[4] = {}, total[4] = {}, feitos = 0;
@@ -95,6 +98,7 @@ static void trofeus_paint(Gdiplus::Graphics& g, float s, float cx, float cw)
         const float x = r.X + 76 * s; const Color c = trofeu_cor(t.grau); taca(g, x, r.Y + 9 * s, 0.95f * s, t.tem ? c : Color(150, c.GetR(), c.GetG(), c.GetB()));
         text(g, W(t.nome), RectF(x + 19 * s, r.Y + 5 * s, r.X + r.Width - x - 24 * s, 22 * s), 14.5f * s, t.tem ? kWhite : kSoft);
         text(g, W(cfg.lang ? t.texto_en : t.texto_pt), RectF(x, r.Y + 27 * s, r.X + r.Width - x - 6 * s, 32 * s), 11.5f * s, t.tem ? kSoft : Color(255, 184, 178, 206), StringAlignmentNear, false, true);
+        if (!t.tem && !t.aqui) text(g, W(so_na_atualizacao()), RectF(x, r.Y + r.Height - 18 * s, r.X + r.Width - x - 8 * s, 15 * s), 10.5f * s, kSoft, StringAlignmentFar, false);
         if (t.tem && t.quando) {
             const time_t q = (time_t)t.quando; tm d = {}; wchar_t dia[32];
             if (!localtime_s(&d, &q) && wcsftime(dia, 32, cfg.lang ? L"%d %b %Y, %H:%M" : L"%d/%m/%Y %H:%M", &d)) text(g, dia, RectF(x, r.Y + r.Height - 18 * s, r.X + r.Width - x - 8 * s, 15 * s), 10.5f * s, kAccent, StringAlignmentFar, false);

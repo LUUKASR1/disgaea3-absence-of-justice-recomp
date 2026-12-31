@@ -732,7 +732,7 @@ static void paint(Graphics& g)
         if (game_outdated() && !prep.on) pill(g, B_PREP, RectF(W - 16 - 380, H - 176 - 54, 380, 42), update_label(), 15, true, !running);
         else if (update_ready()) pill(g, B_BANNER, RectF(W - 16 - 380, H - 176 - 54, 380, 42), tNewer.get() + release.tag, 15, true);
         paint_home_news(g);
-        if (!prep.on) paint_trophy_strip(g, CX, H - 176 - 62);
+        if (!prep.on && !need_prepare()) paint_trophy_strip(g, CX, H - 176 - 62);
         pane(g, RectF(CX, H - 176, CW, 160), 16);
         const bool building = paint_prepare(g); if (need_prepare() && !prep.on) paint_hd_choice(g);
         if (!building) save_card(g, now_save, CX + 22, H - 160, CW - 300, now_save.ok ? tContinue.get() : L"Disgaea 3");

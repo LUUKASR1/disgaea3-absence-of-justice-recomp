@@ -882,9 +882,9 @@ extern "C" void d2_texture_buttons_again(void){button_epoch.fetch_add(1);}
 extern "C" uint32_t d2_texture_button_epoch(uint32_t w,uint32_t h){return w==256&&h==256?button_epoch.load()*0x9E3779B1u:0u;}
 extern "C" uint32_t d2_texture_epoch(void){return texture_epoch.load();}
 extern "C" int d2_texture_pack_enabled(void) { return 1; }
-extern "C" uint8_t* d2_texture_replacement(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format,uint32_t* out_w,uint32_t* out_h)
+extern "C" uint64_t d2_texture_signature(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format){return d2tex::hash_bytes(source,source_bytes,w,h,format);}
+extern "C" uint8_t* d2_texture_replacement(uint64_t key,const uint8_t* source,uint32_t w,uint32_t h,uint32_t* out_w,uint32_t* out_h)
 {
-    const uint64_t key=d2tex::hash_bytes(source,source_bytes,w,h,format);
     if(key==0x7b4c0b04fa5e31f4ull)if(auto* paint=button_painter.load())return paint(source,w,h,out_w,out_h);
     return d2_graphics_hd()!=0?d2tex::replacement(key,out_w,out_h):nullptr;     // pixel perfect keeps its sharp sprites; interface and portraits come redrawn in both
 }
@@ -895,6 +895,24 @@ extern "C" int d3_pack_sprites(void){return pack_sprites.load()&&d2_graphics_hd(
 extern "C" void d3_pack_set(int on){pack_sprites.store(on);if(d2tex::vita_on().exchange(on)!=on)texture_epoch.fetch_add(0x10001u);}
 extern "C" int d3_pack_has(uint64_t key){return d2tex::entry(key)!=nullptr;}
 extern "C" uint8_t* d3_pack_get(uint64_t key,uint32_t* w,uint32_t* h){return d2tex::replacement(key,w,h);}
+extern "C" uint8_t* d3_pack_get_later(uint64_t key,uint32_t* w,uint32_t* h){return d2tex::replacement(key,w,h,true);}
+extern "C" uint64_t d3_pack_sprite_key(unsigned i){
+    static const std::vector<uint64_t> keys=[]{std::vector<uint64_t> k;d2tex::pack_index();for(const auto& e:d2tex::vita_index())if(!(e.second.size>>31))k.push_back(e.first);return k;}();
+    return i<keys.size()?keys[i]:0;
+}
+/* Memory of its own of the video card in use, in MB. 0: unknown. */
+extern "C" unsigned d3_vram_mb(void* device_ptr){
+    auto* device=static_cast<ID3D12Device*>(device_ptr);if(!device)return 0;
+    const LUID luid=device->GetAdapterLuid();IDXGIFactory1* factory=nullptr;unsigned mb=0;
+    if(FAILED(CreateDXGIFactory1(IID_PPV_ARGS(&factory))))return 0;
+    IDXGIAdapter1* adapter=nullptr;
+    for(UINT i=0;factory->EnumAdapters1(i,&adapter)==S_OK;i++){
+        DXGI_ADAPTER_DESC1 d{};
+        if(SUCCEEDED(adapter->GetDesc1(&d))&&d.AdapterLuid.LowPart==luid.LowPart&&d.AdapterLuid.HighPart==luid.HighPart)mb=static_cast<unsigned>(d.DedicatedVideoMemory>>20);
+        adapter->Release();
+    }
+    factory->Release();return mb;
+}
 extern "C" void d2_texture_free(void* p) { std::free(p); }
 extern "C" void d2_screenshot_request(void){shot_request.store(1);}
 extern "C" unsigned d2_screenshot_last(char* path,unsigned size){

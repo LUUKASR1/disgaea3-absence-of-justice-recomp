@@ -18,7 +18,7 @@ static void d2_sprite_alpha_reference(const D2TemporalFrame* temporal,size_t ret
         alpha->mask=(unsigned char*)calloc(size,1);alpha->depth=(float*)calloc(size,sizeof(float));
         if(!alpha->mask || !alpha->depth){alpha->reason="allocation-failed";free(alpha->mask);free(alpha->depth);alpha->mask=NULL;alpha->depth=NULL;continue;}
         D2AlphaBinding binding={&s_d3d.draws[sample.draw],sample.draw,(u32)(s_d3d.vp_parity^1),d2_alpha_pipelines[sample.draw]};
-        void* keep[256];unsigned n=0;keep[n++]=binding.pso;keep[n++]=s_d3d.vp_root_sig;keep[n++]=s_d3d.srv_heap;
+        void* keep[VP_TEX_SLOTS+16];unsigned n=0;keep[n++]=binding.pso;keep[n++]=s_d3d.vp_root_sig;keep[n++]=s_d3d.srv_heap;
         keep[n++]=s_d3d.vp_vb;keep[n++]=s_d3d.vp_cb;keep[n++]=s_d3d.vp_fpcb;
         for(unsigned t=0;t<VP_TEX_SLOTS;t++)if(s_d3d.vp_tex[t].res)keep[n++]=s_d3d.vp_tex[t].res;
         if(s_d3d.tex_resource)keep[n++]=s_d3d.tex_resource;

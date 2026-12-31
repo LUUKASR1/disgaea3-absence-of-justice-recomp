@@ -3,7 +3,21 @@
  * vp_upload_tex_slot_orig is the SDK's upload. The wrapper below runs after it: when the texture's bytes match a PNG
  * in the texture pack, the slot's resource is swapped for an RGBA8 copy of that PNG (any size). The draw path reads
  * s_d3d.vp_tex[slot].res, so the swap is visible to it. Before every upload the swap is undone, because the SDK reuses
- * t->res and assumes it still has the guest texture's size and format. */
+ * t->res and assumes it still has the guest texture's size and format. A slot already used by this frame keeps its picture: the SDK
+ * gives it back as it is. */
+static u32 s_d3_frame;                                    /* frames built so far */
+static double s_d3_pack_spent;                            /* seconds this frame gave to new sprite pictures */
+static u32 d3_tex_full;                                   /* draws left without texture because every slot was in use */
+
+/* The frame being recorded and the ones still on the video card may use a texture that is let go: it is released four frames later. */
+static void d2_rep_later(ID3D12Resource* r)
+{
+    static struct { ID3D12Resource* r; u32 at; } bin[4096]; static u32 first = 0, n = 0;
+    while (n && s_d3_frame - bin[first].at > 4u) { bin[first].r->lpVtbl->Release(bin[first].r); first = (first + 1u) & 4095u; n--; }
+    if (!r || n == 4096u) return;                         /* full: leak rather than free something in use */
+    bin[(first + n) & 4095u].r = r; bin[(first + n) & 4095u].at = s_d3_frame; n++;
+}
+
 static int d2_rep_make(VPTexSlot* t, const uint8_t* px, u32 rw, u32 rh)
 {
     D3D12_HEAP_PROPERTIES hp = {0}; hp.Type = D3D12_HEAP_TYPE_DEFAULT;
@@ -46,18 +60,8 @@ static int d2_rep_make(VPTexSlot* t, const uint8_t* px, u32 rw, u32 rh)
     b.Transition.StateAfter = D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE;
     b.Transition.Subresource = D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES;
     s_d3d.cmd_list->lpVtbl->ResourceBarrier(s_d3d.cmd_list, 1, &b);
+    d2_rep_later(t->d2_rep_up); t->d2_rep_up = NULL;      /* the copy needs it only once */
     return 1;
-}
-
-/* Frames still on the GPU may use a replaced texture: it is released a second later. */
-static void d2_rep_later(ID3D12Resource* r)
-{
-    static struct { ID3D12Resource* r; ULONGLONG at; } bin[1024]; static u32 next = 0;
-    const ULONGLONG now = GetTickCount64();
-    for (u32 i = 0; i < 1024; i++) if (bin[i].r && now - bin[i].at > 1000) { bin[i].r->lpVtbl->Release(bin[i].r); bin[i].r = NULL; }
-    if (!r) return;
-    for (u32 i = 0; i < 1024; i++) { const u32 k = (next + i) % 1024; if (!bin[k].r) { bin[k].r = r; bin[k].at = now; next = k + 1; return; } }
-    /* full: leak rather than free something in use */
 }
 
 static void d2_rep_free(VPTexSlot* t)
@@ -67,25 +71,26 @@ static void d2_rep_free(VPTexSlot* t)
     t->d2_valid = 0;
 }
 
-static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 src_pitch)
+static int d3_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 src_pitch)
 {
     extern uint8_t* vm_base;
     if (!d2_texture_pack_enabled())
         return vp_upload_tex_slot_orig(off, w, h, fmt, cube, mips, src_pitch);
     for (int i = 0; i < VP_TEX_SLOTS; i++) {          /* undo the swap before the SDK looks at the slot */
         VPTexSlot* s = &s_d3d.vp_tex[i];
-        if (s->d2_swapped) { s->res = s->d2_orig; s->d2_orig = NULL; s->d2_swapped = 0; }
+        if (s->d2_swapped && !s->used) { s->res = s->d2_orig; s->d2_orig = NULL; s->d2_swapped = 0; }
     }
     int slot = vp_upload_tex_slot_orig(off, w, h, fmt, cube, mips, src_pitch);
     if (slot < 0 || cube || !vm_base) return slot;
     VPTexSlot* t = &s_d3d.vp_tex[slot];
-    if (!t->res) return slot;
+    if (!t->res || t->d2_swapped) return slot;
     if (t->d2_valid && t->d2_key == t->key && t->d2_w == w && t->d2_h == h && t->d2_fmt == fmt &&
         t->d2_csum == (t->csum ^ d2_texture_epoch() ^ d2_texture_button_epoch(w, h))) {
         if (t->d2_rep) { t->d2_orig = t->res; t->res = t->d2_rep; t->d2_swapped = 1; }
         return slot;
     }
     d2_rep_free(t);
+    if (t->d3_hash_csum != t->csum || t->d3_hash_key != t->key) t->d3_hash = 0;
     t->d2_valid = 1; t->d2_key = t->key; t->d2_w = w; t->d2_h = h; t->d2_fmt = fmt; t->d2_csum = t->csum ^ d2_texture_epoch() ^ d2_texture_button_epoch(w, h);
     rsx_tex_layout tl;
     rsx_texture_layout_pitched(fmt, w, h, src_pitch, &tl);
@@ -94,10 +99,15 @@ static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips
     int bc = tl.compressed;
     if (basef == 0x81 || basef == 0x8B || (!rgba && !bc)) return slot;   /* palette index / 2-channel: left alone */
     u32 rw = 0, rh = 0;
-    uint8_t* px = d2_texture_replacement(vm_base + t->off, tl.face_bytes, w, h, fmt & 0xFFu, &rw, &rh);
+    /* The signature reads the whole texture: it is kept while the picture is being opened, instead of being made again every frame. */
+    if (!t->d3_hash) { t->d3_hash = d2_texture_signature(vm_base + t->off, tl.face_bytes, w, h, fmt & 0xFFu); t->d3_hash_csum = t->csum; t->d3_hash_key = t->key; }
+    static u32 frame; static double spent; if (frame != s_d3_frame) { frame = s_d3_frame; spent = 0.0; }
+    if (spent > 0.006) { t->d2_valid = 0; return slot; }         /* a new map brings dozens of pictures: some per frame, so the game does not stop */
+    const double t0 = perf_now();
+    uint8_t* px = d2_texture_replacement(t->d3_hash, vm_base + t->off, w, h, &rw, &rh);
     if (!px) { if (rw == 1) t->d2_valid = 0; return slot; }      /* being opened: ask again next time */
     int ok = d2_rep_make(t, px, rw, rh);
-    d2_texture_free(px);
+    d2_texture_free(px); spent += perf_now() - t0;
     if (!ok) return slot;
     t->d2_rgba = 1;
     {
@@ -115,3 +125,37 @@ static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips
     return slot;
 }
 
+/* ~5500 texture units are resolved per frame, nearly all of them already seen in it: those come from this table, without a walk over the
+ * slots. The rest takes the long way once per frame. */
+static int vp_upload_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 src_pitch)
+{
+    static u16 seen[8192];                                /* slot + 1 */
+    const u32 at = ((off >> 4) * 0x9E3779B1u ^ (w * 0x85EBCA6Bu + h * 0xC2B2AE35u) ^ fmt * 0x27D4EB2Fu ^ src_pitch) >> 19;
+    if (seen[at]) {
+        const VPTexSlot* c = &s_d3d.vp_tex[seen[at] - 1];
+        if (c->used && c->res && c->key == off && c->w == w && c->h == h && c->fmt == fmt && c->cube == cube && c->src_pitch == src_pitch) return seen[at] - 1;
+    }
+    const double t0 = perf_now();
+    const int slot = d3_tex_slot(off, w, h, fmt, cube, mips, src_pitch);
+    d3_cost[D3_COST_TEX] += perf_now() - t0;
+    if (slot >= 0) seen[at] = (u16)(slot + 1); else d3_tex_full++;
+    return slot;
+}
+
+/* Start of a frame: no slot is in use yet. Remembers when each one was, so a full table gives away the one unused for longest, and lets go
+ * of a replaced picture nobody has drawn for a minute. */
+static u32 d3_tex_most;                                   /* most slots used by one frame, for the log */
+static void d3_tex_frame(void)
+{
+    u32 n = 0;
+    for (int i = 0; i < VP_TEX_SLOTS; i++) {
+        VPTexSlot* t = &s_d3d.vp_tex[i];
+        if (t->used) { t->used = 0; t->d3_seen = s_d3_frame; n++; }
+        else if (t->d2_rep && s_d3_frame - t->d3_seen > 3600u) {
+            if (t->d2_swapped) { t->res = t->d2_orig; t->d2_orig = NULL; t->d2_swapped = 0; }
+            d2_rep_free(t);
+        }
+    }
+    if (n > d3_tex_most) d3_tex_most = n;
+    s_d3_frame++; s_d3_pack_spent = 0.0; d2_rep_later(NULL);
+}

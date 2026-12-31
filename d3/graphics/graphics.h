@@ -54,7 +54,8 @@ void d2_texture_set_buttons(uint8_t* (*paint)(const uint8_t* argb,uint32_t w,uin
 uint32_t d2_texture_epoch(void);
 uint32_t d2_texture_button_epoch(uint32_t w, uint32_t h);
 /* RGBA8 replacement for the texture (malloc'd, free with d2_texture_free) or NULL. */
-uint8_t* d2_texture_replacement(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format,uint32_t* out_w,uint32_t* out_h);
+uint64_t d2_texture_signature(const uint8_t* source,uint32_t source_bytes,uint32_t w,uint32_t h,uint32_t format);
+uint8_t* d2_texture_replacement(uint64_t signature,const uint8_t* source,uint32_t w,uint32_t h,uint32_t* out_w,uint32_t* out_h);
 void d2_texture_free(void* p);
 /* On-disk cache for the shaders and pipelines the game builds on the fly (D2_SHADER_CACHE_DIR; without it these just forward).
  * The first run still compiles; later runs reuse the result instead of stalling a frame on D3DCompile / the driver. */

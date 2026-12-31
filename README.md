@@ -44,6 +44,7 @@
 - 🚀 **[RecompLauncher](https://recomplauncher.com) support:** Easy Setup, straight to the game, 27 game settings, save backups and cloud saves (trophies too).
 - 🏆 **Trophy list on 1.00:** all 51 with a picture. The 1.00 discs have no trophies, so the port itself recognizes 4 of them (damage and play time); the rest need your own 2.30 / 3.00 update.
 - 🧩 **Vita pack fix:** a bug that could make characters vanish or show strange colours.
+- ⚡ **Characters and performance:** room for 512 textures per frame (it was 96, and the rest came out without texture), pack pictures ready before they are needed, and a more precise clock for a steady 60.
 
 ### 🆕 New in 1.8.0
 
@@ -133,6 +134,7 @@ Sibling of the [Disgaea D2 port](https://github.com/LUUKASR1/disgaea-d2-recomp-w
 - 🚀 **Suporte ao [RecompLauncher](https://recomplauncher.com):** Easy Setup, direto para o jogo, 27 opções, backup e nuvem dos saves (e dos troféus).
 - 🏆 **Lista de troféus na 1.00:** os 51, com imagem. Os discos 1.00 não têm troféus, então o port reconhece sozinho 4 deles (dano e tempo de jogo); os outros precisam da sua atualização 2.30 / 3.00.
 - 🧩 **Pack do Vita corrigido:** um erro que podia fazer personagens sumirem ou saírem com cores estranhas.
+- ⚡ **Personagens e desempenho:** lugar para 512 texturas por quadro (eram 96, e o resto saía sem textura), imagens do pack prontas antes de aparecerem e um relógio mais preciso para manter os 60.
 
 ### 🆕 Novo na 1.8.0
 

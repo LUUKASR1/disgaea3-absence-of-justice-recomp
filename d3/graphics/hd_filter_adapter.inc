@@ -29,7 +29,7 @@ static const char* const d3_hd_direct =
     "            sum += float4(c.rgb * c.a, c.a) * (m.x * m.y * 0.25);\n"
     "        }\n"
     "    }\n"
-    "    return sum.a > 0.002 ? float4(sum.rgb / sum.a, sum.a) : 0.0;\n"
+    "    return sum.a > 0.002 ? float4(saturate(sum.rgb / sum.a * fp_constants[0].rgb + fp_constants[1].rgb), sum.a) : 0.0;\n"   /* d3_pack_mode */
     "}\n";
 /* Not magnified: the game's own bilinear. */
 static const char* const d3_hd_small_sprite =

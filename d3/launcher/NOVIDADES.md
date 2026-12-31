@@ -12,6 +12,9 @@
 - **Pack de texturas do Vita:** corrigido um erro que podia fazer personagens sumirem ou saírem com cores estranhas.
 - **Troféus na 1.00:** a lista dos 51 aparece com imagem ao lado e aviso ao ganhar. O disco 1.00 não tem troféus, então ali o port só reconhece 4: os três de dano e o de 10 horas de jogo. Os outros precisam da sua atualização 2.30 ou 3.00.
 - **Imagens originais dos troféus:** copie a pasta "TROPDIR" da sua atualização para a pasta "atualizacao". Sem ela, o port usa desenhos próprios.
+- **Personagens sem textura ou piscando:** o port só tinha lugar para 96 texturas por quadro, e o que passava disso saía sem textura. Agora são 512. O jogo também podia trocar um desenho enquanto ele ainda estava sendo lido; agora ele espera.
+- **Pack do Vita sem troca à vista:** as imagens dos personagens vão para a placa de vídeo antes de aparecerem. O personagem que clareia, escurece ou muda de tom continua com a imagem do pack.
+- **Desempenho:** relógio mais preciso para manter os 60 quadros do jogo sem os quadros extras, e menos paradas ao entrar em mapas.
 ## Novidades da 1.8.1
 - Corrigido: PREPARAR parava com o erro "FSR header drift: ffx_a.h".
 
@@ -98,6 +101,9 @@
 - **Vita texture pack:** fixed a bug that could make characters vanish or show strange colours.
 - **Trophies on 1.00:** all 51 are listed with a picture, and a notice shows when you earn one. The 1.00 disc has no trophies, so there the port only recognizes 4: the three damage ones and the 10 hours of play. The others need your 2.30 or 3.00 update.
 - **Original trophy pictures:** copy the "TROPDIR" folder of your update into the "atualizacao" folder. Without it, the port uses its own drawings.
+- **Characters without texture or flickering:** the port only had room for 96 textures per frame, and anything past that was drawn without one. There is now room for 512. The game could also change a picture while it was still being read; now it waits.
+- **Vita pack without visible swaps:** character pictures go to the video card before they are needed. A character that brightens, darkens or is tinted keeps the pack picture.
+- **Performance:** a more precise clock to hold the game's 60 frames when extra frames are off, and fewer stops when entering maps.
 ## New in 1.8.1
 - Fixed: PREPARE stopped with the error "FSR header drift: ffx_a.h".
 
@@ -184,6 +190,9 @@
 - **Vitaテクスチャパック：** キャラクターが消えたり、色がおかしくなることがある不具合を修正しました。
 - **1.00のトロフィー：** 全51個を画像付きで表示し、獲得時に通知します。1.00のディスクにはトロフィー機能がないため、判定できるのはダメージ3種と10時間プレイの4個だけです。残りは更新版2.30または3.00が必要です。
 - **元のトロフィー画像：** お持ちの更新版の「TROPDIR」フォルダーを「atualizacao」フォルダーにコピーしてください。ない場合は、この移植版の絵を使います。
+- **キャラクターのテクスチャ欠けやちらつき:** 1フレームに使えるテクスチャは96枚までで、それを超えた分はテクスチャなしで描かれていました。512枚に増やしました。読み込み中の画像をゲームが書き換えることもありましたが、読み終わるまで待つようにしました。
+- **Vitaパックの切り替わりが見えないように:** キャラクターの画像を、表示する前にビデオカードへ送ります。明るさや色合いが変わったキャラクターも、パックの画像のままです。
+- **動作:** フレーム補間がオフのときも60フレームを保てるよう、時計をより正確にしました。マップに入るときの引っかかりも減らしました。
 ## 1.8.1の新機能
 - 「準備する」が「FSR header drift: ffx_a.h」エラーで止まる問題を修正しました。
 
@@ -266,6 +275,9 @@
 - **Pack de texturas de Vita:** corregido un error que podía hacer desaparecer personajes o mostrarlos con colores extraños.
 - **Trofeos en la 1.00:** la lista de los 51 aparece con imagen y un aviso al ganarlos. El disco 1.00 no tiene trofeos, así que ahí el port solo reconoce 4: los tres de daño y el de 10 horas de juego. Los demás necesitan tu actualización 2.30 o 3.00.
 - **Imágenes originales de los trofeos:** copia la carpeta "TROPDIR" de tu actualización en la carpeta "atualizacao". Sin ella, el port usa dibujos propios.
+- **Personajes sin textura o que parpadean:** el port solo tenía sitio para 96 texturas por fotograma, y lo que pasaba de ahí salía sin textura. Ahora son 512. El juego también podía cambiar un dibujo mientras aún se estaba leyendo; ahora espera.
+- **Pack de Vita sin cambios a la vista:** las imágenes de los personajes van a la tarjeta gráfica antes de aparecer. El personaje que se aclara, se oscurece o cambia de tono conserva la imagen del pack.
+- **Rendimiento:** un reloj más preciso para mantener los 60 fotogramas del juego sin los fotogramas extra, y menos parones al entrar en los mapas.
 ## Novedades de la 1.8.1
 - Corregido: PREPARAR se detenía con el error "FSR header drift: ffx_a.h".
 

@@ -51,6 +51,36 @@ int cellGcm_take_flip_pending(void)''')
     text=replace(text,'    return now >= epoch ? now - epoch : 0;\n','    return d2_game_clock(now >= epoch ? now - epoch : 0);\n')
     text=replace(text,'    return (unsigned)((gcm_vblank_remaining_ns() + 999999) / 1000000);','    return (unsigned)(((u64)((double)gcm_vblank_remaining_ns() / d2_game_speed()) + 999999) / 1000000);')
     text=replace(text,'static u64 gcm_vblank_elapsed_ns(void)\n','unsigned long long d2_game_clock(unsigned long long elapsed_ns);\ndouble d2_game_speed(void);\nstatic u64 gcm_vblank_elapsed_ns(void)\n')
+    # Disgaea 3: on Windows the wait for the next refresh was rounded up to whole milliseconds and used the ordinary timer, one or two
+    # late. The high resolution timer ends it on time; the command event still interrupts it. The time left is host time, also at x2.
+    text=replace(text,'''#ifndef _WIN32
+    /* The POSIX waitable timer has a nanosecond deadline.''','''#ifdef _WIN32
+    {
+        static HANDLE d3_timer; static int d3_tried;
+        if (!d3_tried) { d3_tried = 1; if (!getenv("D3_TEMPO_ANTIGO")) d3_timer = CreateWaitableTimerExW(NULL, NULL, 0x00000002 /* high resolution */, TIMER_ALL_ACCESS); }
+        const u64 d3_left = (u64)((double)gcm_vblank_remaining_ns() / d2_game_speed());
+        if (d3_timer && ms != INFINITE && d3_left <= (u64)ms * 1000000u) {
+            LARGE_INTEGER due; due.QuadPart = -(LONGLONG)((d3_left + 99u) / 100u);
+            if (SetWaitableTimer(d3_timer, &due, 0, NULL, NULL, FALSE)) {
+                HANDLE events[2] = {kick, d3_timer};
+                WaitForMultipleObjects(2, events, FALSE, ms + 1u);
+                return;
+            }
+        }
+    }
+#endif
+#ifndef _WIN32
+    /* The POSIX waitable timer has a nanosecond deadline.''')
+    # Refreshes that passed without a new frame, by who was late: the game had not finished it, or it was waiting to be shown.
+    text=replace(text,'        s_last_present_vblank = vblank;\n','''        if (s_last_present_vblank && vblank > s_last_present_vblank + 1 && vblank - s_last_present_vblank < 600) {
+            const u64 asked = s_flip_queue[slot].earliest_vblank - 1, lost = vblank - s_last_present_vblank - 1;
+            u64 game = asked > s_last_present_vblank + 1 ? asked - s_last_present_vblank - 1 : 0;
+            if (game > lost) game = lost;
+            d3_lost_game += (unsigned)game; d3_lost_screen += (unsigned)(lost - game);
+        }
+        s_last_present_vblank = vblank;
+''')
+    text=replace(text,'static u64 s_last_present_vblank;\n','static u64 s_last_present_vblank;\nunsigned d3_lost_game, d3_lost_screen;      /* frame_stats_adapter.inc */\n')
     # Disgaea 3: ~100 thousand command words per frame. Each one went through a dozen switches for diagnostics; an ordinary packet for the
     # 3D object skips them. The few methods the walker itself acts on (0x50, 0x1A8, 0x1800) keep the long way.
     text=replace(text,'''            for (u32 i = 0; i < count; i++) {

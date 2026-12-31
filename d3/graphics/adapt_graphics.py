@@ -139,6 +139,7 @@ def generate(source, output):
         '    ID3D12Resource *d2_rep, *d2_rep_up, *d2_orig; /* texture pack replacement (see texture_replace_adapter.inc) */\n'
         '    u32 d2_key, d2_w, d2_h, d2_fmt, d2_csum; int d2_valid, d2_swapped, d2_rgba;\n'
         '    unsigned long long d3_sheet; u32 d3_sheet_csum, d3_sheet_key;  /* hash of a sprite sheet (sprite_pack_adapter.inc) */\n'
+        '    unsigned long long d3_hash; u32 d3_hash_csum, d3_hash_key, d3_seen;  /* signature for the texture pack; last frame that used the slot */\n'
         '} VPTexSlot;')
     text = replace(text, '/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.',
         '#include "texture_replace_adapter.inc"\n#include "sprite_pack_adapter.inc"\n/* ---------------------------------------------------------------------------\n * Render-to-texture: offscreen RT pool.')
@@ -282,7 +283,7 @@ def generate(source, output):
     text = replace(text, '        D3D12_ROOT_PARAMETER rp[3] = {0};\n', '        D3D12_ROOT_PARAMETER rp[4] = {0};\n        rp[3].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;   /* b2 = position correction */\n        rp[3].Constants.ShaderRegister = 2; rp[3].Constants.Num32BitValues = 32;\n        rp[3].ShaderVisibility = D3D12_SHADER_VISIBILITY_VERTEX;\n')
     text = replace(text, '        rd.NumParameters = 3; rd.pParameters = rp;', '        rd.NumParameters = 4; rd.pParameters = rp;')
     text = replace(text, '    HRESULT hr = d2_cached_compile(hlsl, strlen(hlsl), "guest_vp2", "vs_5_0", (void**)&vb, (void**)&e);', '    d3_interp_shader(hlsl, sizeof hlsl);\n    HRESULT hr = d2_cached_compile(hlsl, strlen(hlsl), "guest_vp2", "vs_5_0", (void**)&vb, (void**)&e);')
-    text = replace(text, 'static double perf_now(void)\n{', 'static void d3_interp_shader(char* hlsl, size_t cap);\nstatic double perf_now(void)\n{')
+    text = replace(text, 'static double perf_now(void)\n{', 'enum { D3_COST_TEX, D3_COST_PACK, D3_COST_PSO, D3_COST_GPU, D3_COST_N };\nstatic double d3_cost[D3_COST_N];   /* seconds of the current frame by task (frame_stats_adapter.inc) */\nextern void d3_guest_release(void);  /* main.cpp */\nstatic void d3_interp_shader(char* hlsl, size_t cap);\nstatic double perf_now(void)\n{')
     text = replace(text, '            s_d3d.cmd_list->lpVtbl->SetGraphicsRootSignature(s_d3d.cmd_list, s_d3d.vp_root_sig);\n', '            s_d3d.cmd_list->lpVtbl->SetGraphicsRootSignature(s_d3d.cmd_list, s_d3d.vp_root_sig);\n            d3_interp_reset();\n')
     text = replace(text, '                /* Per-draw constants: this draw\'s vp_cb + FP texscale slots. */\n', '                d3_interp_draw(d); d3_matrix_draw(d);\n                /* Per-draw constants: this draw\'s vp_cb + FP texscale slots. */\n')
     text = replace(text, '    /* Transition render target to RENDER_TARGET state */\n', '''    const u32 d3_passes = d3_interp_begin();
@@ -342,8 +343,25 @@ def generate(source, output):
     text = replace(text, '    else                { vpx[2] = 1.0f;   vpx[6] = 0.0f;   }\n', '    else                { vpx[2] = 1.0f;   vpx[6] = 0.0f;   }\n    vpx[0] *= d3_x;\n')
     text = replace(text, '    s_d3d.draws[slot].d2_zs = d2_zs_key(st);', '    const float d3_x = d3_wide_record(slot, vs_idx, dr);\n    d3_interp_record(slot, vs_idx, st, dr);\n    s_d3d.draws[slot].d2_zs = d2_zs_key(st);')
     text = replace(text, '                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,', '                    if (cur_rt < 0) { d3_wide_viewport(dr, &dvp); d3_wide_sides(dr, rtv_handle); }\n                    D3D12_RECT dsc = {(LONG)dvp.TopLeftX, (LONG)dvp.TopLeftY,')
+    # Disgaea 3: the SDK had room for 96 textures per frame, and a draw past that came out WITHOUT texture: a full battle lost characters.
+    # Its descriptors (1 + slot) also ran over the ones of the first draws (from 32 on), which then showed the texture of another draw.
+    text = replace(text, '#define VP_TEX_SLOTS 96\n', '#define VP_TEX_SLOTS 512\n')
+    text = replace(text, '#define DRAW_SRV_BASE 32\n', '#define DRAW_SRV_BASE 1024     /* above 1 + VP_TEX_SLOTS */\n')
+    text = replace(text, '        if (!c->used && freeslot < 0) freeslot = i;\n',
+        '        /* an empty slot, or else the one unused for longest: throwing away textures of a moment ago meant creating them again */\n'
+        '        if (!c->used && (freeslot < 0 || (s_d3d.vp_tex[freeslot].res && (!c->res || c->d3_seen < s_d3d.vp_tex[freeslot].d3_seen)))) freeslot = i;\n')
+    text = replace(text, '    for (int _i = 0; _i < VP_TEX_SLOTS; _i++) s_d3d.vp_tex[_i].used = 0;\n', '    d3_tex_frame();\n')
+    # Everything the frame needs from the game's memory has been read by now, so the game may go on (main.cpp). Before, it was let go earlier
+    # and could write the next sheet or palette over the one being read: a character with the wrong colours or pieces for a moment.
+    text = replace(text, '    const u32 d3_passes = d3_interp_begin();\n', '    d3_pack_ahead();\n    d3_guest_release();\n    const u32 d3_passes = d3_interp_begin();\n')
+    # What each task takes, for the line about long frames in the log (frame_stats_adapter.inc).
+    text = replace(text, '    wait_for_gpu_impl();\n', '    const double d3_w0 = perf_now(); wait_for_gpu_impl(); d3_cost[D3_COST_GPU] += perf_now() - d3_w0;\n')
+    text = replace(text, '    move_to_next_frame_impl();\n', '    const double d3_w0 = perf_now(); move_to_next_frame_impl(); d3_cost[D3_COST_GPU] += perf_now() - d3_w0;\n')
+    for name in ('    HRESULT hr = d2_cached_compile(hlsl, strlen(hlsl), "guest_vp2", "vs_5_0", (void**)&vb, (void**)&e);', '    HRESULT hr = d2_cached_compile(hlsl, strlen(hlsl), "guest_fp", "ps_5_0", (void**)&pb, (void**)&e);',
+                 '    hr = d2_create_pso_cached(s_d3d.device, &pd, (void**)&pso);'):
+        text = replace(text, name, '    const double d3_c%d = perf_now();\n' % len(name) + name + ' d3_cost[D3_COST_PSO] += perf_now() - d3_c%d;' % len(name))
     text = replace(text, '#include "hud_adapter.inc"\n', '#include "frame_stats_adapter.inc"\n#include "mouse_adapter.inc"\n#include "hud_adapter.inc"\n')
-    text = replace(text, 'static void render_frame(void)\n{', 'static void render_frame(void)\n{\n    d3_frame_stats();\n    d3_mouse_scan();\n    s_d3_pack_frame++;')
+    text = replace(text, 'static void render_frame(void)\n{', 'static void render_frame(void)\n{\n    d3_frame_stats();\n    d3_mouse_scan();')
     text = replace(text, 'static void d3d12_draw_arrays(void* ud, u32 primitive, u32 first, u32 count)\n{\n',
         'static void d3d12_draw_arrays(void* ud, u32 primitive, u32 first, u32 count)\n{\n    if (s_d3d.draw_count >= MAX_DRAWS) d3_dropped_draws++;\n')
     text = replace(text, 'if (s_total < 20 || (s_total % 1000) == 0) {', 'if (s_total < 20) {')

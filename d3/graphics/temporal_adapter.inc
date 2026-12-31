@@ -318,7 +318,7 @@ static void d2_alpha_reference(const D2TemporalFrame* current){
             if(!mask || !original_depth){reason="allocation-failed";result=(int)E_OUTOFMEMORY;}
             else{
                 D2AlphaBinding binding={&s_d3d.draws[sample->draw],sample->draw,(u32)(s_d3d.vp_parity^1),d2_alpha_pipelines[sample->draw]};
-                void* keep[256];unsigned n=0;
+                void* keep[VP_TEX_SLOTS+16];unsigned n=0;
                 keep[n++]=binding.pso;keep[n++]=s_d3d.vp_root_sig;keep[n++]=s_d3d.srv_heap;
                 keep[n++]=s_d3d.vp_vb;keep[n++]=s_d3d.vp_cb;keep[n++]=s_d3d.vp_fpcb;
                 for(unsigned t=0;t<VP_TEX_SLOTS;t++)if(s_d3d.vp_tex[t].res)keep[n++]=s_d3d.vp_tex[t].res;

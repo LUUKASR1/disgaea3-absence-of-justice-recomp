@@ -271,11 +271,19 @@ extern "C" unsigned ppu_boot_frames_presented(void)
 
 /* Where the frame's time goes, for the [FPS] line of the log. */
 extern "C" { double d3_time_wait, d3_time_fifo; }
+
+/* The game waits for "this frame is done" before it reuses the memory of its sheets and palettes. The renderer says so as soon as it has
+ * read them (adapt_graphics.py), not before and not after the drawing. */
+static bool d3_guest_waits = false;
+extern "C" void d3_guest_release(void) { if (d3_guest_waits) { d3_guest_waits = false; cellGcmTickFlip(); } }
 static double d3_clock(void)
 {
     static double f; LARGE_INTEGER t; if (f == 0) { QueryPerformanceFrequency(&t); f = 1.0 / (double)t.QuadPart; }
     QueryPerformanceCounter(&t); return (double)t.QuadPart * f;
 }
+#ifdef _WIN32
+#include "d3_tempo.inc"
+#endif
 
 static int present_guest_frame(void)
 {
@@ -480,12 +488,10 @@ static DWORD WINAPI frame_clock(LPVOID)
 #ifdef _WIN32
             if(d2_timing) d2_flips++;
 #endif
-            /* The picture is drawn from copies made while the commands were read, so the game can start its next frame right away
-             * instead of waiting for the drawing. */
-            static const bool d3_late = getenv("D3_FLIP_TARDE") != nullptr;
-            if (!d3_late) cellGcmTickFlip();
+            /* The game starts its next frame while this one is still being drawn: d3_guest_release, called by the renderer. */
+            d3_guest_waits = true;
             if (present_guest_frame()) {
-                if (d3_late) cellGcmTickFlip();
+                d3_guest_release();                       /* a renderer that does not call it */
 #ifdef _WIN32
                 d2_loop_presented=true;
 #endif
@@ -1029,12 +1035,18 @@ int main(int argc, char** argv)
     ppu_sysprx_register();   /* boot-critical CRT */
     ppu_fs_register();       /* cellFs over the game directory */
     lv2_init_syscalls();     /* the lv2 syscall table */
+#ifdef _WIN32
+    d3_precise_time();       /* the game's own pauses, to the microsecond (d3_tempo.inc) */
+#endif
 
     /* Install the guest-callback hook, then start the frame clock. It no-ops
      * until the title registers its vblank and flip handlers during init. */
     g_ps3_guest_caller = harness_guest_caller;
     HANDLE frame_thread = CreateThread(NULL, 4u * 1024 * 1024, frame_clock, NULL, 0, NULL);
     if (!frame_thread) { fprintf(stderr, "[boot] frame thread creation failed\n"); return 1; }
+#ifdef _WIN32
+    SetThreadPriority(frame_thread, THREAD_PRIORITY_ABOVE_NORMAL);     /* a late picture is seen, a late anything else is not */
+#endif
 
     printf("\n[boot] dispatching entry OPD 0x%08X (stack top 0x%08X)\n\n",
            entry, STACK_TOP);

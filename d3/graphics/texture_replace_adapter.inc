@@ -5,7 +5,7 @@
  * s_d3d.vp_tex[slot].res, so the swap is visible to it. Before every upload the swap is undone, because the SDK reuses
  * t->res and assumes it still has the guest texture's size and format. A slot already used by this frame keeps its picture: the SDK
  * gives it back as it is. */
-static u32 s_d3_frame;                                    /* frames built so far */
+static u32 s_d3_built = 0;                                /* frames built so far. Not s_d3_frame (fast_adapter.inc), which also grows once per frame */
 static double s_d3_pack_spent;                            /* seconds this frame gave to new sprite pictures */
 static u32 d3_tex_full;                                   /* draws left without texture because every slot was in use */
 
@@ -13,9 +13,9 @@ static u32 d3_tex_full;                                   /* draws left without 
 static void d2_rep_later(ID3D12Resource* r)
 {
     static struct { ID3D12Resource* r; u32 at; } bin[4096]; static u32 first = 0, n = 0;
-    while (n && s_d3_frame - bin[first].at > 4u) { bin[first].r->lpVtbl->Release(bin[first].r); first = (first + 1u) & 4095u; n--; }
+    while (n && s_d3_built - bin[first].at > 4u) { bin[first].r->lpVtbl->Release(bin[first].r); first = (first + 1u) & 4095u; n--; }
     if (!r || n == 4096u) return;                         /* full: leak rather than free something in use */
-    bin[(first + n) & 4095u].r = r; bin[(first + n) & 4095u].at = s_d3_frame; n++;
+    bin[(first + n) & 4095u].r = r; bin[(first + n) & 4095u].at = s_d3_built; n++;
 }
 
 /* A new map brings dozens of redrawn pictures at once: about 24 MB of them reach the card per frame, the others on the next ones. */
@@ -116,7 +116,7 @@ static int d3_tex_slot(u32 off, u32 w, u32 h, u32 fmt, int cube, u32 mips, u32 s
     if (basef == 0x81 || basef == 0x8B || (!rgba && !bc)) return slot;   /* palette index / 2-channel: left alone */
     u32 rw = 0, rh = 0;
     if (!d3_slot_raw(t, vm_base + t->off, tl.face_bytes, 1, tl.face_bytes)) { t->d2_valid = 0; return slot; }
-    static u32 frame; static double spent; if (frame != s_d3_frame) { frame = s_d3_frame; spent = 0.0; }
+    static u32 frame; static double spent; if (frame != s_d3_built) { frame = s_d3_built; spent = 0.0; }
     if (spent > 0.006 || !d3_rep_room()) { t->d2_valid = 0; return slot; }         /* a new map brings dozens of pictures: some per frame, so the game does not stop */
     const double t0 = perf_now();
     uint8_t* px = d2_texture_replacement(vm_base + t->off, t->d3_raw, w, h, fmt & 0xFFu, &rw, &rh);
@@ -165,12 +165,12 @@ static void d3_tex_frame(void)
     u32 n = 0;
     for (int i = 0; i < VP_TEX_SLOTS; i++) {
         VPTexSlot* t = &s_d3d.vp_tex[i];
-        if (t->used) { t->used = 0; t->d3_seen = s_d3_frame; n++; }
-        else if (t->d2_rep && s_d3_frame - t->d3_seen > 3600u) {
+        if (t->used) { t->used = 0; t->d3_seen = s_d3_built; n++; }
+        else if (t->d2_rep && s_d3_built - t->d3_seen > 3600u) {
             if (t->d2_swapped) { t->res = t->d2_orig; t->d2_orig = NULL; t->d2_swapped = 0; }
             d2_rep_free(t);
         }
     }
     if (n > d3_tex_most) d3_tex_most = n;
-    s_d3_frame++; s_d3_pack_spent = 0.0; s_d3_rep_bytes = s_d3_hash_bytes = 0; d2_rep_later(NULL);
+    s_d3_built++; s_d3_pack_spent = 0.0; s_d3_rep_bytes = s_d3_hash_bytes = 0; d2_rep_later(NULL);
 }

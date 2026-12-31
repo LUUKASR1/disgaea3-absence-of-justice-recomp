@@ -33,8 +33,8 @@ static void d3_frame_stats(void)
         fprintf(stderr, "[FPS] %.1f fps worst=%.0fms draws=%u/%u verts=%u/%u dropped=%u saida=%.1f passes=%.1fms comandos=%.1fms espera=%.1fms\n", n / (now - t0),
                 worst * 1000.0, md, (unsigned)MAX_DRAWS, mv, (unsigned)MAX_VERTICES, d3_dropped_draws,
                 (double)(d3_ip_out - out0) / (now - t0), n ? d3_ip_ms / n : 0.0, n ? d3_time_fifo * 1000.0 / n : 0.0, n ? d3_time_wait * 1000.0 / n : 0.0);
-        fprintf(stderr, "[FPS] perdidos: jogo=%u tela=%u | texturas por quadro=%u/%u sem vaga=%u | sprites com imagem=%u recolorida=%u abrindo=%u sem=%u, %d imagens na placa\n", d3_lost_game, d3_lost_screen,
-                d3_tex_most, (unsigned)VP_TEX_SLOTS, d3_tex_full, s_d3_pack_log.hit / n, s_d3_pack_log.tint / n, s_d3_pack_log.wait, s_d3_pack_log.none / n, s_d3_pack_n);
+        fprintf(stderr, "[FPS] perdidos: jogo=%u tela=%u | texturas por quadro=%u/%u sem vaga=%u | sprites por quadro: com imagem=%.1f recolorida=%.1f abrindo=%.1f sem=%.1f, %d imagens na placa\n", d3_lost_game, d3_lost_screen,
+                d3_tex_most, (unsigned)VP_TEX_SLOTS, d3_tex_full, (double)s_d3_pack_log.hit / n, (double)s_d3_pack_log.tint / n, (double)s_d3_pack_log.wait / n, (double)s_d3_pack_log.none / n, s_d3_pack_n);
         d3_lost_game = d3_lost_screen = 0; d3_tex_most = d3_tex_full = 0; memset(&s_d3_pack_log, 0, sizeof s_d3_pack_log);
         d3_time_wait = d3_time_fifo = 0; out0 = d3_ip_out; d3_ip_ms = 0;
         t0 = now; n = md = mv = d3_dropped_draws = 0; worst = 0.0;

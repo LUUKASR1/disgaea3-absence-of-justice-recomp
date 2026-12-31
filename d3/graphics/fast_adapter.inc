@@ -6,7 +6,7 @@
 #include <immintrin.h>
 static int d3_slow(void) { static int v = -1; if (v < 0) v = getenv("D3_LENTO") != NULL; return v; }
 extern int d3_pack_sprites(void);
-static u32 s_d3_frame;                                               /* grows when the halves of the per-frame buffers swap */
+static u32 s_d3_frame = 0;                                           /* grows when the halves of the per-frame buffers swap */
 static float (*s_d3_mats)[16]; static u8* s_d3_own;                  /* [2 halves][MAX_DRAWS] */
 
 /* The shader reads its matrix by fixed numbers only: it can live outside the bank. */

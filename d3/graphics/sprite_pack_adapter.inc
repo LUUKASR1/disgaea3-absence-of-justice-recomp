@@ -43,7 +43,7 @@ static int d3_pack_find(u64 key)
 static int d3_pack_drop(void)
 {
     int at = -1;
-    for (int i = 0; i < s_d3_pack_n; i++) if (s_d3_frame - s_d3_pack[i].used >= 2u && (at < 0 || s_d3_pack[i].used < s_d3_pack[at].used)) at = i;
+    for (int i = 0; i < s_d3_pack_n; i++) if (s_d3_built - s_d3_pack[i].used >= 2u && (at < 0 || s_d3_pack[i].used < s_d3_pack[at].used)) at = i;
     if (at < 0) return 0;                                                                        /* all of them on the screen */
     int* p = &s_d3_pack_head[s_d3_pack[at].key & (D3_PACK_HASH - 1u)];
     while (*p != at + 1) p = &s_d3_pack[*p - 1].next;
@@ -67,7 +67,7 @@ static int d3_pack_put(u64 key, const uint8_t* px, u32 w, u32 h)
     const int ok = d2_rep_make(&s_d3_pack[at].t, px, w, h);
     s_d3_pack_spent += perf_now() - t0; d3_cost[D3_COST_PACK] += perf_now() - t0;
     if (!ok) return -1;
-    s_d3_pack[at].key = key; s_d3_pack[at].bytes = bytes; s_d3_pack[at].used = s_d3_frame; s_d3_pack_bytes += bytes;
+    s_d3_pack[at].key = key; s_d3_pack[at].bytes = bytes; s_d3_pack[at].used = s_d3_built; s_d3_pack_bytes += bytes;
     s_d3_pack[at].next = s_d3_pack_head[key & (D3_PACK_HASH - 1u)]; s_d3_pack_head[key & (D3_PACK_HASH - 1u)] = at + 1;
     s_d3_pack_n = at + 1;
     return at;
@@ -128,17 +128,47 @@ static int d3_pack_fit(const u8* known, const u8* now, float* out, float* error)
     *error = worst;
     return worst < 0.045f;
 }
+/* The picture on the card, brought now if it is ready. -1: still being opened by the other threads. A frame gives 6 ms and 24 MB at most. */
+static int d3_pack_bring(u64 key)
+{
+    int at = d3_pack_find(key);
+    if (at < 0) {
+        uint32_t w = 0, h = 0; uint8_t* px = s_d3_pack_spent < 0.006 && d3_rep_room() ? d3_pack_get(key, &w, &h) : NULL;
+        if (px) { at = d3_pack_put(key, px, w, h); d2_texture_free(px); }
+    }
+    if (at >= 0) s_d3_pack[at].used = s_d3_built;
+    return at;
+}
 static ID3D12Resource* d3_pack_tinted(u64 sheet, const u8* now)
 {
-    int best = -1; float least = 1.0f, fit[8] = {0};
+    u64 best = 0; float least = 1.0f, fit[8] = {0};
     for (u32 i = 0; i < 8; i++) {
         const D3PackKnown* k = &s_d3_known[(sheet + i) & 2047u]; float e = 1.0f;
         if (!k->key || k->sheet != sheet || !d3_pack_fit(k->pal, now, fit, &e) || e >= least) continue;
-        const int at = d3_pack_find(k->key); if (at < 0) continue;
-        best = at; least = e; memcpy(s_d3_pack_tint, fit, sizeof fit);
+        best = k->key; least = e; memcpy(s_d3_pack_tint, fit, sizeof fit);
     }
-    if (best < 0) return NULL;
-    s_d3_pack[best].used = s_d3_frame; return s_d3_pack[best].t.d2_rep;
+    const int at = best ? d3_pack_bring(best) : -1;
+    return at < 0 ? NULL : s_d3_pack[at].t.d2_rep;
+}
+
+/* A sheet without a picture in the palette in use, looked at once: the other palettes next to it may have one. Those are learned, so a
+ * character that was only seen lighter, darker or tinted gets its picture too, and the log says what was found. */
+static void d3_pack_look(u64 sheet, const u8* now, const D3D12DrawRecord* dr, u32 w, u32 h)
+{
+    static u64 seen[1024]; static u32 told; extern uint8_t* vm_base;
+    const u64 id = d3_pack_fnv(sheet, now, 64) | 1u; u32 at = (u32)(id >> 20) & 1023u;
+    for (int i = 0; i < 8; i++, at = (at + 1u) & 1023u) { if (seen[at] == id) return; if (!seen[at]) break; }
+    seen[at] = id;
+    if (dr->tex[1].w != 256u || (dr->tex[1].src_pitch && dr->tex[1].src_pitch != 1024u)) return;
+    const u32 rows = dr->tex[1].h < 64u ? dr->tex[1].h : 64u; u32 found = 0; float least = 9.0f; const u8* p = vm_base + dr->tex[1].off;
+    for (u32 k = 0; k < rows * 16u; k++, p += 64) {
+        u8 q[64]; for (int i = 0; i < 16; i++) { q[i * 4] = p[i * 4 + 1]; q[i * 4 + 1] = p[i * 4 + 2]; q[i * 4 + 2] = p[i * 4 + 3]; q[i * 4 + 3] = p[i * 4]; }
+        const u64 key = d3_pack_fnv(sheet, q, 64); if (!d3_pack_has(key)) continue;
+        float fit[8], e = 9.0f; d3_pack_fit(q, now, fit, &e); if (e < least) least = e;
+        found++; d3_pack_learn(sheet, key, q);
+    }
+    if (told < 150u) { told++; fprintf(stderr, "[pack] sem imagem: folha=%016llx paleta=%016llx %ux%u, linha %u de %u, outras paletas com imagem=%u diferenca=%.3f\n", (unsigned long long)sheet,
+            (unsigned long long)(d3_pack_fnv(1469598103934665603ull, now, 64)), w, h, (dr->d3_pal - 1u) / 1024u, dr->tex[1].h, found, found ? least : 0.0f); }
 }
 
 static ID3D12Resource* d3_pack_sprite(D3D12DrawRecord* dr, VPTexSlot* t)
@@ -156,18 +186,15 @@ static ID3D12Resource* d3_pack_sprite(D3D12DrawRecord* dr, VPTexSlot* t)
       if (say && n < 512) { int k = 0; while (k < n && told[k] != key) k++; if (k == n) { told[n++] = key; printf("[pack] %016llx sheet %016llx %ux%u %s\n", (unsigned long long)key, (unsigned long long)t->d3_raw, w, h, d3_pack_has(key) ? "yes" : "no"); } } }
     memcpy(s_d3_pack_tint, same, sizeof same);
     if (!d3_pack_has(key)) {
+        d3_pack_look(t->d3_raw, rgba, dr, w, h);
         ID3D12Resource* const art = d3_pack_tinted(t->d3_raw, rgba);
         if (art) s_d3_pack_log.tint++; else s_d3_pack_log.none++;
         return art;
     }
     d3_pack_learn(t->d3_raw, key, rgba);
-    int at = d3_pack_find(key);
-    if (at < 0) {
-        uint32_t pw = 0, ph = 0; uint8_t* px = s_d3_pack_spent < 0.006 && d3_rep_room() ? d3_pack_get(key, &pw, &ph) : NULL;     /* a frame gives 6 ms and 24 MB at most */
-        if (px) { at = d3_pack_put(key, px, pw, ph); d2_texture_free(px); }
-        if (at < 0) { s_d3_pack_log.wait++; return NULL; }                                       /* being opened by the other threads */
-    }
-    s_d3_pack[at].used = s_d3_frame; s_d3_pack_log.hit++;
+    const int at = d3_pack_bring(key);
+    if (at < 0) { s_d3_pack_log.wait++; return NULL; }
+    s_d3_pack_log.hit++;
     return s_d3_pack[at].t.d2_rep;
 }
 
